@@ -11,13 +11,13 @@ copying test elf
 /tests/lmbench_all hello "$@"
 copying test elf done
 Building user apps
-make[1]: Entering directory '/workspace/Alien-main/user/apps'
+make[1]: Entering directory '/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/user/apps'
 Building apps
 [1m[32m   Compiling[0m scopeguard v1.2.0
 [1m[32m   Compiling[0m memchr v2.8.3
 [1m[32m   Compiling[0m bitflags v1.3.2
 [1m[32m   Compiling[0m lock_api v0.4.11
-[1m[36m    Building[0m [===>                        ] 2/12: lock_api(build), bitflags, scopeguard, memchr                       [1m[36m    Building[0m [======>                     ] 3/12: lock_api(build), bitflags, memchr                                   [1m[36m    Building[0m [========>                   ] 4/12: lock_api(build), memchr                                             [1m[36m    Building[0m [==========>                 ] 5/12: lock_api, memchr                                                    [K[1m[32m   Compiling[0m core2 v0.4.0 (/workspace/Alien-main/_dbfs2_alien/vendor/core2-0.4.0)
+[1m[36m    Building[0m [===>                        ] 2/12: lock_api(build), bitflags, scopeguard, memchr                       [1m[36m    Building[0m [======>                     ] 3/12: lock_api(build), bitflags, memchr                                   [1m[36m    Building[0m [========>                   ] 4/12: lock_api(build), memchr                                             [1m[36m    Building[0m [==========>                 ] 5/12: lock_api, memchr                                                    [K[1m[32m   Compiling[0m core2 v0.4.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/_dbfs2_alien/vendor/core2-0.4.0)
 [1m[36m    Building[0m [==========>                 ] 5/12: lock_api, core2, memchr                                             [K[1m[32m   Compiling[0m spin v0.9.8
 [1m[32m   Compiling[0m talc v4.4.1
 [1m[36m    Building[0m [==========>                 ] 5/12: talc, lock_api, core2, spin, memchr                                 [1m[36m    Building[0m [=============>              ] 6/12: talc, core2, spin, memchr                                           [1m[36m    Building[0m [===============>            ] 7/12: talc, core2, spin                                                   [K[0m[1m[33mwarning[0m[0m[1m: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable[0m
@@ -28,9 +28,9 @@ Building apps
 [0m  [0m[0m[1m[38;5;12m|[0m
 [0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
 
-[1m[36m    Building[0m [===============>            ] 7/12: talc, core2, spin                                                   [1m[36m    Building[0m [=================>          ] 8/12: talc, core2                                                         [1m[36m    Building[0m [====================>       ] 9/12: core2                                                               [K[1m[32m   Compiling[0m Mstd v0.1.0 (/workspace/Alien-main/user/userlib)
+[1m[36m    Building[0m [===============>            ] 7/12: talc, core2, spin                                                   [1m[36m    Building[0m [=================>          ] 8/12: talc, core2                                                         [1m[36m    Building[0m [====================>       ] 9/12: core2                                                               [K[1m[32m   Compiling[0m Mstd v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/user/userlib)
 [1m[36m    Building[0m [====================>       ] 9/12: Mstd, core2                                                         [K[1m[33mwarning[0m[1m:[0m `core2` (lib) generated 1 warning
-[1m[36m    Building[0m [=====================>     ] 10/12: Mstd                                                                [K[1m[32m   Compiling[0m init v0.1.0 (/workspace/Alien-main/user/apps/init)
+[1m[36m    Building[0m [=====================>     ] 10/12: Mstd                                                                [K[1m[32m   Compiling[0m init v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/user/apps/init)
 [1m[36m    Building[0m [=======================>   ] 11/12: init(bin)                                                           [K[1m[32m    Finished[0m `release` profile [optimized] target(s) in 4.48s
 [0m[1m[33mwarning[0m[0m[1m: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable[0m
 [0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42[0m
@@ -41,7 +41,7 @@ Building apps
 [0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
 
 [1m[33mwarning[0m[1m:[0m `core2` (lib) generated 1 warning
-[1m[32m   Compiling[0m run_test v0.1.0 (/workspace/Alien-main/user/apps/run_test)
+[1m[32m   Compiling[0m run_test v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/user/apps/run_test)
 [1m[36m    Building[0m [=======================>   ] 11/12: run_test(bin)                                                       [K[1m[32m    Finished[0m `release` profile [optimized] target(s) in 2.26s
 [0m[1m[33mwarning[0m[0m[1m: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable[0m
 [0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42[0m
@@ -52,7 +52,7 @@ Building apps
 [0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
 
 [1m[33mwarning[0m[1m:[0m `core2` (lib) generated 1 warning
-[1m[32m   Compiling[0m tests v0.1.0 (/workspace/Alien-main/user/apps/tests)
+[1m[32m   Compiling[0m tests v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/user/apps/tests)
 [1m[36m    Building[0m [=======================>   ] 11/12: tests(bin)                                                          [K[1m[32m    Finished[0m `release` profile [optimized] target(s) in 2.95s
 [0m[1m[33mwarning[0m[0m[1m: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable[0m
 [0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42[0m
@@ -63,7 +63,7 @@ Building apps
 [0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
 
 [1m[33mwarning[0m[1m:[0m `core2` (lib) generated 1 warning
-[1m[32m   Compiling[0m sleep v0.1.0 (/workspace/Alien-main/user/apps/sleep)
+[1m[32m   Compiling[0m sleep v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/user/apps/sleep)
 [1m[36m    Building[0m [=======================>   ] 11/12: sleep(bin)                                                          [K[1m[32m    Finished[0m `release` profile [optimized] target(s) in 2.18s
 [0m[1m[33mwarning[0m[0m[1m: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable[0m
 [0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42[0m
@@ -74,7 +74,7 @@ Building apps
 [0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
 
 [1m[33mwarning[0m[1m:[0m `core2` (lib) generated 1 warning
-[1m[32m   Compiling[0m socket_test v0.1.0 (/workspace/Alien-main/user/apps/socket_test)
+[1m[32m   Compiling[0m socket_test v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/user/apps/socket_test)
 [1m[36m    Building[0m [=======================>   ] 11/12: socket_test(bin)                                                    [K[1m[32m    Finished[0m `release` profile [optimized] target(s) in 2.27s
 [0m[1m[33mwarning[0m[0m[1m: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable[0m
 [0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42[0m
@@ -85,7 +85,7 @@ Building apps
 [0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
 
 [1m[33mwarning[0m[1m:[0m `core2` (lib) generated 1 warning
-[1m[32m   Compiling[0m final_test v0.1.0 (/workspace/Alien-main/user/apps/final_test)
+[1m[32m   Compiling[0m final_test v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/user/apps/final_test)
 [1m[36m    Building[0m [=======================>   ] 11/12: final_test(bin)                                                     [K[1m[32m    Finished[0m `release` profile [optimized] target(s) in 2.21s
 [0m[1m[33mwarning[0m[0m[1m: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable[0m
 [0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42[0m
@@ -96,7 +96,7 @@ Building apps
 [0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
 
 [1m[33mwarning[0m[1m:[0m `core2` (lib) generated 1 warning
-[1m[32m   Compiling[0m dbfs_final_test v0.1.0 (/workspace/Alien-main/user/apps/dbfs_final_test)
+[1m[32m   Compiling[0m dbfs_final_test v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/user/apps/dbfs_final_test)
 [1m[36m    Building[0m [=======================>   ] 11/12: dbfs_final_test(bin)                                                [K[1m[32m    Finished[0m `release` profile [optimized] target(s) in 2.13s
 [0m[1m[33mwarning[0m[0m[1m: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable[0m
 [0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42[0m
@@ -107,7 +107,7 @@ Building apps
 [0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
 
 [1m[33mwarning[0m[1m:[0m `core2` (lib) generated 1 warning
-[1m[32m   Compiling[0m dbfs_functest v0.1.0 (/workspace/Alien-main/user/apps/dbfs_functest)
+[1m[32m   Compiling[0m dbfs_functest v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/user/apps/dbfs_functest)
 [1m[36m    Building[0m [=======================>   ] 11/12: dbfs_functest(bin)                                                  [K[1m[32m    Finished[0m `release` profile [optimized] target(s) in 2.51s
 [0m[1m[33mwarning[0m[0m[1m: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable[0m
 [0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42[0m
@@ -118,7 +118,7 @@ Building apps
 [0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
 
 [1m[33mwarning[0m[1m:[0m `core2` (lib) generated 1 warning
-[1m[32m   Compiling[0m dbfs_perf v0.1.0 (/workspace/Alien-main/user/apps/dbfs_perf)
+[1m[32m   Compiling[0m dbfs_perf v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/user/apps/dbfs_perf)
 [1m[36m    Building[0m [=======================>   ] 11/12: dbfs_perf(bin)                                                      [K[1m[32m    Finished[0m `release` profile [optimized] target(s) in 2.76s
 [0m[1m[33mwarning[0m[0m[1m: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable[0m
 [0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42[0m
@@ -129,7 +129,7 @@ Building apps
 [0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
 
 [1m[33mwarning[0m[1m:[0m `core2` (lib) generated 1 warning
-[1m[32m   Compiling[0m fsx_rs v0.1.0 (/workspace/Alien-main/user/apps/fsx_rs)
+[1m[32m   Compiling[0m fsx_rs v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/user/apps/fsx_rs)
 [1m[36m    Building[0m [=======================>   ] 11/12: fsx_rs(bin)                                                         [K[1m[32m    Finished[0m `release` profile [optimized] target(s) in 2.30s
 [0m[1m[33mwarning[0m[0m[1m: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable[0m
 [0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42[0m
@@ -140,7 +140,7 @@ Building apps
 [0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
 
 [1m[33mwarning[0m[1m:[0m `core2` (lib) generated 1 warning
-[1m[32m   Compiling[0m fuzz_rs v0.1.0 (/workspace/Alien-main/user/apps/fuzz_rs)
+[1m[32m   Compiling[0m fuzz_rs v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/user/apps/fuzz_rs)
 [1m[36m    Building[0m [=======================>   ] 11/12: fuzz_rs(bin)                                                        [K[1m[32m    Finished[0m `release` profile [optimized] target(s) in 2.55s
 [0m[1m[33mwarning[0m[0m[1m: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable[0m
 [0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42[0m
@@ -151,7 +151,7 @@ Building apps
 [0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
 
 [1m[33mwarning[0m[1m:[0m `core2` (lib) generated 1 warning
-[1m[32m   Compiling[0m crash_write v0.1.0 (/workspace/Alien-main/user/apps/crash_write)
+[1m[32m   Compiling[0m crash_write v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/user/apps/crash_write)
 [1m[36m    Building[0m [=======================>   ] 11/12: crash_write(bin)                                                    [K[1m[32m    Finished[0m `release` profile [optimized] target(s) in 2.25s
 [0m[1m[33mwarning[0m[0m[1m: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable[0m
 [0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42[0m
@@ -162,26 +162,26 @@ Building apps
 [0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
 
 [1m[33mwarning[0m[1m:[0m `core2` (lib) generated 1 warning
-[1m[32m   Compiling[0m crash_verify v0.1.0 (/workspace/Alien-main/user/apps/crash_verify)
+[1m[32m   Compiling[0m crash_verify v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/user/apps/crash_verify)
 [1m[36m    Building[0m [=======================>   ] 11/12: crash_verify(bin)                                                   [K[1m[32m    Finished[0m `release` profile [optimized] target(s) in 2.25s
 Moving apps to ../diskfs/bin
-make[1]: Leaving directory '/workspace/Alien-main/user/apps'
+make[1]: Leaving directory '/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/user/apps'
 Skipping optional RISC-V C apps
 Skipping optional Linux-musl apps
 Building user apps done
 make -C tools/initrd
-make[1]: Entering directory '/workspace/Alien-main/tools/initrd'
-make[2]: Entering directory '/workspace/Alien-main/tools/initrd'
+make[1]: Entering directory '/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/tools/initrd'
+make[2]: Entering directory '/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/tools/initrd'
 Busybox exists
-make[2]: Leaving directory '/workspace/Alien-main/tools/initrd'
+make[2]: Leaving directory '/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/tools/initrd'
 initramfs.cpio.gz exists
-make[1]: Leaving directory '/workspace/Alien-main/tools/initrd'
+make[1]: Leaving directory '/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/tools/initrd'
 elfinfo has been installed
 cargo build --release -p kernel --target riscv64gc-unknown-none-elf --features qemu,talloc,fat,dbfs_selftest
 [1m[32m   Compiling[0m scopeguard v1.2.0
 [1m[32m   Compiling[0m bitflags v1.3.2
 [1m[32m   Compiling[0m lock_api v0.4.11
-[1m[32m   Compiling[0m config v0.1.0 (/workspace/Alien-main/subsystems/config)
+[1m[32m   Compiling[0m config v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/config)
 [1m[32m   Compiling[0m pconst v0.1.0 (https://github.com/os-module/pconst.git#ed1dd3dd)
 [1m[32m   Compiling[0m memchr v2.8.3
 [1m[32m   Compiling[0m smoltcp v0.10.0 (https://github.com/rcore-os/smoltcp.git?rev=2ade274#2ade2747)
@@ -191,11 +191,11 @@ cargo build --release -p kernel --target riscv64gc-unknown-none-elf --features q
 [1m[32m   Compiling[0m kernel-sync v0.1.1 (https://github.com/os-module/kernel-sync.git#4483c08e)
 [1m[32m   Compiling[0m talc v4.4.1
 [1m[32m   Compiling[0m smpscheduler v0.1.0 (https://github.com/os-module/smpscheduler.git#a36aa8f2)
-[1m[36m    Building[0m [==================>      ] 143/187: lock_api, smoltcp, page-table, smpscheduler, memchr, cpio_reader,...[1m[36m    Building[0m [==================>      ] 144/187: smoltcp, page-table, smpscheduler, memchr, cpio_reader, pconst, k...[K[1m[32m   Compiling[0m core2 v0.4.0 (/workspace/Alien-main/_dbfs2_alien/vendor/core2-0.4.0)
+[1m[36m    Building[0m [==================>      ] 143/187: lock_api, smoltcp, page-table, smpscheduler, memchr, cpio_reader,...[1m[36m    Building[0m [==================>      ] 144/187: smoltcp, page-table, smpscheduler, memchr, cpio_reader, pconst, k...[K[1m[32m   Compiling[0m core2 v0.4.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/_dbfs2_alien/vendor/core2-0.4.0)
 [1m[32m   Compiling[0m serde_json v1.0.143
-[1m[36m    Building[0m [==================>      ] 144/187: smoltcp, page-table, smpscheduler, core2, memchr, cpio_reader, pc...[1m[36m    Building[0m [==================>      ] 145/187: smoltcp, page-table, core2, memchr, cpio_reader, pconst, kernel-s...[K[1m[32m   Compiling[0m ksync v0.1.0 (/workspace/Alien-main/subsystems/ksync)
-[1m[36m    Building[0m [==================>      ] 145/187: ksync, smoltcp, page-table, core2, memchr, cpio_reader, pconst, k...[1m[36m    Building[0m [==================>      ] 146/187: ksync, smoltcp, page-table, core2, memchr, pconst, kernel-sync, s...[K[1m[32m   Compiling[0m shim v0.1.0 (/workspace/Alien-main/subsystems/shim)
-[1m[32m   Compiling[0m rvfs v0.2.0 (/workspace/Alien-main/_dbfs2_alien/vendor/rvfs-patched)
+[1m[36m    Building[0m [==================>      ] 144/187: smoltcp, page-table, smpscheduler, core2, memchr, cpio_reader, pc...[1m[36m    Building[0m [==================>      ] 145/187: smoltcp, page-table, core2, memchr, cpio_reader, pconst, kernel-s...[K[1m[32m   Compiling[0m ksync v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/ksync)
+[1m[36m    Building[0m [==================>      ] 145/187: ksync, smoltcp, page-table, core2, memchr, cpio_reader, pconst, k...[1m[36m    Building[0m [==================>      ] 146/187: ksync, smoltcp, page-table, core2, memchr, pconst, kernel-sync, s...[K[1m[32m   Compiling[0m shim v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/shim)
+[1m[32m   Compiling[0m rvfs v0.2.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/_dbfs2_alien/vendor/rvfs-patched)
 [1m[36m    Building[0m [==================>      ] 146/187: ksync, smoltcp, page-table, core2, memchr, shim, pconst, kernel-s...[K[1m[32m   Compiling[0m buddy_system_allocator v0.9.1
 [1m[36m    Building[0m [==================>      ] 147/187: ksync, smoltcp, buddy_system_allocator, core2, memchr, shim, pcon...[K[1m[32m   Compiling[0m fatfs v0.4.0 (https://github.com/os-module/rust-fatfs.git#55d0dbac)
 [1m[36m    Building[0m [==================>      ] 148/187: ksync, smoltcp, buddy_system_allocator, core2, memchr, shim, pcon...[1m[36m    Building[0m [==================>      ] 149/187: ksync, smoltcp, buddy_system_allocator, core2, shim, pconst, serd...[1m[36m    Building[0m [===================>     ] 150/187: ksync, smoltcp, buddy_system_allocator, core2, shim, pconst, serd...[1m[36m    Building[0m [===================>     ] 151/187: ksync, smoltcp, buddy_system_allocator, core2, shim, pconst, serd...[K[0m[1m[33mwarning[0m[0m[1m: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable[0m
@@ -206,12 +206,12 @@ cargo build --release -p kernel --target riscv64gc-unknown-none-elf --features q
 [0m  [0m[0m[1m[38;5;12m|[0m
 [0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
 
-[1m[36m    Building[0m [===================>     ] 151/187: ksync, smoltcp, buddy_system_allocator, core2, shim, pconst, serd...[K[1m[32m   Compiling[0m platform v0.1.0 (/workspace/Alien-main/subsystems/platform)
-[1m[36m    Building[0m [===================>     ] 151/187: platform, ksync, smoltcp, buddy_system_allocator, core2, shim, pc...[1m[36m    Building[0m [===================>     ] 152/187: platform, ksync, smoltcp, buddy_system_allocator, core2, pconst, ...[1m[36m    Building[0m [===================>     ] 153/187: platform, smoltcp, buddy_system_allocator, core2, pconst, serde_j...[1m[36m    Building[0m [===================>     ] 154/187: platform, smoltcp, core2, pconst, serde_json, rvfs, fatfs           [K[1m[32m   Compiling[0m jammdb v0.8.6 (/workspace/Alien-main/_dbfs2_alien/vendor/jammdb-patched)
+[1m[36m    Building[0m [===================>     ] 151/187: ksync, smoltcp, buddy_system_allocator, core2, shim, pconst, serd...[K[1m[32m   Compiling[0m platform v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/platform)
+[1m[36m    Building[0m [===================>     ] 151/187: platform, ksync, smoltcp, buddy_system_allocator, core2, shim, pc...[1m[36m    Building[0m [===================>     ] 152/187: platform, ksync, smoltcp, buddy_system_allocator, core2, pconst, ...[1m[36m    Building[0m [===================>     ] 153/187: platform, smoltcp, buddy_system_allocator, core2, pconst, serde_j...[1m[36m    Building[0m [===================>     ] 154/187: platform, smoltcp, core2, pconst, serde_json, rvfs, fatfs           [K[1m[32m   Compiling[0m jammdb v0.8.6 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/_dbfs2_alien/vendor/jammdb-patched)
 [1m[32m   Compiling[0m libflate_lz77 v2.0.0
 [1m[36m    Building[0m [===================>     ] 154/187: platform, smoltcp, jammdb, core2, pconst, serde_json, libflate_lz...[K[1m[33mwarning[0m[1m:[0m `core2` (lib) generated 1 warning
-[1m[36m    Building[0m [===================>     ] 155/187: platform, smoltcp, jammdb, pconst, serde_json, libflate_lz77, rvf...[K[1m[32m   Compiling[0m mem v0.1.0 (/workspace/Alien-main/subsystems/mem)
-[1m[32m   Compiling[0m unwinder v0.1.0 (/workspace/Alien-main/subsystems/unwinder)
+[1m[36m    Building[0m [===================>     ] 155/187: platform, smoltcp, jammdb, pconst, serde_json, libflate_lz77, rvf...[K[1m[32m   Compiling[0m mem v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/mem)
+[1m[32m   Compiling[0m unwinder v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/unwinder)
 [1m[36m    Building[0m [===================>     ] 155/187: platform, smoltcp, jammdb, mem, unwinder, pconst, serde_json, lib...[K[1m[32m   Compiling[0m libflate v2.0.0
 [1m[36m    Building[0m [===================>     ] 155/187: platform, smoltcp, jammdb, mem, libflate, unwinder, pconst, serde...[K[0m[1m[33mwarning[0m[0m[1m: the feature `const_weak_new` has been stable since 1.73.0 and no longer requires an attribute to enable[0m
 [0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/rvfs-patched/src/lib.rs:2:12[0m
@@ -221,10 +221,10 @@ cargo build --release -p kernel --target riscv64gc-unknown-none-elf --features q
 [0m  [0m[0m[1m[38;5;12m|[0m
 [0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
 
-[1m[36m    Building[0m [===================>     ] 155/187: platform, smoltcp, jammdb, mem, libflate, unwinder, pconst, serde...[1m[36m    Building[0m [===================>     ] 156/187: platform, smoltcp, jammdb, mem, libflate, unwinder, pconst, serde...[K[1m[32m   Compiling[0m vfscore v0.1.0 (/workspace/Alien-main/_dbfs2_alien/vendor/vfscore-patched)
-[1m[32m   Compiling[0m constants v0.1.0 (/workspace/Alien-main/subsystems/constants)
-[1m[36m    Building[0m [===================>     ] 156/187: platform, smoltcp, jammdb, mem, libflate, unwinder, constants, pc...[1m[36m    Building[0m [===================>     ] 157/187: smoltcp, jammdb, mem, libflate, unwinder, constants, pconst, vfsc...[K[1m[32m   Compiling[0m device_interface v0.1.0 (/workspace/Alien-main/subsystems/device_interface)
-[1m[36m    Building[0m [===================>     ] 157/187: smoltcp, jammdb, mem, libflate, unwinder, constants, pconst, vfsc...[1m[36m    Building[0m [====================>    ] 158/187: smoltcp, jammdb, mem, libflate, unwinder, pconst, vfscore, serde_...[1m[36m    Building[0m [====================>    ] 159/187: smoltcp, jammdb, mem, libflate, unwinder, vfscore, serde_json, de...[K[1m[32m   Compiling[0m interrupt v0.1.0 (/workspace/Alien-main/subsystems/interrupt)
+[1m[36m    Building[0m [===================>     ] 155/187: platform, smoltcp, jammdb, mem, libflate, unwinder, pconst, serde...[1m[36m    Building[0m [===================>     ] 156/187: platform, smoltcp, jammdb, mem, libflate, unwinder, pconst, serde...[K[1m[32m   Compiling[0m vfscore v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/_dbfs2_alien/vendor/vfscore-patched)
+[1m[32m   Compiling[0m constants v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/constants)
+[1m[36m    Building[0m [===================>     ] 156/187: platform, smoltcp, jammdb, mem, libflate, unwinder, constants, pc...[1m[36m    Building[0m [===================>     ] 157/187: smoltcp, jammdb, mem, libflate, unwinder, constants, pconst, vfsc...[K[1m[32m   Compiling[0m device_interface v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/device_interface)
+[1m[36m    Building[0m [===================>     ] 157/187: smoltcp, jammdb, mem, libflate, unwinder, constants, pconst, vfsc...[1m[36m    Building[0m [====================>    ] 158/187: smoltcp, jammdb, mem, libflate, unwinder, pconst, vfscore, serde_...[1m[36m    Building[0m [====================>    ] 159/187: smoltcp, jammdb, mem, libflate, unwinder, vfscore, serde_json, de...[K[1m[32m   Compiling[0m interrupt v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/interrupt)
 [1m[36m    Building[0m [====================>    ] 159/187: interrupt, smoltcp, jammdb, mem, libflate, unwinder, vfscore, ser...[1m[36m    Building[0m [====================>    ] 160/187: interrupt, smoltcp, jammdb, mem, libflate, unwinder, vfscore, ser...[1m[36m    Building[0m [====================>    ] 161/187: interrupt, smoltcp, jammdb, mem, libflate, vfscore, serde_json, r...[K[0m[1m[33mwarning[0m[0m[1m: variable does not need to be mutable[0m
 [0m   [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/jammdb-patched/src/tx.rs:394:21[0m
 [0m    [0m[0m[1m[38;5;12m|[0m
@@ -262,19 +262,19 @@ cargo build --release -p kernel --target riscv64gc-unknown-none-elf --features q
 [0m[1m[38;5;12m25[0m[0m [0m[0m[1m[38;5;12m| [0m[0m    Ro([0m[0m[38;5;10m()[0m[0m),[0m
 [0m   [0m[0m[1m[38;5;12m|[0m[0m        [0m[0m[38;5;10m~~[0m
 
-[1m[36m    Building[0m [====================>    ] 161/187: interrupt, smoltcp, jammdb, mem, libflate, vfscore, serde_json, r...[1m[36m    Building[0m [====================>    ] 162/187: interrupt, smoltcp, jammdb, mem, libflate, vfscore, serde_json, rvfs[1m[36m    Building[0m [====================>    ] 163/187: smoltcp, jammdb, mem, libflate, vfscore, serde_json, rvfs           [K[1m[32m   Compiling[0m dbop v0.1.0 (/workspace/Alien-main/_dbfs2_alien/vendor/dbop-a4d2b58)
+[1m[36m    Building[0m [====================>    ] 161/187: interrupt, smoltcp, jammdb, mem, libflate, vfscore, serde_json, r...[1m[36m    Building[0m [====================>    ] 162/187: interrupt, smoltcp, jammdb, mem, libflate, vfscore, serde_json, rvfs[1m[36m    Building[0m [====================>    ] 163/187: smoltcp, jammdb, mem, libflate, vfscore, serde_json, rvfs           [K[1m[32m   Compiling[0m dbop v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/_dbfs2_alien/vendor/dbop-a4d2b58)
 [1m[36m    Building[0m [====================>    ] 163/187: smoltcp, jammdb, mem, libflate, dbop, vfscore, serde_json, rvfs     [K[1m[32m   Compiling[0m unifs v0.1.0 (https://github.com/os-module/rvfs.git#478afdda)
-[1m[32m   Compiling[0m timer v0.1.0 (/workspace/Alien-main/subsystems/timer)
+[1m[32m   Compiling[0m timer v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/timer)
 [1m[36m    Building[0m [====================>    ] 163/187: smoltcp, jammdb, mem, libflate, unifs, dbop, vfscore, serde_json,...[1m[36m    Building[0m [====================>    ] 164/187: smoltcp, jammdb, mem, libflate, unifs, dbop, vfscore, timer, rvfs   [1m[36m    Building[0m [=====================>   ] 165/187: smoltcp, jammdb, mem, unifs, dbop, vfscore, timer, rvfs             [K[1m[32m   Compiling[0m netcore v0.1.0 (https://github.com/os-module/simple-net#a85df281)
 [1m[36m    Building[0m [=====================>   ] 166/187: smoltcp, jammdb, mem, netcore, unifs, dbop, vfscore, rvfs           [K[1m[32m   Compiling[0m devfs v0.1.0 (https://github.com/os-module/rvfs.git#478afdda)
-[1m[36m    Building[0m [=====================>   ] 167/187: smoltcp, jammdb, mem, netcore, devfs, dbop, vfscore, rvfs           [K[1m[32m   Compiling[0m dbfs2 v0.2.0 (/workspace/Alien-main/_dbfs2_alien/dbfs2)
+[1m[36m    Building[0m [=====================>   ] 167/187: smoltcp, jammdb, mem, netcore, devfs, dbop, vfscore, rvfs           [K[1m[32m   Compiling[0m dbfs2 v0.2.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/_dbfs2_alien/dbfs2)
 [1m[36m    Building[0m [=====================>   ] 168/187: smoltcp, jammdb, mem, netcore, devfs, dbop, dbfs2, rvfs             [K[1m[32m   Compiling[0m dynfs v0.1.0 (https://github.com/os-module/rvfs.git#478afdda)
 [1m[36m    Building[0m [=====================>   ] 168/187: dynfs, smoltcp, jammdb, mem, netcore, devfs, dbop, dbfs2, rvfs      [K[1m[32m   Compiling[0m ramfs v0.1.0 (https://github.com/os-module/rvfs.git#478afdda)
 [1m[36m    Building[0m [=====================>   ] 168/187: dynfs, smoltcp, jammdb, mem, netcore, devfs, ramfs, dbop, dbfs2, ...[K[1m[32m   Compiling[0m fat-vfs v0.1.0 (https://github.com/os-module/rvfs.git#478afdda)
 [1m[36m    Building[0m [=====================>   ] 169/187: dynfs, smoltcp, jammdb, mem, netcore, devfs, ramfs, fat-vfs, dbfs...[1m[36m    Building[0m [=====================>   ] 170/187: smoltcp, jammdb, mem, netcore, devfs, ramfs, fat-vfs, dbfs2, rvfs   [1m[36m    Building[0m [=====================>   ] 171/187: smoltcp, jammdb, mem, netcore, ramfs, fat-vfs, dbfs2, rvfs          [K[1m[32m   Compiling[0m virtio-net v0.1.0 (https://github.com/os-module/simple-net#a85df281)
 [1m[36m    Building[0m [=====================>   ] 171/187: smoltcp, jammdb, mem, netcore, ramfs, fat-vfs, dbfs2, rvfs, virti...[K[1m[32m   Compiling[0m loopback v0.1.0 (https://github.com/os-module/simple-net#a85df281)
 [1m[36m    Building[0m [=====================>   ] 172/187: loopback, smoltcp, jammdb, mem, netcore, fat-vfs, dbfs2, rvfs, vi...[K[1m[33mwarning[0m[1m:[0m `jammdb` (lib) generated 4 warnings (run `cargo fix --lib -p jammdb` to apply 1 suggestion)
-[1m[36m    Building[0m [======================>  ] 173/187: loopback, smoltcp, mem, netcore, fat-vfs, dbfs2, rvfs, virtio-net   [1m[36m    Building[0m [======================>  ] 174/187: loopback, mem, netcore, fat-vfs, dbfs2, rvfs, virtio-net            [1m[36m    Building[0m [======================>  ] 175/187: loopback, mem, netcore, dbfs2, rvfs, virtio-net                     [K[1m[32m   Compiling[0m drivers v0.1.0 (/workspace/Alien-main/subsystems/drivers)
+[1m[36m    Building[0m [======================>  ] 173/187: loopback, smoltcp, mem, netcore, fat-vfs, dbfs2, rvfs, virtio-net   [1m[36m    Building[0m [======================>  ] 174/187: loopback, mem, netcore, fat-vfs, dbfs2, rvfs, virtio-net            [1m[36m    Building[0m [======================>  ] 175/187: loopback, mem, netcore, dbfs2, rvfs, virtio-net                     [K[1m[32m   Compiling[0m drivers v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/drivers)
 [1m[36m    Building[0m [======================>  ] 175/187: loopback, drivers, mem, netcore, dbfs2, rvfs, virtio-net            [K[0m[1m[33mwarning[0m[0m[1m: unused import: `u64`[0m
 [0m  [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/dbfs2/src/inode.rs:23:15[0m
 [0m   [0m[0m[1m[38;5;12m|[0m
@@ -354,8 +354,8 @@ cargo build --release -p kernel --target riscv64gc-unknown-none-elf --features q
 [0m     [0m[0m[1m[38;5;12m= [0m[0m[1mhelp[0m[0m: maybe it is overwritten before being read?[0m
 [0m     [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(unused_assignments)]` on by default[0m
 
-[1m[36m    Building[0m [======================>  ] 179/187: drivers, mem, dbfs2                                                 [K[1m[32m   Compiling[0m dbfs2-adapter v0.1.0 (/workspace/Alien-main/_dbfs2_alien/adapter)
-[1m[36m    Building[0m [======================>  ] 179/187: drivers, dbfs2-adapter, mem, dbfs2                                  [K[1m[32m   Compiling[0m devices v0.1.0 (/workspace/Alien-main/subsystems/devices)
+[1m[36m    Building[0m [======================>  ] 179/187: drivers, mem, dbfs2                                                 [K[1m[32m   Compiling[0m dbfs2-adapter v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/_dbfs2_alien/adapter)
+[1m[36m    Building[0m [======================>  ] 179/187: drivers, dbfs2-adapter, mem, dbfs2                                  [K[1m[32m   Compiling[0m devices v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/devices)
 [1m[36m    Building[0m [======================>  ] 179/187: drivers, dbfs2-adapter, mem, devices, dbfs2                         [K[0m[1m[33mwarning[0m[0m[1m: function `blk_init_state` is never used[0m
 [0m  [0m[0m[1m[38;5;12m--> [0m[0msubsystems/devices/src/block.rs:67:8[0m
 [0m   [0m[0m[1m[38;5;12m|[0m
@@ -372,7 +372,7 @@ cargo build --release -p kernel --target riscv64gc-unknown-none-elf --features q
 
 [1m[36m    Building[0m [======================>  ] 179/187: drivers, dbfs2-adapter, mem, devices, dbfs2                         [K[1m[33mwarning[0m[1m:[0m `dbfs2` (lib) generated 8 warnings (run `cargo fix --lib -p dbfs2` to apply 1 suggestion)
 [1m[36m    Building[0m [=======================> ] 180/187: drivers, dbfs2-adapter, mem, devices                                [K[1m[33mwarning[0m[1m:[0m `drivers` (lib) generated 1 warning
-[1m[36m    Building[0m [=======================> ] 181/187: dbfs2-adapter, mem, devices                                         [K[1m[32m   Compiling[0m vfs v0.1.0 (/workspace/Alien-main/subsystems/vfs)
+[1m[36m    Building[0m [=======================> ] 181/187: dbfs2-adapter, mem, devices                                         [K[1m[32m   Compiling[0m vfs v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/vfs)
 [1m[36m    Building[0m [=======================> ] 181/187: dbfs2-adapter, mem, devices, vfs                                    [1m[36m    Building[0m [=======================> ] 182/187: dbfs2-adapter, devices, vfs                                         [1m[36m    Building[0m [=======================> ] 183/187: devices, vfs                                                        [K[1m[33mwarning[0m[1m:[0m `devices` (lib) generated 2 warnings
 [1m[36m    Building[0m [=======================> ] 184/187: vfs                                                                 [K[0m[1m[33mwarning[0m[0m[1m: unused import: `core::sync::atomic::Ordering`[0m
 [0m   [0m[0m[1m[38;5;12m--> [0m[0msubsystems/vfs/src/dbfs_selftest.rs:343:9[0m
@@ -388,13 +388,13 @@ cargo build --release -p kernel --target riscv64gc-unknown-none-elf --features q
 [0m[1m[38;5;12m424[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m    use core::sync::atomic::Ordering;[0m
 [0m    [0m[0m[1m[38;5;12m|[0m[0m         [0m[0m[1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
 
-[1m[36m    Building[0m [=======================> ] 184/187: vfs                                                                 [K[1m[32m   Compiling[0m knet v0.1.0 (/workspace/Alien-main/subsystems/knet)
+[1m[36m    Building[0m [=======================> ] 184/187: vfs                                                                 [K[1m[32m   Compiling[0m knet v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/knet)
 [1m[36m    Building[0m [=======================> ] 184/187: knet, vfs                                                           [1m[36m    Building[0m [=======================> ] 185/187: vfs                                                                 [K[1m[33mwarning[0m[1m:[0m `vfs` (lib) generated 2 warnings (run `cargo fix --lib -p vfs` to apply 2 suggestions)
-[1m[32m   Compiling[0m kernel v0.1.0 (/workspace/Alien-main/kernel)
+[1m[32m   Compiling[0m kernel v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/kernel)
 [1m[36m    Building[0m [=======================> ] 186/187: kernel(bin)                                                         [K[1m[32m    Finished[0m `release` profile [optimized] target(s) in 41.96s
 (nm -n target/riscv64gc-unknown-none-elf/release/kernel | trace_exe > subsystems/unwinder/src/kernel_symbol.S)
 cargo build --release -p kernel --target riscv64gc-unknown-none-elf --features qemu,talloc,fat,dbfs_selftest
-[1m[32m   Compiling[0m config v0.1.0 (/workspace/Alien-main/subsystems/config)
+[1m[32m   Compiling[0m config v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/config)
 [0m[1m[33mwarning[0m[0m[1m: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable[0m
 [0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42[0m
 [0m  [0m[0m[1m[38;5;12m|[0m
@@ -404,7 +404,7 @@ cargo build --release -p kernel --target riscv64gc-unknown-none-elf --features q
 [0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
 
 [1m[33mwarning[0m[1m:[0m `core2` (lib) generated 1 warning
-[1m[32m   Compiling[0m ksync v0.1.0 (/workspace/Alien-main/subsystems/ksync)
+[1m[32m   Compiling[0m ksync v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/ksync)
 [0m[1m[33mwarning[0m[0m[1m: variable does not need to be mutable[0m
 [0m   [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/jammdb-patched/src/tx.rs:394:21[0m
 [0m    [0m[0m[1m[38;5;12m|[0m
@@ -522,12 +522,12 @@ cargo build --release -p kernel --target riscv64gc-unknown-none-elf --features q
 [0m    [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(dead_code)]` on by default[0m
 
 [1m[33mwarning[0m[1m:[0m `dbfs2` (lib) generated 8 warnings (run `cargo fix --lib -p dbfs2` to apply 1 suggestion)
-[1m[32m   Compiling[0m platform v0.1.0 (/workspace/Alien-main/subsystems/platform)
-[1m[32m   Compiling[0m unwinder v0.1.0 (/workspace/Alien-main/subsystems/unwinder)
-[1m[36m    Building[0m [======================>  ] 175/187: platform, ksync, unwinder(build)                                    [1m[36m    Building[0m [======================>  ] 176/187: platform, unwinder(build)                                           [1m[36m    Building[0m [======================>  ] 177/187: platform                                                            [K[1m[32m   Compiling[0m timer v0.1.0 (/workspace/Alien-main/subsystems/timer)
-[1m[32m   Compiling[0m mem v0.1.0 (/workspace/Alien-main/subsystems/mem)
-[1m[32m   Compiling[0m interrupt v0.1.0 (/workspace/Alien-main/subsystems/interrupt)
-[1m[36m    Building[0m [======================>  ] 177/187: platform, timer, unwinder, mem, interrupt                           [1m[36m    Building[0m [======================>  ] 178/187: timer, unwinder, mem, interrupt                                     [1m[36m    Building[0m [======================>  ] 179/187: unwinder, mem, interrupt                                            [1m[36m    Building[0m [=======================> ] 180/187: mem, interrupt                                                      [1m[36m    Building[0m [=======================> ] 181/187: mem                                                                 [K[1m[32m   Compiling[0m drivers v0.1.0 (/workspace/Alien-main/subsystems/drivers)
+[1m[32m   Compiling[0m platform v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/platform)
+[1m[32m   Compiling[0m unwinder v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/unwinder)
+[1m[36m    Building[0m [======================>  ] 175/187: platform, ksync, unwinder(build)                                    [1m[36m    Building[0m [======================>  ] 176/187: platform, unwinder(build)                                           [1m[36m    Building[0m [======================>  ] 177/187: platform                                                            [K[1m[32m   Compiling[0m timer v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/timer)
+[1m[32m   Compiling[0m mem v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/mem)
+[1m[32m   Compiling[0m interrupt v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/interrupt)
+[1m[36m    Building[0m [======================>  ] 177/187: platform, timer, unwinder, mem, interrupt                           [1m[36m    Building[0m [======================>  ] 178/187: timer, unwinder, mem, interrupt                                     [1m[36m    Building[0m [======================>  ] 179/187: unwinder, mem, interrupt                                            [1m[36m    Building[0m [=======================> ] 180/187: mem, interrupt                                                      [1m[36m    Building[0m [=======================> ] 181/187: mem                                                                 [K[1m[32m   Compiling[0m drivers v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/drivers)
 [1m[36m    Building[0m [=======================> ] 181/187: drivers, mem                                                        [K[0m[1m[33mwarning[0m[0m[1m: value assigned to `flush_offered` is never read[0m
 [0m    [0m[0m[1m[38;5;12m--> [0m[0msubsystems/drivers/src/block_device.rs:1052:17[0m
 [0m     [0m[0m[1m[38;5;12m|[0m
@@ -537,7 +537,7 @@ cargo build --release -p kernel --target riscv64gc-unknown-none-elf --features q
 [0m     [0m[0m[1m[38;5;12m= [0m[0m[1mhelp[0m[0m: maybe it is overwritten before being read?[0m
 [0m     [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(unused_assignments)]` on by default[0m
 
-[1m[36m    Building[0m [=======================> ] 181/187: drivers, mem                                                        [K[1m[32m   Compiling[0m devices v0.1.0 (/workspace/Alien-main/subsystems/devices)
+[1m[36m    Building[0m [=======================> ] 181/187: drivers, mem                                                        [K[1m[32m   Compiling[0m devices v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/devices)
 [1m[36m    Building[0m [=======================> ] 181/187: drivers, mem, devices                                               [K[1m[33mwarning[0m[1m:[0m `drivers` (lib) generated 1 warning
 [1m[36m    Building[0m [=======================> ] 182/187: mem, devices                                                        [K[0m[1m[33mwarning[0m[0m[1m: function `blk_init_state` is never used[0m
 [0m  [0m[0m[1m[38;5;12m--> [0m[0msubsystems/devices/src/block.rs:67:8[0m
@@ -553,7 +553,7 @@ cargo build --release -p kernel --target riscv64gc-unknown-none-elf --features q
 [0m[1m[38;5;12m85[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0mpub fn blk_is_production_verified() -> bool {[0m
 [0m   [0m[0m[1m[38;5;12m|[0m[0m        [0m[0m[1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
 
-[1m[36m    Building[0m [=======================> ] 182/187: mem, devices                                                        [K[1m[32m   Compiling[0m vfs v0.1.0 (/workspace/Alien-main/subsystems/vfs)
+[1m[36m    Building[0m [=======================> ] 182/187: mem, devices                                                        [K[1m[32m   Compiling[0m vfs v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/vfs)
 [1m[36m    Building[0m [=======================> ] 182/187: vfs, mem, devices                                                   [K[1m[33mwarning[0m[1m:[0m `devices` (lib) generated 2 warnings
 [1m[36m    Building[0m [=======================> ] 183/187: vfs, mem                                                            [1m[36m    Building[0m [=======================> ] 184/187: vfs                                                                 [K[0m[1m[33mwarning[0m[0m[1m: unused import: `core::sync::atomic::Ordering`[0m
 [0m   [0m[0m[1m[38;5;12m--> [0m[0msubsystems/vfs/src/dbfs_selftest.rs:343:9[0m
@@ -569,9 +569,9 @@ cargo build --release -p kernel --target riscv64gc-unknown-none-elf --features q
 [0m[1m[38;5;12m424[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m    use core::sync::atomic::Ordering;[0m
 [0m    [0m[0m[1m[38;5;12m|[0m[0m         [0m[0m[1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
 
-[1m[36m    Building[0m [=======================> ] 184/187: vfs                                                                 [K[1m[32m   Compiling[0m knet v0.1.0 (/workspace/Alien-main/subsystems/knet)
+[1m[36m    Building[0m [=======================> ] 184/187: vfs                                                                 [K[1m[32m   Compiling[0m knet v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/knet)
 [1m[36m    Building[0m [=======================> ] 184/187: vfs, knet                                                           [1m[36m    Building[0m [=======================> ] 185/187: vfs                                                                 [K[1m[33mwarning[0m[1m:[0m `vfs` (lib) generated 2 warnings (run `cargo fix --lib -p vfs` to apply 2 suggestions)
-[1m[32m   Compiling[0m kernel v0.1.0 (/workspace/Alien-main/kernel)
+[1m[32m   Compiling[0m kernel v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/kernel)
 [1m[36m    Building[0m [=======================> ] 186/187: kernel(bin)                                                         [K[1m[32m    Finished[0m `release` profile [optimized] target(s) in 32.03s
 cp target/riscv64gc-unknown-none-elf/release/kernel ./kernel-qemu
 qemu booot 1
