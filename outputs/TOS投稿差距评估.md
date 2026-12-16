@@ -82,3 +82,9 @@
 M3-2c errno 回归现已收尾：selector 89 的 10 项映射/错误路径检查 10/10 PASS；`/dbfs` 与 `/tests` 的 `O_TRUNC` 行为 4/4 PASS；独立 1 MiB 持久化 DBFS 镜像写满后，用户态 write 收到 `-ENOSPC`。修复包括 pconst Linux errno ABI 常量、VFS `NotSupported`/`RangeError` 传播和 DBFS 容量耗尽的有类型错误映射。日志及具体结论见 `M3-2c-errno-收尾记录.md` 和 `实验数据/m3-2c-*-final.log`。因此截图中的 M3-2c 可更新为“完成（限定 errno/syscall 覆盖）”。
 
 这不等于 M3-3 事务语义已完成：恢复/回滚定义、镜像漂移、事务中途故障注入与 CE-ON 崩溃矩阵仍待实现和验证；M4 Linux VM/FUSE3/pjdfstest 环境及 M5 性能统计与 iozone 对照也仍未完成。当前可声称 errno 传播测试通过，不能声称多操作事务原子性或 crash consistency 已验证。
+
+## M3-3 事务语义与崩溃矩阵更新（2026-12-16）
+
+阶段性测试已完成：drop rollback / commit visibility 自检 PASS；CE-ON 五个 QEMU durable-shadow 故障点 5/5 PASS，预期恢复序列为 OLD、OLD、OLD、OLD、NEW；现有 CE recovery selectors 36–41、43 加 selector 42 重启复核 8/8 PASS。脚本、镜像哈希及逐次 guest 日志在 `outputs/实验数据/M3-3/`。
+
+**结论范围严格限定：** shadow 镜像模拟仅在 flush 后持久化的易失写缓存，便于在 QEMU 中重现屏障边界，不构成物理掉电试验。每个故障点各一轮。transaction selftest 只验证 drop 回滚和 commit 可见性；现有证据没有证明多 syscall 用户事务的原子性、真实设备掉电安全性、统计可靠性或完整 ACID。selector 36–43 属于错误后恢复探针，42 做跨重启核查；请不要把它们全部写成硬断电样本。
