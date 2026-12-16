@@ -88,3 +88,7 @@ M3-2c errno 回归现已收尾：selector 89 的 10 项映射/错误路径检查
 阶段性测试已完成：drop rollback / commit visibility 自检 PASS；CE-ON 五个 QEMU durable-shadow 故障点 5/5 PASS，预期恢复序列为 OLD、OLD、OLD、OLD、NEW；现有 CE recovery selectors 36–41、43 加 selector 42 重启复核 8/8 PASS。脚本、镜像哈希及逐次 guest 日志在 `outputs/实验数据/M3-3/`。
 
 **结论范围严格限定：** shadow 镜像模拟仅在 flush 后持久化的易失写缓存，便于在 QEMU 中重现屏障边界，不构成物理掉电试验。每个故障点各一轮。transaction selftest 只验证 drop 回滚和 commit 可见性；现有证据没有证明多 syscall 用户事务的原子性、真实设备掉电安全性、统计可靠性或完整 ACID。selector 36–43 属于错误后恢复探针，42 做跨重启核查；请不要把它们全部写成硬断电样本。
+
+### 新增的多 key 事务证据
+
+M3-3 当前不只包含单文件 OLD/NEW fsync 崩溃点：另增加一笔 JammDB transaction 同时更新两个各 8 KiB 的 key，在未提交、数据 flush 前、数据屏障后、commit 元数据屏障后和 commit 成功返回后模拟崩溃。恢复 oracle 强制两条记录全旧或全新，并校验完整内容，5/5 PASS。因此可以限定表述为“JammDB 单个多 key transaction 在所测 QEMU durable-shadow 故障点表现为原子恢复”。它仍不证明多个 POSIX syscall 被组合成同一用户事务，也不是物理掉电或统计性保证。

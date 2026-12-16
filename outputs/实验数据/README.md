@@ -33,3 +33,9 @@
 本轮已完成一轮隔离镜像验证：DBFS transaction selftest 中 drop 回滚和 commit 后新 transaction 可见均由 guest 打印 PASS；CE-ON 硬故障模型矩阵 5/5 PASS，恢复 oracle 依次为 `OLD, OLD, OLD, OLD, NEW`；CE outcome-unknown selectors 36–41、43 加 42 重启核对共 8/8 PASS。详见 [`M3-3-事务语义与崩溃矩阵.md`](M3-3-事务语义与崩溃矩阵.md) 与同目录串口日志、哈希。
 
 这次结果把上一版本中“事务中途故障注入仍未验证”的状态更新为“QEMU durable-shadow 故障模型下的有限 crash matrix 已验证”。shadow 仅在设备 flush 后吸收写入；它不是物理掉电模型。每个崩溃点只跑一轮，真实设备复测、统计重复，以及多 syscall 用户事务原子性仍未证实。drop/commit selftest 只证明单 transaction 的放弃回滚和提交可见性，不能据此扩张成一般 ACID 或跨重启原子性主张。M4 Linux VM/FUSE3/pjdfstest 与 M5 规范化性能对照仍未完成，TOS 投稿结论仍是需要明确原创贡献并完成更强评估。
+
+### M3-3 多 key 事务扩展（2026-12-16）
+
+在原 CE-ON 5 点矩阵之外，新增同一 JammDB 写事务同时更新两条 8 KiB key 的恢复测试。未提交、第一笔数据 flush 前、数据屏障后恢复 `OLD_PAIR`；提交元数据屏障后和 `tx.commit()` 成功返回后恢复 `NEW_PAIR`，五种场景 5/5 PASS。恢复器逐字节校验两条值，只接受全旧/全新，不接受部分提交。日志、哈希与解释见 M3-3 记录。
+
+它直接验证了 DBFS2 使用的单个 JammDB 多 key transaction 的原子恢复，但仍不能推导多 syscall 的 Alien 应用事务原子性。样本是每个故障点一轮 QEMU durable-shadow 运行，不是物理掉电测试。
