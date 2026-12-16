@@ -76,3 +76,9 @@
 持久化实验两轮都通过：8 个已提交文件在正常 QEMU 退出重启后 8/8 匹配；在 `CRASH_WRITE,DONE` 后 `SIGKILL` QEMU，再启动校验也是 8/8 匹配。QEMU 持久盘使用 `cache=directsync`。该流程仍**没有事务中途故障点**，不可表述为 crash consistency 通过。
 
 本轮改动已在 QEMU 编译和执行；原始微信附件未修改。结果不能直接用于论文主张：工作副本无 Git 哈希、运行重复数少、工作负载小、RAMDISK/FAT 介质不同、无真实设备与统计分布；目前还没有明确的原创技术贡献和相关工作定位。阶段判断仍为“原型集成与实验脚手架已运行，离 TOS 投稿仍有实质性研究和验证工作”，不能可靠换算为月份或接收概率。
+
+## 2026-12-16 M3-2c errno 状态更新
+
+M3-2c errno 回归现已收尾：selector 89 的 10 项映射/错误路径检查 10/10 PASS；`/dbfs` 与 `/tests` 的 `O_TRUNC` 行为 4/4 PASS；独立 1 MiB 持久化 DBFS 镜像写满后，用户态 write 收到 `-ENOSPC`。修复包括 pconst Linux errno ABI 常量、VFS `NotSupported`/`RangeError` 传播和 DBFS 容量耗尽的有类型错误映射。日志及具体结论见 `M3-2c-errno-收尾记录.md` 和 `实验数据/m3-2c-*-final.log`。因此截图中的 M3-2c 可更新为“完成（限定 errno/syscall 覆盖）”。
+
+这不等于 M3-3 事务语义已完成：恢复/回滚定义、镜像漂移、事务中途故障注入与 CE-ON 崩溃矩阵仍待实现和验证；M4 Linux VM/FUSE3/pjdfstest 环境及 M5 性能统计与 iozone 对照也仍未完成。当前可声称 errno 传播测试通过，不能声称多操作事务原子性或 crash consistency 已验证。
