@@ -1,0 +1,889 @@
+spawn make run BUILD_C_APPS=n BUILD_MUSL_APPS=n
+dd if=/dev/zero of=tools/sdcard.img bs=1M count=72;
+72+0 records in
+72+0 records out
+75497472 bytes (75 MB, 72 MiB) copied, 0.562654 s, 134 MB/s
+mkfs.fat 4.2 (2021-01-31)
+Mounting tools/sdcard.img to ./diskfs
+umount: ./diskfs: no mount point specified.
+make: [Makefile:240: mount] Error 32 (ignored)
+copying test elf
+/tests/lmbench_all hello "$@"
+copying test elf done
+Building user apps
+make[1]: Entering directory '/workspace/Alien-main/user/apps'
+Building apps
+[1m[32m   Compiling[0m scopeguard v1.2.0
+[1m[32m   Compiling[0m memchr v2.8.3
+[1m[32m   Compiling[0m bitflags v1.3.2
+[1m[32m   Compiling[0m lock_api v0.4.11
+[1m[36m    Building[0m [===>                        ] 2/12: lock_api(build), bitflags, scopeguard, memchr                       [1m[36m    Building[0m [======>                     ] 3/12: lock_api(build), bitflags, memchr                                   [1m[36m    Building[0m [========>                   ] 4/12: lock_api(build), memchr                                             [1m[36m    Building[0m [==========>                 ] 5/12: lock_api, memchr                                                    [K[1m[32m   Compiling[0m core2 v0.4.0 (/workspace/Alien-main/_dbfs2_alien/vendor/core2-0.4.0)
+[1m[36m    Building[0m [==========>                 ] 5/12: lock_api, core2, memchr                                             [K[1m[32m   Compiling[0m spin v0.9.8
+[1m[32m   Compiling[0m talc v4.4.1
+[1m[36m    Building[0m [==========>                 ] 5/12: talc, lock_api, core2, spin, memchr                                 [1m[36m    Building[0m [=============>              ] 6/12: talc, core2, spin, memchr                                           [1m[36m    Building[0m [===============>            ] 7/12: talc, core2, spin                                                   [K[0m[1m[33mwarning[0m[0m[1m: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable[0m
+[0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m1[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m#![cfg_attr(feature = "nightly", feature(maybe_uninit_ref))][0m
+[0m  [0m[0m[1m[38;5;12m|[0m[0m                                          [0m[0m[1m[33m^^^^^^^^^^^^^^^^[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
+
+[1m[36m    Building[0m [===============>            ] 7/12: talc, core2, spin                                                   [1m[36m    Building[0m [=================>          ] 8/12: talc, core2                                                         [1m[36m    Building[0m [====================>       ] 9/12: core2                                                               [K[1m[32m   Compiling[0m Mstd v0.1.0 (/workspace/Alien-main/user/userlib)
+[1m[36m    Building[0m [====================>       ] 9/12: Mstd, core2                                                         [K[1m[33mwarning[0m[1m:[0m `core2` (lib) generated 1 warning
+[1m[36m    Building[0m [=====================>     ] 10/12: Mstd                                                                [K[1m[32m   Compiling[0m init v0.1.0 (/workspace/Alien-main/user/apps/init)
+[1m[36m    Building[0m [=======================>   ] 11/12: init(bin)                                                           [K[1m[32m    Finished[0m `release` profile [optimized] target(s) in 4.48s
+[0m[1m[33mwarning[0m[0m[1m: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable[0m
+[0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m1[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m#![cfg_attr(feature = "nightly", feature(maybe_uninit_ref))][0m
+[0m  [0m[0m[1m[38;5;12m|[0m[0m                                          [0m[0m[1m[33m^^^^^^^^^^^^^^^^[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
+
+[1m[33mwarning[0m[1m:[0m `core2` (lib) generated 1 warning
+[1m[32m   Compiling[0m run_test v0.1.0 (/workspace/Alien-main/user/apps/run_test)
+[1m[36m    Building[0m [=======================>   ] 11/12: run_test(bin)                                                       [K[1m[32m    Finished[0m `release` profile [optimized] target(s) in 2.26s
+[0m[1m[33mwarning[0m[0m[1m: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable[0m
+[0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m1[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m#![cfg_attr(feature = "nightly", feature(maybe_uninit_ref))][0m
+[0m  [0m[0m[1m[38;5;12m|[0m[0m                                          [0m[0m[1m[33m^^^^^^^^^^^^^^^^[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
+
+[1m[33mwarning[0m[1m:[0m `core2` (lib) generated 1 warning
+[1m[32m   Compiling[0m tests v0.1.0 (/workspace/Alien-main/user/apps/tests)
+[1m[36m    Building[0m [=======================>   ] 11/12: tests(bin)                                                          [K[1m[32m    Finished[0m `release` profile [optimized] target(s) in 2.95s
+[0m[1m[33mwarning[0m[0m[1m: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable[0m
+[0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m1[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m#![cfg_attr(feature = "nightly", feature(maybe_uninit_ref))][0m
+[0m  [0m[0m[1m[38;5;12m|[0m[0m                                          [0m[0m[1m[33m^^^^^^^^^^^^^^^^[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
+
+[1m[33mwarning[0m[1m:[0m `core2` (lib) generated 1 warning
+[1m[32m   Compiling[0m sleep v0.1.0 (/workspace/Alien-main/user/apps/sleep)
+[1m[36m    Building[0m [=======================>   ] 11/12: sleep(bin)                                                          [K[1m[32m    Finished[0m `release` profile [optimized] target(s) in 2.18s
+[0m[1m[33mwarning[0m[0m[1m: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable[0m
+[0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m1[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m#![cfg_attr(feature = "nightly", feature(maybe_uninit_ref))][0m
+[0m  [0m[0m[1m[38;5;12m|[0m[0m                                          [0m[0m[1m[33m^^^^^^^^^^^^^^^^[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
+
+[1m[33mwarning[0m[1m:[0m `core2` (lib) generated 1 warning
+[1m[32m   Compiling[0m socket_test v0.1.0 (/workspace/Alien-main/user/apps/socket_test)
+[1m[36m    Building[0m [=======================>   ] 11/12: socket_test(bin)                                                    [K[1m[32m    Finished[0m `release` profile [optimized] target(s) in 2.27s
+[0m[1m[33mwarning[0m[0m[1m: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable[0m
+[0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m1[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m#![cfg_attr(feature = "nightly", feature(maybe_uninit_ref))][0m
+[0m  [0m[0m[1m[38;5;12m|[0m[0m                                          [0m[0m[1m[33m^^^^^^^^^^^^^^^^[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
+
+[1m[33mwarning[0m[1m:[0m `core2` (lib) generated 1 warning
+[1m[32m   Compiling[0m final_test v0.1.0 (/workspace/Alien-main/user/apps/final_test)
+[1m[36m    Building[0m [=======================>   ] 11/12: final_test(bin)                                                     [K[1m[32m    Finished[0m `release` profile [optimized] target(s) in 2.21s
+[0m[1m[33mwarning[0m[0m[1m: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable[0m
+[0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m1[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m#![cfg_attr(feature = "nightly", feature(maybe_uninit_ref))][0m
+[0m  [0m[0m[1m[38;5;12m|[0m[0m                                          [0m[0m[1m[33m^^^^^^^^^^^^^^^^[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
+
+[1m[33mwarning[0m[1m:[0m `core2` (lib) generated 1 warning
+[1m[32m   Compiling[0m dbfs_final_test v0.1.0 (/workspace/Alien-main/user/apps/dbfs_final_test)
+[1m[36m    Building[0m [=======================>   ] 11/12: dbfs_final_test(bin)                                                [K[1m[32m    Finished[0m `release` profile [optimized] target(s) in 2.13s
+[0m[1m[33mwarning[0m[0m[1m: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable[0m
+[0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m1[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m#![cfg_attr(feature = "nightly", feature(maybe_uninit_ref))][0m
+[0m  [0m[0m[1m[38;5;12m|[0m[0m                                          [0m[0m[1m[33m^^^^^^^^^^^^^^^^[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
+
+[1m[33mwarning[0m[1m:[0m `core2` (lib) generated 1 warning
+[1m[32m   Compiling[0m dbfs_functest v0.1.0 (/workspace/Alien-main/user/apps/dbfs_functest)
+[1m[36m    Building[0m [=======================>   ] 11/12: dbfs_functest(bin)                                                  [K[1m[32m    Finished[0m `release` profile [optimized] target(s) in 2.51s
+[0m[1m[33mwarning[0m[0m[1m: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable[0m
+[0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m1[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m#![cfg_attr(feature = "nightly", feature(maybe_uninit_ref))][0m
+[0m  [0m[0m[1m[38;5;12m|[0m[0m                                          [0m[0m[1m[33m^^^^^^^^^^^^^^^^[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
+
+[1m[33mwarning[0m[1m:[0m `core2` (lib) generated 1 warning
+[1m[32m   Compiling[0m dbfs_perf v0.1.0 (/workspace/Alien-main/user/apps/dbfs_perf)
+[1m[36m    Building[0m [=======================>   ] 11/12: dbfs_perf(bin)                                                      [K[1m[32m    Finished[0m `release` profile [optimized] target(s) in 2.76s
+[0m[1m[33mwarning[0m[0m[1m: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable[0m
+[0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m1[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m#![cfg_attr(feature = "nightly", feature(maybe_uninit_ref))][0m
+[0m  [0m[0m[1m[38;5;12m|[0m[0m                                          [0m[0m[1m[33m^^^^^^^^^^^^^^^^[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
+
+[1m[33mwarning[0m[1m:[0m `core2` (lib) generated 1 warning
+[1m[32m   Compiling[0m fsx_rs v0.1.0 (/workspace/Alien-main/user/apps/fsx_rs)
+[1m[36m    Building[0m [=======================>   ] 11/12: fsx_rs(bin)                                                         [K[1m[32m    Finished[0m `release` profile [optimized] target(s) in 2.30s
+[0m[1m[33mwarning[0m[0m[1m: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable[0m
+[0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m1[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m#![cfg_attr(feature = "nightly", feature(maybe_uninit_ref))][0m
+[0m  [0m[0m[1m[38;5;12m|[0m[0m                                          [0m[0m[1m[33m^^^^^^^^^^^^^^^^[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
+
+[1m[33mwarning[0m[1m:[0m `core2` (lib) generated 1 warning
+[1m[32m   Compiling[0m fuzz_rs v0.1.0 (/workspace/Alien-main/user/apps/fuzz_rs)
+[1m[36m    Building[0m [=======================>   ] 11/12: fuzz_rs(bin)                                                        [K[1m[32m    Finished[0m `release` profile [optimized] target(s) in 2.55s
+[0m[1m[33mwarning[0m[0m[1m: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable[0m
+[0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m1[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m#![cfg_attr(feature = "nightly", feature(maybe_uninit_ref))][0m
+[0m  [0m[0m[1m[38;5;12m|[0m[0m                                          [0m[0m[1m[33m^^^^^^^^^^^^^^^^[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
+
+[1m[33mwarning[0m[1m:[0m `core2` (lib) generated 1 warning
+[1m[32m   Compiling[0m crash_write v0.1.0 (/workspace/Alien-main/user/apps/crash_write)
+[1m[36m    Building[0m [=======================>   ] 11/12: crash_write(bin)                                                    [K[1m[32m    Finished[0m `release` profile [optimized] target(s) in 2.25s
+[0m[1m[33mwarning[0m[0m[1m: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable[0m
+[0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m1[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m#![cfg_attr(feature = "nightly", feature(maybe_uninit_ref))][0m
+[0m  [0m[0m[1m[38;5;12m|[0m[0m                                          [0m[0m[1m[33m^^^^^^^^^^^^^^^^[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
+
+[1m[33mwarning[0m[1m:[0m `core2` (lib) generated 1 warning
+[1m[32m   Compiling[0m crash_verify v0.1.0 (/workspace/Alien-main/user/apps/crash_verify)
+[1m[36m    Building[0m [=======================>   ] 11/12: crash_verify(bin)                                                   [K[1m[32m    Finished[0m `release` profile [optimized] target(s) in 2.25s
+Moving apps to ../diskfs/bin
+make[1]: Leaving directory '/workspace/Alien-main/user/apps'
+Skipping optional RISC-V C apps
+Skipping optional Linux-musl apps
+Building user apps done
+make -C tools/initrd
+make[1]: Entering directory '/workspace/Alien-main/tools/initrd'
+make[2]: Entering directory '/workspace/Alien-main/tools/initrd'
+Busybox exists
+make[2]: Leaving directory '/workspace/Alien-main/tools/initrd'
+initramfs.cpio.gz exists
+make[1]: Leaving directory '/workspace/Alien-main/tools/initrd'
+elfinfo has been installed
+cargo build --release -p kernel --target riscv64gc-unknown-none-elf --features qemu,talloc,fat,dbfs_selftest
+[1m[32m   Compiling[0m scopeguard v1.2.0
+[1m[32m   Compiling[0m bitflags v1.3.2
+[1m[32m   Compiling[0m lock_api v0.4.11
+[1m[32m   Compiling[0m config v0.1.0 (/workspace/Alien-main/subsystems/config)
+[1m[32m   Compiling[0m pconst v0.1.0 (https://github.com/os-module/pconst.git#ed1dd3dd)
+[1m[32m   Compiling[0m memchr v2.8.3
+[1m[32m   Compiling[0m smoltcp v0.10.0 (https://github.com/rcore-os/smoltcp.git?rev=2ade274#2ade2747)
+[1m[32m   Compiling[0m page-table v0.1.0 (https://github.com/os-module/page-table.git?branch=dev#7e475a61)
+[1m[32m   Compiling[0m cpio_reader v0.1.1
+[1m[36m    Building[0m [==================>      ] 143/187: lock_api, smoltcp, page-table, memchr, cpio_reader, pconst          [K[1m[32m   Compiling[0m spin v0.9.8
+[1m[32m   Compiling[0m kernel-sync v0.1.1 (https://github.com/os-module/kernel-sync.git#4483c08e)
+[1m[32m   Compiling[0m talc v4.4.1
+[1m[32m   Compiling[0m smpscheduler v0.1.0 (https://github.com/os-module/smpscheduler.git#a36aa8f2)
+[1m[36m    Building[0m [==================>      ] 143/187: lock_api, smoltcp, page-table, smpscheduler, memchr, cpio_reader,...[1m[36m    Building[0m [==================>      ] 144/187: smoltcp, page-table, smpscheduler, memchr, cpio_reader, pconst, k...[K[1m[32m   Compiling[0m core2 v0.4.0 (/workspace/Alien-main/_dbfs2_alien/vendor/core2-0.4.0)
+[1m[32m   Compiling[0m serde_json v1.0.143
+[1m[36m    Building[0m [==================>      ] 144/187: smoltcp, page-table, smpscheduler, core2, memchr, cpio_reader, pc...[1m[36m    Building[0m [==================>      ] 145/187: smoltcp, page-table, core2, memchr, cpio_reader, pconst, kernel-s...[K[1m[32m   Compiling[0m ksync v0.1.0 (/workspace/Alien-main/subsystems/ksync)
+[1m[36m    Building[0m [==================>      ] 145/187: ksync, smoltcp, page-table, core2, memchr, cpio_reader, pconst, k...[1m[36m    Building[0m [==================>      ] 146/187: ksync, smoltcp, page-table, core2, memchr, pconst, kernel-sync, s...[K[1m[32m   Compiling[0m shim v0.1.0 (/workspace/Alien-main/subsystems/shim)
+[1m[32m   Compiling[0m rvfs v0.2.0 (/workspace/Alien-main/_dbfs2_alien/vendor/rvfs-patched)
+[1m[36m    Building[0m [==================>      ] 146/187: ksync, smoltcp, page-table, core2, memchr, shim, pconst, kernel-s...[K[1m[32m   Compiling[0m buddy_system_allocator v0.9.1
+[1m[36m    Building[0m [==================>      ] 147/187: ksync, smoltcp, buddy_system_allocator, core2, memchr, shim, pcon...[K[1m[32m   Compiling[0m fatfs v0.4.0 (https://github.com/os-module/rust-fatfs.git#55d0dbac)
+[1m[36m    Building[0m [==================>      ] 148/187: ksync, smoltcp, buddy_system_allocator, core2, memchr, shim, pcon...[1m[36m    Building[0m [==================>      ] 149/187: ksync, smoltcp, buddy_system_allocator, core2, shim, pconst, serd...[1m[36m    Building[0m [===================>     ] 150/187: ksync, smoltcp, buddy_system_allocator, core2, shim, pconst, serd...[1m[36m    Building[0m [===================>     ] 151/187: ksync, smoltcp, buddy_system_allocator, core2, shim, pconst, serd...[K[0m[1m[33mwarning[0m[0m[1m: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable[0m
+[0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m1[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m#![cfg_attr(feature = "nightly", feature(maybe_uninit_ref))][0m
+[0m  [0m[0m[1m[38;5;12m|[0m[0m                                          [0m[0m[1m[33m^^^^^^^^^^^^^^^^[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
+
+[1m[36m    Building[0m [===================>     ] 151/187: ksync, smoltcp, buddy_system_allocator, core2, shim, pconst, serd...[K[1m[32m   Compiling[0m platform v0.1.0 (/workspace/Alien-main/subsystems/platform)
+[1m[36m    Building[0m [===================>     ] 151/187: platform, ksync, smoltcp, buddy_system_allocator, core2, shim, pc...[1m[36m    Building[0m [===================>     ] 152/187: platform, ksync, smoltcp, buddy_system_allocator, core2, pconst, ...[1m[36m    Building[0m [===================>     ] 153/187: platform, smoltcp, buddy_system_allocator, core2, pconst, serde_j...[1m[36m    Building[0m [===================>     ] 154/187: platform, smoltcp, core2, pconst, serde_json, rvfs, fatfs           [K[1m[32m   Compiling[0m jammdb v0.8.6 (/workspace/Alien-main/_dbfs2_alien/vendor/jammdb-patched)
+[1m[32m   Compiling[0m libflate_lz77 v2.0.0
+[1m[36m    Building[0m [===================>     ] 154/187: platform, smoltcp, jammdb, core2, pconst, serde_json, libflate_lz...[K[1m[33mwarning[0m[1m:[0m `core2` (lib) generated 1 warning
+[1m[36m    Building[0m [===================>     ] 155/187: platform, smoltcp, jammdb, pconst, serde_json, libflate_lz77, rvf...[K[1m[32m   Compiling[0m mem v0.1.0 (/workspace/Alien-main/subsystems/mem)
+[1m[32m   Compiling[0m unwinder v0.1.0 (/workspace/Alien-main/subsystems/unwinder)
+[1m[36m    Building[0m [===================>     ] 155/187: platform, smoltcp, jammdb, mem, unwinder, pconst, serde_json, lib...[K[1m[32m   Compiling[0m libflate v2.0.0
+[1m[36m    Building[0m [===================>     ] 155/187: platform, smoltcp, jammdb, mem, libflate, unwinder, pconst, serde...[K[0m[1m[33mwarning[0m[0m[1m: the feature `const_weak_new` has been stable since 1.73.0 and no longer requires an attribute to enable[0m
+[0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/rvfs-patched/src/lib.rs:2:12[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m2[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m#![feature(const_weak_new)][0m
+[0m  [0m[0m[1m[38;5;12m|[0m[0m            [0m[0m[1m[33m^^^^^^^^^^^^^^[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
+
+[1m[36m    Building[0m [===================>     ] 155/187: platform, smoltcp, jammdb, mem, libflate, unwinder, pconst, serde...[1m[36m    Building[0m [===================>     ] 156/187: platform, smoltcp, jammdb, mem, libflate, unwinder, pconst, serde...[K[1m[32m   Compiling[0m vfscore v0.1.0 (/workspace/Alien-main/_dbfs2_alien/vendor/vfscore-patched)
+[1m[32m   Compiling[0m constants v0.1.0 (/workspace/Alien-main/subsystems/constants)
+[1m[36m    Building[0m [===================>     ] 156/187: platform, smoltcp, jammdb, mem, libflate, unwinder, constants, pc...[1m[36m    Building[0m [===================>     ] 157/187: smoltcp, jammdb, mem, libflate, unwinder, constants, pconst, vfsc...[K[1m[32m   Compiling[0m device_interface v0.1.0 (/workspace/Alien-main/subsystems/device_interface)
+[1m[36m    Building[0m [===================>     ] 157/187: smoltcp, jammdb, mem, libflate, unwinder, constants, pconst, vfsc...[1m[36m    Building[0m [====================>    ] 158/187: smoltcp, jammdb, mem, libflate, unwinder, pconst, vfscore, serde_...[1m[36m    Building[0m [====================>    ] 159/187: smoltcp, jammdb, mem, libflate, unwinder, vfscore, serde_json, de...[K[1m[32m   Compiling[0m interrupt v0.1.0 (/workspace/Alien-main/subsystems/interrupt)
+[1m[36m    Building[0m [====================>    ] 159/187: interrupt, smoltcp, jammdb, mem, libflate, unwinder, vfscore, ser...[1m[36m    Building[0m [====================>    ] 160/187: interrupt, smoltcp, jammdb, mem, libflate, unwinder, vfscore, ser...[1m[36m    Building[0m [====================>    ] 161/187: interrupt, smoltcp, jammdb, mem, libflate, vfscore, serde_json, r...[K[0m[1m[33mwarning[0m[0m[1m: variable does not need to be mutable[0m
+[0m   [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/jammdb-patched/src/tx.rs:394:21[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m394[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m                let mut page = unsafe { &mut *(buf.as_mut_ptr() as *mut Page) };[0m
+[0m    [0m[0m[1m[38;5;12m|[0m[0m                     [0m[0m[1m[38;5;12m----[0m[0m[1m[33m^^^^[0m
+[0m    [0m[0m[1m[38;5;12m|[0m[0m                     [0m[0m[1m[38;5;12m|[0m
+[0m    [0m[0m[1m[38;5;12m|[0m[0m                     [0m[0m[1m[38;5;12mhelp: remove this `mut`[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m    [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(unused_mut)]` on by default[0m
+
+[1m[36m    Building[0m [====================>    ] 161/187: interrupt, smoltcp, jammdb, mem, libflate, vfscore, serde_json, r...[K[0m[1m[33mwarning[0m[0m[1m: function `phase` is never used[0m
+[0m  [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/jammdb-patched/src/trace.rs:50:8[0m
+[0m   [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m50[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0mpub fn phase() -> usize {[0m
+[0m   [0m[0m[1m[38;5;12m|[0m[0m        [0m[0m[1m[33m^^^^^[0m
+[0m   [0m[0m[1m[38;5;12m|[0m
+[0m   [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(dead_code)]` on by default[0m
+
+[1m[36m    Building[0m [====================>    ] 161/187: interrupt, smoltcp, jammdb, mem, libflate, vfscore, serde_json, r...[K[0m[1m[33mwarning[0m[0m[1m: function `count` is never used[0m
+[0m   [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/jammdb-patched/src/trace.rs:102:8[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m102[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0mpub fn count() -> usize {[0m
+[0m    [0m[0m[1m[38;5;12m|[0m[0m        [0m[0m[1m[33m^^^^^[0m
+
+[1m[36m    Building[0m [====================>    ] 161/187: interrupt, smoltcp, jammdb, mem, libflate, vfscore, serde_json, r...[K[0m[1m[33mwarning[0m[0m[1m: field `0` is never read[0m
+[0m  [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/jammdb-patched/src/tx.rs:25:8[0m
+[0m   [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m25[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m    Ro(RwLockReadGuard<'tx, ()>),[0m
+[0m   [0m[0m[1m[38;5;12m|[0m[0m     [0m[0m[1m[38;5;12m--[0m[0m [0m[0m[1m[33m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[0m   [0m[0m[1m[38;5;12m|[0m[0m     [0m[0m[1m[38;5;12m|[0m
+[0m   [0m[0m[1m[38;5;12m|[0m[0m     [0m[0m[1m[38;5;12mfield in this variant[0m
+[0m   [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;14mhelp[0m[0m: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field[0m
+[0m   [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m25[0m[0m [0m[0m[1m[38;5;12m| [0m[0m    Ro([0m[0m[38;5;10m()[0m[0m),[0m
+[0m   [0m[0m[1m[38;5;12m|[0m[0m        [0m[0m[38;5;10m~~[0m
+
+[1m[36m    Building[0m [====================>    ] 161/187: interrupt, smoltcp, jammdb, mem, libflate, vfscore, serde_json, r...[1m[36m    Building[0m [====================>    ] 162/187: interrupt, smoltcp, jammdb, mem, libflate, vfscore, serde_json, rvfs[1m[36m    Building[0m [====================>    ] 163/187: smoltcp, jammdb, mem, libflate, vfscore, serde_json, rvfs           [K[1m[32m   Compiling[0m dbop v0.1.0 (/workspace/Alien-main/_dbfs2_alien/vendor/dbop-a4d2b58)
+[1m[36m    Building[0m [====================>    ] 163/187: smoltcp, jammdb, mem, libflate, dbop, vfscore, serde_json, rvfs     [K[1m[32m   Compiling[0m unifs v0.1.0 (https://github.com/os-module/rvfs.git#478afdda)
+[1m[32m   Compiling[0m timer v0.1.0 (/workspace/Alien-main/subsystems/timer)
+[1m[36m    Building[0m [====================>    ] 163/187: smoltcp, jammdb, mem, libflate, unifs, dbop, vfscore, serde_json,...[1m[36m    Building[0m [====================>    ] 164/187: smoltcp, jammdb, mem, libflate, unifs, dbop, vfscore, timer, rvfs   [1m[36m    Building[0m [=====================>   ] 165/187: smoltcp, jammdb, mem, unifs, dbop, vfscore, timer, rvfs             [K[1m[32m   Compiling[0m netcore v0.1.0 (https://github.com/os-module/simple-net#a85df281)
+[1m[36m    Building[0m [=====================>   ] 166/187: smoltcp, jammdb, mem, netcore, unifs, dbop, vfscore, rvfs           [K[1m[32m   Compiling[0m devfs v0.1.0 (https://github.com/os-module/rvfs.git#478afdda)
+[1m[36m    Building[0m [=====================>   ] 167/187: smoltcp, jammdb, mem, netcore, devfs, dbop, vfscore, rvfs           [K[1m[32m   Compiling[0m dbfs2 v0.2.0 (/workspace/Alien-main/_dbfs2_alien/dbfs2)
+[1m[36m    Building[0m [=====================>   ] 168/187: smoltcp, jammdb, mem, netcore, devfs, dbop, dbfs2, rvfs             [K[1m[32m   Compiling[0m dynfs v0.1.0 (https://github.com/os-module/rvfs.git#478afdda)
+[1m[36m    Building[0m [=====================>   ] 168/187: dynfs, smoltcp, jammdb, mem, netcore, devfs, dbop, dbfs2, rvfs      [K[1m[32m   Compiling[0m ramfs v0.1.0 (https://github.com/os-module/rvfs.git#478afdda)
+[1m[36m    Building[0m [=====================>   ] 168/187: dynfs, smoltcp, jammdb, mem, netcore, devfs, ramfs, dbop, dbfs2, ...[K[1m[32m   Compiling[0m fat-vfs v0.1.0 (https://github.com/os-module/rvfs.git#478afdda)
+[1m[36m    Building[0m [=====================>   ] 169/187: dynfs, smoltcp, jammdb, mem, netcore, devfs, ramfs, fat-vfs, dbfs...[1m[36m    Building[0m [=====================>   ] 170/187: smoltcp, jammdb, mem, netcore, devfs, ramfs, fat-vfs, dbfs2, rvfs   [1m[36m    Building[0m [=====================>   ] 171/187: smoltcp, jammdb, mem, netcore, ramfs, fat-vfs, dbfs2, rvfs          [K[1m[32m   Compiling[0m virtio-net v0.1.0 (https://github.com/os-module/simple-net#a85df281)
+[1m[36m    Building[0m [=====================>   ] 171/187: smoltcp, jammdb, mem, netcore, ramfs, fat-vfs, dbfs2, rvfs, virti...[K[1m[32m   Compiling[0m loopback v0.1.0 (https://github.com/os-module/simple-net#a85df281)
+[1m[36m    Building[0m [=====================>   ] 172/187: loopback, smoltcp, jammdb, mem, netcore, fat-vfs, dbfs2, rvfs, vi...[K[1m[33mwarning[0m[1m:[0m `jammdb` (lib) generated 4 warnings (run `cargo fix --lib -p jammdb` to apply 1 suggestion)
+[1m[36m    Building[0m [======================>  ] 173/187: loopback, smoltcp, mem, netcore, fat-vfs, dbfs2, rvfs, virtio-net   [1m[36m    Building[0m [======================>  ] 174/187: loopback, mem, netcore, fat-vfs, dbfs2, rvfs, virtio-net            [1m[36m    Building[0m [======================>  ] 175/187: loopback, mem, netcore, dbfs2, rvfs, virtio-net                     [K[1m[32m   Compiling[0m drivers v0.1.0 (/workspace/Alien-main/subsystems/drivers)
+[1m[36m    Building[0m [======================>  ] 175/187: loopback, drivers, mem, netcore, dbfs2, rvfs, virtio-net            [K[0m[1m[33mwarning[0m[0m[1m: unused import: `u64`[0m
+[0m  [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/dbfs2/src/inode.rs:23:15[0m
+[0m   [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m23[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m    u16, u32, u64, usize, SLICE_SIZE,[0m
+[0m   [0m[0m[1m[38;5;12m|[0m[0m               [0m[0m[1m[33m^^^[0m
+[0m   [0m[0m[1m[38;5;12m|[0m
+[0m   [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(unused_imports)]` on by default[0m
+
+[1m[36m    Building[0m [======================>  ] 175/187: loopback, drivers, mem, netcore, dbfs2, rvfs, virtio-net            [1m[36m    Building[0m [======================>  ] 176/187: drivers, mem, netcore, dbfs2, rvfs, virtio-net                      [1m[36m    Building[0m [======================>  ] 177/187: drivers, mem, netcore, dbfs2, rvfs                                  [1m[36m    Building[0m [======================>  ] 178/187: drivers, mem, dbfs2, rvfs                                           [K[1m[33mwarning[0m[1m:[0m `rvfs` (lib) generated 1 warning
+[1m[36m    Building[0m [======================>  ] 179/187: drivers, mem, dbfs2                                                 [K[0m[1m[33mwarning[0m[0m[1m: value assigned to `snap_pending` is never read[0m
+[0m   [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/dbfs2/src/ce.rs:679:13[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m679[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m    let mut snap_pending = PendingSize::Unchanged;[0m
+[0m    [0m[0m[1m[38;5;12m|[0m[0m             [0m[0m[1m[33m^^^^^^^^^^^^[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m    [0m[0m[1m[38;5;12m= [0m[0m[1mhelp[0m[0m: maybe it is overwritten before being read?[0m
+[0m    [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(unused_assignments)]` on by default[0m
+
+[1m[36m    Building[0m [======================>  ] 179/187: drivers, mem, dbfs2                                                 [K[0m[1m[33mwarning[0m[0m[1m: unnecessary `unsafe` block[0m
+[0m   [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/dbfs2/src/file.rs:406:13[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m406[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m            unsafe { BUDDY_ALLOCATOR.lock().dealloc(p, layout) };[0m
+[0m    [0m[0m[1m[38;5;12m|[0m[0m             [0m[0m[1m[33m^^^^^^[0m[0m [0m[0m[1m[33munnecessary `unsafe` block[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m    [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(unused_unsafe)]` on by default[0m
+
+[1m[36m    Building[0m [======================>  ] 179/187: drivers, mem, dbfs2                                                 [K[0m[1m[33mwarning[0m[0m[1m: unnecessary `unsafe` block[0m
+[0m   [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/dbfs2/src/file.rs:477:13[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m477[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m            unsafe { BUDDY_ALLOCATOR.lock().dealloc(last, layout) };[0m
+[0m    [0m[0m[1m[38;5;12m|[0m[0m             [0m[0m[1m[33m^^^^^^[0m[0m [0m[0m[1m[33munnecessary `unsafe` block[0m
+
+[1m[36m    Building[0m [======================>  ] 179/187: drivers, mem, dbfs2                                                 [K[0m[1m[33mwarning[0m[0m[1m: unnecessary `unsafe` block[0m
+[0m   [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/dbfs2/src/file.rs:509:13[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m509[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m            unsafe { BUDDY_ALLOCATOR.lock().dealloc(p, layout) };[0m
+[0m    [0m[0m[1m[38;5;12m|[0m[0m             [0m[0m[1m[33m^^^^^^[0m[0m [0m[0m[1m[33munnecessary `unsafe` block[0m
+
+[1m[36m    Building[0m [======================>  ] 179/187: drivers, mem, dbfs2                                                 [K[0m[1m[33mwarning[0m[0m[1m: unused variable: `current_size`[0m
+[0m   [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/dbfs2/src/inode.rs:939:9[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m939[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m    let current_size = i_size;[0m
+[0m    [0m[0m[1m[38;5;12m|[0m[0m         [0m[0m[1m[33m^^^^^^^^^^^^[0m[0m [0m[0m[1m[33mhelp: if this is intentional, prefix it with an underscore: `_current_size`[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m    [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(unused_variables)]` on by default[0m
+
+[1m[36m    Building[0m [======================>  ] 179/187: drivers, mem, dbfs2                                                 [K[0m[1m[33mwarning[0m[0m[1m: type `SafeDb` is more private than the item `clone_db_gen`[0m
+[0m   [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/dbfs2/src/lib.rs:158:1[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m158[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0mpub fn clone_db_gen() -> (Arc<SafeDb>, u64) {[0m
+[0m    [0m[0m[1m[38;5;12m|[0m[0m [0m[0m[1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m[0m [0m[0m[1m[33mfunction `clone_db_gen` is reachable at visibility `pub`[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;10mnote[0m[0m: but type `SafeDb` is only usable at visibility `pub(crate)`[0m
+[0m   [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/dbfs2/src/lib.rs:118:1[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m118[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0mstruct SafeDb(DB);[0m
+[0m    [0m[0m[1m[38;5;12m|[0m[0m [0m[0m[1m[38;5;10m^^^^^^^^^^^^^[0m
+[0m    [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(private_interfaces)]` on by default[0m
+
+[1m[36m    Building[0m [======================>  ] 179/187: drivers, mem, dbfs2                                                 [K[0m[1m[33mwarning[0m[0m[1m: method `fully_dirty` is never used[0m
+[0m   [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/dbfs2/src/ce.rs:288:8[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m283[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0mimpl DirtySlice {[0m
+[0m    [0m[0m[1m[38;5;12m|[0m[0m [0m[0m[1m[38;5;12m---------------[0m[0m [0m[0m[1m[38;5;12mmethod in this implementation[0m
+[0m[1m[38;5;12m...[0m
+[0m[1m[38;5;12m288[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m    fn fully_dirty(&self) -> bool {[0m
+[0m    [0m[0m[1m[38;5;12m|[0m[0m        [0m[0m[1m[33m^^^^^^^^^^^[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m    [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(dead_code)]` on by default[0m
+
+[1m[36m    Building[0m [======================>  ] 179/187: drivers, mem, dbfs2                                                 [K[0m[1m[33mwarning[0m[0m[1m: value assigned to `flush_offered` is never read[0m
+[0m    [0m[0m[1m[38;5;12m--> [0m[0msubsystems/drivers/src/block_device.rs:1052:17[0m
+[0m     [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m1052[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m        let mut flush_offered = false;[0m
+[0m     [0m[0m[1m[38;5;12m|[0m[0m                 [0m[0m[1m[33m^^^^^^^^^^^^^[0m
+[0m     [0m[0m[1m[38;5;12m|[0m
+[0m     [0m[0m[1m[38;5;12m= [0m[0m[1mhelp[0m[0m: maybe it is overwritten before being read?[0m
+[0m     [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(unused_assignments)]` on by default[0m
+
+[1m[36m    Building[0m [======================>  ] 179/187: drivers, mem, dbfs2                                                 [K[1m[32m   Compiling[0m dbfs2-adapter v0.1.0 (/workspace/Alien-main/_dbfs2_alien/adapter)
+[1m[36m    Building[0m [======================>  ] 179/187: drivers, dbfs2-adapter, mem, dbfs2                                  [K[1m[32m   Compiling[0m devices v0.1.0 (/workspace/Alien-main/subsystems/devices)
+[1m[36m    Building[0m [======================>  ] 179/187: drivers, dbfs2-adapter, mem, devices, dbfs2                         [K[0m[1m[33mwarning[0m[0m[1m: function `blk_init_state` is never used[0m
+[0m  [0m[0m[1m[38;5;12m--> [0m[0msubsystems/devices/src/block.rs:67:8[0m
+[0m   [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m67[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0mpub fn blk_init_state() -> Option<BlkInitState> {[0m
+[0m   [0m[0m[1m[38;5;12m|[0m[0m        [0m[0m[1m[33m^^^^^^^^^^^^^^[0m
+[0m   [0m[0m[1m[38;5;12m|[0m
+[0m   [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(dead_code)]` on by default[0m
+
+[1m[36m    Building[0m [======================>  ] 179/187: drivers, dbfs2-adapter, mem, devices, dbfs2                         [K[0m[1m[33mwarning[0m[0m[1m: function `blk_is_production_verified` is never used[0m
+[0m  [0m[0m[1m[38;5;12m--> [0m[0msubsystems/devices/src/block.rs:85:8[0m
+[0m   [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m85[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0mpub fn blk_is_production_verified() -> bool {[0m
+[0m   [0m[0m[1m[38;5;12m|[0m[0m        [0m[0m[1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[36m    Building[0m [======================>  ] 179/187: drivers, dbfs2-adapter, mem, devices, dbfs2                         [K[1m[33mwarning[0m[1m:[0m `dbfs2` (lib) generated 8 warnings (run `cargo fix --lib -p dbfs2` to apply 1 suggestion)
+[1m[36m    Building[0m [=======================> ] 180/187: drivers, dbfs2-adapter, mem, devices                                [K[1m[33mwarning[0m[1m:[0m `drivers` (lib) generated 1 warning
+[1m[36m    Building[0m [=======================> ] 181/187: dbfs2-adapter, mem, devices                                         [K[1m[32m   Compiling[0m vfs v0.1.0 (/workspace/Alien-main/subsystems/vfs)
+[1m[36m    Building[0m [=======================> ] 181/187: dbfs2-adapter, mem, devices, vfs                                    [1m[36m    Building[0m [=======================> ] 182/187: dbfs2-adapter, devices, vfs                                         [1m[36m    Building[0m [=======================> ] 183/187: devices, vfs                                                        [K[1m[33mwarning[0m[1m:[0m `devices` (lib) generated 2 warnings
+[1m[36m    Building[0m [=======================> ] 184/187: vfs                                                                 [K[0m[1m[33mwarning[0m[0m[1m: unused import: `core::sync::atomic::Ordering`[0m
+[0m   [0m[0m[1m[38;5;12m--> [0m[0msubsystems/vfs/src/dbfs_selftest.rs:343:9[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m343[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m    use core::sync::atomic::Ordering;[0m
+[0m    [0m[0m[1m[38;5;12m|[0m[0m         [0m[0m[1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m    [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(unused_imports)]` on by default[0m
+
+[1m[36m    Building[0m [=======================> ] 184/187: vfs                                                                 [K[0m[1m[33mwarning[0m[0m[1m: unused import: `core::sync::atomic::Ordering`[0m
+[0m   [0m[0m[1m[38;5;12m--> [0m[0msubsystems/vfs/src/dbfs_selftest.rs:424:9[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m424[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m    use core::sync::atomic::Ordering;[0m
+[0m    [0m[0m[1m[38;5;12m|[0m[0m         [0m[0m[1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[36m    Building[0m [=======================> ] 184/187: vfs                                                                 [K[1m[32m   Compiling[0m knet v0.1.0 (/workspace/Alien-main/subsystems/knet)
+[1m[36m    Building[0m [=======================> ] 184/187: knet, vfs                                                           [1m[36m    Building[0m [=======================> ] 185/187: vfs                                                                 [K[1m[33mwarning[0m[1m:[0m `vfs` (lib) generated 2 warnings (run `cargo fix --lib -p vfs` to apply 2 suggestions)
+[1m[32m   Compiling[0m kernel v0.1.0 (/workspace/Alien-main/kernel)
+[1m[36m    Building[0m [=======================> ] 186/187: kernel(bin)                                                         [K[1m[32m    Finished[0m `release` profile [optimized] target(s) in 41.96s
+(nm -n target/riscv64gc-unknown-none-elf/release/kernel | trace_exe > subsystems/unwinder/src/kernel_symbol.S)
+cargo build --release -p kernel --target riscv64gc-unknown-none-elf --features qemu,talloc,fat,dbfs_selftest
+[1m[32m   Compiling[0m config v0.1.0 (/workspace/Alien-main/subsystems/config)
+[0m[1m[33mwarning[0m[0m[1m: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable[0m
+[0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m1[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m#![cfg_attr(feature = "nightly", feature(maybe_uninit_ref))][0m
+[0m  [0m[0m[1m[38;5;12m|[0m[0m                                          [0m[0m[1m[33m^^^^^^^^^^^^^^^^[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
+
+[1m[33mwarning[0m[1m:[0m `core2` (lib) generated 1 warning
+[1m[32m   Compiling[0m ksync v0.1.0 (/workspace/Alien-main/subsystems/ksync)
+[0m[1m[33mwarning[0m[0m[1m: variable does not need to be mutable[0m
+[0m   [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/jammdb-patched/src/tx.rs:394:21[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m394[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m                let mut page = unsafe { &mut *(buf.as_mut_ptr() as *mut Page) };[0m
+[0m    [0m[0m[1m[38;5;12m|[0m[0m                     [0m[0m[1m[38;5;12m----[0m[0m[1m[33m^^^^[0m
+[0m    [0m[0m[1m[38;5;12m|[0m[0m                     [0m[0m[1m[38;5;12m|[0m
+[0m    [0m[0m[1m[38;5;12m|[0m[0m                     [0m[0m[1m[38;5;12mhelp: remove this `mut`[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m    [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(unused_mut)]` on by default[0m
+
+[0m[1m[33mwarning[0m[0m[1m: function `phase` is never used[0m
+[0m  [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/jammdb-patched/src/trace.rs:50:8[0m
+[0m   [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m50[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0mpub fn phase() -> usize {[0m
+[0m   [0m[0m[1m[38;5;12m|[0m[0m        [0m[0m[1m[33m^^^^^[0m
+[0m   [0m[0m[1m[38;5;12m|[0m
+[0m   [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(dead_code)]` on by default[0m
+
+[0m[1m[33mwarning[0m[0m[1m: function `count` is never used[0m
+[0m   [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/jammdb-patched/src/trace.rs:102:8[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m102[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0mpub fn count() -> usize {[0m
+[0m    [0m[0m[1m[38;5;12m|[0m[0m        [0m[0m[1m[33m^^^^^[0m
+
+[0m[1m[33mwarning[0m[0m[1m: field `0` is never read[0m
+[0m  [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/jammdb-patched/src/tx.rs:25:8[0m
+[0m   [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m25[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m    Ro(RwLockReadGuard<'tx, ()>),[0m
+[0m   [0m[0m[1m[38;5;12m|[0m[0m     [0m[0m[1m[38;5;12m--[0m[0m [0m[0m[1m[33m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[0m   [0m[0m[1m[38;5;12m|[0m[0m     [0m[0m[1m[38;5;12m|[0m
+[0m   [0m[0m[1m[38;5;12m|[0m[0m     [0m[0m[1m[38;5;12mfield in this variant[0m
+[0m   [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;14mhelp[0m[0m: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field[0m
+[0m   [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m25[0m[0m [0m[0m[1m[38;5;12m| [0m[0m    Ro([0m[0m[38;5;10m()[0m[0m),[0m
+[0m   [0m[0m[1m[38;5;12m|[0m[0m        [0m[0m[38;5;10m~~[0m
+
+[1m[33mwarning[0m[1m:[0m `jammdb` (lib) generated 4 warnings (run `cargo fix --lib -p jammdb` to apply 1 suggestion)
+[0m[1m[33mwarning[0m[0m[1m: the feature `const_weak_new` has been stable since 1.73.0 and no longer requires an attribute to enable[0m
+[0m [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/vendor/rvfs-patched/src/lib.rs:2:12[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m2[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m#![feature(const_weak_new)][0m
+[0m  [0m[0m[1m[38;5;12m|[0m[0m            [0m[0m[1m[33m^^^^^^^^^^^^^^[0m
+[0m  [0m[0m[1m[38;5;12m|[0m
+[0m  [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(stable_features)]` on by default[0m
+
+[1m[33mwarning[0m[1m:[0m `rvfs` (lib) generated 1 warning
+[0m[1m[33mwarning[0m[0m[1m: unused import: `u64`[0m
+[0m  [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/dbfs2/src/inode.rs:23:15[0m
+[0m   [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m23[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m    u16, u32, u64, usize, SLICE_SIZE,[0m
+[0m   [0m[0m[1m[38;5;12m|[0m[0m               [0m[0m[1m[33m^^^[0m
+[0m   [0m[0m[1m[38;5;12m|[0m
+[0m   [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(unused_imports)]` on by default[0m
+
+[0m[1m[33mwarning[0m[0m[1m: value assigned to `snap_pending` is never read[0m
+[0m   [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/dbfs2/src/ce.rs:679:13[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m679[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m    let mut snap_pending = PendingSize::Unchanged;[0m
+[0m    [0m[0m[1m[38;5;12m|[0m[0m             [0m[0m[1m[33m^^^^^^^^^^^^[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m    [0m[0m[1m[38;5;12m= [0m[0m[1mhelp[0m[0m: maybe it is overwritten before being read?[0m
+[0m    [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(unused_assignments)]` on by default[0m
+
+[0m[1m[33mwarning[0m[0m[1m: unnecessary `unsafe` block[0m
+[0m   [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/dbfs2/src/file.rs:406:13[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m406[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m            unsafe { BUDDY_ALLOCATOR.lock().dealloc(p, layout) };[0m
+[0m    [0m[0m[1m[38;5;12m|[0m[0m             [0m[0m[1m[33m^^^^^^[0m[0m [0m[0m[1m[33munnecessary `unsafe` block[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m    [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(unused_unsafe)]` on by default[0m
+
+[0m[1m[33mwarning[0m[0m[1m: unnecessary `unsafe` block[0m
+[0m   [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/dbfs2/src/file.rs:477:13[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m477[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m            unsafe { BUDDY_ALLOCATOR.lock().dealloc(last, layout) };[0m
+[0m    [0m[0m[1m[38;5;12m|[0m[0m             [0m[0m[1m[33m^^^^^^[0m[0m [0m[0m[1m[33munnecessary `unsafe` block[0m
+
+[0m[1m[33mwarning[0m[0m[1m: unnecessary `unsafe` block[0m
+[0m   [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/dbfs2/src/file.rs:509:13[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m509[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m            unsafe { BUDDY_ALLOCATOR.lock().dealloc(p, layout) };[0m
+[0m    [0m[0m[1m[38;5;12m|[0m[0m             [0m[0m[1m[33m^^^^^^[0m[0m [0m[0m[1m[33munnecessary `unsafe` block[0m
+
+[0m[1m[33mwarning[0m[0m[1m: unused variable: `current_size`[0m
+[0m   [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/dbfs2/src/inode.rs:939:9[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m939[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m    let current_size = i_size;[0m
+[0m    [0m[0m[1m[38;5;12m|[0m[0m         [0m[0m[1m[33m^^^^^^^^^^^^[0m[0m [0m[0m[1m[33mhelp: if this is intentional, prefix it with an underscore: `_current_size`[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m    [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(unused_variables)]` on by default[0m
+
+[0m[1m[33mwarning[0m[0m[1m: type `SafeDb` is more private than the item `clone_db_gen`[0m
+[0m   [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/dbfs2/src/lib.rs:158:1[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m158[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0mpub fn clone_db_gen() -> (Arc<SafeDb>, u64) {[0m
+[0m    [0m[0m[1m[38;5;12m|[0m[0m [0m[0m[1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m[0m [0m[0m[1m[33mfunction `clone_db_gen` is reachable at visibility `pub`[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;10mnote[0m[0m: but type `SafeDb` is only usable at visibility `pub(crate)`[0m
+[0m   [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/dbfs2/src/lib.rs:118:1[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m118[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0mstruct SafeDb(DB);[0m
+[0m    [0m[0m[1m[38;5;12m|[0m[0m [0m[0m[1m[38;5;10m^^^^^^^^^^^^^[0m
+[0m    [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(private_interfaces)]` on by default[0m
+
+[0m[1m[33mwarning[0m[0m[1m: method `fully_dirty` is never used[0m
+[0m   [0m[0m[1m[38;5;12m--> [0m[0m_dbfs2_alien/dbfs2/src/ce.rs:288:8[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m283[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0mimpl DirtySlice {[0m
+[0m    [0m[0m[1m[38;5;12m|[0m[0m [0m[0m[1m[38;5;12m---------------[0m[0m [0m[0m[1m[38;5;12mmethod in this implementation[0m
+[0m[1m[38;5;12m...[0m
+[0m[1m[38;5;12m288[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m    fn fully_dirty(&self) -> bool {[0m
+[0m    [0m[0m[1m[38;5;12m|[0m[0m        [0m[0m[1m[33m^^^^^^^^^^^[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m    [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(dead_code)]` on by default[0m
+
+[1m[33mwarning[0m[1m:[0m `dbfs2` (lib) generated 8 warnings (run `cargo fix --lib -p dbfs2` to apply 1 suggestion)
+[1m[32m   Compiling[0m platform v0.1.0 (/workspace/Alien-main/subsystems/platform)
+[1m[32m   Compiling[0m unwinder v0.1.0 (/workspace/Alien-main/subsystems/unwinder)
+[1m[36m    Building[0m [======================>  ] 175/187: platform, ksync, unwinder(build)                                    [1m[36m    Building[0m [======================>  ] 176/187: platform, unwinder(build)                                           [1m[36m    Building[0m [======================>  ] 177/187: platform                                                            [K[1m[32m   Compiling[0m timer v0.1.0 (/workspace/Alien-main/subsystems/timer)
+[1m[32m   Compiling[0m mem v0.1.0 (/workspace/Alien-main/subsystems/mem)
+[1m[32m   Compiling[0m interrupt v0.1.0 (/workspace/Alien-main/subsystems/interrupt)
+[1m[36m    Building[0m [======================>  ] 177/187: platform, timer, unwinder, mem, interrupt                           [1m[36m    Building[0m [======================>  ] 178/187: timer, unwinder, mem, interrupt                                     [1m[36m    Building[0m [======================>  ] 179/187: unwinder, mem, interrupt                                            [1m[36m    Building[0m [=======================> ] 180/187: mem, interrupt                                                      [1m[36m    Building[0m [=======================> ] 181/187: mem                                                                 [K[1m[32m   Compiling[0m drivers v0.1.0 (/workspace/Alien-main/subsystems/drivers)
+[1m[36m    Building[0m [=======================> ] 181/187: drivers, mem                                                        [K[0m[1m[33mwarning[0m[0m[1m: value assigned to `flush_offered` is never read[0m
+[0m    [0m[0m[1m[38;5;12m--> [0m[0msubsystems/drivers/src/block_device.rs:1052:17[0m
+[0m     [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m1052[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m        let mut flush_offered = false;[0m
+[0m     [0m[0m[1m[38;5;12m|[0m[0m                 [0m[0m[1m[33m^^^^^^^^^^^^^[0m
+[0m     [0m[0m[1m[38;5;12m|[0m
+[0m     [0m[0m[1m[38;5;12m= [0m[0m[1mhelp[0m[0m: maybe it is overwritten before being read?[0m
+[0m     [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(unused_assignments)]` on by default[0m
+
+[1m[36m    Building[0m [=======================> ] 181/187: drivers, mem                                                        [K[1m[32m   Compiling[0m devices v0.1.0 (/workspace/Alien-main/subsystems/devices)
+[1m[36m    Building[0m [=======================> ] 181/187: drivers, mem, devices                                               [K[1m[33mwarning[0m[1m:[0m `drivers` (lib) generated 1 warning
+[1m[36m    Building[0m [=======================> ] 182/187: mem, devices                                                        [K[0m[1m[33mwarning[0m[0m[1m: function `blk_init_state` is never used[0m
+[0m  [0m[0m[1m[38;5;12m--> [0m[0msubsystems/devices/src/block.rs:67:8[0m
+[0m   [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m67[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0mpub fn blk_init_state() -> Option<BlkInitState> {[0m
+[0m   [0m[0m[1m[38;5;12m|[0m[0m        [0m[0m[1m[33m^^^^^^^^^^^^^^[0m
+[0m   [0m[0m[1m[38;5;12m|[0m
+[0m   [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(dead_code)]` on by default[0m
+
+[1m[36m    Building[0m [=======================> ] 182/187: mem, devices                                                        [K[0m[1m[33mwarning[0m[0m[1m: function `blk_is_production_verified` is never used[0m
+[0m  [0m[0m[1m[38;5;12m--> [0m[0msubsystems/devices/src/block.rs:85:8[0m
+[0m   [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m85[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0mpub fn blk_is_production_verified() -> bool {[0m
+[0m   [0m[0m[1m[38;5;12m|[0m[0m        [0m[0m[1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[36m    Building[0m [=======================> ] 182/187: mem, devices                                                        [K[1m[32m   Compiling[0m vfs v0.1.0 (/workspace/Alien-main/subsystems/vfs)
+[1m[36m    Building[0m [=======================> ] 182/187: vfs, mem, devices                                                   [K[1m[33mwarning[0m[1m:[0m `devices` (lib) generated 2 warnings
+[1m[36m    Building[0m [=======================> ] 183/187: vfs, mem                                                            [1m[36m    Building[0m [=======================> ] 184/187: vfs                                                                 [K[0m[1m[33mwarning[0m[0m[1m: unused import: `core::sync::atomic::Ordering`[0m
+[0m   [0m[0m[1m[38;5;12m--> [0m[0msubsystems/vfs/src/dbfs_selftest.rs:343:9[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m343[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m    use core::sync::atomic::Ordering;[0m
+[0m    [0m[0m[1m[38;5;12m|[0m[0m         [0m[0m[1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m    [0m[0m[1m[38;5;12m= [0m[0m[1mnote[0m[0m: `#[warn(unused_imports)]` on by default[0m
+
+[1m[36m    Building[0m [=======================> ] 184/187: vfs                                                                 [K[0m[1m[33mwarning[0m[0m[1m: unused import: `core::sync::atomic::Ordering`[0m
+[0m   [0m[0m[1m[38;5;12m--> [0m[0msubsystems/vfs/src/dbfs_selftest.rs:424:9[0m
+[0m    [0m[0m[1m[38;5;12m|[0m
+[0m[1m[38;5;12m424[0m[0m [0m[0m[1m[38;5;12m|[0m[0m [0m[0m    use core::sync::atomic::Ordering;[0m
+[0m    [0m[0m[1m[38;5;12m|[0m[0m         [0m[0m[1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[36m    Building[0m [=======================> ] 184/187: vfs                                                                 [K[1m[32m   Compiling[0m knet v0.1.0 (/workspace/Alien-main/subsystems/knet)
+[1m[36m    Building[0m [=======================> ] 184/187: vfs, knet                                                           [1m[36m    Building[0m [=======================> ] 185/187: vfs                                                                 [K[1m[33mwarning[0m[1m:[0m `vfs` (lib) generated 2 warnings (run `cargo fix --lib -p vfs` to apply 2 suggestions)
+[1m[32m   Compiling[0m kernel v0.1.0 (/workspace/Alien-main/kernel)
+[1m[36m    Building[0m [=======================> ] 186/187: kernel(bin)                                                         [K[1m[32m    Finished[0m `release` profile [optimized] target(s) in 32.03s
+cp target/riscv64gc-unknown-none-elf/release/kernel ./kernel-qemu
+qemu booot 1
+qemu-system-riscv64 -M virt  -bios default -L /home/pinxiu/.local/dbfs-tools-q722/usr/share/qemu -drive file=tools/sdcard.img,if=none,format=raw,id=x0 -device virtio-blk-device,drive=x0 -kernel  kernel-qemu --nographic -device virtio-net-device,netdev=net0 -netdev user,id=net0,hostfwd=tcp::5555-:5555,hostfwd=udp::5555-:5555 -initrd tools/initrd/initramfs.cpio.gz -append "rdinit=/init" -smp 1 -m 1024M -serial mon:stdio
+
+OpenSBI v1.8
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : riscv-virtio,qemu
+Platform Features           : medeleg
+Platform HART Count         : 1
+Platform HART Protection    : pmp
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 10000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : syscon-reboot
+Platform Shutdown Device    : syscon-poweroff
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 321 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 65 KB
+Firmware Heap Offset        : 0x47000
+Firmware Heap Size          : 37 KB (total), 0 KB (reserved), 12 KB (used), 23 KB (free)
+Firmware Scratch Size       : 4096 B (total), 1464 B (used), 2632 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : ipi,pmu,srst,sse,hsm,rfnc,fwft,time,base,legacy,dbcn,dbtr
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0*
+Domain0 Region00            : 0x0000000080040000-0x000000008005ffff M: (F,R,W) S/U: ()
+Domain0 Region01            : 0x0000000080000000-0x000000008003ffff M: (F,R,X) S/U: ()
+Domain0 Region02            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region03            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region04            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x00000000bfe00000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imafdch
+Boot HART ISA Extensions    : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count         : 16
+Boot HART PMP Granularity   : 2 bits
+Boot HART PMP Address Bits  : 54
+Boot HART MHPM Info         : 16 (0x0007fff8)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000001666
+Boot HART MEDELEG           : 0x0000000000f4b509
+[0] 
+     _      _   _
+    / \    | | (_)   ___   _ __
+   / _ \   | | | |  / _ \ | '_ \
+  / ___ \  | | | | |  __/ | | | |
+ /_/   \_\ |_| |_|  \___| |_| |_|
+
+[0] Init logger None
+[0] Boot hart 0
+[0] This is a device tree representation of a riscv-virtio,qemu machine
+SMP:    1
+Memory: 0x80000000..0xc0000000
+PLIC:   0xc000000..0xc600000
+CLINT:  0x2000000..0x2010000
+Initrd: Some(
+    0xa0200000..0xa02c05a8,
+)
+Bootargs: Some("rdinit=/init")
+[0] Page start:0x87386,end:0xc0000,count:0x38c7a
+[0] Bitmap manage 232562 pages using 8 pages
+[0] Frame allocator init success
+[0] Relocate initrd data to 0x000000008738e000
+[0] Talloc allocator init success
+[0] kernel text:          0x80200000-0x802e1000
+[0] kernel rodata:        0x802e1000-0x80371000
+[0] kernel init_array:    0x80371000-0x80371470
+[0] kernel data:          0x80371000-0x80385000
+[0] kernel bss:           0x80385000-0x87386000
+[0] kernel heap:          0x87386000-0xc0000000
+[0] map mmio: 0x100000-0x102000
+[0] map mmio: 0x2000000-0x2010000
+[0] map mmio: 0xc000000-0xc210000
+[0] map mmio: 0x10000000-0x10009000
+[0] map mmio: 0x30000000-0x40000000
+[0] Build kernel address space success
+[0] Activate paging mode success
+[0] Init qemu plic success
+[0] Init rtc, base_addr:0x101000, irq:11
+[0] PLIC enable irq 11 for hart 0, priority 1
+[0] Init rtc success, current time: "2026-12-17 00:02:29"
+[0] Init uart, base_addr:0x10000000,irq:10
+[0] PLIC enable irq 10 for hart 0, priority 1
+[0] Init uart success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10008000,irq:8
+[0] Block device size is 72MB
+[0] [blk] backend=sda state=ReadyVerified cap_sectors=147456 cap_verified=true
+[0] PLIC enable irq 8 for hart 0, priority 1
+[0] Init block device success
+[0] created net interface
+[0]   ether:    00-00-00-00-00-00
+[0]   ip:       127.0.0.1/24
+[0]   gateway:  127.0.0.1
+[0] Init net device success
+[0] [blk-contract] flush_decl   support=NoPersistentMedia flush=Ok PASS
+[0] [blk-contract] w0           expect=Err  got=Err(EINVAL) PASS
+[0] [blk-contract] w513         expect=Err  got=Err(EINVAL) PASS
+[0] [blk-contract] r0           expect=Err  got=Err(EINVAL) PASS
+[0] [blk-contract] wid_max      expect=Err  got=Err(EINVAL) PASS
+[0] [blk-contract] w_oob        expect=Err  got=Err(EINVAL) PASS
+[0] [blk-contract] w_cross_end  expect=Err  got=Err(EINVAL) PASS
+[0] [blk-contract] r_oob        expect=Err  got=Err(EINVAL) PASS
+[0] [blk-contract] wa0          expect=Err  got=Err(EINVAL) PASS
+[0] [blk-contract] ra513        expect=Err  got=Err(EINVAL) PASS
+[0] [blk-contract] r16k         expect=Ok   got=Ok(()) PASS
+[0] [blk-contract] w512         expect=Ok   got=Ok(()) PASS
+[0] [blk-contract] w1k          expect=Ok   got=Ok(()) PASS
+[0] [blk-contract] w4k          expect=Ok   got=Ok(()) PASS
+[0] [blk-contract] w16k         expect=Ok   got=Ok(()) PASS
+[0] [blk-contract] w33792       expect=Ok   got=Ok(()) PASS
+[0] [blk-contract] w_async      expect=Ok   got=Ok(()) PASS
+[0] [blk-contract] r_async      expect=Ok   got=Ok(()) PASS
+[0] [blk-contract] async_content expect=0x33 got=0x33 PASS
+[0] [blk-contract] w_last_legal expect=Ok   got=Ok(()) PASS
+[0] [blk-contract] w_off_x3     expect=sector-exact got=sector-exact PASS
+[0] [blk-contract] content16k   expect=0x44 got=0x44 PASS
+[0] [blk-contract] backend=MemoryFat32Img PASS 22/22
+[0] Init dbfs block device (RAMDISK) success
+[0] register fs success
+[0] ramfs init success
+[0] procfs init success
+[0] devfs init success
+[0] sysfs init success
+[0] pipefs init success
+[0] [dbfs] step1: lookup /dev/dbfs ...
+[0] [dbfs] step2: /dev/dbfs FOUND
+[0] [dbfs] step3: got dev inode, i_mount ...
+[0] [dbfs] step4: i_mount OK
+[0] [dbfs] step5: mounted at /dbfs
+[0] mount fs success
+drwxr-xr-x      4KB root 
+drwxr-xr-x      4KB var 
+drwxr-xr-x      4KB etc 
+drwxr-xr-x      4KB dev 
+drwxr-xr-x      4KB proc 
+drwxr-xr-x      4KB sys 
+drwxrwxrwx      4KB tmp 
+drwxr-xr-x      4KB tests 
+drwxr-xr-x      4KB dbfs 
+[0] Initrd populate success
+[0] [dbfs-selftest] ============ DBFS2 selftest begin ============
+[0] [dbfs-selftest] part 0/6  blkstat: first-touch 4 KiB write (cold pages)
+[0] [dbfs-selftest]   [BLK] cold window = ONE write_at(1 MiB, 4096); returned 4096 bytes; 2281 us
+[0] [blkstat] ===== begin cold 4KiB write @1MiB =====
+[0] [blkstat] A_vfs     write_calls=5 write_bytes=37914 read_calls=0 read_bytes=0
+[0] [blkstat] B_cache   read_hit=0 read_miss=0 write_hit=4 write_miss=9
+[0] [blkstat] B_sector  read=72 write=77 write_bytes=39424 rmw_read=72
+[0] [blkstat] C_lowblk  read_req=0 read_sectors=0 write_req=0 write_sectors=0
+[0] [blkstat] D_virtio  read_req=0 read_sectors=0 write_req=0 write_sectors=0 flush_req=0 flush_ok=0 flush_err=0
+[0] [blkstat] D_primary read_req=0 read_sectors=0 write_req=0 write_sectors=0 write_bytes=0 flush_req=0 flush_ok=0 flush_err=0
+[0] [blkstat] D_shadow  read_req=0 read_sectors=0 write_req=0 write_sectors=0 write_bytes=0 flush_req=0 flush_ok=0 flush_err=0
+[0] [blkstat] ===== end cold 4KiB write @1MiB =====
+[0] [dbfs-selftest]   [BLK] derived-cold: write_pages=13 (miss=9 hit=4) write_sectors=77 virtio_req=0 rmw_read_sectors=72 (=1 x 4KiB)
+[0] [dbfs-selftest] part 0 PASS
+[0] [dbfs-selftest] part 1/5  transaction: atomicity & durability
+[0] [dbfs-tx] step1: begin write-tx, put k=v_rollback, read INSIDE tx -> v_rollback
+[0] [dbfs-tx] step2: tx dropped WITHOUT commit -> k is NOT visible  [Atomicity OK]
+[0] [dbfs-tx] step3: begin write-tx, put k=v_commit, then tx.commit()
+[0] [dbfs-tx] step4: after commit, a NEW tx reads k=v_commit  [Durability OK]
+[0] [dbfs-tx] tx selftest PASS: DBFS2 tx is atomic (rollback) and durable (commit)
+[0] [dbfs-selftest] part 1 PASS
+[0] [dbfs-selftest] part 2/5  file CRUD: create / write / read / readdir / unlink
+[0] [dbfs-selftest]   [C] create   /dbfs/hello.txt -> OK
+[0] [dbfs-selftest]   [U] write    21 bytes -> OK
+[0] [dbfs-selftest]   [R] read     21 bytes = "hello from alien dbfs" -> OK
+[0] [dbfs-selftest]   [Q] readdir  [".", "hello.txt"]
+[0] [dbfs-selftest]   [D] unlink   /dbfs/hello.txt -> OK
+[0] [dbfs-selftest]   [D] lookup   after unlink -> Err (expected) -> OK
+[0] [dbfs-selftest] part 2 PASS
+[0] [dbfs-selftest] part 3/5  dir CRUD: mkdir / readdir / rmdir
+[0] [dbfs-selftest]   [C] mkdir    /dbfs/selftest_dir -> OK
+[0] [dbfs-selftest]   [Q] readdir  [".", ".."] (empty dir)
+[0] [dbfs-selftest]   [D] rmdir    /dbfs/selftest_dir -> OK
+[0] [dbfs-selftest]   [D] lookup   after rmdir -> Err (expected) -> OK
+[0] [dbfs-selftest] part 3 PASS
+[0] [dbfs-selftest] part 4/5  write amplification: logical vs physical write
+[0] [dbfs-selftest]   [WA] logical write: 38033 bytes, physical write calls: 5 -> amp ratio ~1.00x
+[0] [dbfs-selftest]   [WA] physical_write_bytes = 38033 (logical 38033 + sync_all 0)
+[0] [dbfs-selftest]   [WA] sync_all (full-device rewrite): 2 calls / 0 bytes
+[0] [dbfs-selftest]   [WA] amplification(bytes) = 1.00x ; full-device rewrite share = 0.0%
+[0] [dbfs-selftest]   [WA] elapsed for 1 write tx (4096B) = 0 ms
+[0] [dbfs-selftest] part 4 PASS
+[0] [dbfs-selftest] part 5/5  blkstat: 4 KiB write -> request/sector accounting
+[0] [dbfs-selftest]   [BLK] window = ONE write_at(0, 4096); returned 4096 bytes; 515 us
+[0] [dbfs-selftest]   [BLK] dbfs2-layer: logical_write_bytes=38033 vfs_write_calls=5 (仅作交叉参考)
+[0] [blkstat] ===== begin 4KiB write window =====
+[0] [blkstat] A_vfs     write_calls=5 write_bytes=38033 read_calls=0 read_bytes=0
+[0] [blkstat] B_cache   read_hit=0 read_miss=0 write_hit=13 write_miss=0
+[0] [blkstat] B_sector  read=0 write=77 write_bytes=39424 rmw_read=0
+[0] [blkstat] C_lowblk  read_req=0 read_sectors=0 write_req=0 write_sectors=0
+[0] [blkstat] D_virtio  read_req=0 read_sectors=0 write_req=0 write_sectors=0 flush_req=0 flush_ok=0 flush_err=0
+[0] [blkstat] D_primary read_req=0 read_sectors=0 write_req=0 write_sectors=0 write_bytes=0 flush_req=0 flush_ok=0 flush_err=0
+[0] [blkstat] D_shadow  read_req=0 read_sectors=0 write_req=0 write_sectors=0 write_bytes=0 flush_req=0 flush_ok=0 flush_err=0
+[0] [blkstat] ===== end 4KiB write window =====
+[0] [dbfs-selftest]   [BLK] derived: user=4096 dev_write_bytes=39424 amp=9.62x req=0 req_sectors=0 req_per_sector=0.00 rmw_read_sectors=0
+[0] [dbfs-selftest] part 5 PASS
+[0] [dbfs-selftest] ============ DBFS2 selftest PASS ============
+[0] Init filesystem success
+[0] ++++ setup interrupt ++++
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] ++++ setup interrupt done, enable:true ++++
+[0] [blk-irq] #2 ack=true woke=false irq_enter=2 irq_wake=0 in_flight=0
+[0] [blk-irq] #3 ack=true woke=false irq_enter=3 irq_wake=0 in_flight=0
+[0] [blk-irq] #4 ack=true woke=false irq_enter=4 irq_wake=0 in_flight=0
+[0] [blk-irq] #5 ack=true woke=false irq_enter=5 irq_wake=0 in_flight=0
+[0] [blk-irq] #6 ack=true woke=false irq_enter=6 irq_wake=0 in_flight=0
+[0] [blk-irq] #7 ack=true woke=false irq_enter=7 irq_wake=0 in_flight=0
+[0] [blk-irq] #8 ack=true woke=false irq_enter=8 irq_wake=0 in_flight=0
+[0] Init task success
+[0] Begin run task...
+[0] kthread_init start...
+Init process is running
+[1m[32mAlien[0m:[1m[34m/[0m# cd /tests
+[1m[32mAlien[0m:[1m[34m/tests[0m# ./dbfs_perf /tests
+========== DBFS2 性能基准 @ /tests ==========
+HEAPSTATS,WINDOW_START,base=/tests
+PERF,progress,seq_write,/tests,4096
+PERF,seq_write,/tests,4096,OK,0.04,MB/s,avg_us=89834
+PERF,progress,seq_write,/tests,65536
+PERF,seq_write,/tests,65536,OK,0.04,MB/s,avg_us=1591770
+PERF,progress,seq_read,/tests,4096
+PERF,seq_read,/tests,4096,OK,1.85,MB/s,avg_us=2108
+PERF,progress,seq_read,/tests,65536
+PERF,seq_read,/tests,65536,OK,5.90,MB/s,avg_us=10591
+PERF,progress,rand_write,/tests
+PERF,rand_write,/tests,100,OK,333.04,IOPS,avg_us=300262
+PERF,progress,rand_read,/tests
+PERF,rand_read,/tests,100,OK,2041.90,IOPS,avg_us=48974
+PERF,progress,latency_write,/tests
+PERF,latency_write,/tests,100,OK,1461.82,us/op
+PERF,progress,scale_files,/tests,10
+PERF,scale_files,/tests,10,OK,51133.60,us/file,total_us=511336
+PERF,progress,scale_files,/tests,30
+PERF,scale_files,/tests,30,OK,38164.23,us/file,total_us=1144927
+PERF,progress,scale_depth,/tests,1
+PERF,scale_depth,/tests,1,OK,103846.00,us
+PERF,progress,scale_depth,/tests,8
+PERF,scale_depth,/tests,8,OK,610735.00,us
+HEAPSTATS,BEGIN
+HEAPSTATS,scope=global_allocator_requested_bytes
+HEAPSTATS,baseline_bytes=44898555
+HEAPSTATS,live_bytes=44935499
+HEAPSTATS,peak_bytes=44935499
+HEAPSTATS,peak_extra_bytes=36944
+HEAPSTATS,alloc_calls_since_reset=62552
+HEAPSTATS,free_calls_since_reset=62017
+HEAPSTATS,failed_allocs_since_reset=0
+HEAPSTATS,END
+========== DBFS2 性能基准完成 ==========
+[1m[32mAlien[0m:[1m[34m/tests[0m# ./dbfs_perf /dbfs
+========== DBFS2 性能基准 @ /dbfs ==========
+HEAPSTATS,WINDOW_START,base=/dbfs
+PERF,progress,seq_write,/dbfs,4096
+PERF,seq_write,/dbfs,4096,OK,0.83,MB/s,avg_us=4703
+PERF,progress,seq_write,/dbfs,65536
+PERF,seq_write,/dbfs,65536,OK,1.09,MB/s,avg_us=57507
+PERF,progress,seq_read,/dbfs,4096
+PERF,seq_read,/dbfs,4096,OK,2.77,MB/s,avg_us=1409
+PERF,progress,seq_read,/dbfs,65536
+PERF,seq_read,/dbfs,65536,OK,3.18,MB/s,avg_us=19665
+PERF,progress,rand_write,/dbfs
+PERF,rand_write,/dbfs,100,OK,1444.25,IOPS,avg_us=69240
+PERF,progress,rand_read,/dbfs
+PERF,rand_read,/dbfs,100,OK,3561.51,IOPS,avg_us=28078
+PERF,progress,latency_write,/dbfs
+PERF,latency_write,/dbfs,100,OK,594.87,us/op
+PERF,progress,scale_files,/dbfs,10
+PERF,scale_files,/dbfs,10,OK,1862.40,us/file,total_us=18624
+PERF,progress,scale_files,/dbfs,30
+PERF,scale_files,/dbfs,30,OK,1922.20,us/file,total_us=57666
+PERF,progress,scale_depth,/dbfs,1
+PERF,scale_depth,/dbfs,1,OK,1682.00,us
+PERF,progress,scale_depth,/dbfs,8
+PERF,scale_depth,/dbfs,8,OK,21819.00,us
+HEAPSTATS,BEGIN
+HEAPSTATS,scope=global_allocator_requested_bytes
+HEAPSTATS,baseline_bytes=44934358
+HEAPSTATS,live_bytes=44949734
+HEAPSTATS,peak_bytes=45511124
+HEAPSTATS,peak_extra_bytes=576766
+HEAPSTATS,alloc_calls_since_reset=311528
+HEAPSTATS,free_calls_since_reset=311078
+HEAPSTATS,failed_allocs_since_reset=0
+HEAPSTATS,END
+========== DBFS2 性能基准完成 ==========
+QEMU: Terminated
+

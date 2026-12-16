@@ -1,0 +1,8 @@
+started_utc=20261216T160017Z
+git_revision=unavailable (archive checkout)
+
+Linux <host-redacted> 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 GNU/Linux
+QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)
+cargo 1.80.0-nightly (b60a15551 2024-04-26)
+rustc 1.80.0-nightly (f705de596 2024-04-30)
+mode=QEMU; DBFS2=RAMDISK; /tests=FAT32 image; SMP=Makefile default
