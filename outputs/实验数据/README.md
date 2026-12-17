@@ -69,3 +69,9 @@
 完整均值、标准差、范围、原始串口日志和 iozone 宿主 ext4 对照见 [`M5`](M5)。宿主 ext4 的 iozone 64 KiB 顺序写为 3,181,111 kB/s，顺序读为 5,127,086 kB/s。Windows 挂载层上的同一 iozone 命令触发 sanity check，已单独保留日志，没有混入有效对照。
 
 当前样本为 3 轮冷启动。M5 计划中的 30 轮重复、显式 warm-cache 分组、CE 开关消融和更严格 iozone 参数仍需继续运行。QEMU 单核、FAT32 与 DBFS 使用不同后端，结果用于趋势和机制分析。
+
+## M4 第三方兼容性环境（2026-12-17）
+
+WSL2 已具备 FUSE3 和 `/dev/fuse`。pjdfstest 已获取并编译，源码提交为 `85a8aea9e685999ef0540392fd80535f873d7ff7`。在无 root user namespace 的 WSL 原生临时目录运行 `tests/open` 得到 143/337，通过项可确认测试工具链可执行，失败项主要来自 `chown`、uid/gid 切换和 `mknod` 权限限制。
+
+仓库目前没有 Alien DBFS 到 Linux FUSE3 的用户态适配程序，不能把这些 ext4 基线结果写成 Alien 兼容性结论。M4 的实际阻塞点已收敛为 FUSE 适配层实现和挂载后的 pjdfstest 回归。详细环境记录和原始日志见 [`M4`](M4)。

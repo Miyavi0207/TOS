@@ -1,0 +1,438 @@
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/00.t .. 
+1..47
+ok 1
+ok 2
+ok 3
+ok 4
+ok 5
+ok 6
+ok 7
+ok 8
+ok 9
+ok 10
+ok 11
+ok 12
+ok 13
+ok 14
+ok 15
+ok 16
+not ok 17 - tried 'chown . 65534 65534', expected 0, got EINVAL
+not ok 18 - tried '-u 65534 -g 65534 open pjdfstest_1097dcbee69d25a2cdcefce8ddb87c10 O_CREAT,O_WRONLY 0644', expected 0, got 
+not ok 19 - tried 'lstat pjdfstest_1097dcbee69d25a2cdcefce8ddb87c10 uid,gid', expected 65534,65534, got ENOENT
+not ok 20 - tried 'unlink pjdfstest_1097dcbee69d25a2cdcefce8ddb87c10', expected 0, got ENOENT
+not ok 21 - tried '-u 65534 -g 65533 open pjdfstest_1097dcbee69d25a2cdcefce8ddb87c10 O_CREAT,O_WRONLY 0644', expected 0, got 
+not ok 22 - tried 'lstat pjdfstest_1097dcbee69d25a2cdcefce8ddb87c10 uid,gid', expected 65534,6553[34], got ENOENT
+not ok 23 - tried 'unlink pjdfstest_1097dcbee69d25a2cdcefce8ddb87c10', expected 0, got ENOENT
+ok 24
+not ok 25 - tried '-u 65533 -g 65532 open pjdfstest_1097dcbee69d25a2cdcefce8ddb87c10 O_CREAT,O_WRONLY 0644', expected 0, got 
+not ok 26 - tried 'lstat pjdfstest_1097dcbee69d25a2cdcefce8ddb87c10 uid,gid', expected 65533,6553[24], got ENOENT
+not ok 27 - tried 'unlink pjdfstest_1097dcbee69d25a2cdcefce8ddb87c10', expected 0, got ENOENT
+ok 28
+ok 29
+ok 30
+ok 31
+ok 32
+ok 33
+ok 34
+ok 35
+ok 36
+ok 37
+ok 38
+ok 39
+ok 40
+ok 41
+ok 42
+ok 43
+ok 44
+ok 45
+ok 46
+ok 47
+Failed 10/47 subtests 
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/01.t .. 
+1..22
+ok 1
+ok 2
+ok 3
+ok 4
+ok 5
+ok 6
+ok 7
+ok 8
+ok 9
+not ok 10 - tried 'mknod pjdfstest_f3b5617341d21787122bb6fc498c2b1b/pjdfstest_ea6c285597ae01dc334a2e9302d041f8 b 0644 1 2', expected 0, got EPERM
+not ok 11 - tried 'open pjdfstest_f3b5617341d21787122bb6fc498c2b1b/pjdfstest_ea6c285597ae01dc334a2e9302d041f8/test O_RDONLY', expected ENOTDIR, got ENOENT
+not ok 12 - tried 'open pjdfstest_f3b5617341d21787122bb6fc498c2b1b/pjdfstest_ea6c285597ae01dc334a2e9302d041f8/test O_CREAT 0644', expected ENOTDIR, got ENOENT
+not ok 13 - tried 'unlink pjdfstest_f3b5617341d21787122bb6fc498c2b1b/pjdfstest_ea6c285597ae01dc334a2e9302d041f8', expected 0, got ENOENT
+not ok 14 - tried 'mknod pjdfstest_f3b5617341d21787122bb6fc498c2b1b/pjdfstest_ea6c285597ae01dc334a2e9302d041f8 c 0644 1 2', expected 0, got EPERM
+not ok 15 - tried 'open pjdfstest_f3b5617341d21787122bb6fc498c2b1b/pjdfstest_ea6c285597ae01dc334a2e9302d041f8/test O_RDONLY', expected ENOTDIR, got ENOENT
+not ok 16 - tried 'open pjdfstest_f3b5617341d21787122bb6fc498c2b1b/pjdfstest_ea6c285597ae01dc334a2e9302d041f8/test O_CREAT 0644', expected ENOTDIR, got ENOENT
+not ok 17 - tried 'unlink pjdfstest_f3b5617341d21787122bb6fc498c2b1b/pjdfstest_ea6c285597ae01dc334a2e9302d041f8', expected 0, got ENOENT
+ok 18
+ok 19
+ok 20
+ok 21
+ok 22
+Failed 8/22 subtests 
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/02.t .. 
+1..4
+ok 1
+ok 2
+ok 3
+ok 4
+ok
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/03.t .. 
+1..4
+ok 1
+ok 2
+ok 3
+ok 4
+ok
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/04.t .. 
+1..4
+ok 1
+ok 2
+ok 3
+ok 4
+ok
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/05.t .. 
+1..12
+ok 1
+ok 2
+not ok 3 - tried 'chown pjdfstest_6b69384c16e4c6ee3de0786d29a71e7c 65534 65534', expected 0, got EINVAL
+not ok 4 - tried '-u 65534 -g 65534 create pjdfstest_6b69384c16e4c6ee3de0786d29a71e7c/pjdfstest_1e6524a294c21c8ecbf2e2ba38d84a15 0644', expected 0, got 
+not ok 5 - tried '-u 65534 -g 65534 open pjdfstest_6b69384c16e4c6ee3de0786d29a71e7c/pjdfstest_1e6524a294c21c8ecbf2e2ba38d84a15 O_RDONLY', expected 0, got 
+ok 6
+not ok 7 - tried '-u 65534 -g 65534 open pjdfstest_6b69384c16e4c6ee3de0786d29a71e7c/pjdfstest_1e6524a294c21c8ecbf2e2ba38d84a15 O_RDONLY', expected EACCES, got 
+ok 8
+not ok 9 - tried '-u 65534 -g 65534 open pjdfstest_6b69384c16e4c6ee3de0786d29a71e7c/pjdfstest_1e6524a294c21c8ecbf2e2ba38d84a15 O_RDONLY', expected 0, got 
+not ok 10 - tried '-u 65534 -g 65534 unlink pjdfstest_6b69384c16e4c6ee3de0786d29a71e7c/pjdfstest_1e6524a294c21c8ecbf2e2ba38d84a15', expected 0, got 
+ok 11
+ok 12
+Failed 6/12 subtests 
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/06.t .. 
+1..144
+ok 1
+not ok 2 - tried 'chown pjdfstest_86c02369eb2d1912acede79a792ab508 65534 65534', expected 0, got EINVAL
+not ok 3 - tried '-u 65534 -g 65534 create pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0644', expected 0, got 
+not ok 4 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0600', expected 0, got 
+not ok 5 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY,', expected 0, got 
+not ok 6 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_WRONLY,', expected 0, got 
+not ok 7 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDWR,', expected 0, got 
+not ok 8 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0060', expected 0, got 
+not ok 9 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY,', expected 0, got 
+not ok 10 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_WRONLY,', expected 0, got 
+not ok 11 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDWR,', expected 0, got 
+not ok 12 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0006', expected 0, got 
+not ok 13 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY,', expected 0, got 
+not ok 14 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_WRONLY,', expected 0, got 
+not ok 15 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDWR,', expected 0, got 
+not ok 16 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0477', expected 0, got 
+not ok 17 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY,', expected 0, got 
+not ok 18 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_WRONLY,', expected EACCES, got 
+not ok 19 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDWR,', expected EACCES, got 
+not ok 20 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0747', expected 0, got 
+not ok 21 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY,', expected 0, got 
+not ok 22 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_WRONLY,', expected EACCES, got 
+not ok 23 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDWR,', expected EACCES, got 
+not ok 24 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0774', expected 0, got 
+not ok 25 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY,', expected 0, got 
+not ok 26 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_WRONLY,', expected EACCES, got 
+not ok 27 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDWR,', expected EACCES, got 
+not ok 28 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0277', expected 0, got 
+not ok 29 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY,', expected EACCES, got 
+not ok 30 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_WRONLY,', expected 0, got 
+not ok 31 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDWR,', expected EACCES, got 
+not ok 32 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0727', expected 0, got 
+not ok 33 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY,', expected EACCES, got 
+not ok 34 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_WRONLY,', expected 0, got 
+not ok 35 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDWR,', expected EACCES, got 
+not ok 36 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0772', expected 0, got 
+not ok 37 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY,', expected EACCES, got 
+not ok 38 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_WRONLY,', expected 0, got 
+not ok 39 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDWR,', expected EACCES, got 
+not ok 40 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0177', expected 0, got 
+not ok 41 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY,', expected EACCES, got 
+not ok 42 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_WRONLY,', expected EACCES, got 
+not ok 43 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDWR,', expected EACCES, got 
+not ok 44 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0717', expected 0, got 
+not ok 45 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY,', expected EACCES, got 
+not ok 46 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_WRONLY,', expected EACCES, got 
+not ok 47 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDWR,', expected EACCES, got 
+not ok 48 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0771', expected 0, got 
+not ok 49 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY,', expected EACCES, got 
+not ok 50 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_WRONLY,', expected EACCES, got 
+not ok 51 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDWR,', expected EACCES, got 
+not ok 52 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0077', expected 0, got 
+not ok 53 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY,', expected EACCES, got 
+not ok 54 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_WRONLY,', expected EACCES, got 
+not ok 55 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDWR,', expected EACCES, got 
+not ok 56 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0707', expected 0, got 
+not ok 57 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY,', expected EACCES, got 
+not ok 58 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_WRONLY,', expected EACCES, got 
+not ok 59 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDWR,', expected EACCES, got 
+not ok 60 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0770', expected 0, got 
+not ok 61 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY,', expected EACCES, got 
+not ok 62 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_WRONLY,', expected EACCES, got 
+not ok 63 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDWR,', expected EACCES, got 
+not ok 64 - tried '-u 65534 -g 65534 unlink pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb', expected 0, got 
+not ok 65 - tried '-u 65534 -g 65534 mkfifo pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0644', expected 0, got 
+not ok 66 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0600', expected 0, got 
+not ok 67 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY,O_NONBLOCK', expected 0, got 
+not ok 68 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDWR', expected 0, got 
+not ok 69 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0060', expected 0, got 
+not ok 70 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY,O_NONBLOCK', expected 0, got 
+not ok 71 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDWR', expected 0, got 
+not ok 72 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0006', expected 0, got 
+not ok 73 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY,O_NONBLOCK', expected 0, got 
+not ok 74 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDWR', expected 0, got 
+not ok 75 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0477', expected 0, got 
+not ok 76 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY,O_NONBLOCK', expected 0, got 
+not ok 77 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_WRONLY,O_NONBLOCK', expected EACCES|ENXIO, got 
+not ok 78 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDWR', expected EACCES, got 
+not ok 79 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0747', expected 0, got 
+not ok 80 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY,O_NONBLOCK', expected 0, got 
+not ok 81 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_WRONLY,O_NONBLOCK', expected EACCES|ENXIO, got 
+not ok 82 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDWR', expected EACCES, got 
+not ok 83 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0774', expected 0, got 
+not ok 84 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY,O_NONBLOCK', expected 0, got 
+not ok 85 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_WRONLY,O_NONBLOCK', expected EACCES|ENXIO, got 
+not ok 86 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDWR', expected EACCES, got 
+not ok 87 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0177', expected 0, got 
+not ok 88 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY,O_NONBLOCK', expected EACCES, got 
+not ok 89 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_WRONLY,O_NONBLOCK', expected EACCES|ENXIO, got 
+not ok 90 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDWR', expected EACCES, got 
+not ok 91 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0717', expected 0, got 
+not ok 92 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY,O_NONBLOCK', expected EACCES, got 
+not ok 93 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_WRONLY,O_NONBLOCK', expected EACCES|ENXIO, got 
+not ok 94 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDWR', expected EACCES, got 
+not ok 95 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0771', expected 0, got 
+not ok 96 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY,O_NONBLOCK', expected EACCES, got 
+not ok 97 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_WRONLY,O_NONBLOCK', expected EACCES|ENXIO, got 
+not ok 98 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDWR', expected EACCES, got 
+not ok 99 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0077', expected 0, got 
+not ok 100 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY,O_NONBLOCK', expected EACCES, got 
+not ok 101 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_WRONLY,O_NONBLOCK', expected EACCES|ENXIO, got 
+not ok 102 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDWR', expected EACCES, got 
+not ok 103 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0707', expected 0, got 
+not ok 104 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY,O_NONBLOCK', expected EACCES, got 
+not ok 105 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_WRONLY,O_NONBLOCK', expected EACCES|ENXIO, got 
+not ok 106 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDWR', expected EACCES, got 
+not ok 107 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0770', expected 0, got 
+not ok 108 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY,O_NONBLOCK', expected EACCES, got 
+not ok 109 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_WRONLY,O_NONBLOCK', expected EACCES|ENXIO, got 
+not ok 110 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDWR', expected EACCES, got 
+not ok 111 - tried '-u 65534 -g 65534 unlink pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb', expected 0, got 
+not ok 112 - tried '-u 65534 -g 65534 mkdir pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0755', expected 0, got 
+not ok 113 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0600', expected 0, got 
+not ok 114 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY', expected 0, got 
+not ok 115 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0060', expected 0, got 
+not ok 116 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY', expected 0, got 
+not ok 117 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0006', expected 0, got 
+not ok 118 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY', expected 0, got 
+not ok 119 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0477', expected 0, got 
+not ok 120 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY', expected 0, got 
+not ok 121 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0747', expected 0, got 
+not ok 122 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY', expected 0, got 
+not ok 123 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0774', expected 0, got 
+not ok 124 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY', expected 0, got 
+not ok 125 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0277', expected 0, got 
+not ok 126 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY', expected EACCES, got 
+not ok 127 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0727', expected 0, got 
+not ok 128 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY', expected EACCES, got 
+not ok 129 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0772', expected 0, got 
+not ok 130 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY', expected EACCES, got 
+not ok 131 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0177', expected 0, got 
+not ok 132 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY', expected EACCES, got 
+not ok 133 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0717', expected 0, got 
+not ok 134 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY', expected EACCES, got 
+not ok 135 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0771', expected 0, got 
+not ok 136 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY', expected EACCES, got 
+not ok 137 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0077', expected 0, got 
+not ok 138 - tried '-u 65534 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY', expected EACCES, got 
+not ok 139 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0707', expected 0, got 
+not ok 140 - tried '-u 65533 -g 65534 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY', expected EACCES, got 
+not ok 141 - tried '-u 65534 -g 65534 chmod pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb 0770', expected 0, got 
+not ok 142 - tried '-u 65533 -g 65533 open pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb O_RDONLY', expected EACCES, got 
+not ok 143 - tried '-u 65534 -g 65534 rmdir pjdfstest_4b22fb47c4d44557f2661475f9a5d3bb', expected 0, got 
+ok 144
+Failed 142/144 subtests 
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/07.t .. 
+1..25
+ok 1
+not ok 2 - tried 'chown pjdfstest_087618160e126b9e8c74a2d4e8904254 65534 65534', expected 0, got EINVAL
+not ok 3 - tried '-u 65534 -g 65534 create pjdfstest_f31c36183edce7c81aa2589ecb784d40 0644', expected 0, got 
+not ok 4 - tried '-u 65534 -g 65534 open pjdfstest_f31c36183edce7c81aa2589ecb784d40 O_WRONLY : write 0 x : fstat 0 size', expected 1, got 
+not ok 5 - tried '-u 65534 -g 65534 chmod pjdfstest_f31c36183edce7c81aa2589ecb784d40 0477', expected 0, got 
+not ok 6 - tried '-u 65534 -g 65534 open pjdfstest_f31c36183edce7c81aa2589ecb784d40 O_RDONLY,O_TRUNC', expected EACCES, got 
+not ok 7 - tried '-u 65534 -g 65534 chmod pjdfstest_f31c36183edce7c81aa2589ecb784d40 0747', expected 0, got 
+not ok 8 - tried '-u 65533 -g 65534 open pjdfstest_f31c36183edce7c81aa2589ecb784d40 O_RDONLY,O_TRUNC', expected EACCES, got 
+not ok 9 - tried '-u 65534 -g 65534 chmod pjdfstest_f31c36183edce7c81aa2589ecb784d40 0774', expected 0, got 
+not ok 10 - tried '-u 65533 -g 65533 open pjdfstest_f31c36183edce7c81aa2589ecb784d40 O_RDONLY,O_TRUNC', expected EACCES, got 
+not ok 11 - tried '-u 65534 -g 65534 chmod pjdfstest_f31c36183edce7c81aa2589ecb784d40 0177', expected 0, got 
+not ok 12 - tried '-u 65534 -g 65534 open pjdfstest_f31c36183edce7c81aa2589ecb784d40 O_RDONLY,O_TRUNC', expected EACCES, got 
+not ok 13 - tried '-u 65534 -g 65534 chmod pjdfstest_f31c36183edce7c81aa2589ecb784d40 0717', expected 0, got 
+not ok 14 - tried '-u 65533 -g 65534 open pjdfstest_f31c36183edce7c81aa2589ecb784d40 O_RDONLY,O_TRUNC', expected EACCES, got 
+not ok 15 - tried '-u 65534 -g 65534 chmod pjdfstest_f31c36183edce7c81aa2589ecb784d40 0771', expected 0, got 
+not ok 16 - tried '-u 65533 -g 65533 open pjdfstest_f31c36183edce7c81aa2589ecb784d40 O_RDONLY,O_TRUNC', expected EACCES, got 
+not ok 17 - tried '-u 65534 -g 65534 chmod pjdfstest_f31c36183edce7c81aa2589ecb784d40 0077', expected 0, got 
+not ok 18 - tried '-u 65534 -g 65534 open pjdfstest_f31c36183edce7c81aa2589ecb784d40 O_RDONLY,O_TRUNC', expected EACCES, got 
+not ok 19 - tried '-u 65534 -g 65534 chmod pjdfstest_f31c36183edce7c81aa2589ecb784d40 0707', expected 0, got 
+not ok 20 - tried '-u 65533 -g 65534 open pjdfstest_f31c36183edce7c81aa2589ecb784d40 O_RDONLY,O_TRUNC', expected EACCES, got 
+not ok 21 - tried '-u 65534 -g 65534 chmod pjdfstest_f31c36183edce7c81aa2589ecb784d40 0770', expected 0, got 
+not ok 22 - tried '-u 65533 -g 65533 open pjdfstest_f31c36183edce7c81aa2589ecb784d40 O_RDONLY,O_TRUNC', expected EACCES, got 
+not ok 23 - tried '-u 65534 -g 65534 open pjdfstest_f31c36183edce7c81aa2589ecb784d40 O_RDONLY : fstat 0 size', expected 1, got 
+not ok 24 - tried '-u 65534 -g 65534 unlink pjdfstest_f31c36183edce7c81aa2589ecb784d40', expected 0, got 
+ok 25
+Failed 23/25 subtests 
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/08.t .. 
+1..3
+ok 1
+not ok 2 - tried '-u 65534 -g 65534 open pjdfstest_ebfb1e8c7f2a06caa6b717635971052d O_RDONLY,O_CREAT 0644', expected EACCES, got 
+ok 3
+Failed 1/3 subtests 
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/09.t .. 
+1..1
+ok 1
+ok
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/10.t .. 
+1..1
+ok 1
+ok
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/11.t .. 
+1..1
+ok 1
+ok
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/12.t .. 
+1..6
+ok 1
+ok 2
+ok 3
+ok 4
+ok 5
+ok 6
+ok
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/13.t .. 
+1..1
+ok 1
+ok
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/14.t .. 
+1..1
+ok 1
+ok
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/15.t .. 
+1..1
+ok 1
+ok
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/16.t .. 
+1..6
+ok 1
+ok 2
+ok 3
+ok 4
+ok 5
+ok 6
+ok
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/17.t .. 
+1..3
+ok 1
+ok 2
+ok 3
+ok
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/18.t .. 
+1..1
+ok 1
+ok
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/19.t .. 
+1..1
+ok 1
+ok
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/20.t .. 
+1..1
+ok 1
+ok
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/21.t .. 
+1..2
+ok 1
+ok 2
+ok
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/22.t .. 
+1..21
+ok 1
+ok 2
+ok 3
+ok 4
+ok 5
+ok 6
+ok 7
+ok 8
+ok 9
+not ok 10 - tried 'mknod pjdfstest_de58d530a3e554bbe2820862f43cbbe3 b 0644 1 2', expected 0, got EPERM
+not ok 11 - tried 'open pjdfstest_de58d530a3e554bbe2820862f43cbbe3 O_CREAT,O_EXCL 0644', expected EEXIST, got 0
+ok 12
+not ok 13 - tried 'mknod pjdfstest_de58d530a3e554bbe2820862f43cbbe3 c 0644 1 2', expected 0, got EPERM
+not ok 14 - tried 'open pjdfstest_de58d530a3e554bbe2820862f43cbbe3 O_CREAT,O_EXCL 0644', expected EEXIST, got 0
+ok 15
+ok 16
+ok 17
+ok 18
+ok 19
+ok 20
+ok 21
+Failed 4/21 subtests 
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/23.t .. 
+1..5
+ok 1
+ok 2
+ok 3
+ok 4
+ok 5
+ok
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/24.t .. 
+1..5
+ok 1
+ok 2
+ok 3
+ok 4
+ok 5
+ok
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/25.t .. 
+1..6
+ok 1
+ok 2
+ok 3
+ok 4
+ok 5
+ok 6
+ok
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/26.t .. 
+1..9
+ok 1
+ok 2
+ok 3
+ok 4
+ok 5
+ok 6
+ok 7
+ok 8
+ok 9
+ok
+
+Test Summary Report
+-------------------
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/00.t (Wstat: 0 Tests: 47 Failed: 10)
+  Failed tests:  17-23, 25-27
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/01.t (Wstat: 0 Tests: 22 Failed: 8)
+  Failed tests:  10-17
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/05.t (Wstat: 0 Tests: 12 Failed: 6)
+  Failed tests:  3-5, 7, 9-10
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/06.t (Wstat: 0 Tests: 144 Failed: 142)
+  Failed tests:  2-143
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/07.t (Wstat: 0 Tests: 25 Failed: 23)
+  Failed tests:  2-24
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/08.t (Wstat: 0 Tests: 3 Failed: 1)
+  Failed test:  2
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/pjdfstest/tests/open/22.t (Wstat: 0 Tests: 21 Failed: 4)
+  Failed tests:  10-11, 13-14
+Files=27, Tests=337,  9 wallclock secs ( 0.14 usr  0.07 sys +  2.67 cusr  3.02 csys =  5.90 CPU)
+Result: FAIL
+PJDFSTEST_RC= 
