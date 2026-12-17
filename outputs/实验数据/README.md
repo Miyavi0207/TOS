@@ -75,3 +75,7 @@
 WSL2 已具备 FUSE3 和 `/dev/fuse`。pjdfstest 已获取并编译，源码提交为 `85a8aea9e685999ef0540392fd80535f873d7ff7`。在无 root user namespace 的 WSL 原生临时目录运行 `tests/open` 得到 143/337，通过项可确认测试工具链可执行，失败项主要来自 `chown`、uid/gid 切换和 `mknod` 权限限制。
 
 仓库目前没有 Alien DBFS 到 Linux FUSE3 的用户态适配程序，不能把这些 ext4 基线结果写成 Alien 兼容性结论。M4 的实际阻塞点已收敛为 FUSE 适配层实现和挂载后的 pjdfstest 回归。详细环境记录和原始日志见 [`M4`](M4)。
+
+## 源码补充（2026-12-17）
+
+仓库现在同时包含 `source/Alien-main/` 源码快照。快照包括 Alien 内核、DBFS2 核心、适配入口、用户性能程序和 M3/M5 脚本，排除了构建产物、磁盘镜像和测试二进制。目录说明见仓库根目录的 [`SOURCE-README.md`](../../SOURCE-README.md)。

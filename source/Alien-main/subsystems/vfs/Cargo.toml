@@ -1,0 +1,63 @@
+[package]
+name = "vfs"
+version = "0.1.0"
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+spin = "0"
+log = "0"
+ksync = { path = "../ksync" }
+arch = { path = "../arch" }
+constants = { path = "../constants" }
+interrupt = { path = "../interrupt" }
+platform = { path = "../platform" }
+mem = { path = "../mem" }
+shim  = { path = "../shim" }
+timer = { path = "../timer" }
+
+bitflags = "1.3"
+downcast-rs = { version = "1.2.0", default-features = false }
+vfscore = { git = "https://github.com/os-module/rvfs.git", features = [
+    "linux_error",
+] }
+devfs = { git = "https://github.com/os-module/rvfs.git" }
+dynfs = { git = "https://github.com/os-module/rvfs.git" }
+ramfs = { git = "https://github.com/os-module/rvfs.git" }
+fat-vfs = { git = "https://github.com/os-module/rvfs.git", optional = true }
+lwext4-vfs = { git = "https://github.com/os-module/rvfs" , optional = true }
+devices = { path = "../devices" }
+# DBFS2 数据库文件系统适配层（坐在块设备层之上，后端为 /dev/dbfs 块设备）。
+# 路径指向 Alien 根目录下复制进来的 dbfs2-vfs-adapter 子仓的 adapter 包。
+# 该包内部再 path 依赖 ../dbfs2 与 ../vendor/*；其供应链 git 依赖由 Alien 根 Cargo.toml 的
+# [patch] 统一重定向到 _dbfs2_alien/vendor/*（core2/dbop/rvfs/jammdb）。
+dbfs2-adapter = { path = "../../_dbfs2_alien/adapter" }
+
+printf-compat = { version = "0.1", default-features = false, optional = true }
+cty = { version =  "0", optional = true }
+
+cpio_reader = { version = "0.1.1", optional = true }
+libflate = { version = "2.0.0", default-features = false, optional = true }
+core2 = { version = "0.4", default-features = false, optional = true }
+
+[dependencies.tinyrlibc]
+optional = true
+git = "https://github.com/rust-embedded-community/tinyrlibc"
+default-features = false
+features = ["strcmp","strcpy","strncmp","alloc"]
+
+[features]
+default = ["initrd"]
+# M0 测量专用：跳过 /tests（FAT32，/dev/sda）挂载。
+# 仅用于「源码包里没有 sdcard 镜像、且当前机器无法创建/格式化磁盘镜像」时的设备侧计数测量：
+# 不影响 DBFS2、不影响 /dev/dbfs、不影响块设备路径。正式实验不要打开。
+bench_no_sd = []
+# M0 第二组：顺序写对照实验（1x4K / 8x4K / 1x32K）。仅测量用。
+dbfs_bench = []
+# DBFS2 自检（事务性 + 增删改查）：boot 时在 /dbfs 上跑一遍并打印结果。
+# 默认关闭，不影响正常启动；打开后启动日志会多出 [dbfs-selftest] / [dbfs-tx] 段落。
+dbfs_selftest = []
+ext = ["dep:lwext4-vfs","dep:printf-compat","dep:cty", "tinyrlibc"]
+fat = ["dep:fat-vfs"]
+initrd  = ["dep:libflate","dep:cpio_reader","dep:core2"]

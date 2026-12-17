@@ -1,0 +1,226 @@
+use alloc::{string::String, sync::Arc, vec::Vec};
+
+use downcast_rs::{impl_downcast, DowncastSync};
+
+use crate::{
+    error::VfsError,
+    file::VfsFile,
+    superblock::VfsSuperBlock,
+    utils::{VfsFileStat, VfsNodePerm, VfsNodeType, VfsRenameFlag, VfsTime, VfsTimeSpec},
+    VfsResult,
+};
+
+pub struct InodeAttr {
+    /// File mode.
+    pub mode: u32,
+    pub uid: u32,
+    pub gid: u32,
+    /// File size, in bytes.
+    ///
+    /// For truncate
+    pub size: u64,
+    pub atime: VfsTimeSpec,
+    pub mtime: VfsTimeSpec,
+    pub ctime: VfsTimeSpec,
+}
+
+pub trait VfsInode: DowncastSync + VfsFile {
+    /// Get the super block of this dentry
+    fn get_super_block(&self) -> VfsResult<Arc<dyn VfsSuperBlock>> {
+        Err(VfsError::NoSys)
+    }
+
+    /// Get the permission of this inode
+    fn node_perm(&self) -> VfsNodePerm {
+        VfsNodePerm::empty()
+    }
+
+    /// Create a new node with the given `path` in the directory
+    fn create(
+        &self,
+        _name: &str,
+        _ty: VfsNodeType,
+        _perm: VfsNodePerm,
+        _rdev: Option<u64>,
+    ) -> VfsResult<Arc<dyn VfsInode>> {
+        Err(VfsError::NoSys)
+    }
+
+    /// Create a new hard link to the src dentry
+    fn link(&self, _name: &str, _src: Arc<dyn VfsInode>) -> VfsResult<Arc<dyn VfsInode>> {
+        Err(VfsError::NoSys)
+    }
+    /// Remove hard link of file `name` from dir directory
+    fn unlink(&self, _name: &str) -> VfsResult<()> {
+        Err(VfsError::NoSys)
+    }
+    /// Create a new symbolic link to the \[syn_name] file
+    fn symlink(&self, _name: &str, _sy_name: &str) -> VfsResult<Arc<dyn VfsInode>> {
+        Err(VfsError::NoSys)
+    }
+    fn lookup(&self, _name: &str) -> VfsResult<Arc<dyn VfsInode>> {
+        Err(VfsError::NoSys)
+    }
+    fn rmdir(&self, _name: &str) -> VfsResult<()> {
+        Err(VfsError::NoSys)
+    }
+    fn readlink(&self, _buf: &mut [u8]) -> VfsResult<usize> {
+        Err(VfsError::NoSys)
+    }
+    /// Set the attributes of the node.
+    ///
+    ///  This method is called by chmod(2) and related system calls.
+    fn set_attr(&self, _attr: InodeAttr) -> VfsResult<()> {
+        Err(VfsError::NoSys)
+    }
+    /// Get the attributes of the node.
+    ///
+    /// This method is called by stat(2) and related system calls.
+    fn get_attr(&self) -> VfsResult<VfsFileStat> {
+        Err(VfsError::NoSys)
+    }
+    /// Called by the VFS to list all extended attributes for a given file.
+    ///
+    /// This method is called by the listxattr(2) system call.
+    fn list_xattr(&self) -> VfsResult<Vec<String>> {
+        Err(VfsError::NoSys)
+    }
+
+    /// 单文件最大字节数（语义等同 Linux 超级块的 `s_maxbytes`）。
+    ///
+    /// 返回 `None` 表示该文件系统**不声明**上限，VFS 不做容量闸门（与加入本方法之前的
+    /// 行为完全一致），因此其它文件系统无需改动。
+    ///
+    /// 返回 `Some(max)` 时，`KernelFile::write_at` 在**进入文件系统之前**做检查：
+    /// `offset.checked_add(len)` 溢出，或 `offset > max` / `end > max`，一律 `EFBIG`。
+    /// 检查必须先于任何 `u64 → u32` 切片号转换与 CE 元数据更新，否则越界写会
+    /// 静默覆盖切片 0（见 M3-2 审计 M32-02）。
+    fn max_file_size(&self) -> Option<u64> {
+        None
+    }
+
+    fn inode_type(&self) -> VfsNodeType;
+    fn truncate(&self, _len: u64) -> VfsResult<()> {
+        Err(VfsError::NoSys)
+    }
+
+    /// Rename the file `old_name` to `new_name` in the directory `new_parent`.
+    fn rename_to(
+        &self,
+        _old_name: &str,
+        _new_parent: Arc<dyn VfsInode>,
+        _new_name: &str,
+        _flag: VfsRenameFlag,
+    ) -> VfsResult<()> {
+        Err(VfsError::NoSys)
+    }
+    /// Update the access and modification times of the inode.
+    ///
+    /// This method is called by the utimensat(2) system call. The ctime will be updated automatically.
+    ///
+    /// The parameter `now` is used to update ctime.
+    fn update_time(&self, _time: VfsTime, _now: VfsTimeSpec) -> VfsResult<()> {
+        Err(VfsError::NoSys)
+    }
+}
+
+impl_downcast!(sync  VfsInode);
+
+/// This macro is used to implement the default methods of `VfsInode` for inode which type is dir.
+#[macro_export]
+macro_rules! impl_dir_inode_default {
+    () => {
+        fn readlink(&self, _buf: &mut [u8]) -> VfsResult<usize> {
+            Err(VfsError::IsDir)
+        }
+        fn truncate(&self, _len: u64) -> VfsResult<()> {
+            Err(VfsError::IsDir)
+        }
+    };
+}
+
+/// This macro is used to implement the default methods of `VfsInode` for inode which type is symlink or other (not dir).
+#[macro_export]
+macro_rules! impl_common_inode_default {
+    () => {
+        fn create(
+            &self,
+            _name: &str,
+            _ty: VfsNodeType,
+            _perm: VfsNodePerm,
+            _rdev: Option<u64>,
+        ) -> VfsResult<Arc<dyn VfsInode>> {
+            Err(VfsError::NoSys)
+        }
+        fn link(&self, _name: &str, _src: Arc<dyn VfsInode>) -> VfsResult<Arc<dyn VfsInode>> {
+            Err(VfsError::NoSys)
+        }
+        fn unlink(&self, _name: &str) -> VfsResult<()> {
+            Err(VfsError::NoSys)
+        }
+        fn symlink(&self, _name: &str, _target: &str) -> VfsResult<Arc<dyn VfsInode>> {
+            Err(VfsError::NoSys)
+        }
+        fn lookup(&self, _name: &str) -> VfsResult<Arc<dyn VfsInode>> {
+            Err(VfsError::NoSys)
+        }
+        fn rmdir(&self, _name: &str) -> VfsResult<()> {
+            Err(VfsError::NoSys)
+        }
+        fn truncate(&self, _len: u64) -> VfsResult<()> {
+            Err(VfsError::NoSys)
+        }
+        fn rename_to(
+            &self,
+            _old_name: &str,
+            _new_parent: Arc<dyn VfsInode>,
+            _new_name: &str,
+            _flag: VfsRenameFlag,
+        ) -> VfsResult<()> {
+            Err(VfsError::NoSys)
+        }
+    };
+}
+
+/// This macro is used to implement the default methods of `VfsInode` for inode which type is file.
+#[macro_export]
+macro_rules! impl_file_inode_default {
+    () => {
+        fn create(
+            &self,
+            _name: &str,
+            _ty: VfsNodeType,
+            _perm: VfsNodePerm,
+            _rdev: Option<u64>,
+        ) -> VfsResult<Arc<dyn VfsInode>> {
+            Err(VfsError::NoSys)
+        }
+        fn link(&self, _name: &str, _src: Arc<dyn VfsInode>) -> VfsResult<Arc<dyn VfsInode>> {
+            Err(VfsError::NoSys)
+        }
+        fn unlink(&self, _name: &str) -> VfsResult<()> {
+            Err(VfsError::NoSys)
+        }
+        fn symlink(&self, _name: &str, _target: &str) -> VfsResult<Arc<dyn VfsInode>> {
+            Err(VfsError::NoSys)
+        }
+        fn lookup(&self, _name: &str) -> VfsResult<Arc<dyn VfsInode>> {
+            Err(VfsError::NoSys)
+        }
+        fn rmdir(&self, _name: &str) -> VfsResult<()> {
+            Err(VfsError::NoSys)
+        }
+        fn rename_to(
+            &self,
+            _old_name: &str,
+            _new_parent: Arc<dyn VfsInode>,
+            _new_name: &str,
+            _flag: VfsRenameFlag,
+        ) -> VfsResult<()> {
+            Err(VfsError::NoSys)
+        }
+        fn readlink(&self, _buf: &mut [u8]) -> VfsResult<usize> {
+            Err(VfsError::NoSys)
+        }
+    };
+}

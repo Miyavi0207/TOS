@@ -1,0 +1,66 @@
+[package]
+name = "devices"
+version = "0.1.0"
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+arch = { path = "../arch" }
+config = { path = "../config" }
+platform = { path = "../platform" }
+constants = { path = "../constants" }
+ksync = { path = "../ksync" }
+interrupt = { path = "../interrupt" }
+drivers = { path = "../drivers" }
+device_interface = { path = "../device_interface" }
+shim = { path = "../shim", features = ["lib"] }
+spin = "0"
+fdt = { git = "https://github.com/repnop/fdt" }
+log = "0"
+vfscore = { git = "https://github.com/os-module/rvfs.git", features = [
+    "linux_error",
+] }
+
+virtio-drivers = { git = "https://github.com/rcore-os/virtio-drivers" }
+netcore = { git = "https://github.com/os-module/simple-net" }
+
+
+
+[dependencies.smoltcp]
+git = "https://github.com/rcore-os/smoltcp.git"
+rev = "2ade274"
+default-features = false
+features = [
+    "alloc",
+    "log",             # no std
+    "medium-ethernet",
+]
+
+
+
+[features]
+default = ["test"]
+ramdisk = []
+test = []
+vf2 = [] # enable to probe vf2's sdcard
+hifive = []
+
+# DBFS2 持久化后端：把 /dev/dbfs 从 RAMDISK 换成第二块 virtio-blk 盘（tools/dbfs.img）。
+# 开启后 DBFS2 数据真正落盘，是崩溃一致性测试（M6）的前提。
+dbfs_persist = []
+
+# 块设备契约自检（RAMDISK 全量）：512B/1K/4K/16K/33792B、最后合法扇区、偏移交叉校验、
+# 异步往返、非法长度、溢出、越界、flush 声明自洽。写入只落在自检自己的 256 KiB 缓冲上。
+# 由 kernel 的 `dbfs_selftest` 一并开启。
+blk_contract = []
+
+# 块设备契约自检（VirtIO 只读子集）：非法长度/溢出/越界 + 一次 16 KiB 多扇区读 + flush 声明。
+# **默认关闭**：该读会进 D 层计数，混入会污染 M2/M5 的测量口径。
+blk_contract_virtio = []
+
+# 块设备契约自检（VirtIO **专用测试盘**的破坏性写入）：
+# 16 KiB / 66 扇区写 → 读回逐字节比对 → 复原 → flush → 跨重启持久性标记。
+# **默认关闭**，且只对带 `CONTRACT_DISK_MAGIC` 标记的镜像生效（见 tools/make_contract_disk.sh），
+# 绝不在 sdcard.img / dbfs.img 上写入。
+blk_contract_virtio_write = []

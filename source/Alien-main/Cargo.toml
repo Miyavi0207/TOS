@@ -1,0 +1,51 @@
+[workspace]
+resolver = "2"
+members = [
+    "kernel",
+    "user/userlib",
+    "subsystems/*",
+    "user/apps/*",
+    "user/musl/hello",
+    "user/musl/async_test",
+    "user/musl/ftest",
+]
+
+# =============================================================================
+# DBFS2（数据库文件系统）供应链 [patch]
+#
+# 约束（用户要求）：Alien 既有依赖「不能改、不能升级」。dbfs2 / adapter / vendor 是
+# 额外引入的新代码，其供应链 git 依赖（core2 / dbop / rvfs / jammdb）在解析时必须
+# 改指到 _dbfs2_alien/vendor/ 下打过补丁的本地副本：
+#   1) core2 0.4 在 crates.io 已全量 yank，必须重定向到本地副本；
+#   2) Godones/rvfs（dbfs2 内部的 rvfs_old）：riscv64 下 c_char 类型转换修 bug；
+#   3) Godones/jammdb：memfile 后端对齐 / 反序列化 bug 修复；
+#   4) dbop：离线可复现 vendor（避免 VM 首次联网抓取）。
+# 注意：仅重定向 dbfs2 体系新增的依赖；Alien 自身依赖的 os-module/rvfs（crate 名
+# vfscore）不做 patch，保持原样从 git 拉取，避免改动既有依赖。
+# 所有路径相对本 workspace 根目录。
+# =============================================================================
+[patch.crates-io]
+core2 = { path = "_dbfs2_alien/vendor/core2-0.4.0" }
+
+# M3-2c errno：锁定的 pconst revision 把 EPROTONOSUPPORT/EOPNOTSUPP 各少算 1，
+# 导致 Linux EOPNOTSUPP(95) 经 VFS 转换落成 EINVAL。基于同一锁定 revision 的本地副本
+# 只修正这两个 ABI 常量，避免错误码映射静默退回 EINVAL。
+[patch."https://github.com/os-module/pconst.git"]
+pconst = { path = "_dbfs2_alien/vendor/pconst-patched" }
+
+[patch."https://github.com/os-module/dbop.git"]
+dbop = { path = "_dbfs2_alien/vendor/dbop-a4d2b58" }
+
+# vfscore（os-module/rvfs 新版 VFS，crate 名 vfscore）：
+# 上游 path.rs 的符号链接解析无深度上限（成环即栈溢出），且 rename 末级为 . / ..
+# 会让 DBFS2 把目录变成硬链接、进而触发 jammdb panic。改上游代码不能留在 cargo
+# checkout（git 不跟踪、换机器即丢、进不了 PR），故同样 vendor 到仓库内。
+[patch."https://github.com/os-module/rvfs.git"]
+vfscore = { path = "_dbfs2_alien/vendor/vfscore-patched" }
+
+[patch."https://github.com/Godones/rvfs.git"]
+rvfs = { path = "_dbfs2_alien/vendor/rvfs-patched" }
+
+[patch."https://github.com/Godones/jammdb"]
+jammdb = { path = "_dbfs2_alien/vendor/jammdb-patched" }
+
