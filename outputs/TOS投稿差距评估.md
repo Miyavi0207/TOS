@@ -92,3 +92,9 @@ M3-2c errno 回归现已收尾：selector 89 的 10 项映射/错误路径检查
 ### 新增的多 key 事务证据
 
 M3-3 当前不只包含单文件 OLD/NEW fsync 崩溃点：另增加一笔 JammDB transaction 同时更新两个各 8 KiB 的 key，在未提交、数据 flush 前、数据屏障后、commit 元数据屏障后和 commit 成功返回后模拟崩溃。恢复 oracle 强制两条记录全旧或全新，并校验完整内容，5/5 PASS。因此可以限定表述为“JammDB 单个多 key transaction 在所测 QEMU durable-shadow 故障点表现为原子恢复”。它仍不证明多个 POSIX syscall 被组合成同一用户事务，也不是物理掉电或统计性保证。
+
+### 跨层事务创新点的实现状态
+
+候选论文机制现在有可运行原型：数据库提交 ticket 作为 durable decision record，与多个 DBFS inode epoch 在同一个 JammDB transaction 中提交；重启从数据库 root 读取 ticket，而不是依赖易失内存状态。这样可以把“数据库提交”定义为操作系统持久化层的单一提交边界，为减少多 inode 多次 fsync 提供实验入口。
+
+本轮已完成编译和 QEMU 验证，但还不能写成完整 ACID OS：尚无正式用户态 BEGIN/COMMIT/ABORT 接口，尚无隔离级别/并发证明，group 中途崩溃尚未单独建 oracle，单次运行也不足以给出性能收益。投稿前必须补齐这些内容，并与现有事务文件系统、exF2FS、TxFS 及数据库双重 journaling 工作做清楚区分。

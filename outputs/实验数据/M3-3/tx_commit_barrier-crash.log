@@ -82,17 +82,17 @@ Initrd: Some(
     0xa0200000..0xa02c05a8,
 )
 Bootargs: Some("rdinit=/init")
-[0] Page start:0x873e8,end:0xc0000,count:0x38c18
-[0] Bitmap manage 232464 pages using 8 pages
+[0] Page start:0x873eb,end:0xc0000,count:0x38c15
+[0] Bitmap manage 232461 pages using 8 pages
 [0] Frame allocator init success
-[0] Relocate initrd data to 0x00000000873f0000
+[0] Relocate initrd data to 0x00000000873f3000
 [0] Talloc allocator init success
-[0] kernel text:          0x80200000-0x80316000
-[0] kernel rodata:        0x80316000-0x803d0000
-[0] kernel init_array:    0x803d0000-0x803d0470
-[0] kernel data:          0x803d0000-0x803e5000
-[0] kernel bss:           0x803e5000-0x873e8000
-[0] kernel heap:          0x873e8000-0xc0000000
+[0] kernel text:          0x80200000-0x80318000
+[0] kernel rodata:        0x80318000-0x803d3000
+[0] kernel init_array:    0x803d3000-0x803d3470
+[0] kernel data:          0x803d3000-0x803e8000
+[0] kernel bss:           0x803e8000-0x873eb000
+[0] kernel heap:          0x873eb000-0xc0000000
 [0] map mmio: 0x100000-0x102000
 [0] map mmio: 0x2000000-0x2010000
 [0] map mmio: 0xc000000-0xc210000
@@ -103,7 +103,7 @@ Bootargs: Some("rdinit=/init")
 [0] Init qemu plic success
 [0] Init rtc, base_addr:0x101000, irq:11
 [0] PLIC enable irq 11 for hart 0, priority 1
-[0] Init rtc success, current time: "2026-12-17 05:10:35"
+[0] Init rtc success, current time: "2026-12-18 02:54:13"
 [0] Init uart, base_addr:0x10000000,irq:10
 [0] PLIC enable irq 10 for hart 0, priority 1
 [0] Init uart success

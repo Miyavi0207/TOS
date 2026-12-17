@@ -39,3 +39,9 @@
 在原 CE-ON 5 点矩阵之外，新增同一 JammDB 写事务同时更新两条 8 KiB key 的恢复测试。未提交、第一笔数据 flush 前、数据屏障后恢复 `OLD_PAIR`；提交元数据屏障后和 `tx.commit()` 成功返回后恢复 `NEW_PAIR`，五种场景 5/5 PASS。恢复器逐字节校验两条值，只接受全旧/全新，不接受部分提交。日志、哈希与解释见 M3-3 记录。
 
 它直接验证了 DBFS2 使用的单个 JammDB 多 key transaction 的原子恢复，但仍不能推导多 syscall 的 Alien 应用事务原子性。样本是每个故障点一轮 QEMU durable-shadow 运行，不是物理掉电测试。
+
+### 跨 inode 提交原型（2026-12-17）
+
+新增 `ce_commit_group(ticket, inos)`，把多个 inode 的 CE epoch 与 `ce_group_commits_v1/<ticket>` 决策记录放进同一笔 JammDB commit。QEMU 实测两个独立 DBFS 文件各写 4 KiB，group commit 返回成功；随后冷启动查询 ticket 仍为 `present=true`。本轮完整汇总为 CE hard-cut 5/5、CE recovery 8/8、多 key transaction 5/5、跨 inode group 1/1 PASS。
+
+这一步让研究原型从“数据库内部多 key 原子性”推进到“数据库事务提交边界穿过多个 DBFS inode”。结论仍限于显式 group API 和 QEMU durable-shadow 模型；用户态事务 API、并发隔离、group 中途崩溃 oracle、真实设备和性能对照尚待完成。
