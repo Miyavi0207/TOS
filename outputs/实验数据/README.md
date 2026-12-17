@@ -42,6 +42,13 @@
 
 ### 跨 inode 提交原型（2026-12-17）
 
-新增 `ce_commit_group(ticket, inos)`，把多个 inode 的 CE epoch 与 `ce_group_commits_v1/<ticket>` 决策记录放进同一笔 JammDB commit。QEMU 实测两个独立 DBFS 文件各写 4 KiB，group commit 返回成功；随后冷启动查询 ticket 仍为 `present=true`。本轮完整汇总为 CE hard-cut 5/5、CE recovery 8/8、多 key transaction 5/5、跨 inode group 1/1 PASS。
+新增 `ce_commit_group(ticket, inos)`，把多个 inode 的 CE epoch 与 `ce_group_commits_v1/<ticket>` 决策记录放进同一笔 JammDB commit。QEMU 实测两个独立 DBFS 文件各写 4 KiB，group commit 返回成功；随后冷启动查询 ticket 仍为 `present=true`。本轮完整汇总为 CE hard-cut 5/5、CE recovery 8/8、多 key transaction 5/5、跨 inode group 1/1、跨 inode crash 2/2 PASS。
 
-这一步让研究原型从“数据库内部多 key 原子性”推进到“数据库事务提交边界穿过多个 DBFS inode”。结论仍限于显式 group API 和 QEMU durable-shadow 模型；用户态事务 API、并发隔离、group 中途崩溃 oracle、真实设备和性能对照尚待完成。
+这一步让研究原型从“数据库内部多 key 原子性”推进到“数据库事务提交边界穿过多个 DBFS inode”。结论仍限于显式 group API 和 QEMU durable-shadow 模型；用户态事务 API、并发隔离、真实设备和性能对照尚待完成。
+
+### 跨 inode 崩溃恢复扩展（2026-12-17）
+
+在 `ce_commit_group(ticket, inos)` 原型上完成两组隔离 QEMU durable-shadow 崩溃测试。数据屏障后恢复为 `OLD/OLD` 且无 ticket，元数据提交屏障后恢复为 `NEW/NEW` 且 ticket 存在，结果为 2/2 PASS。日志和恢复前哈希见 [`M3-3`](M3-3) 目录中的 `cross_inode_*` 文件。
+
+测试脚本现等待实际 `FAULT_INJECT` 屏障日志再终止 QEMU。早期 `ARM` 后立即终止的时序问题已修正并在 M3-3 报告中披露。当前证据仍限于显式 group API 和 QEMU durable-shadow 模型，每个点执行一轮。
+

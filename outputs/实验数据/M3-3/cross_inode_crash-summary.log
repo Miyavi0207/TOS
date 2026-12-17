@@ -1,0 +1,11 @@
+[group] SUMMARY cross_inode_crash=2/2 RESULT=PASS
+--- outputs\实验数据\M3-3\cross_inode_data_barrier-verify.log
+[0] [ce-group-crash] VERIFY tag=GROUP_DATA a=OLD b=OLD ticket=false expect=OLD+NO_TICKET VERDICT=PASS
+--- outputs\实验数据\M3-3\cross_inode_data_barrier-before-restore.sha256
+149acaebed1bc3d80023c068024528df0e8bfbb15a9e1ea4e18116f45093d663  /mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/work/group_crash_only/dbfs.img
+149acaebed1bc3d80023c068024528df0e8bfbb15a9e1ea4e18116f45093d663  /mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/work/group_crash_only/shadow.img
+--- outputs\实验数据\M3-3\cross_inode_commit_barrier-verify.log
+[0] [ce-group-crash] VERIFY tag=GROUP_META a=NEW b=NEW ticket=true expect=NEW+TICKET VERDICT=PASS
+--- outputs\实验数据\M3-3\cross_inode_commit_barrier-before-restore.sha256
+88f4263fba2d164c09124ddee1095f8ac0f91e7a6717e7394f8c042bba3c5757  /mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/work/group_crash_only/dbfs.img
+88f4263fba2d164c09124ddee1095f8ac0f91e7a6717e7394f8c042bba3c5757  /mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/work/group_crash_only/shadow.img
