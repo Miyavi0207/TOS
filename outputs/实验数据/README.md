@@ -52,3 +52,20 @@
 
 测试脚本现等待实际 `FAULT_INJECT` 屏障日志再终止 QEMU。早期 `ARM` 后立即终止的时序问题已修正并在 M3-3 报告中披露。当前证据仍限于显式 group API 和 QEMU durable-shadow 模型，每个点执行一轮。
 
+
+## M5 重复性能基准（2026-12-17）
+
+已补齐无特权 QEMU 冷启动性能测量链路。脚本使用 `mtools` 准备 FAT 镜像，避免 `make run` 的 sudo 挂载依赖。三轮独立冷启动均完成 `/tests` FAT32 和 `/dbfs` 持久化 DBFS 的完整 `dbfs_perf`，结果全部 PASS。
+
+| 指标 | `/tests` 均值 | `/dbfs` 均值 |
+|---|---:|---:|
+| 4 KiB 顺序读 | 1.47 MB/s | 2.68 MB/s |
+| 64 KiB 顺序读 | 5.66 MB/s | 3.05 MB/s |
+| 随机写 | 323.07 IOPS | 45.14 IOPS |
+| 随机读 | 1815.67 IOPS | 3072.16 IOPS |
+| 100 次小写延迟 | 1345.50 us/op | 13833.18 us/op |
+| 堆峰值增量 | 37,488 B | 576,142 B |
+
+完整均值、标准差、范围、原始串口日志和 iozone 宿主 ext4 对照见 [`M5`](M5)。宿主 ext4 的 iozone 64 KiB 顺序写为 3,181,111 kB/s，顺序读为 5,127,086 kB/s。Windows 挂载层上的同一 iozone 命令触发 sanity check，已单独保留日志，没有混入有效对照。
+
+当前样本为 3 轮冷启动。M5 计划中的 30 轮重复、显式 warm-cache 分组、CE 开关消融和更严格 iozone 参数仍需继续运行。QEMU 单核、FAT32 与 DBFS 使用不同后端，结果用于趋势和机制分析。
