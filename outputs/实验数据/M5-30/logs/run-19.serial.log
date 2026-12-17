@@ -1,0 +1,241 @@
+spawn make fake_run IMG=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/tos-repeated-m5-30/tests.img NET=n DBFS_PERSIST=y DBFS_IMG=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/tos-repeated-m5-30/dbfs.img
+qemu-system-riscv64 -M virt  -bios default -L /home/pinxiu/.local/dbfs-tools-q722/usr/share/qemu -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/tos-repeated-m5-30/tests.img,if=none,format=raw,id=x0 -device virtio-blk-device,drive=x0 -kernel  kernel-qemu --nographic -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/tos-repeated-m5-30/dbfs.img,if=none,format=raw,id=x1,cache=directsync -device virtio-blk-device,drive=x1 -initrd tools/initrd/initramfs.cpio.gz -append "rdinit=/init" -smp 1 -m 1024M -serial mon:stdio
+
+OpenSBI v1.8
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : riscv-virtio,qemu
+Platform Features           : medeleg
+Platform HART Count         : 1
+Platform HART Protection    : pmp
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 10000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : syscon-reboot
+Platform Shutdown Device    : syscon-poweroff
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 321 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 65 KB
+Firmware Heap Offset        : 0x47000
+Firmware Heap Size          : 37 KB (total), 0 KB (reserved), 12 KB (used), 23 KB (free)
+Firmware Scratch Size       : 4096 B (total), 1464 B (used), 2632 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : ipi,pmu,srst,sse,hsm,rfnc,fwft,time,base,legacy,dbcn,dbtr
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0*
+Domain0 Region00            : 0x0000000080040000-0x000000008005ffff M: (F,R,W) S/U: ()
+Domain0 Region01            : 0x0000000080000000-0x000000008003ffff M: (F,R,X) S/U: ()
+Domain0 Region02            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region03            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region04            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x00000000bfe00000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imafdch
+Boot HART ISA Extensions    : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count         : 16
+Boot HART PMP Granularity   : 2 bits
+Boot HART PMP Address Bits  : 54
+Boot HART MHPM Info         : 16 (0x0007fff8)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000001666
+Boot HART MEDELEG           : 0x0000000000f4b509
+[0] 
+     _      _   _
+    / \    | | (_)   ___   _ __
+   / _ \   | | | |  / _ \ | '_ \
+  / ___ \  | | | | |  __/ | | | |
+ /_/   \_\ |_| |_|  \___| |_| |_|
+
+[0] Init logger None
+[0] Boot hart 0
+[0] This is a device tree representation of a riscv-virtio,qemu machine
+SMP:    1
+Memory: 0x80000000..0xc0000000
+PLIC:   0xc000000..0xc600000
+CLINT:  0x2000000..0x2010000
+Initrd: Some(
+    0xa0200000..0xa02c05a8,
+)
+Bootargs: Some("rdinit=/init")
+[0] Page start:0x87376,end:0xc0000,count:0x38c8a
+[0] Bitmap manage 232578 pages using 8 pages
+[0] Frame allocator init success
+[0] Relocate initrd data to 0x000000008737e000
+[0] Talloc allocator init success
+[0] kernel text:          0x80200000-0x802d8000
+[0] kernel rodata:        0x802d8000-0x80361000
+[0] kernel init_array:    0x80361000-0x80361470
+[0] kernel data:          0x80361000-0x80375000
+[0] kernel bss:           0x80375000-0x87376000
+[0] kernel heap:          0x87376000-0xc0000000
+[0] map mmio: 0x100000-0x102000
+[0] map mmio: 0x2000000-0x2010000
+[0] map mmio: 0xc000000-0xc210000
+[0] map mmio: 0x10000000-0x10009000
+[0] map mmio: 0x30000000-0x40000000
+[0] Build kernel address space success
+[0] Activate paging mode success
+[0] Init qemu plic success
+[0] Init rtc, base_addr:0x101000, irq:11
+[0] PLIC enable irq 11 for hart 0, priority 1
+[0] Init rtc success, current time: "2026-12-18 06:27:00"
+[0] Init uart, base_addr:0x10000000,irq:10
+[0] PLIC enable irq 10 for hart 0, priority 1
+[0] Init uart success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10008000,irq:8
+[0] Block device size is 72MB
+[0] [blk] backend=sda state=ReadyVerified cap_sectors=147456 cap_verified=true
+[0] PLIC enable irq 8 for hart 0, priority 1
+[0] Init block device success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10007000,irq:7
+[0] Block device size is 16MB
+[0] PLIC enable irq 7 for hart 0, priority 1
+[0] Init block device success
+[0] Init dbfs block device (persistent virtio-blk) success
+[0] register fs success
+[0] ramfs init success
+[0] procfs init success
+[0] devfs init success
+[0] sysfs init success
+[0] pipefs init success
+[0] [dbfs] step1: lookup /dev/dbfs ...
+[0] [dbfs] step2: /dev/dbfs FOUND
+[0] [dbfs] step3: got dev inode, i_mount ...
+[0] [dbfs] step4: i_mount OK
+[0] [dbfs] step5: mounted at /dbfs
+[0] mount fs success
+drwxr-xr-x      4KB root 
+drwxr-xr-x      4KB var 
+drwxr-xr-x      4KB etc 
+drwxr-xr-x      4KB dev 
+drwxr-xr-x      4KB proc 
+drwxr-xr-x      4KB sys 
+drwxrwxrwx      4KB tmp 
+drwxr-xr-x      4KB tests 
+drwxr-xr-x      4KB dbfs 
+[0] Initrd populate success
+[0] Init filesystem success
+[0] ++++ setup interrupt ++++
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] ++++ setup interrupt done, enable:true ++++
+[0] [blk-irq] #2 ack=true woke=false irq_enter=2 irq_wake=0 in_flight=0
+[0] [blk-irq] #3 ack=true woke=false irq_enter=3 irq_wake=0 in_flight=0
+[0] [blk-irq] #4 ack=true woke=false irq_enter=4 irq_wake=0 in_flight=0
+[0] [blk-irq] #5 ack=true woke=false irq_enter=5 irq_wake=0 in_flight=0
+[0] [blk-irq] #6 ack=true woke=false irq_enter=6 irq_wake=0 in_flight=0
+[0] [blk-irq] #7 ack=true woke=false irq_enter=7 irq_wake=0 in_flight=0
+[0] [blk-irq] #8 ack=true woke=false irq_enter=8 irq_wake=0 in_flight=0
+[0] Init task success
+[0] Begin run task...
+[0] kthread_init start...
+Init process is running
+[1m[32mAlien[0m:[1m[34m/[0m# cd /tests
+[1m[32mAlien[0m:[1m[34m/tests[0m# ./dbfs_perf /tests
+========== DBFS2 性能基准 @ /tests ==========
+HEAPSTATS,WINDOW_START,base=/tests
+PERF,progress,seq_write,/tests,4096
+PERF,seq_write,/tests,4096,OK,0.03,MB/s,avg_us=115323
+PERF,progress,seq_write,/tests,65536
+PERF,seq_write,/tests,65536,OK,0.03,MB/s,avg_us=1854685
+PERF,progress,seq_read,/tests,4096
+PERF,seq_read,/tests,4096,OK,1.43,MB/s,avg_us=2739
+PERF,progress,seq_read,/tests,65536
+PERF,seq_read,/tests,65536,OK,5.97,MB/s,avg_us=10474
+PERF,progress,rand_write,/tests
+PERF,rand_write,/tests,100,OK,298.89,IOPS,avg_us=334571
+PERF,progress,rand_read,/tests
+PERF,rand_read,/tests,100,OK,1870.10,IOPS,avg_us=53473
+PERF,progress,latency_write,/tests
+PERF,latency_write,/tests,100,OK,1534.96,us/op
+PERF,progress,scale_files,/tests,10
+PERF,scale_files,/tests,10,OK,68024.90,us/file,total_us=680249
+PERF,progress,scale_files,/tests,30
+PERF,scale_files,/tests,30,OK,49134.70,us/file,total_us=1474041
+PERF,progress,scale_depth,/tests,1
+PERF,scale_depth,/tests,1,OK,125352.00,us
+PERF,progress,scale_depth,/tests,8
+PERF,scale_depth,/tests,8,OK,662226.00,us
+HEAPSTATS,BEGIN
+HEAPSTATS,scope=global_allocator_requested_bytes
+HEAPSTATS,baseline_bytes=27857598
+HEAPSTATS,live_bytes=27895086
+HEAPSTATS,peak_bytes=27895086
+HEAPSTATS,peak_extra_bytes=37488
+HEAPSTATS,alloc_calls_since_reset=62438
+HEAPSTATS,free_calls_since_reset=61886
+HEAPSTATS,failed_allocs_since_reset=0
+HEAPSTATS,END
+========== DBFS2 性能基准完成 ==========
+[1m[32mAlien[0m:[1m[34m/tests[0m# ./dbfs_perf /dbfs
+========== DBFS2 性能基准 @ /dbfs ==========
+HEAPSTATS,WINDOW_START,base=/dbfs
+PERF,progress,seq_write,/dbfs,4096
+[0] [blk-irq] #2 ack=true woke=false irq_enter=2 irq_wake=0 in_flight=0
+[0] [blk-irq] #3 ack=true woke=false irq_enter=3 irq_wake=0 in_flight=0
+[0] [blk-irq] #4 ack=true woke=false irq_enter=4 irq_wake=0 in_flight=0
+[0] [blk-irq] #5 ack=true woke=false irq_enter=5 irq_wake=0 in_flight=0
+[0] [blk-irq] #6 ack=true woke=false irq_enter=6 irq_wake=0 in_flight=0
+[0] [blk-irq] #7 ack=true woke=false irq_enter=7 irq_wake=0 in_flight=0
+[0] [blk-irq] #8 ack=true woke=false irq_enter=8 irq_wake=0 in_flight=0
+PERF,seq_write,/dbfs,4096,OK,0.03,MB/s,avg_us=131617
+PERF,progress,seq_write,/dbfs,65536
+PERF,seq_write,/dbfs,65536,OK,0.03,MB/s,avg_us=2253806
+PERF,progress,seq_read,/dbfs,4096
+PERF,seq_read,/dbfs,4096,OK,2.63,MB/s,avg_us=1488
+PERF,progress,seq_read,/dbfs,65536
+PERF,seq_read,/dbfs,65536,OK,3.30,MB/s,avg_us=18918
+PERF,progress,rand_write,/dbfs
+PERF,rand_write,/dbfs,100,OK,42.61,IOPS,avg_us=2346619
+PERF,progress,rand_read,/dbfs
+PERF,rand_read,/dbfs,100,OK,3480.32,IOPS,avg_us=28733
+PERF,progress,latency_write,/dbfs
+PERF,latency_write,/dbfs,100,OK,12525.84,us/op
+PERF,progress,scale_files,/dbfs,10
+PERF,scale_files,/dbfs,10,OK,39466.70,us/file,total_us=394667
+PERF,progress,scale_files,/dbfs,30
+PERF,scale_files,/dbfs,30,OK,39172.07,us/file,total_us=1175162
+PERF,progress,scale_depth,/dbfs,1
+PERF,scale_depth,/dbfs,1,OK,8653.00,us
+PERF,progress,scale_depth,/dbfs,8
+PERF,scale_depth,/dbfs,8,OK,76201.00,us
+HEAPSTATS,BEGIN
+HEAPSTATS,scope=global_allocator_requested_bytes
+HEAPSTATS,baseline_bytes=27893945
+HEAPSTATS,live_bytes=27911041
+HEAPSTATS,peak_bytes=28470087
+HEAPSTATS,peak_extra_bytes=576142
+HEAPSTATS,alloc_calls_since_reset=368088
+HEAPSTATS,free_calls_since_reset=367602
+HEAPSTATS,failed_allocs_since_reset=0
+HEAPSTATS,END
+========== DBFS2 性能基准完成 ==========
+QEMU: Terminated
+
