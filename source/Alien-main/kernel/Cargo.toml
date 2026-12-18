@@ -72,6 +72,8 @@ dbfs_bench = ["vfs/dbfs_bench"]
 
 # DBFS2 持久化后端：/dev/dbfs 从 RAMDISK 换成第二块 virtio-blk（M5/M6 崩溃一致性测试前提）。
 dbfs_persist = ["devices/dbfs_persist"]# Phase 8.1：QD=1 异步块设备闭环自检（挂在 kthread_init，只读不写）。
+## CE default-on experiment switch for end-to-end workload ablations.
+ce_default_on = []
 # 默认关闭，不影响正常构建；用 make BLK_ASYNC_TEST=y 或手动加 --features blk_async_test 开启。
 blk_async_test = []
 

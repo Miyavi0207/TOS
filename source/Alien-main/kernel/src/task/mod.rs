@@ -41,6 +41,13 @@ pub static INIT_PROCESS: Lazy<Arc<Task>> = Lazy::new(|| {
 
 /// 将初始进程加入进程池中进行调度
 pub fn init_task() {
+    #[cfg(feature = "ce_default_on")]
+    {
+        // vfs::init_filesystem() has completed before init_task(), so the
+        // experiment switch applies to the DBFS mount used by user workloads.
+        dbfs2_adapter::dbfs_ce_set_enabled(true);
+        println!("[ce-default] enabled=true");
+    }
     kthread::ktread_create(kthread_init, "kthread_test").unwrap();
     // Phase 8.2 异步块设备自检（`blk_async_test` feature）必须**独占**块设备：
     // 否则并发运行的 INIT 用户态进程会走 `BlockDevice::read`（同步 virtio-blk 读），

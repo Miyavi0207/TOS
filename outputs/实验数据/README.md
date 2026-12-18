@@ -120,4 +120,17 @@ WSL2 已具备 FUSE3 和 `/dev/fuse`。pjdfstest 已获取并编译，源码提�
 
 在这个固定 TAC workload 中，CE ON 相对 CE OFF 减少 87.4% 设备写入字节、86.6% 请求和 87.5% flush。两组 3/3 PASS。完整日志、CSV 和脚本见 [`CE-ablation`](CE-ablation)。
 
-这是一组提交形状机制消融，不等价于完整 `dbfs_perf` 吞吐对照。下一步应把相同开关接入用户态性能 workload，分别测 CE OFF/ON 的端到端延迟和堆峰值，再进入 M4 FUSE3 适配。
+这是一组提交形状机制消融，不等价于完整 `dbfs_perf` 吞吐对照。相同开关随后已接入用户态性能 workload，端到端结果见下节。CE ON 的重启后持久性和崩溃恢复仍需单独核对。
+
+## CE 端到端 `dbfs_perf` 消融（2026-12-18）
+
+新增内核特性 `ce_default_on`，在用户态 workload 启动前打开 CE。CE OFF 和 CE ON 各完成 3 次独立冷启动，所有 `dbfs_perf` 运行均 PASS。`/tests` FAT32 作为同机对照，主要差异出现在持久化 `/dbfs`。
+
+| `/dbfs` 指标 | CE OFF | CE ON |
+|---|---:|---:|
+| 随机写 | 36.16 IOPS | 5204.05 IOPS |
+| 随机读 | 2819.95 IOPS | 3083.51 IOPS |
+| 100 次小写延迟 | 14935.48 us/op | 206.15 us/op |
+| 堆峰值增量 | 576,142 B | 1,744,922 B |
+
+这是端到端性能信号，说明 CE 的写回合并显著减少了同步写路径等待，但 CE ON 也增加了堆占用。当前还没有把这组 CE ON workload 做重启后持久性和崩溃恢复核对，因此暂不把上述加速写成完整 durability 结论。原始日志、统计和分组目录见 [`CE-e2e`](CE-e2e)。

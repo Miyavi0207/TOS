@@ -9,12 +9,16 @@
 - `_dbfs2_alien/adapter/` 是内核到 DBFS2 的适配入口。
 - `user/apps/dbfs_perf/` 是 M5 性能程序。
 - `tools/run_m33_crash_matrix.sh` 是 M3 崩溃矩阵脚本。
-- `tools/run_tos_bench_repeated.sh` 是无 sudo 的重复性能脚本。
+- `tools/run_tos_bench_repeated.sh` 是无 sudo 的重复性能脚本，支持传入 `FEATURES=...` 做 CE 构建消融。
+- `tools/run_tos_bench_warm.sh` 是同一 QEMU 会话内的 cold/warm 阶段脚本。
+- `tools/run_ce_ablation.sh` 是 TAC-1 CE OFF/ON 提交形状重复脚本。
 - `tests/` 保留测试源码和配置。
 
 ## M3 关键代码
 
 `ce_commit_group(ticket, inos)` 将多个 inode 的 epoch、空间账目和 `ce_group_commits_v1/<ticket>` 决策记录放进同一笔 JammDB transaction。selector 108–109 验证持久 ticket，selector 110–113 验证跨 inode 数据屏障和提交屏障恢复结果。
+
+`kernel` 的 `ce_default_on` feature 在用户态 workload 启动前打开 CE，用于 `dbfs_perf` 的端到端 OFF/ON 对照。该开关只用于实验构建，默认关闭。
 
 ## 快照范围
 

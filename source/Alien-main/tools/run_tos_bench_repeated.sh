@@ -14,7 +14,8 @@ for tool in expect truncate mkfs.fat mcopy grep awk; do
   command -v "$tool" >/dev/null || { echo "missing required tool: $tool" >&2; exit 2; }
 done
 
-make compile FEATURES=qemu,talloc,fat,dbfs_persist
+FEATURES="${FEATURES:-qemu,talloc,fat,dbfs_persist}"
+make compile FEATURES="$FEATURES"
 make -C user/apps build BUILD_CRATES='init dbfs_perf'
 
 prepare_tests_image() {
