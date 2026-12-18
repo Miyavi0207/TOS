@@ -1,0 +1,1364 @@
+cargo build --release -p kernel --target riscv64gc-unknown-none-elf --features qemu,talloc,fat,dbfs_persist
+   Compiling scopeguard v1.2.0
+   Compiling bitflags v1.3.2
+   Compiling lock_api v0.4.11
+   Compiling config v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/config)
+   Compiling pconst v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/_dbfs2_alien/vendor/pconst-patched)
+   Compiling memchr v2.8.3
+   Compiling smoltcp v0.10.0 (https://github.com/rcore-os/smoltcp.git?rev=2ade274#2ade2747)
+   Compiling page-table v0.1.0 (https://github.com/os-module/page-table.git?branch=dev#7e475a61)
+   Compiling cpio_reader v0.1.1
+   Compiling spin v0.9.8
+   Compiling kernel-sync v0.1.1 (https://github.com/os-module/kernel-sync.git#4483c08e)
+   Compiling talc v4.4.1
+   Compiling smpscheduler v0.1.0 (https://github.com/os-module/smpscheduler.git#a36aa8f2)
+   Compiling core2 v0.4.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/_dbfs2_alien/vendor/core2-0.4.0)
+   Compiling serde_json v1.0.143
+   Compiling ksync v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/ksync)
+   Compiling shim v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/shim)
+   Compiling buddy_system_allocator v0.9.1
+   Compiling rvfs v0.2.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/_dbfs2_alien/vendor/rvfs-patched)
+   Compiling fatfs v0.4.0 (https://github.com/os-module/rust-fatfs.git#55d0dbac)
+warning: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable
+ --> _dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42
+  |
+1 | #![cfg_attr(feature = "nightly", feature(maybe_uninit_ref))]
+  |                                          ^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(stable_features)]` on by default
+
+   Compiling platform v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/platform)
+   Compiling jammdb v0.8.6 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/_dbfs2_alien/vendor/jammdb-patched)
+   Compiling libflate_lz77 v2.0.0
+warning: `core2` (lib) generated 1 warning
+   Compiling mem v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/mem)
+   Compiling unwinder v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/unwinder)
+warning: the feature `const_weak_new` has been stable since 1.73.0 and no longer requires an attribute to enable
+ --> _dbfs2_alien/vendor/rvfs-patched/src/lib.rs:2:12
+  |
+2 | #![feature(const_weak_new)]
+  |            ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(stable_features)]` on by default
+
+   Compiling libflate v2.0.0
+   Compiling vfscore v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/_dbfs2_alien/vendor/vfscore-patched)
+   Compiling constants v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/constants)
+   Compiling device_interface v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/device_interface)
+warning: variable does not need to be mutable
+   --> _dbfs2_alien/vendor/jammdb-patched/src/tx.rs:394:21
+    |
+394 |                 let mut page = unsafe { &mut *(buf.as_mut_ptr() as *mut Page) };
+    |                     ----^^^^
+    |                     |
+    |                     help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` on by default
+
+warning: function `phase` is never used
+  --> _dbfs2_alien/vendor/jammdb-patched/src/trace.rs:50:8
+   |
+50 | pub fn phase() -> usize {
+   |        ^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `count` is never used
+   --> _dbfs2_alien/vendor/jammdb-patched/src/trace.rs:102:8
+    |
+102 | pub fn count() -> usize {
+    |        ^^^^^
+
+warning: field `0` is never read
+  --> _dbfs2_alien/vendor/jammdb-patched/src/tx.rs:25:8
+   |
+25 |     Ro(RwLockReadGuard<'tx, ()>),
+   |     -- ^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+25 |     Ro(()),
+   |        ~~
+
+   Compiling interrupt v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/interrupt)
+   Compiling dbop v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/_dbfs2_alien/vendor/dbop-a4d2b58)
+   Compiling netcore v0.1.0 (https://github.com/os-module/simple-net#a85df281)
+   Compiling unifs v0.1.0 (https://github.com/os-module/rvfs.git#478afdda)
+   Compiling timer v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/timer)
+   Compiling dbfs2 v0.2.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/_dbfs2_alien/dbfs2)
+   Compiling virtio-net v0.1.0 (https://github.com/os-module/simple-net#a85df281)
+   Compiling loopback v0.1.0 (https://github.com/os-module/simple-net#a85df281)
+   Compiling ramfs v0.1.0 (https://github.com/os-module/rvfs.git#478afdda)
+   Compiling dynfs v0.1.0 (https://github.com/os-module/rvfs.git#478afdda)
+warning: `jammdb` (lib) generated 4 warnings (run `cargo fix --lib -p jammdb` to apply 1 suggestion)
+   Compiling devfs v0.1.0 (https://github.com/os-module/rvfs.git#478afdda)
+   Compiling drivers v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/drivers)
+   Compiling fat-vfs v0.1.0 (https://github.com/os-module/rvfs.git#478afdda)
+warning: unused import: `u64`
+  --> _dbfs2_alien/dbfs2/src/inode.rs:23:15
+   |
+23 |     u16, u32, u64, usize, SLICE_SIZE,
+   |               ^^^
+   |
+   = note: `#[warn(unused_imports)]` on by default
+
+warning: `rvfs` (lib) generated 1 warning
+warning: value assigned to `snap_pending` is never read
+   --> _dbfs2_alien/dbfs2/src/ce.rs:679:13
+    |
+679 |     let mut snap_pending = PendingSize::Unchanged;
+    |             ^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` on by default
+
+warning: unnecessary `unsafe` block
+   --> _dbfs2_alien/dbfs2/src/file.rs:406:13
+    |
+406 |             unsafe { BUDDY_ALLOCATOR.lock().dealloc(p, layout) };
+    |             ^^^^^^ unnecessary `unsafe` block
+    |
+    = note: `#[warn(unused_unsafe)]` on by default
+
+warning: unnecessary `unsafe` block
+   --> _dbfs2_alien/dbfs2/src/file.rs:477:13
+    |
+477 |             unsafe { BUDDY_ALLOCATOR.lock().dealloc(last, layout) };
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> _dbfs2_alien/dbfs2/src/file.rs:509:13
+    |
+509 |             unsafe { BUDDY_ALLOCATOR.lock().dealloc(p, layout) };
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: unused variable: `current_size`
+   --> _dbfs2_alien/dbfs2/src/inode.rs:939:9
+    |
+939 |     let current_size = i_size;
+    |         ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_current_size`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: value assigned to `flush_offered` is never read
+    --> subsystems/drivers/src/block_device.rs:1061:17
+     |
+1061 |         let mut flush_offered = false;
+     |                 ^^^^^^^^^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+     = note: `#[warn(unused_assignments)]` on by default
+
+warning: type `SafeDb` is more private than the item `clone_db_gen`
+   --> _dbfs2_alien/dbfs2/src/lib.rs:161:1
+    |
+161 | pub fn clone_db_gen() -> (Arc<SafeDb>, u64) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `clone_db_gen` is reachable at visibility `pub`
+    |
+note: but type `SafeDb` is only usable at visibility `pub(crate)`
+   --> _dbfs2_alien/dbfs2/src/lib.rs:121:1
+    |
+121 | struct SafeDb(DB);
+    | ^^^^^^^^^^^^^
+    = note: `#[warn(private_interfaces)]` on by default
+
+warning: method `fully_dirty` is never used
+   --> _dbfs2_alien/dbfs2/src/ce.rs:288:8
+    |
+283 | impl DirtySlice {
+    | --------------- method in this implementation
+...
+288 |     fn fully_dirty(&self) -> bool {
+    |        ^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+   Compiling devices v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/devices)
+   Compiling dbfs2-adapter v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/_dbfs2_alien/adapter)
+warning: `drivers` (lib) generated 1 warning
+warning: function `blk_init_state` is never used
+  --> subsystems/devices/src/block.rs:67:8
+   |
+67 | pub fn blk_init_state() -> Option<BlkInitState> {
+   |        ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `blk_is_production_verified` is never used
+  --> subsystems/devices/src/block.rs:85:8
+   |
+85 | pub fn blk_is_production_verified() -> bool {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+   Compiling vfs v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/vfs)
+warning: `dbfs2` (lib) generated 8 warnings (run `cargo fix --lib -p dbfs2` to apply 1 suggestion)
+warning: `devices` (lib) generated 2 warnings
+   Compiling knet v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/knet)
+   Compiling kernel v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/kernel)
+    Finished `release` profile [optimized] target(s) in 47.70s
+(nm -n target/riscv64gc-unknown-none-elf/release/kernel | trace_exe > subsystems/unwinder/src/kernel_symbol.S)
+cargo build --release -p kernel --target riscv64gc-unknown-none-elf --features qemu,talloc,fat,dbfs_persist
+   Compiling config v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/config)
+warning: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable
+ --> _dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42
+  |
+1 | #![cfg_attr(feature = "nightly", feature(maybe_uninit_ref))]
+  |                                          ^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(stable_features)]` on by default
+
+warning: `core2` (lib) generated 1 warning
+   Compiling ksync v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/ksync)
+warning: variable does not need to be mutable
+   --> _dbfs2_alien/vendor/jammdb-patched/src/tx.rs:394:21
+    |
+394 |                 let mut page = unsafe { &mut *(buf.as_mut_ptr() as *mut Page) };
+    |                     ----^^^^
+    |                     |
+    |                     help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` on by default
+
+warning: function `phase` is never used
+  --> _dbfs2_alien/vendor/jammdb-patched/src/trace.rs:50:8
+   |
+50 | pub fn phase() -> usize {
+   |        ^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `count` is never used
+   --> _dbfs2_alien/vendor/jammdb-patched/src/trace.rs:102:8
+    |
+102 | pub fn count() -> usize {
+    |        ^^^^^
+
+warning: field `0` is never read
+  --> _dbfs2_alien/vendor/jammdb-patched/src/tx.rs:25:8
+   |
+25 |     Ro(RwLockReadGuard<'tx, ()>),
+   |     -- ^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+25 |     Ro(()),
+   |        ~~
+
+warning: `jammdb` (lib) generated 4 warnings (run `cargo fix --lib -p jammdb` to apply 1 suggestion)
+   Compiling platform v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/platform)
+warning: the feature `const_weak_new` has been stable since 1.73.0 and no longer requires an attribute to enable
+ --> _dbfs2_alien/vendor/rvfs-patched/src/lib.rs:2:12
+  |
+2 | #![feature(const_weak_new)]
+  |            ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(stable_features)]` on by default
+
+warning: `rvfs` (lib) generated 1 warning
+warning: unused import: `u64`
+  --> _dbfs2_alien/dbfs2/src/inode.rs:23:15
+   |
+23 |     u16, u32, u64, usize, SLICE_SIZE,
+   |               ^^^
+   |
+   = note: `#[warn(unused_imports)]` on by default
+
+warning: value assigned to `snap_pending` is never read
+   --> _dbfs2_alien/dbfs2/src/ce.rs:679:13
+    |
+679 |     let mut snap_pending = PendingSize::Unchanged;
+    |             ^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` on by default
+
+warning: unnecessary `unsafe` block
+   --> _dbfs2_alien/dbfs2/src/file.rs:406:13
+    |
+406 |             unsafe { BUDDY_ALLOCATOR.lock().dealloc(p, layout) };
+    |             ^^^^^^ unnecessary `unsafe` block
+    |
+    = note: `#[warn(unused_unsafe)]` on by default
+
+warning: unnecessary `unsafe` block
+   --> _dbfs2_alien/dbfs2/src/file.rs:477:13
+    |
+477 |             unsafe { BUDDY_ALLOCATOR.lock().dealloc(last, layout) };
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> _dbfs2_alien/dbfs2/src/file.rs:509:13
+    |
+509 |             unsafe { BUDDY_ALLOCATOR.lock().dealloc(p, layout) };
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: unused variable: `current_size`
+   --> _dbfs2_alien/dbfs2/src/inode.rs:939:9
+    |
+939 |     let current_size = i_size;
+    |         ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_current_size`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: type `SafeDb` is more private than the item `clone_db_gen`
+   --> _dbfs2_alien/dbfs2/src/lib.rs:161:1
+    |
+161 | pub fn clone_db_gen() -> (Arc<SafeDb>, u64) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `clone_db_gen` is reachable at visibility `pub`
+    |
+note: but type `SafeDb` is only usable at visibility `pub(crate)`
+   --> _dbfs2_alien/dbfs2/src/lib.rs:121:1
+    |
+121 | struct SafeDb(DB);
+    | ^^^^^^^^^^^^^
+    = note: `#[warn(private_interfaces)]` on by default
+
+warning: method `fully_dirty` is never used
+   --> _dbfs2_alien/dbfs2/src/ce.rs:288:8
+    |
+283 | impl DirtySlice {
+    | --------------- method in this implementation
+...
+288 |     fn fully_dirty(&self) -> bool {
+    |        ^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: `dbfs2` (lib) generated 8 warnings (run `cargo fix --lib -p dbfs2` to apply 1 suggestion)
+   Compiling mem v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/mem)
+   Compiling timer v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/timer)
+   Compiling interrupt v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/interrupt)
+   Compiling unwinder v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/unwinder)
+   Compiling drivers v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/drivers)
+warning: value assigned to `flush_offered` is never read
+    --> subsystems/drivers/src/block_device.rs:1061:17
+     |
+1061 |         let mut flush_offered = false;
+     |                 ^^^^^^^^^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+     = note: `#[warn(unused_assignments)]` on by default
+
+   Compiling devices v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/devices)
+warning: `drivers` (lib) generated 1 warning
+warning: function `blk_init_state` is never used
+  --> subsystems/devices/src/block.rs:67:8
+   |
+67 | pub fn blk_init_state() -> Option<BlkInitState> {
+   |        ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `blk_is_production_verified` is never used
+  --> subsystems/devices/src/block.rs:85:8
+   |
+85 | pub fn blk_is_production_verified() -> bool {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+   Compiling vfs v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/vfs)
+warning: `devices` (lib) generated 2 warnings
+   Compiling knet v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/knet)
+   Compiling kernel v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/kernel)
+    Finished `release` profile [optimized] target(s) in 37.47s
+cp target/riscv64gc-unknown-none-elf/release/kernel ./kernel-qemu
+make: Entering directory '/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/user/apps'
+Building apps
+   Compiling scopeguard v1.2.0
+   Compiling memchr v2.8.3
+   Compiling bitflags v1.3.2
+   Compiling lock_api v0.4.11
+   Compiling core2 v0.4.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/_dbfs2_alien/vendor/core2-0.4.0)
+   Compiling spin v0.9.8
+   Compiling talc v4.4.1
+warning: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable
+ --> _dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42
+  |
+1 | #![cfg_attr(feature = "nightly", feature(maybe_uninit_ref))]
+  |                                          ^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(stable_features)]` on by default
+
+   Compiling Mstd v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/user/userlib)
+warning: `core2` (lib) generated 1 warning
+   Compiling init v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/user/apps/init)
+    Finished `release` profile [optimized] target(s) in 5.13s
+warning: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable
+ --> _dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42
+  |
+1 | #![cfg_attr(feature = "nightly", feature(maybe_uninit_ref))]
+  |                                          ^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(stable_features)]` on by default
+
+warning: `core2` (lib) generated 1 warning
+   Compiling dbfs_perf v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/user/apps/dbfs_perf)
+    Finished `release` profile [optimized] target(s) in 3.34s
+make: Leaving directory '/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/user/apps'
+[tos-warm] run=1/3
+spawn make fake_run IMG=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/tos-warm-cache-3c/tests.img NET=n DBFS_PERSIST=y DBFS_IMG=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/tos-warm-cache-3c/dbfs.img
+qemu-system-riscv64 -M virt  -bios default -L /home/pinxiu/.local/dbfs-tools-q722/usr/share/qemu -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/tos-warm-cache-3c/tests.img,if=none,format=raw,id=x0 -device virtio-blk-device,drive=x0 -kernel  kernel-qemu --nographic -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/tos-warm-cache-3c/dbfs.img,if=none,format=raw,id=x1,cache=directsync -device virtio-blk-device,drive=x1 -initrd tools/initrd/initramfs.cpio.gz -append "rdinit=/init" -smp 1 -m 1024M -serial mon:stdio
+
+OpenSBI v1.8
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : riscv-virtio,qemu
+Platform Features           : medeleg
+Platform HART Count         : 1
+Platform HART Protection    : pmp
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 10000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : syscon-reboot
+Platform Shutdown Device    : syscon-poweroff
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 321 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 65 KB
+Firmware Heap Offset        : 0x47000
+Firmware Heap Size          : 37 KB (total), 0 KB (reserved), 12 KB (used), 23 KB (free)
+Firmware Scratch Size       : 4096 B (total), 1464 B (used), 2632 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : ipi,pmu,srst,sse,hsm,rfnc,fwft,time,base,legacy,dbcn,dbtr
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0*
+Domain0 Region00            : 0x0000000080040000-0x000000008005ffff M: (F,R,W) S/U: ()
+Domain0 Region01            : 0x0000000080000000-0x000000008003ffff M: (F,R,X) S/U: ()
+Domain0 Region02            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region03            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region04            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x00000000bfe00000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imafdch
+Boot HART ISA Extensions    : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count         : 16
+Boot HART PMP Granularity   : 2 bits
+Boot HART PMP Address Bits  : 54
+Boot HART MHPM Info         : 16 (0x0007fff8)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000001666
+Boot HART MEDELEG           : 0x0000000000f4b509
+[0] 
+     _      _   _
+    / \    | | (_)   ___   _ __
+   / _ \   | | | |  / _ \ | '_ \
+  / ___ \  | | | | |  __/ | | | |
+ /_/   \_\ |_| |_|  \___| |_| |_|
+
+[0] Init logger None
+[0] Boot hart 0
+[0] This is a device tree representation of a riscv-virtio,qemu machine
+SMP:    1
+Memory: 0x80000000..0xc0000000
+PLIC:   0xc000000..0xc600000
+CLINT:  0x2000000..0x2010000
+Initrd: Some(
+    0xa0200000..0xa02c05a8,
+)
+Bootargs: Some("rdinit=/init")
+[0] Page start:0x87376,end:0xc0000,count:0x38c8a
+[0] Bitmap manage 232578 pages using 8 pages
+[0] Frame allocator init success
+[0] Relocate initrd data to 0x000000008737e000
+[0] Talloc allocator init success
+[0] kernel text:          0x80200000-0x802d8000
+[0] kernel rodata:        0x802d8000-0x80361000
+[0] kernel init_array:    0x80361000-0x80361470
+[0] kernel data:          0x80361000-0x80375000
+[0] kernel bss:           0x80375000-0x87376000
+[0] kernel heap:          0x87376000-0xc0000000
+[0] map mmio: 0x100000-0x102000
+[0] map mmio: 0x2000000-0x2010000
+[0] map mmio: 0xc000000-0xc210000
+[0] map mmio: 0x10000000-0x10009000
+[0] map mmio: 0x30000000-0x40000000
+[0] Build kernel address space success
+[0] Activate paging mode success
+[0] Init qemu plic success
+[0] Init rtc, base_addr:0x101000, irq:11
+[0] PLIC enable irq 11 for hart 0, priority 1
+[0] Init rtc success, current time: "2026-12-18 08:32:40"
+[0] Init uart, base_addr:0x10000000,irq:10
+[0] PLIC enable irq 10 for hart 0, priority 1
+[0] Init uart success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10008000,irq:8
+[0] Block device size is 72MB
+[0] [blk] backend=sda state=ReadyVerified cap_sectors=147456 cap_verified=true
+[0] PLIC enable irq 8 for hart 0, priority 1
+[0] Init block device success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10007000,irq:7
+[0] Block device size is 16MB
+[0] PLIC enable irq 7 for hart 0, priority 1
+[0] Init block device success
+[0] Init dbfs block device (persistent virtio-blk) success
+[0] register fs success
+[0] ramfs init success
+[0] procfs init success
+[0] devfs init success
+[0] sysfs init success
+[0] pipefs init success
+[0] [dbfs] step1: lookup /dev/dbfs ...
+[0] [dbfs] step2: /dev/dbfs FOUND
+[0] [dbfs] step3: got dev inode, i_mount ...
+[0] [dbfs] step4: i_mount OK
+[0] [dbfs] step5: mounted at /dbfs
+[0] mount fs success
+drwxr-xr-x      4KB root 
+drwxr-xr-x      4KB var 
+drwxr-xr-x      4KB etc 
+drwxr-xr-x      4KB dev 
+drwxr-xr-x      4KB proc 
+drwxr-xr-x      4KB sys 
+drwxrwxrwx      4KB tmp 
+drwxr-xr-x      4KB tests 
+drwxr-xr-x      4KB dbfs 
+[0] Initrd populate success
+[0] Init filesystem success
+[0] ++++ setup interrupt ++++
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] ++++ setup interrupt done, enable:true ++++
+[0] [blk-irq] #2 ack=true woke=false irq_enter=2 irq_wake=0 in_flight=0
+[0] [blk-irq] #3 ack=true woke=false irq_enter=3 irq_wake=0 in_flight=0
+[0] [blk-irq] #4 ack=true woke=false irq_enter=4 irq_wake=0 in_flight=0
+[0] [blk-irq] #5 ack=true woke=false irq_enter=5 irq_wake=0 in_flight=0
+[0] [blk-irq] #6 ack=true woke=false irq_enter=6 irq_wake=0 in_flight=0
+[0] [blk-irq] #7 ack=true woke=false irq_enter=7 irq_wake=0 in_flight=0
+[0] [blk-irq] #8 ack=true woke=false irq_enter=8 irq_wake=0 in_flight=0
+[0] Init task success
+[0] Begin run task...
+[0] kthread_init start...
+Init process is running
+[1m[32mAlien[0m:[1m[34m/[0m# cd /tests
+[1m[32mAlien[0m:[1m[34m/tests[0m# echo PHASE_COLD_TESTS
+PHASE_COLD_TESTS
+[1m[32mAlien[0m:[1m[34m/tests[0m# ./dbfs_perf /tests
+========== DBFS2 性能基准 @ /tests ==========
+HEAPSTATS,WINDOW_START,base=/tests
+PERF,progress,seq_write,/tests,4096
+PERF,seq_write,/tests,4096,OK,0.03,MB/s,avg_us=120081
+PERF,progress,seq_write,/tests,65536
+PERF,seq_write,/tests,65536,OK,0.03,MB/s,avg_us=1992358
+PERF,progress,seq_read,/tests,4096
+PERF,seq_read,/tests,4096,OK,1.24,MB/s,avg_us=3156
+PERF,progress,seq_read,/tests,65536
+PERF,seq_read,/tests,65536,OK,4.42,MB/s,avg_us=14141
+PERF,progress,rand_write,/tests
+PERF,rand_write,/tests,100,OK,276.66,IOPS,avg_us=361453
+PERF,progress,rand_read,/tests
+PERF,rand_read,/tests,100,OK,1365.02,IOPS,avg_us=73259
+PERF,progress,latency_write,/tests
+PERF,latency_write,/tests,100,OK,1669.96,us/op
+PERF,progress,scale_files,/tests,10
+PERF,scale_files,/tests,10,OK,66144.20,us/file,total_us=661442
+PERF,progress,scale_files,/tests,30
+PERF,scale_files,/tests,30,OK,46321.93,us/file,total_us=1389658
+PERF,progress,scale_depth,/tests,1
+PERF,scale_depth,/tests,1,OK,113174.00,us
+PERF,progress,scale_depth,/tests,8
+PERF,scale_depth,/tests,8,OK,668892.00,us
+HEAPSTATS,BEGIN
+HEAPSTATS,scope=global_allocator_requested_bytes
+HEAPSTATS,baseline_bytes=27857598
+HEAPSTATS,live_bytes=27895086
+HEAPSTATS,peak_bytes=27895086
+HEAPSTATS,peak_extra_bytes=37488
+HEAPSTATS,alloc_calls_since_reset=62454
+HEAPSTATS,free_calls_since_reset=61902
+HEAPSTATS,failed_allocs_since_reset=0
+HEAPSTATS,END
+========== DBFS2 性能基准完成 ==========
+[1m[32mAlien[0m:[1m[34m/tests[0m# echo PHASE_COLD_DBFS
+PHASE_COLD_DBFS
+[1m[32mAlien[0m:[1m[34m/tests[0m# ./dbfs_perf /dbfs
+========== DBFS2 性能基准 @ /dbfs ==========
+HEAPSTATS,WINDOW_START,base=/dbfs
+PERF,progress,seq_write,/dbfs,4096
+[0] [blk-irq] #2 ack=true woke=false irq_enter=2 irq_wake=0 in_flight=0
+[0] [blk-irq] #3 ack=true woke=false irq_enter=3 irq_wake=0 in_flight=0
+[0] [blk-irq] #4 ack=true woke=false irq_enter=4 irq_wake=0 in_flight=0
+[0] [blk-irq] #5 ack=true woke=false irq_enter=5 irq_wake=0 in_flight=0
+[0] [blk-irq] #6 ack=true woke=false irq_enter=6 irq_wake=0 in_flight=0
+[0] [blk-irq] #7 ack=true woke=false irq_enter=7 irq_wake=0 in_flight=0
+[0] [blk-irq] #8 ack=true woke=false irq_enter=8 irq_wake=0 in_flight=0
+PERF,seq_write,/dbfs,4096,OK,0.03,MB/s,avg_us=141823
+PERF,progress,seq_write,/dbfs,65536
+PERF,seq_write,/dbfs,65536,OK,0.02,MB/s,avg_us=2558225
+PERF,progress,seq_read,/dbfs,4096
+PERF,seq_read,/dbfs,4096,OK,2.71,MB/s,avg_us=1444
+PERF,progress,seq_read,/dbfs,65536
+PERF,seq_read,/dbfs,65536,OK,2.62,MB/s,avg_us=23860
+PERF,progress,rand_write,/dbfs
+PERF,rand_write,/dbfs,100,OK,38.08,IOPS,avg_us=2626129
+PERF,progress,rand_read,/dbfs
+PERF,rand_read,/dbfs,100,OK,2769.09,IOPS,avg_us=36113
+PERF,progress,latency_write,/dbfs
+PERF,latency_write,/dbfs,100,OK,15557.41,us/op
+PERF,progress,scale_files,/dbfs,10
+PERF,scale_files,/dbfs,10,OK,50734.90,us/file,total_us=507349
+PERF,progress,scale_files,/dbfs,30
+PERF,scale_files,/dbfs,30,OK,48305.53,us/file,total_us=1449166
+PERF,progress,scale_depth,/dbfs,1
+PERF,scale_depth,/dbfs,1,OK,10937.00,us
+PERF,progress,scale_depth,/dbfs,8
+PERF,scale_depth,/dbfs,8,OK,89359.00,us
+HEAPSTATS,BEGIN
+HEAPSTATS,scope=global_allocator_requested_bytes
+HEAPSTATS,baseline_bytes=27893945
+HEAPSTATS,live_bytes=27911041
+HEAPSTATS,peak_bytes=28470087
+HEAPSTATS,peak_extra_bytes=576142
+HEAPSTATS,alloc_calls_since_reset=368080
+HEAPSTATS,free_calls_since_reset=367594
+HEAPSTATS,failed_allocs_since_reset=0
+HEAPSTATS,END
+========== DBFS2 性能基准完成 ==========
+[1m[32mAlien[0m:[1m[34m/tests[0m# echo PHASE_WARM_TESTS
+PHASE_WARM_TESTS
+[1m[32mAlien[0m:[1m[34m/tests[0m# ./dbfs_perf /tests
+========== DBFS2 性能基准 @ /tests ==========
+HEAPSTATS,WINDOW_START,base=/tests
+PERF,progress,seq_write,/tests,4096
+PERF,seq_write,/tests,4096,OK,0.03,MB/s,avg_us=113511
+PERF,progress,seq_write,/tests,65536
+PERF,seq_write,/tests,65536,OK,0.03,MB/s,avg_us=1976781
+PERF,progress,seq_read,/tests,4096
+PERF,seq_read,/tests,4096,OK,1.33,MB/s,avg_us=2936
+PERF,progress,seq_read,/tests,65536
+PERF,seq_read,/tests,65536,OK,4.76,MB/s,avg_us=13144
+PERF,progress,rand_write,/tests
+PERF,rand_write,/tests,100,OK,268.56,IOPS,avg_us=372352
+PERF,progress,rand_read,/tests
+PERF,rand_read,/tests,100,OK,1505.62,IOPS,avg_us=66418
+PERF,progress,latency_write,/tests
+PERF,latency_write,/tests,100,OK,1680.23,us/op
+PERF,progress,scale_files,/tests,10
+PERF,scale_files,/tests,10,OK,2460.50,us/file,total_us=24605
+PERF,progress,scale_files,/tests,30
+PERF,scale_files,/tests,30,OK,2408.67,us/file,total_us=72260
+PERF,progress,scale_depth,/tests,1
+PERF,scale_depth,/tests,1,OK,418.00,us
+PERF,progress,scale_depth,/tests,8
+PERF,scale_depth,/tests,8,OK,817.00,us
+HEAPSTATS,BEGIN
+HEAPSTATS,scope=global_allocator_requested_bytes
+HEAPSTATS,baseline_bytes=27911018
+HEAPSTATS,live_bytes=27917386
+HEAPSTATS,peak_bytes=27917570
+HEAPSTATS,peak_extra_bytes=6552
+HEAPSTATS,alloc_calls_since_reset=55158
+HEAPSTATS,free_calls_since_reset=54959
+HEAPSTATS,failed_allocs_since_reset=0
+HEAPSTATS,END
+========== DBFS2 性能基准完成 ==========
+[1m[32mAlien[0m:[1m[34m/tests[0m# echo PHASE_WARM_DBFS
+PHASE_WARM_DBFS
+[1m[32mAlien[0m:[1m[34m/tests[0m# ./dbfs_perf /dbfs
+========== DBFS2 性能基准 @ /dbfs ==========
+HEAPSTATS,WINDOW_START,base=/dbfs
+PERF,progress,seq_write,/dbfs,4096
+PERF,seq_write,/dbfs,4096,OK,0.03,MB/s,avg_us=126360
+PERF,progress,seq_write,/dbfs,65536
+PERF,seq_write,/dbfs,65536,OK,0.02,MB/s,avg_us=2555969
+PERF,progress,seq_read,/dbfs,4096
+PERF,seq_read,/dbfs,4096,OK,1.72,MB/s,avg_us=2271
+PERF,progress,seq_read,/dbfs,65536
+PERF,seq_read,/dbfs,65536,OK,2.40,MB/s,avg_us=26006
+PERF,progress,rand_write,/dbfs
+PERF,rand_write,/dbfs,100,OK,36.92,IOPS,avg_us=2708271
+PERF,progress,rand_read,/dbfs
+PERF,rand_read,/dbfs,100,OK,2148.04,IOPS,avg_us=46554
+PERF,progress,latency_write,/dbfs
+PERF,latency_write,/dbfs,100,OK,15828.75,us/op
+PERF,progress,scale_files,/dbfs,10
+PERF,scale_files,/dbfs,10,OK,18671.50,us/file,total_us=186715
+PERF,progress,scale_files,/dbfs,30
+PERF,scale_files,/dbfs,30,OK,17823.17,us/file,total_us=534695
+PERF,progress,scale_depth,/dbfs,1
+PERF,scale_depth,/dbfs,1,OK,1886.00,us
+PERF,progress,scale_depth,/dbfs,8
+PERF,scale_depth,/dbfs,8,OK,22342.00,us
+HEAPSTATS,BEGIN
+HEAPSTATS,scope=global_allocator_requested_bytes
+HEAPSTATS,baseline_bytes=27917397
+HEAPSTATS,live_bytes=27922341
+HEAPSTATS,peak_bytes=28492123
+HEAPSTATS,peak_extra_bytes=574726
+HEAPSTATS,alloc_calls_since_reset=404927
+HEAPSTATS,free_calls_since_reset=404812
+HEAPSTATS,failed_allocs_since_reset=0
+HEAPSTATS,END
+========== DBFS2 性能基准完成 ==========
+QEMU: Terminated
+[tos-warm] run=2/3
+spawn make fake_run IMG=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/tos-warm-cache-3c/tests.img NET=n DBFS_PERSIST=y DBFS_IMG=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/tos-warm-cache-3c/dbfs.img
+qemu-system-riscv64 -M virt  -bios default -L /home/pinxiu/.local/dbfs-tools-q722/usr/share/qemu -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/tos-warm-cache-3c/tests.img,if=none,format=raw,id=x0 -device virtio-blk-device,drive=x0 -kernel  kernel-qemu --nographic -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/tos-warm-cache-3c/dbfs.img,if=none,format=raw,id=x1,cache=directsync -device virtio-blk-device,drive=x1 -initrd tools/initrd/initramfs.cpio.gz -append "rdinit=/init" -smp 1 -m 1024M -serial mon:stdio
+
+OpenSBI v1.8
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : riscv-virtio,qemu
+Platform Features           : medeleg
+Platform HART Count         : 1
+Platform HART Protection    : pmp
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 10000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : syscon-reboot
+Platform Shutdown Device    : syscon-poweroff
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 321 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 65 KB
+Firmware Heap Offset        : 0x47000
+Firmware Heap Size          : 37 KB (total), 0 KB (reserved), 12 KB (used), 23 KB (free)
+Firmware Scratch Size       : 4096 B (total), 1464 B (used), 2632 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : ipi,pmu,srst,sse,hsm,rfnc,fwft,time,base,legacy,dbcn,dbtr
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0*
+Domain0 Region00            : 0x0000000080040000-0x000000008005ffff M: (F,R,W) S/U: ()
+Domain0 Region01            : 0x0000000080000000-0x000000008003ffff M: (F,R,X) S/U: ()
+Domain0 Region02            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region03            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region04            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x00000000bfe00000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imafdch
+Boot HART ISA Extensions    : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count         : 16
+Boot HART PMP Granularity   : 2 bits
+Boot HART PMP Address Bits  : 54
+Boot HART MHPM Info         : 16 (0x0007fff8)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000001666
+Boot HART MEDELEG           : 0x0000000000f4b509
+[0] 
+     _      _   _
+    / \    | | (_)   ___   _ __
+   / _ \   | | | |  / _ \ | '_ \
+  / ___ \  | | | | |  __/ | | | |
+ /_/   \_\ |_| |_|  \___| |_| |_|
+
+[0] Init logger None
+[0] Boot hart 0
+[0] This is a device tree representation of a riscv-virtio,qemu machine
+SMP:    1
+Memory: 0x80000000..0xc0000000
+PLIC:   0xc000000..0xc600000
+CLINT:  0x2000000..0x2010000
+Initrd: Some(
+    0xa0200000..0xa02c05a8,
+)
+Bootargs: Some("rdinit=/init")
+[0] Page start:0x87376,end:0xc0000,count:0x38c8a
+[0] Bitmap manage 232578 pages using 8 pages
+[0] Frame allocator init success
+[0] Relocate initrd data to 0x000000008737e000
+[0] Talloc allocator init success
+[0] kernel text:          0x80200000-0x802d8000
+[0] kernel rodata:        0x802d8000-0x80361000
+[0] kernel init_array:    0x80361000-0x80361470
+[0] kernel data:          0x80361000-0x80375000
+[0] kernel bss:           0x80375000-0x87376000
+[0] kernel heap:          0x87376000-0xc0000000
+[0] map mmio: 0x100000-0x102000
+[0] map mmio: 0x2000000-0x2010000
+[0] map mmio: 0xc000000-0xc210000
+[0] map mmio: 0x10000000-0x10009000
+[0] map mmio: 0x30000000-0x40000000
+[0] Build kernel address space success
+[0] Activate paging mode success
+[0] Init qemu plic success
+[0] Init rtc, base_addr:0x101000, irq:11
+[0] PLIC enable irq 11 for hart 0, priority 1
+[0] Init rtc success, current time: "2026-12-18 08:36:57"
+[0] Init uart, base_addr:0x10000000,irq:10
+[0] PLIC enable irq 10 for hart 0, priority 1
+[0] Init uart success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10008000,irq:8
+[0] Block device size is 72MB
+[0] [blk] backend=sda state=ReadyVerified cap_sectors=147456 cap_verified=true
+[0] PLIC enable irq 8 for hart 0, priority 1
+[0] Init block device success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10007000,irq:7
+[0] Block device size is 16MB
+[0] PLIC enable irq 7 for hart 0, priority 1
+[0] Init block device success
+[0] Init dbfs block device (persistent virtio-blk) success
+[0] register fs success
+[0] ramfs init success
+[0] procfs init success
+[0] devfs init success
+[0] sysfs init success
+[0] pipefs init success
+[0] [dbfs] step1: lookup /dev/dbfs ...
+[0] [dbfs] step2: /dev/dbfs FOUND
+[0] [dbfs] step3: got dev inode, i_mount ...
+[0] [dbfs] step4: i_mount OK
+[0] [dbfs] step5: mounted at /dbfs
+[0] mount fs success
+drwxr-xr-x      4KB root 
+drwxr-xr-x      4KB var 
+drwxr-xr-x      4KB etc 
+drwxr-xr-x      4KB dev 
+drwxr-xr-x      4KB proc 
+drwxr-xr-x      4KB sys 
+drwxrwxrwx      4KB tmp 
+drwxr-xr-x      4KB tests 
+drwxr-xr-x      4KB dbfs 
+[0] Initrd populate success
+[0] Init filesystem success
+[0] ++++ setup interrupt ++++
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] ++++ setup interrupt done, enable:true ++++
+[0] [blk-irq] #2 ack=true woke=false irq_enter=2 irq_wake=0 in_flight=0
+[0] [blk-irq] #3 ack=true woke=false irq_enter=3 irq_wake=0 in_flight=0
+[0] [blk-irq] #4 ack=true woke=false irq_enter=4 irq_wake=0 in_flight=0
+[0] [blk-irq] #5 ack=true woke=false irq_enter=5 irq_wake=0 in_flight=0
+[0] [blk-irq] #6 ack=true woke=false irq_enter=6 irq_wake=0 in_flight=0
+[0] [blk-irq] #7 ack=true woke=false irq_enter=7 irq_wake=0 in_flight=0
+[0] [blk-irq] #8 ack=true woke=false irq_enter=8 irq_wake=0 in_flight=0
+[0] Init task success
+[0] Begin run task...
+[0] kthread_init start...
+Init process is running
+[1m[32mAlien[0m:[1m[34m/[0m# cd /tests
+[1m[32mAlien[0m:[1m[34m/tests[0m# echo PHASE_COLD_TESTS
+PHASE_COLD_TESTS
+[1m[32mAlien[0m:[1m[34m/tests[0m# ./dbfs_perf /tests
+========== DBFS2 性能基准 @ /tests ==========
+HEAPSTATS,WINDOW_START,base=/tests
+PERF,progress,seq_write,/tests,4096
+PERF,seq_write,/tests,4096,OK,0.02,MB/s,avg_us=180854
+PERF,progress,seq_write,/tests,65536
+PERF,seq_write,/tests,65536,OK,0.03,MB/s,avg_us=2263369
+PERF,progress,seq_read,/tests,4096
+PERF,seq_read,/tests,4096,OK,1.19,MB/s,avg_us=3284
+PERF,progress,seq_read,/tests,65536
+PERF,seq_read,/tests,65536,OK,5.62,MB/s,avg_us=11125
+PERF,progress,rand_write,/tests
+PERF,rand_write,/tests,100,OK,258.83,IOPS,avg_us=386357
+PERF,progress,rand_read,/tests
+PERF,rand_read,/tests,100,OK,1287.35,IOPS,avg_us=77679
+PERF,progress,latency_write,/tests
+PERF,latency_write,/tests,100,OK,1830.10,us/op
+PERF,progress,scale_files,/tests,10
+PERF,scale_files,/tests,10,OK,69119.00,us/file,total_us=691190
+PERF,progress,scale_files,/tests,30
+PERF,scale_files,/tests,30,OK,49301.27,us/file,total_us=1479038
+PERF,progress,scale_depth,/tests,1
+PERF,scale_depth,/tests,1,OK,123270.00,us
+PERF,progress,scale_depth,/tests,8
+PERF,scale_depth,/tests,8,OK,741542.00,us
+HEAPSTATS,BEGIN
+HEAPSTATS,scope=global_allocator_requested_bytes
+HEAPSTATS,baseline_bytes=27857598
+HEAPSTATS,live_bytes=27895086
+HEAPSTATS,peak_bytes=27895086
+HEAPSTATS,peak_extra_bytes=37488
+HEAPSTATS,alloc_calls_since_reset=62446
+HEAPSTATS,free_calls_since_reset=61894
+HEAPSTATS,failed_allocs_since_reset=0
+HEAPSTATS,END
+========== DBFS2 性能基准完成 ==========
+[1m[32mAlien[0m:[1m[34m/tests[0m# echo PHASE_COLD_DBFS
+PHASE_COLD_DBFS
+[1m[32mAlien[0m:[1m[34m/tests[0m# ./dbfs_perf /dbfs
+========== DBFS2 性能基准 @ /dbfs ==========
+HEAPSTATS,WINDOW_START,base=/dbfs
+PERF,progress,seq_write,/dbfs,4096
+[0] [blk-irq] #2 ack=true woke=false irq_enter=2 irq_wake=0 in_flight=0
+[0] [blk-irq] #3 ack=true woke=false irq_enter=3 irq_wake=0 in_flight=0
+[0] [blk-irq] #4 ack=true woke=false irq_enter=4 irq_wake=0 in_flight=0
+[0] [blk-irq] #5 ack=true woke=false irq_enter=5 irq_wake=0 in_flight=0
+[0] [blk-irq] #6 ack=true woke=false irq_enter=6 irq_wake=0 in_flight=0
+[0] [blk-irq] #7 ack=true woke=false irq_enter=7 irq_wake=0 in_flight=0
+[0] [blk-irq] #8 ack=true woke=false irq_enter=8 irq_wake=0 in_flight=0
+PERF,seq_write,/dbfs,4096,OK,0.02,MB/s,avg_us=158515
+PERF,progress,seq_write,/dbfs,65536
+PERF,seq_write,/dbfs,65536,OK,0.02,MB/s,avg_us=2850585
+PERF,progress,seq_read,/dbfs,4096
+PERF,seq_read,/dbfs,4096,OK,1.91,MB/s,avg_us=2040
+PERF,progress,seq_read,/dbfs,65536
+PERF,seq_read,/dbfs,65536,OK,2.83,MB/s,avg_us=22078
+PERF,progress,rand_write,/dbfs
+PERF,rand_write,/dbfs,100,OK,33.08,IOPS,avg_us=3022561
+PERF,progress,rand_read,/dbfs
+PERF,rand_read,/dbfs,100,OK,2955.43,IOPS,avg_us=33836
+PERF,progress,latency_write,/dbfs
+PERF,latency_write,/dbfs,100,OK,16409.15,us/op
+PERF,progress,scale_files,/dbfs,10
+PERF,scale_files,/dbfs,10,OK,51734.20,us/file,total_us=517342
+PERF,progress,scale_files,/dbfs,30
+PERF,scale_files,/dbfs,30,OK,51665.37,us/file,total_us=1549961
+PERF,progress,scale_depth,/dbfs,1
+PERF,scale_depth,/dbfs,1,OK,10246.00,us
+PERF,progress,scale_depth,/dbfs,8
+PERF,scale_depth,/dbfs,8,OK,86486.00,us
+HEAPSTATS,BEGIN
+HEAPSTATS,scope=global_allocator_requested_bytes
+HEAPSTATS,baseline_bytes=27893945
+HEAPSTATS,live_bytes=27911041
+HEAPSTATS,peak_bytes=28470087
+HEAPSTATS,peak_extra_bytes=576142
+HEAPSTATS,alloc_calls_since_reset=368080
+HEAPSTATS,free_calls_since_reset=367594
+HEAPSTATS,failed_allocs_since_reset=0
+HEAPSTATS,END
+========== DBFS2 性能基准完成 ==========
+[1m[32mAlien[0m:[1m[34m/tests[0m# echo PHASE_WARM_TESTS
+PHASE_WARM_TESTS
+[1m[32mAlien[0m:[1m[34m/tests[0m# ./dbfs_perf /tests
+========== DBFS2 性能基准 @ /tests ==========
+HEAPSTATS,WINDOW_START,base=/tests
+PERF,progress,seq_write,/tests,4096
+PERF,seq_write,/tests,4096,OK,0.03,MB/s,avg_us=133538
+PERF,progress,seq_write,/tests,65536
+PERF,seq_write,/tests,65536,OK,0.03,MB/s,avg_us=2149543
+PERF,progress,seq_read,/tests,4096
+PERF,seq_read,/tests,4096,OK,1.01,MB/s,avg_us=3856
+PERF,progress,seq_read,/tests,65536
+PERF,seq_read,/tests,65536,OK,4.69,MB/s,avg_us=13330
+PERF,progress,rand_write,/tests
+PERF,rand_write,/tests,100,OK,251.52,IOPS,avg_us=397588
+PERF,progress,rand_read,/tests
+PERF,rand_read,/tests,100,OK,1482.80,IOPS,avg_us=67440
+PERF,progress,latency_write,/tests
+PERF,latency_write,/tests,100,OK,1983.87,us/op
+PERF,progress,scale_files,/tests,10
+PERF,scale_files,/tests,10,OK,2669.20,us/file,total_us=26692
+PERF,progress,scale_files,/tests,30
+PERF,scale_files,/tests,30,OK,2605.83,us/file,total_us=78175
+PERF,progress,scale_depth,/tests,1
+PERF,scale_depth,/tests,1,OK,633.00,us
+PERF,progress,scale_depth,/tests,8
+PERF,scale_depth,/tests,8,OK,1156.00,us
+HEAPSTATS,BEGIN
+HEAPSTATS,scope=global_allocator_requested_bytes
+HEAPSTATS,baseline_bytes=27911018
+HEAPSTATS,live_bytes=27917386
+HEAPSTATS,peak_bytes=27917570
+HEAPSTATS,peak_extra_bytes=6552
+HEAPSTATS,alloc_calls_since_reset=55158
+HEAPSTATS,free_calls_since_reset=54959
+HEAPSTATS,failed_allocs_since_reset=0
+HEAPSTATS,END
+========== DBFS2 性能基准完成 ==========
+[1m[32mAlien[0m:[1m[34m/tests[0m# echo PHASE_WARM_DBFS
+PHASE_WARM_DBFS
+[1m[32mAlien[0m:[1m[34m/tests[0m# ./dbfs_perf /dbfs
+========== DBFS2 性能基准 @ /dbfs ==========
+HEAPSTATS,WINDOW_START,base=/dbfs
+PERF,progress,seq_write,/dbfs,4096
+PERF,seq_write,/dbfs,4096,OK,0.03,MB/s,avg_us=131795
+PERF,progress,seq_write,/dbfs,65536
+PERF,seq_write,/dbfs,65536,OK,0.02,MB/s,avg_us=2740249
+PERF,progress,seq_read,/dbfs,4096
+PERF,seq_read,/dbfs,4096,OK,2.11,MB/s,avg_us=1850
+PERF,progress,seq_read,/dbfs,65536
+PERF,seq_read,/dbfs,65536,OK,2.34,MB/s,avg_us=26707
+PERF,progress,rand_write,/dbfs
+PERF,rand_write,/dbfs,100,OK,35.05,IOPS,avg_us=2853351
+PERF,progress,rand_read,/dbfs
+PERF,rand_read,/dbfs,100,OK,2182.02,IOPS,avg_us=45829
+PERF,progress,latency_write,/dbfs
+PERF,latency_write,/dbfs,100,OK,17744.15,us/op
+PERF,progress,scale_files,/dbfs,10
+PERF,scale_files,/dbfs,10,OK,17104.30,us/file,total_us=171043
+PERF,progress,scale_files,/dbfs,30
+PERF,scale_files,/dbfs,30,OK,17456.40,us/file,total_us=523692
+PERF,progress,scale_depth,/dbfs,1
+PERF,scale_depth,/dbfs,1,OK,1386.00,us
+PERF,progress,scale_depth,/dbfs,8
+PERF,scale_depth,/dbfs,8,OK,23531.00,us
+HEAPSTATS,BEGIN
+HEAPSTATS,scope=global_allocator_requested_bytes
+HEAPSTATS,baseline_bytes=27917397
+HEAPSTATS,live_bytes=27922341
+HEAPSTATS,peak_bytes=28492123
+HEAPSTATS,peak_extra_bytes=574726
+HEAPSTATS,alloc_calls_since_reset=404919
+HEAPSTATS,free_calls_since_reset=404804
+HEAPSTATS,failed_allocs_since_reset=0
+HEAPSTATS,END
+========== DBFS2 性能基准完成 ==========
+QEMU: Terminated
+[tos-warm] run=3/3
+spawn make fake_run IMG=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/tos-warm-cache-3c/tests.img NET=n DBFS_PERSIST=y DBFS_IMG=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/tos-warm-cache-3c/dbfs.img
+qemu-system-riscv64 -M virt  -bios default -L /home/pinxiu/.local/dbfs-tools-q722/usr/share/qemu -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/tos-warm-cache-3c/tests.img,if=none,format=raw,id=x0 -device virtio-blk-device,drive=x0 -kernel  kernel-qemu --nographic -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/tos-warm-cache-3c/dbfs.img,if=none,format=raw,id=x1,cache=directsync -device virtio-blk-device,drive=x1 -initrd tools/initrd/initramfs.cpio.gz -append "rdinit=/init" -smp 1 -m 1024M -serial mon:stdio
+
+OpenSBI v1.8
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : riscv-virtio,qemu
+Platform Features           : medeleg
+Platform HART Count         : 1
+Platform HART Protection    : pmp
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 10000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : syscon-reboot
+Platform Shutdown Device    : syscon-poweroff
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 321 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 65 KB
+Firmware Heap Offset        : 0x47000
+Firmware Heap Size          : 37 KB (total), 0 KB (reserved), 12 KB (used), 23 KB (free)
+Firmware Scratch Size       : 4096 B (total), 1464 B (used), 2632 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : ipi,pmu,srst,sse,hsm,rfnc,fwft,time,base,legacy,dbcn,dbtr
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0*
+Domain0 Region00            : 0x0000000080040000-0x000000008005ffff M: (F,R,W) S/U: ()
+Domain0 Region01            : 0x0000000080000000-0x000000008003ffff M: (F,R,X) S/U: ()
+Domain0 Region02            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region03            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region04            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x00000000bfe00000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imafdch
+Boot HART ISA Extensions    : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count         : 16
+Boot HART PMP Granularity   : 2 bits
+Boot HART PMP Address Bits  : 54
+Boot HART MHPM Info         : 16 (0x0007fff8)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000001666
+Boot HART MEDELEG           : 0x0000000000f4b509
+[0] 
+     _      _   _
+    / \    | | (_)   ___   _ __
+   / _ \   | | | |  / _ \ | '_ \
+  / ___ \  | | | | |  __/ | | | |
+ /_/   \_\ |_| |_|  \___| |_| |_|
+
+[0] Init logger None
+[0] Boot hart 0
+[0] This is a device tree representation of a riscv-virtio,qemu machine
+SMP:    1
+Memory: 0x80000000..0xc0000000
+PLIC:   0xc000000..0xc600000
+CLINT:  0x2000000..0x2010000
+Initrd: Some(
+    0xa0200000..0xa02c05a8,
+)
+Bootargs: Some("rdinit=/init")
+[0] Page start:0x87376,end:0xc0000,count:0x38c8a
+[0] Bitmap manage 232578 pages using 8 pages
+[0] Frame allocator init success
+[0] Relocate initrd data to 0x000000008737e000
+[0] Talloc allocator init success
+[0] kernel text:          0x80200000-0x802d8000
+[0] kernel rodata:        0x802d8000-0x80361000
+[0] kernel init_array:    0x80361000-0x80361470
+[0] kernel data:          0x80361000-0x80375000
+[0] kernel bss:           0x80375000-0x87376000
+[0] kernel heap:          0x87376000-0xc0000000
+[0] map mmio: 0x100000-0x102000
+[0] map mmio: 0x2000000-0x2010000
+[0] map mmio: 0xc000000-0xc210000
+[0] map mmio: 0x10000000-0x10009000
+[0] map mmio: 0x30000000-0x40000000
+[0] Build kernel address space success
+[0] Activate paging mode success
+[0] Init qemu plic success
+[0] Init rtc, base_addr:0x101000, irq:11
+[0] PLIC enable irq 11 for hart 0, priority 1
+[0] Init rtc success, current time: "2026-12-18 08:41:40"
+[0] Init uart, base_addr:0x10000000,irq:10
+[0] PLIC enable irq 10 for hart 0, priority 1
+[0] Init uart success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10008000,irq:8
+[0] Block device size is 72MB
+[0] [blk] backend=sda state=ReadyVerified cap_sectors=147456 cap_verified=true
+[0] PLIC enable irq 8 for hart 0, priority 1
+[0] Init block device success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10007000,irq:7
+[0] Block device size is 16MB
+[0] PLIC enable irq 7 for hart 0, priority 1
+[0] Init block device success
+[0] Init dbfs block device (persistent virtio-blk) success
+[0] register fs success
+[0] ramfs init success
+[0] procfs init success
+[0] devfs init success
+[0] sysfs init success
+[0] pipefs init success
+[0] [dbfs] step1: lookup /dev/dbfs ...
+[0] [dbfs] step2: /dev/dbfs FOUND
+[0] [dbfs] step3: got dev inode, i_mount ...
+[0] [dbfs] step4: i_mount OK
+[0] [dbfs] step5: mounted at /dbfs
+[0] mount fs success
+drwxr-xr-x      4KB root 
+drwxr-xr-x      4KB var 
+drwxr-xr-x      4KB etc 
+drwxr-xr-x      4KB dev 
+drwxr-xr-x      4KB proc 
+drwxr-xr-x      4KB sys 
+drwxrwxrwx      4KB tmp 
+drwxr-xr-x      4KB tests 
+drwxr-xr-x      4KB dbfs 
+[0] Initrd populate success
+[0] Init filesystem success
+[0] ++++ setup interrupt ++++
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] ++++ setup interrupt done, enable:true ++++
+[0] [blk-irq] #2 ack=true woke=false irq_enter=2 irq_wake=0 in_flight=0
+[0] [blk-irq] #3 ack=true woke=false irq_enter=3 irq_wake=0 in_flight=0
+[0] [blk-irq] #4 ack=true woke=false irq_enter=4 irq_wake=0 in_flight=0
+[0] [blk-irq] #5 ack=true woke=false irq_enter=5 irq_wake=0 in_flight=0
+[0] [blk-irq] #6 ack=true woke=false irq_enter=6 irq_wake=0 in_flight=0
+[0] [blk-irq] #7 ack=true woke=false irq_enter=7 irq_wake=0 in_flight=0
+[0] [blk-irq] #8 ack=true woke=false irq_enter=8 irq_wake=0 in_flight=0
+[0] Init task success
+[0] Begin run task...
+[0] kthread_init start...
+Init process is running
+[1m[32mAlien[0m:[1m[34m/[0m# cd /tests
+[1m[32mAlien[0m:[1m[34m/tests[0m# echo PHASE_COLD_TESTS
+PHASE_COLD_TESTS
+[1m[32mAlien[0m:[1m[34m/tests[0m# ./dbfs_perf /tests
+========== DBFS2 性能基准 @ /tests ==========
+HEAPSTATS,WINDOW_START,base=/tests
+PERF,progress,seq_write,/tests,4096
+PERF,seq_write,/tests,4096,OK,0.03,MB/s,avg_us=134652
+PERF,progress,seq_write,/tests,65536
+PERF,seq_write,/tests,65536,OK,0.03,MB/s,avg_us=2300934
+PERF,progress,seq_read,/tests,4096
+PERF,seq_read,/tests,4096,OK,1.28,MB/s,avg_us=3040
+PERF,progress,seq_read,/tests,65536
+PERF,seq_read,/tests,65536,OK,5.59,MB/s,avg_us=11173
+PERF,progress,rand_write,/tests
+PERF,rand_write,/tests,100,OK,242.82,IOPS,avg_us=411836
+PERF,progress,rand_read,/tests
+PERF,rand_read,/tests,100,OK,1473.51,IOPS,avg_us=67865
+PERF,progress,latency_write,/tests
+PERF,latency_write,/tests,100,OK,1897.51,us/op
+PERF,progress,scale_files,/tests,10
+PERF,scale_files,/tests,10,OK,74820.20,us/file,total_us=748202
+PERF,progress,scale_files,/tests,30
+PERF,scale_files,/tests,30,OK,50378.03,us/file,total_us=1511341
+PERF,progress,scale_depth,/tests,1
+PERF,scale_depth,/tests,1,OK,136984.00,us
+PERF,progress,scale_depth,/tests,8
+PERF,scale_depth,/tests,8,OK,806522.00,us
+HEAPSTATS,BEGIN
+HEAPSTATS,scope=global_allocator_requested_bytes
+HEAPSTATS,baseline_bytes=27857598
+HEAPSTATS,live_bytes=27895086
+HEAPSTATS,peak_bytes=27895086
+HEAPSTATS,peak_extra_bytes=37488
+HEAPSTATS,alloc_calls_since_reset=62438
+HEAPSTATS,free_calls_since_reset=61886
+HEAPSTATS,failed_allocs_since_reset=0
+HEAPSTATS,END
+========== DBFS2 性能基准完成 ==========
+[1m[32mAlien[0m:[1m[34m/tests[0m# echo PHASE_COLD_DBFS
+PHASE_COLD_DBFS
+[1m[32mAlien[0m:[1m[34m/tests[0m# ./dbfs_perf /dbfs
+========== DBFS2 性能基准 @ /dbfs ==========
+HEAPSTATS,WINDOW_START,base=/dbfs
+PERF,progress,seq_write,/dbfs,4096
+[0] [blk-irq] #2 ack=true woke=false irq_enter=2 irq_wake=0 in_flight=0
+[0] [blk-irq] #3 ack=true woke=false irq_enter=3 irq_wake=0 in_flight=0
+[0] [blk-irq] #4 ack=true woke=false irq_enter=4 irq_wake=0 in_flight=0
+[0] [blk-irq] #5 ack=true woke=false irq_enter=5 irq_wake=0 in_flight=0
+[0] [blk-irq] #6 ack=true woke=false irq_enter=6 irq_wake=0 in_flight=0
+[0] [blk-irq] #7 ack=true woke=false irq_enter=7 irq_wake=0 in_flight=0
+[0] [blk-irq] #8 ack=true woke=false irq_enter=8 irq_wake=0 in_flight=0
+PERF,seq_write,/dbfs,4096,OK,0.02,MB/s,avg_us=162583
+PERF,progress,seq_write,/dbfs,65536
+PERF,seq_write,/dbfs,65536,OK,0.02,MB/s,avg_us=2862735
+PERF,progress,seq_read,/dbfs,4096
+PERF,seq_read,/dbfs,4096,OK,2.48,MB/s,avg_us=1577
+PERF,progress,seq_read,/dbfs,65536
+PERF,seq_read,/dbfs,65536,OK,2.23,MB/s,avg_us=28069
+PERF,progress,rand_write,/dbfs
+PERF,rand_write,/dbfs,100,OK,37.27,IOPS,avg_us=2683105
+PERF,progress,rand_read,/dbfs
+PERF,rand_read,/dbfs,100,OK,2176.28,IOPS,avg_us=45950
+PERF,progress,latency_write,/dbfs
+PERF,latency_write,/dbfs,100,OK,22002.36,us/op
+PERF,progress,scale_files,/dbfs,10
+PERF,scale_files,/dbfs,10,OK,62682.20,us/file,total_us=626822
+PERF,progress,scale_files,/dbfs,30
+PERF,scale_files,/dbfs,30,OK,64587.37,us/file,total_us=1937621
+PERF,progress,scale_depth,/dbfs,1
+PERF,scale_depth,/dbfs,1,OK,12644.00,us
+PERF,progress,scale_depth,/dbfs,8
+PERF,scale_depth,/dbfs,8,OK,97210.00,us
+HEAPSTATS,BEGIN
+HEAPSTATS,scope=global_allocator_requested_bytes
+HEAPSTATS,baseline_bytes=27893945
+HEAPSTATS,live_bytes=27911041
+HEAPSTATS,peak_bytes=28470087
+HEAPSTATS,peak_extra_bytes=576142
+HEAPSTATS,alloc_calls_since_reset=368088
+HEAPSTATS,free_calls_since_reset=367602
+HEAPSTATS,failed_allocs_since_reset=0
+HEAPSTATS,END
+========== DBFS2 性能基准完成 ==========
+[1m[32mAlien[0m:[1m[34m/tests[0m# echo PHASE_WARM_TESTS
+PHASE_WARM_TESTS
+[1m[32mAlien[0m:[1m[34m/tests[0m# ./dbfs_perf /tests
+========== DBFS2 性能基准 @ /tests ==========
+HEAPSTATS,WINDOW_START,base=/tests
+PERF,progress,seq_write,/tests,4096
+PERF,seq_write,/tests,4096,OK,0.03,MB/s,avg_us=146671
+PERF,progress,seq_write,/tests,65536
+PERF,seq_write,/tests,65536,OK,0.03,MB/s,avg_us=2472200
+PERF,progress,seq_read,/tests,4096
+PERF,seq_read,/tests,4096,OK,1.54,MB/s,avg_us=2533
+PERF,progress,seq_read,/tests,65536
+PERF,seq_read,/tests,65536,OK,5.73,MB/s,avg_us=10903
+PERF,progress,rand_write,/tests
+PERF,rand_write,/tests,100,OK,147.16,IOPS,avg_us=679521
+PERF,progress,rand_read,/tests
+PERF,rand_read,/tests,100,OK,599.65,IOPS,avg_us=166765
+PERF,progress,latency_write,/tests
+PERF,latency_write,/tests,100,OK,3471.30,us/op
+PERF,progress,scale_files,/tests,10
+PERF,scale_files,/tests,10,OK,5216.30,us/file,total_us=52163
+PERF,progress,scale_files,/tests,30
+PERF,scale_files,/tests,30,OK,4687.77,us/file,total_us=140633
+PERF,progress,scale_depth,/tests,1
+PERF,scale_depth,/tests,1,OK,1312.00,us
+PERF,progress,scale_depth,/tests,8
+PERF,scale_depth,/tests,8,OK,2316.00,us
+HEAPSTATS,BEGIN
+HEAPSTATS,scope=global_allocator_requested_bytes
+HEAPSTATS,baseline_bytes=27911018
+HEAPSTATS,live_bytes=27917386
+HEAPSTATS,peak_bytes=27917570
+HEAPSTATS,peak_extra_bytes=6552
+HEAPSTATS,alloc_calls_since_reset=55158
+HEAPSTATS,free_calls_since_reset=54959
+HEAPSTATS,failed_allocs_since_reset=0
+HEAPSTATS,END
+========== DBFS2 性能基准完成 ==========
+[1m[32mAlien[0m:[1m[34m/tests[0m# echo PHASE_WARM_DBFS
+PHASE_WARM_DBFS
+[1m[32mAlien[0m:[1m[34m/tests[0m# ./dbfs_perf /dbfs
+========== DBFS2 性能基准 @ /dbfs ==========
+HEAPSTATS,WINDOW_START,base=/dbfs
+PERF,progress,seq_write,/dbfs,4096
+PERF,seq_write,/dbfs,4096,OK,0.02,MB/s,avg_us=243337
+PERF,progress,seq_write,/dbfs,65536
+PERF,seq_write,/dbfs,65536,OK,0.01,MB/s,avg_us=4838058
+PERF,progress,seq_read,/dbfs,4096
+PERF,seq_read,/dbfs,4096,OK,0.84,MB/s,avg_us=4652
+PERF,progress,seq_read,/dbfs,65536
+PERF,seq_read,/dbfs,65536,OK,1.04,MB/s,avg_us=59972
+PERF,progress,rand_write,/dbfs
+PERF,rand_write,/dbfs,100,OK,19.11,IOPS,avg_us=5232869
+PERF,progress,rand_read,/dbfs
+PERF,rand_read,/dbfs,100,OK,1106.10,IOPS,avg_us=90408
+PERF,progress,latency_write,/dbfs
+PERF,latency_write,/dbfs,100,OK,33263.89,us/op
+PERF,progress,scale_files,/dbfs,10
+PERF,scale_files,/dbfs,10,OK,19933.30,us/file,total_us=199333
+PERF,progress,scale_files,/dbfs,30
+PERF,scale_files,/dbfs,30,OK,17336.53,us/file,total_us=520096
+PERF,progress,scale_depth,/dbfs,1
+PERF,scale_depth,/dbfs,1,OK,1161.00,us
+PERF,progress,scale_depth,/dbfs,8
+PERF,scale_depth,/dbfs,8,OK,19635.00,us
+HEAPSTATS,BEGIN
+HEAPSTATS,scope=global_allocator_requested_bytes
+HEAPSTATS,baseline_bytes=27917397
+HEAPSTATS,live_bytes=27922341
+HEAPSTATS,peak_bytes=28492123
+HEAPSTATS,peak_extra_bytes=574726
+HEAPSTATS,alloc_calls_since_reset=404923
+HEAPSTATS,free_calls_since_reset=404808
+HEAPSTATS,failed_allocs_since_reset=0
+HEAPSTATS,END
+========== DBFS2 性能基准完成 ==========
+QEMU: Terminated
+[tos-warm] RESULT=PASS runs=3 metrics=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/tos-warm-cache-3c/metrics.csv
