@@ -1,0 +1,18 @@
+selector=58,run=1,mode=CE_OFF,[0] [tac] 58 GATE bytes=true sectors=true flush=true content=true immediacy=true | merge=true (wsec>=4*wreq)
+selector=58,run=1,mode=CE_OFF,[0] [tac] 58 RESULT=PASS (RED = 正确性全真、合并未发生；这是 TAC-1 实现前的预期)
+selector=58,run=2,mode=CE_OFF,[0] [tac] 58 GATE bytes=true sectors=true flush=true content=true immediacy=true | merge=true (wsec>=4*wreq)
+selector=58,run=2,mode=CE_OFF,[0] [tac] 58 RESULT=PASS (RED = 正确性全真、合并未发生；这是 TAC-1 实现前的预期)
+selector=58,run=3,mode=CE_OFF,[0] [tac] 58 GATE bytes=true sectors=true flush=true content=true immediacy=true | merge=true (wsec>=4*wreq)
+selector=58,run=3,mode=CE_OFF,[0] [tac] 58 RESULT=PASS (RED = 正确性全真、合并未发生；这是 TAC-1 实现前的预期)
+selector=59,run=1,mode=CE_ON,[0] [tac] 59 WRITE_PHASE wsec=0 wreq=0 wbytes=0 flush=0 buffered=true (expect all 0 / true)
+selector=59,run=1,mode=CE_ON,[0] [tac] 59 COMMIT ok=true wbytes=39424 wsec=77 wreq=13 flush=2 avg_x100=592 size=32768
+selector=59,run=1,mode=CE_ON,[0] [tac] 59 GATE bytes=true sectors=true flush=true buffered=true content=true size_ok=true | merge=true
+selector=59,run=1,mode=CE_ON,[0] [tac] 59 RESULT=PASS
+selector=59,run=2,mode=CE_ON,[0] [tac] 59 WRITE_PHASE wsec=0 wreq=0 wbytes=0 flush=0 buffered=true (expect all 0 / true)
+selector=59,run=2,mode=CE_ON,[0] [tac] 59 COMMIT ok=true wbytes=39424 wsec=77 wreq=13 flush=2 avg_x100=592 size=32768
+selector=59,run=2,mode=CE_ON,[0] [tac] 59 GATE bytes=true sectors=true flush=true buffered=true content=true size_ok=true | merge=true
+selector=59,run=2,mode=CE_ON,[0] [tac] 59 RESULT=PASS
+selector=59,run=3,mode=CE_ON,[0] [tac] 59 WRITE_PHASE wsec=0 wreq=0 wbytes=0 flush=0 buffered=true (expect all 0 / true)
+selector=59,run=3,mode=CE_ON,[0] [tac] 59 COMMIT ok=true wbytes=39424 wsec=77 wreq=13 flush=2 avg_x100=592 size=32768
+selector=59,run=3,mode=CE_ON,[0] [tac] 59 GATE bytes=true sectors=true flush=true buffered=true content=true size_ok=true | merge=true
+selector=59,run=3,mode=CE_ON,[0] [tac] 59 RESULT=PASS

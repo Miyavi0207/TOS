@@ -1,0 +1,1693 @@
+cargo build --release -p kernel --target riscv64gc-unknown-none-elf --features qemu,talloc,fat,dbfs_persist,fsync_test
+   Compiling scopeguard v1.2.0
+   Compiling bitflags v1.3.2
+   Compiling lock_api v0.4.11
+   Compiling config v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/config)
+   Compiling pconst v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/_dbfs2_alien/vendor/pconst-patched)
+   Compiling memchr v2.8.3
+   Compiling smoltcp v0.10.0 (https://github.com/rcore-os/smoltcp.git?rev=2ade274#2ade2747)
+   Compiling page-table v0.1.0 (https://github.com/os-module/page-table.git?branch=dev#7e475a61)
+   Compiling cpio_reader v0.1.1
+   Compiling kernel v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/kernel)
+   Compiling spin v0.9.8
+   Compiling kernel-sync v0.1.1 (https://github.com/os-module/kernel-sync.git#4483c08e)
+   Compiling talc v4.4.1
+   Compiling smpscheduler v0.1.0 (https://github.com/os-module/smpscheduler.git#a36aa8f2)
+   Compiling core2 v0.4.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/_dbfs2_alien/vendor/core2-0.4.0)
+   Compiling serde_json v1.0.143
+   Compiling ksync v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/ksync)
+   Compiling rvfs v0.2.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/_dbfs2_alien/vendor/rvfs-patched)
+   Compiling shim v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/shim)
+   Compiling buddy_system_allocator v0.9.1
+   Compiling fatfs v0.4.0 (https://github.com/os-module/rust-fatfs.git#55d0dbac)
+warning: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable
+ --> _dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42
+  |
+1 | #![cfg_attr(feature = "nightly", feature(maybe_uninit_ref))]
+  |                                          ^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(stable_features)]` on by default
+
+   Compiling platform v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/platform)
+   Compiling jammdb v0.8.6 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/_dbfs2_alien/vendor/jammdb-patched)
+   Compiling libflate_lz77 v2.0.0
+warning: `core2` (lib) generated 1 warning
+   Compiling libflate v2.0.0
+   Compiling mem v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/mem)
+   Compiling unwinder v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/unwinder)
+warning: the feature `const_weak_new` has been stable since 1.73.0 and no longer requires an attribute to enable
+ --> _dbfs2_alien/vendor/rvfs-patched/src/lib.rs:2:12
+  |
+2 | #![feature(const_weak_new)]
+  |            ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(stable_features)]` on by default
+
+   Compiling vfscore v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/_dbfs2_alien/vendor/vfscore-patched)
+   Compiling constants v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/constants)
+   Compiling device_interface v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/device_interface)
+warning: variable does not need to be mutable
+   --> _dbfs2_alien/vendor/jammdb-patched/src/tx.rs:394:21
+    |
+394 |                 let mut page = unsafe { &mut *(buf.as_mut_ptr() as *mut Page) };
+    |                     ----^^^^
+    |                     |
+    |                     help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` on by default
+
+warning: function `phase` is never used
+  --> _dbfs2_alien/vendor/jammdb-patched/src/trace.rs:50:8
+   |
+50 | pub fn phase() -> usize {
+   |        ^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `count` is never used
+   --> _dbfs2_alien/vendor/jammdb-patched/src/trace.rs:102:8
+    |
+102 | pub fn count() -> usize {
+    |        ^^^^^
+
+warning: field `0` is never read
+  --> _dbfs2_alien/vendor/jammdb-patched/src/tx.rs:25:8
+   |
+25 |     Ro(RwLockReadGuard<'tx, ()>),
+   |     -- ^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+25 |     Ro(()),
+   |        ~~
+
+   Compiling interrupt v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/interrupt)
+   Compiling dbop v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/_dbfs2_alien/vendor/dbop-a4d2b58)
+   Compiling unifs v0.1.0 (https://github.com/os-module/rvfs.git#478afdda)
+   Compiling netcore v0.1.0 (https://github.com/os-module/simple-net#a85df281)
+   Compiling timer v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/timer)
+   Compiling dbfs2 v0.2.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/_dbfs2_alien/dbfs2)
+   Compiling ramfs v0.1.0 (https://github.com/os-module/rvfs.git#478afdda)
+   Compiling devfs v0.1.0 (https://github.com/os-module/rvfs.git#478afdda)
+   Compiling fat-vfs v0.1.0 (https://github.com/os-module/rvfs.git#478afdda)
+   Compiling dynfs v0.1.0 (https://github.com/os-module/rvfs.git#478afdda)
+   Compiling loopback v0.1.0 (https://github.com/os-module/simple-net#a85df281)
+   Compiling virtio-net v0.1.0 (https://github.com/os-module/simple-net#a85df281)
+warning: `jammdb` (lib) generated 4 warnings (run `cargo fix --lib -p jammdb` to apply 1 suggestion)
+   Compiling drivers v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/drivers)
+warning: unused import: `u64`
+  --> _dbfs2_alien/dbfs2/src/inode.rs:23:15
+   |
+23 |     u16, u32, u64, usize, SLICE_SIZE,
+   |               ^^^
+   |
+   = note: `#[warn(unused_imports)]` on by default
+
+warning: `rvfs` (lib) generated 1 warning
+warning: value assigned to `snap_pending` is never read
+   --> _dbfs2_alien/dbfs2/src/ce.rs:679:13
+    |
+679 |     let mut snap_pending = PendingSize::Unchanged;
+    |             ^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` on by default
+
+warning: unnecessary `unsafe` block
+   --> _dbfs2_alien/dbfs2/src/file.rs:406:13
+    |
+406 |             unsafe { BUDDY_ALLOCATOR.lock().dealloc(p, layout) };
+    |             ^^^^^^ unnecessary `unsafe` block
+    |
+    = note: `#[warn(unused_unsafe)]` on by default
+
+warning: unnecessary `unsafe` block
+   --> _dbfs2_alien/dbfs2/src/file.rs:477:13
+    |
+477 |             unsafe { BUDDY_ALLOCATOR.lock().dealloc(last, layout) };
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> _dbfs2_alien/dbfs2/src/file.rs:509:13
+    |
+509 |             unsafe { BUDDY_ALLOCATOR.lock().dealloc(p, layout) };
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: unused variable: `current_size`
+   --> _dbfs2_alien/dbfs2/src/inode.rs:939:9
+    |
+939 |     let current_size = i_size;
+    |         ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_current_size`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: type `SafeDb` is more private than the item `clone_db_gen`
+   --> _dbfs2_alien/dbfs2/src/lib.rs:161:1
+    |
+161 | pub fn clone_db_gen() -> (Arc<SafeDb>, u64) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `clone_db_gen` is reachable at visibility `pub`
+    |
+note: but type `SafeDb` is only usable at visibility `pub(crate)`
+   --> _dbfs2_alien/dbfs2/src/lib.rs:121:1
+    |
+121 | struct SafeDb(DB);
+    | ^^^^^^^^^^^^^
+    = note: `#[warn(private_interfaces)]` on by default
+
+warning: method `fully_dirty` is never used
+   --> _dbfs2_alien/dbfs2/src/ce.rs:288:8
+    |
+283 | impl DirtySlice {
+    | --------------- method in this implementation
+...
+288 |     fn fully_dirty(&self) -> bool {
+    |        ^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: value assigned to `flush_offered` is never read
+    --> subsystems/drivers/src/block_device.rs:1061:17
+     |
+1061 |         let mut flush_offered = false;
+     |                 ^^^^^^^^^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+     = note: `#[warn(unused_assignments)]` on by default
+
+   Compiling devices v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/devices)
+   Compiling dbfs2-adapter v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/_dbfs2_alien/adapter)
+warning: `drivers` (lib) generated 1 warning
+warning: function `blk_init_state` is never used
+  --> subsystems/devices/src/block.rs:67:8
+   |
+67 | pub fn blk_init_state() -> Option<BlkInitState> {
+   |        ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `blk_is_production_verified` is never used
+  --> subsystems/devices/src/block.rs:85:8
+   |
+85 | pub fn blk_is_production_verified() -> bool {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `dbfs2` (lib) generated 8 warnings (run `cargo fix --lib -p dbfs2` to apply 1 suggestion)
+   Compiling vfs v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/vfs)
+warning: `devices` (lib) generated 2 warnings
+   Compiling knet v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/knet)
+warning: unused variable: `task`
+    --> kernel/src/fs/fsync_test.rs:2402:9
+     |
+2402 |     let task = current_task().unwrap();
+     |         ^^^^ help: if this is intentional, prefix it with an underscore: `_task`
+     |
+     = note: `#[warn(unused_variables)]` on by default
+
+warning: value assigned to `us9` is never read
+    --> kernel/src/fs/fsync_test.rs:4108:13
+     |
+4108 |     let mut us9: u64 = 0;
+     |             ^^^
+     |
+     = help: maybe it is overwritten before being read?
+     = note: `#[warn(unused_assignments)]` on by default
+
+warning: value assigned to `us16` is never read
+    --> kernel/src/fs/fsync_test.rs:4140:13
+     |
+4140 |     let mut us16: u64 = 0;
+     |             ^^^^
+     |
+     = help: maybe it is overwritten before being read?
+
+warning: variable `warm` is assigned to, but never used
+    --> kernel/src/fs/fsync_test.rs:4307:13
+     |
+4307 |     let mut warm = (0u64, 0u64);
+     |             ^^^^
+     |
+     = note: consider using `_warm` instead
+
+warning: value assigned to `warm` is never read
+    --> kernel/src/fs/fsync_test.rs:4318:9
+     |
+4318 |         warm = (dw.wreq, dw.wsec);
+     |         ^^^^
+     |
+     = help: maybe it is overwritten before being read?
+
+warning: function `ce_space_line` is never used
+   --> kernel/src/fs/fsync_test.rs:784:4
+    |
+784 | fn ce_space_line(tag: &str, ino: u64) {
+    |    ^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: function `ce_size_from_ino` is never used
+   --> kernel/src/fs/fsync_test.rs:794:4
+    |
+794 | fn ce_size_from_ino(_ino: u64) -> u64 { 0 }
+    |    ^^^^^^^^^^^^^^^^
+
+warning: `kernel` (bin "kernel") generated 7 warnings
+    Finished `release` profile [optimized] target(s) in 54.34s
+(nm -n target/riscv64gc-unknown-none-elf/release/kernel | trace_exe > subsystems/unwinder/src/kernel_symbol.S)
+cargo build --release -p kernel --target riscv64gc-unknown-none-elf --features qemu,talloc,fat,dbfs_persist,fsync_test
+   Compiling config v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/config)
+warning: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable
+ --> _dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42
+  |
+1 | #![cfg_attr(feature = "nightly", feature(maybe_uninit_ref))]
+  |                                          ^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(stable_features)]` on by default
+
+warning: `core2` (lib) generated 1 warning
+   Compiling ksync v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/ksync)
+warning: variable does not need to be mutable
+   --> _dbfs2_alien/vendor/jammdb-patched/src/tx.rs:394:21
+    |
+394 |                 let mut page = unsafe { &mut *(buf.as_mut_ptr() as *mut Page) };
+    |                     ----^^^^
+    |                     |
+    |                     help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` on by default
+
+warning: function `phase` is never used
+  --> _dbfs2_alien/vendor/jammdb-patched/src/trace.rs:50:8
+   |
+50 | pub fn phase() -> usize {
+   |        ^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `count` is never used
+   --> _dbfs2_alien/vendor/jammdb-patched/src/trace.rs:102:8
+    |
+102 | pub fn count() -> usize {
+    |        ^^^^^
+
+warning: field `0` is never read
+  --> _dbfs2_alien/vendor/jammdb-patched/src/tx.rs:25:8
+   |
+25 |     Ro(RwLockReadGuard<'tx, ()>),
+   |     -- ^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+25 |     Ro(()),
+   |        ~~
+
+warning: `jammdb` (lib) generated 4 warnings (run `cargo fix --lib -p jammdb` to apply 1 suggestion)
+   Compiling platform v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/platform)
+warning: the feature `const_weak_new` has been stable since 1.73.0 and no longer requires an attribute to enable
+ --> _dbfs2_alien/vendor/rvfs-patched/src/lib.rs:2:12
+  |
+2 | #![feature(const_weak_new)]
+  |            ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(stable_features)]` on by default
+
+warning: `rvfs` (lib) generated 1 warning
+warning: unused import: `u64`
+  --> _dbfs2_alien/dbfs2/src/inode.rs:23:15
+   |
+23 |     u16, u32, u64, usize, SLICE_SIZE,
+   |               ^^^
+   |
+   = note: `#[warn(unused_imports)]` on by default
+
+warning: value assigned to `snap_pending` is never read
+   --> _dbfs2_alien/dbfs2/src/ce.rs:679:13
+    |
+679 |     let mut snap_pending = PendingSize::Unchanged;
+    |             ^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` on by default
+
+warning: unnecessary `unsafe` block
+   --> _dbfs2_alien/dbfs2/src/file.rs:406:13
+    |
+406 |             unsafe { BUDDY_ALLOCATOR.lock().dealloc(p, layout) };
+    |             ^^^^^^ unnecessary `unsafe` block
+    |
+    = note: `#[warn(unused_unsafe)]` on by default
+
+warning: unnecessary `unsafe` block
+   --> _dbfs2_alien/dbfs2/src/file.rs:477:13
+    |
+477 |             unsafe { BUDDY_ALLOCATOR.lock().dealloc(last, layout) };
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> _dbfs2_alien/dbfs2/src/file.rs:509:13
+    |
+509 |             unsafe { BUDDY_ALLOCATOR.lock().dealloc(p, layout) };
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: unused variable: `current_size`
+   --> _dbfs2_alien/dbfs2/src/inode.rs:939:9
+    |
+939 |     let current_size = i_size;
+    |         ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_current_size`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: type `SafeDb` is more private than the item `clone_db_gen`
+   --> _dbfs2_alien/dbfs2/src/lib.rs:161:1
+    |
+161 | pub fn clone_db_gen() -> (Arc<SafeDb>, u64) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `clone_db_gen` is reachable at visibility `pub`
+    |
+note: but type `SafeDb` is only usable at visibility `pub(crate)`
+   --> _dbfs2_alien/dbfs2/src/lib.rs:121:1
+    |
+121 | struct SafeDb(DB);
+    | ^^^^^^^^^^^^^
+    = note: `#[warn(private_interfaces)]` on by default
+
+warning: method `fully_dirty` is never used
+   --> _dbfs2_alien/dbfs2/src/ce.rs:288:8
+    |
+283 | impl DirtySlice {
+    | --------------- method in this implementation
+...
+288 |     fn fully_dirty(&self) -> bool {
+    |        ^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: `dbfs2` (lib) generated 8 warnings (run `cargo fix --lib -p dbfs2` to apply 1 suggestion)
+   Compiling unwinder v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/unwinder)
+   Compiling mem v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/mem)
+   Compiling timer v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/timer)
+   Compiling interrupt v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/interrupt)
+   Compiling drivers v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/drivers)
+warning: value assigned to `flush_offered` is never read
+    --> subsystems/drivers/src/block_device.rs:1061:17
+     |
+1061 |         let mut flush_offered = false;
+     |                 ^^^^^^^^^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+     = note: `#[warn(unused_assignments)]` on by default
+
+   Compiling devices v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/devices)
+warning: `drivers` (lib) generated 1 warning
+warning: function `blk_init_state` is never used
+  --> subsystems/devices/src/block.rs:67:8
+   |
+67 | pub fn blk_init_state() -> Option<BlkInitState> {
+   |        ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `blk_is_production_verified` is never used
+  --> subsystems/devices/src/block.rs:85:8
+   |
+85 | pub fn blk_is_production_verified() -> bool {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+   Compiling vfs v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/vfs)
+warning: `devices` (lib) generated 2 warnings
+   Compiling knet v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/subsystems/knet)
+   Compiling kernel v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/kernel)
+warning: unused variable: `task`
+    --> kernel/src/fs/fsync_test.rs:2402:9
+     |
+2402 |     let task = current_task().unwrap();
+     |         ^^^^ help: if this is intentional, prefix it with an underscore: `_task`
+     |
+     = note: `#[warn(unused_variables)]` on by default
+
+warning: value assigned to `us9` is never read
+    --> kernel/src/fs/fsync_test.rs:4108:13
+     |
+4108 |     let mut us9: u64 = 0;
+     |             ^^^
+     |
+     = help: maybe it is overwritten before being read?
+     = note: `#[warn(unused_assignments)]` on by default
+
+warning: value assigned to `us16` is never read
+    --> kernel/src/fs/fsync_test.rs:4140:13
+     |
+4140 |     let mut us16: u64 = 0;
+     |             ^^^^
+     |
+     = help: maybe it is overwritten before being read?
+
+warning: variable `warm` is assigned to, but never used
+    --> kernel/src/fs/fsync_test.rs:4307:13
+     |
+4307 |     let mut warm = (0u64, 0u64);
+     |             ^^^^
+     |
+     = note: consider using `_warm` instead
+
+warning: value assigned to `warm` is never read
+    --> kernel/src/fs/fsync_test.rs:4318:9
+     |
+4318 |         warm = (dw.wreq, dw.wsec);
+     |         ^^^^
+     |
+     = help: maybe it is overwritten before being read?
+
+warning: function `ce_space_line` is never used
+   --> kernel/src/fs/fsync_test.rs:784:4
+    |
+784 | fn ce_space_line(tag: &str, ino: u64) {
+    |    ^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: function `ce_size_from_ino` is never used
+   --> kernel/src/fs/fsync_test.rs:794:4
+    |
+794 | fn ce_size_from_ino(_ino: u64) -> u64 { 0 }
+    |    ^^^^^^^^^^^^^^^^
+
+warning: `kernel` (bin "kernel") generated 7 warnings
+    Finished `release` profile [optimized] target(s) in 41.49s
+cp target/riscv64gc-unknown-none-elf/release/kernel ./kernel-qemu
+make -C tools/initrd
+make[1]: Entering directory '/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/tools/initrd'
+make[2]: Entering directory '/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/tools/initrd'
+Busybox exists
+make[2]: Leaving directory '/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/tools/initrd'
+initramfs.cpio.gz exists
+make[1]: Leaving directory '/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/tools/initrd'
+[ce-ablation] run=1/3 selector=58 mode=CE_OFF
+spawn make fake_run DBFS_PERSIST=y DBFS_IMG=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/dbfs.img DBFS_CRASH_SHADOW=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/shadow.img IMG=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/selector-58.img NET=n
+qemu-system-riscv64 -M virt  -bios default -L /home/pinxiu/.local/dbfs-tools-q722/usr/share/qemu -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/selector-58.img,if=none,format=raw,id=x0 -device virtio-blk-device,drive=x0 -kernel  kernel-qemu --nographic -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/dbfs.img,if=none,format=raw,id=x1,cache=directsync -device virtio-blk-device,drive=x1 -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/shadow.img,if=none,format=raw,id=x2,cache=directsync -device virtio-blk-device,drive=x2 -initrd tools/initrd/initramfs.cpio.gz -append "rdinit=/init" -smp 1 -m 1024M -serial mon:stdio
+
+OpenSBI v1.8
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : riscv-virtio,qemu
+Platform Features           : medeleg
+Platform HART Count         : 1
+Platform HART Protection    : pmp
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 10000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : syscon-reboot
+Platform Shutdown Device    : syscon-poweroff
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 321 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 65 KB
+Firmware Heap Offset        : 0x47000
+Firmware Heap Size          : 37 KB (total), 0 KB (reserved), 12 KB (used), 23 KB (free)
+Firmware Scratch Size       : 4096 B (total), 1464 B (used), 2632 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : ipi,pmu,srst,sse,hsm,rfnc,fwft,time,base,legacy,dbcn,dbtr
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0*
+Domain0 Region00            : 0x0000000080040000-0x000000008005ffff M: (F,R,W) S/U: ()
+Domain0 Region01            : 0x0000000080000000-0x000000008003ffff M: (F,R,X) S/U: ()
+Domain0 Region02            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region03            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region04            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x00000000bfe00000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imafdch
+Boot HART ISA Extensions    : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count         : 16
+Boot HART PMP Granularity   : 2 bits
+Boot HART PMP Address Bits  : 54
+Boot HART MHPM Info         : 16 (0x0007fff8)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000001666
+Boot HART MEDELEG           : 0x0000000000f4b509
+[0] 
+     _      _   _
+    / \    | | (_)   ___   _ __
+   / _ \   | | | |  / _ \ | '_ \
+  / ___ \  | | | | |  __/ | | | |
+ /_/   \_\ |_| |_|  \___| |_| |_|
+
+[0] Init logger None
+[0] Boot hart 0
+[0] This is a device tree representation of a riscv-virtio,qemu machine
+SMP:    1
+Memory: 0x80000000..0xc0000000
+PLIC:   0xc000000..0xc600000
+CLINT:  0x2000000..0x2010000
+Initrd: Some(
+    0xa0200000..0xa02c05a8,
+)
+Bootargs: Some("rdinit=/init")
+[0] Page start:0x873ec,end:0xc0000,count:0x38c14
+[0] Bitmap manage 232460 pages using 8 pages
+[0] Frame allocator init success
+[0] Relocate initrd data to 0x00000000873f4000
+[0] Talloc allocator init success
+[0] kernel text:          0x80200000-0x80319000
+[0] kernel rodata:        0x80319000-0x803d4000
+[0] kernel init_array:    0x803d4000-0x803d4470
+[0] kernel data:          0x803d4000-0x803e9000
+[0] kernel bss:           0x803e9000-0x873ec000
+[0] kernel heap:          0x873ec000-0xc0000000
+[0] map mmio: 0x100000-0x102000
+[0] map mmio: 0x2000000-0x2010000
+[0] map mmio: 0xc000000-0xc210000
+[0] map mmio: 0x10000000-0x10009000
+[0] map mmio: 0x30000000-0x40000000
+[0] Build kernel address space success
+[0] Activate paging mode success
+[0] Init qemu plic success
+[0] Init rtc, base_addr:0x101000, irq:11
+[0] PLIC enable irq 11 for hart 0, priority 1
+[0] Init rtc success, current time: "2026-12-18 09:05:05"
+[0] Init uart, base_addr:0x10000000,irq:10
+[0] PLIC enable irq 10 for hart 0, priority 1
+[0] Init uart success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10008000,irq:8
+[0] Block device size is 58MB
+[0] [blk] backend=sda state=ReadyVerified cap_sectors=118784 cap_verified=true
+[0] PLIC enable irq 8 for hart 0, priority 1
+[0] Init block device success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10007000,irq:7
+[0] Block device size is 16MB
+[0] PLIC enable irq 7 for hart 0, priority 1
+[0] Init block device success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10006000,irq:6
+[0] Block device size is 16MB
+[0] Init shadow block device (durable image for crash tests)
+[0] PLIC enable irq 6 for hart 0, priority 1
+[0] Init block device success
+[0] Init dbfs block device (persistent virtio-blk) success
+[0] register fs success
+[0] ramfs init success
+[0] procfs init success
+[0] devfs init success
+[0] sysfs init success
+[0] pipefs init success
+[0] [dbfs] step1: lookup /dev/dbfs ...
+[0] [dbfs] step2: /dev/dbfs FOUND
+[0] [dbfs] step3: got dev inode, i_mount ...
+[0] [crash] bar seq=1 sectors=32 dev_flush=1
+[0] [crash] bar seq=2 sectors=3 dev_flush=2
+[0] [crash] bar seq=3 sectors=8 dev_flush=3
+[0] [crash] bar seq=4 sectors=3 dev_flush=4
+[0] [crash] bar seq=5 sectors=8 dev_flush=5
+[0] [dbfs] step4: i_mount OK
+[0] [dbfs] step5: mounted at /dbfs
+[0] mount fs success
+drwxr-xr-x      4KB root 
+drwxr-xr-x      4KB var 
+drwxr-xr-x      4KB etc 
+drwxr-xr-x      4KB dev 
+drwxr-xr-x      4KB proc 
+drwxr-xr-x      4KB sys 
+drwxrwxrwx      4KB tmp 
+drwxr-xr-x      4KB tests 
+drwxr-xr-x      4KB dbfs 
+[0] Initrd populate success
+[0] Init filesystem success
+[0] ++++ setup interrupt ++++
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] ++++ setup interrupt done, enable:true ++++
+[0] Init task success
+[0] Begin run task...
+[0] kthread_init start...
+[0] [m1] ============ probe begin (selector=58 MiB) ============
+[0] [blk-irq] #2 ack=true woke=false irq_enter=2 irq_wake=0 in_flight=0
+[0] [blk-irq] #3 ack=true woke=false irq_enter=3 irq_wake=0 in_flight=0
+[0] [blk-irq] #4 ack=true woke=false irq_enter=4 irq_wake=0 in_flight=0
+[0] [blk-irq] #5 ack=true woke=false irq_enter=5 irq_wake=0 in_flight=0
+[0] [blk-irq] #6 ack=true woke=false irq_enter=6 irq_wake=0 in_flight=0
+[0] [blk-irq] #2 ack=true woke=false irq_enter=2 irq_wake=0 in_flight=0
+[0] [blk-irq] #3 ack=true woke=false irq_enter=3 irq_wake=0 in_flight=0
+[0] [blk-irq] #4 ack=true woke=false irq_enter=4 irq_wake=0 in_flight=0
+[0] [blk-irq] #5 ack=true woke=false irq_enter=5 irq_wake=0 in_flight=0
+[0] [blk-irq] #6 ack=true woke=false irq_enter=6 irq_wake=0 in_flight=0
+[0] [crash] bar seq=6 sectors=5 dev_flush=6
+[0] [blk-irq] #7 ack=true woke=false irq_enter=7 irq_wake=0 in_flight=0
+[0] [blk-irq] #8 ack=true woke=false irq_enter=8 irq_wake=0 in_flight=0
+[0] [blk-irq] #7 ack=true woke=false irq_enter=7 irq_wake=0 in_flight=0
+[0] [blk-irq] #8 ack=true woke=false irq_enter=8 irq_wake=0 in_flight=0
+[0] [crash] bar seq=7 sectors=8 dev_flush=7
+[0] [tac] 58 BEGIN mode=CE_OFF ino=2 fd=3 workload=8x4KiB/8commits
+[0] [crash] bar seq=8 sectors=69 dev_flush=8
+[0] [crash] bar seq=9 sectors=8 dev_flush=9
+[0] [tac] 58 WRITE i=0 ret=4096 dwreq=13 dwsec=77 dwbytes=39424 dflush=2 immediacy=true
+[0] [crash] bar seq=10 sectors=68 dev_flush=10
+[0] [crash] bar seq=11 sectors=8 dev_flush=11
+[0] [tac] 58 WRITE i=1 ret=4096 dwreq=12 dwsec=76 dwbytes=38912 dflush=2 immediacy=true
+[0] [crash] bar seq=12 sectors=68 dev_flush=12
+[0] [crash] bar seq=13 sectors=8 dev_flush=13
+[0] [tac] 58 WRITE i=2 ret=4096 dwreq=12 dwsec=76 dwbytes=38912 dflush=2 immediacy=true
+[0] [crash] bar seq=14 sectors=68 dev_flush=14
+[0] [crash] bar seq=15 sectors=8 dev_flush=15
+[0] [tac] 58 WRITE i=3 ret=4096 dwreq=12 dwsec=76 dwbytes=38912 dflush=2 immediacy=true
+[0] [crash] bar seq=16 sectors=68 dev_flush=16
+[0] [crash] bar seq=17 sectors=8 dev_flush=17
+[0] [tac] 58 WRITE i=4 ret=4096 dwreq=12 dwsec=76 dwbytes=38912 dflush=2 immediacy=true
+[0] [crash] bar seq=18 sectors=68 dev_flush=18
+[0] [crash] bar seq=19 sectors=8 dev_flush=19
+[0] [tac] 58 WRITE i=5 ret=4096 dwreq=12 dwsec=76 dwbytes=38912 dflush=2 immediacy=true
+[0] [crash] bar seq=20 sectors=68 dev_flush=20
+[0] [crash] bar seq=21 sectors=8 dev_flush=21
+[0] [tac] 58 WRITE i=6 ret=4096 dwreq=12 dwsec=76 dwbytes=38912 dflush=2 immediacy=true
+[0] [crash] bar seq=22 sectors=68 dev_flush=22
+[0] [crash] bar seq=23 sectors=8 dev_flush=23
+[0] [tac] 58 WRITE i=7 ret=4096 dwreq=12 dwsec=76 dwbytes=38912 dflush=2 immediacy=true
+[0] [tac] 58 TOTAL wbytes=311808 wsec=609 wreq=97 flush=16/16 avg_x100=627
+[0] [tac] 58 GATE bytes=true sectors=true flush=true content=true immediacy=true | merge=true (wsec>=4*wreq)
+[0] [tac] 58 RESULT=PASS (RED = 正确性全真、合并未发生；这是 TAC-1 实现前的预期)
+[0] [m1] DONE
+QEMU: Terminated
+[ce-ablation] run=1/3 selector=59 mode=CE_ON
+spawn make fake_run DBFS_PERSIST=y DBFS_IMG=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/dbfs.img DBFS_CRASH_SHADOW=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/shadow.img IMG=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/selector-59.img NET=n
+qemu-system-riscv64 -M virt  -bios default -L /home/pinxiu/.local/dbfs-tools-q722/usr/share/qemu -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/selector-59.img,if=none,format=raw,id=x0 -device virtio-blk-device,drive=x0 -kernel  kernel-qemu --nographic -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/dbfs.img,if=none,format=raw,id=x1,cache=directsync -device virtio-blk-device,drive=x1 -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/shadow.img,if=none,format=raw,id=x2,cache=directsync -device virtio-blk-device,drive=x2 -initrd tools/initrd/initramfs.cpio.gz -append "rdinit=/init" -smp 1 -m 1024M -serial mon:stdio
+
+OpenSBI v1.8
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : riscv-virtio,qemu
+Platform Features           : medeleg
+Platform HART Count         : 1
+Platform HART Protection    : pmp
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 10000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : syscon-reboot
+Platform Shutdown Device    : syscon-poweroff
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 321 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 65 KB
+Firmware Heap Offset        : 0x47000
+Firmware Heap Size          : 37 KB (total), 0 KB (reserved), 12 KB (used), 23 KB (free)
+Firmware Scratch Size       : 4096 B (total), 1464 B (used), 2632 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : ipi,pmu,srst,sse,hsm,rfnc,fwft,time,base,legacy,dbcn,dbtr
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0*
+Domain0 Region00            : 0x0000000080040000-0x000000008005ffff M: (F,R,W) S/U: ()
+Domain0 Region01            : 0x0000000080000000-0x000000008003ffff M: (F,R,X) S/U: ()
+Domain0 Region02            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region03            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region04            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x00000000bfe00000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imafdch
+Boot HART ISA Extensions    : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count         : 16
+Boot HART PMP Granularity   : 2 bits
+Boot HART PMP Address Bits  : 54
+Boot HART MHPM Info         : 16 (0x0007fff8)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000001666
+Boot HART MEDELEG           : 0x0000000000f4b509
+[0] 
+     _      _   _
+    / \    | | (_)   ___   _ __
+   / _ \   | | | |  / _ \ | '_ \
+  / ___ \  | | | | |  __/ | | | |
+ /_/   \_\ |_| |_|  \___| |_| |_|
+
+[0] Init logger None
+[0] Boot hart 0
+[0] This is a device tree representation of a riscv-virtio,qemu machine
+SMP:    1
+Memory: 0x80000000..0xc0000000
+PLIC:   0xc000000..0xc600000
+CLINT:  0x2000000..0x2010000
+Initrd: Some(
+    0xa0200000..0xa02c05a8,
+)
+Bootargs: Some("rdinit=/init")
+[0] Page start:0x873ec,end:0xc0000,count:0x38c14
+[0] Bitmap manage 232460 pages using 8 pages
+[0] Frame allocator init success
+[0] Relocate initrd data to 0x00000000873f4000
+[0] Talloc allocator init success
+[0] kernel text:          0x80200000-0x80319000
+[0] kernel rodata:        0x80319000-0x803d4000
+[0] kernel init_array:    0x803d4000-0x803d4470
+[0] kernel data:          0x803d4000-0x803e9000
+[0] kernel bss:           0x803e9000-0x873ec000
+[0] kernel heap:          0x873ec000-0xc0000000
+[0] map mmio: 0x100000-0x102000
+[0] map mmio: 0x2000000-0x2010000
+[0] map mmio: 0xc000000-0xc210000
+[0] map mmio: 0x10000000-0x10009000
+[0] map mmio: 0x30000000-0x40000000
+[0] Build kernel address space success
+[0] Activate paging mode success
+[0] Init qemu plic success
+[0] Init rtc, base_addr:0x101000, irq:11
+[0] PLIC enable irq 11 for hart 0, priority 1
+[0] Init rtc success, current time: "2026-12-18 09:05:29"
+[0] Init uart, base_addr:0x10000000,irq:10
+[0] PLIC enable irq 10 for hart 0, priority 1
+[0] Init uart success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10008000,irq:8
+[0] Block device size is 59MB
+[0] [blk] backend=sda state=ReadyVerified cap_sectors=120832 cap_verified=true
+[0] PLIC enable irq 8 for hart 0, priority 1
+[0] Init block device success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10007000,irq:7
+[0] Block device size is 16MB
+[0] PLIC enable irq 7 for hart 0, priority 1
+[0] Init block device success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10006000,irq:6
+[0] Block device size is 16MB
+[0] Init shadow block device (durable image for crash tests)
+[0] PLIC enable irq 6 for hart 0, priority 1
+[0] Init block device success
+[0] Init dbfs block device (persistent virtio-blk) success
+[0] register fs success
+[0] ramfs init success
+[0] procfs init success
+[0] devfs init success
+[0] sysfs init success
+[0] pipefs init success
+[0] [dbfs] step1: lookup /dev/dbfs ...
+[0] [dbfs] step2: /dev/dbfs FOUND
+[0] [dbfs] step3: got dev inode, i_mount ...
+[0] [crash] bar seq=1 sectors=32 dev_flush=1
+[0] [crash] bar seq=2 sectors=3 dev_flush=2
+[0] [crash] bar seq=3 sectors=8 dev_flush=3
+[0] [crash] bar seq=4 sectors=3 dev_flush=4
+[0] [crash] bar seq=5 sectors=8 dev_flush=5
+[0] [dbfs] step4: i_mount OK
+[0] [dbfs] step5: mounted at /dbfs
+[0] mount fs success
+drwxr-xr-x      4KB root 
+drwxr-xr-x      4KB var 
+drwxr-xr-x      4KB etc 
+drwxr-xr-x      4KB dev 
+drwxr-xr-x      4KB proc 
+drwxr-xr-x      4KB sys 
+drwxrwxrwx      4KB tmp 
+drwxr-xr-x      4KB tests 
+drwxr-xr-x      4KB dbfs 
+[0] Initrd populate success
+[0] Init filesystem success
+[0] ++++ setup interrupt ++++
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] ++++ setup interrupt done, enable:true ++++
+[0] Init task success
+[0] Begin run task...
+[0] kthread_init start...
+[0] [m1] ============ probe begin (selector=59 MiB) ============
+[0] [blk-irq] #2 ack=true woke=false irq_enter=2 irq_wake=0 in_flight=0
+[0] [blk-irq] #3 ack=true woke=false irq_enter=3 irq_wake=0 in_flight=0
+[0] [blk-irq] #4 ack=true woke=false irq_enter=4 irq_wake=0 in_flight=0
+[0] [blk-irq] #5 ack=true woke=false irq_enter=5 irq_wake=0 in_flight=0
+[0] [blk-irq] #6 ack=true woke=false irq_enter=6 irq_wake=0 in_flight=0
+[0] [blk-irq] #2 ack=true woke=false irq_enter=2 irq_wake=0 in_flight=0
+[0] [blk-irq] #3 ack=true woke=false irq_enter=3 irq_wake=0 in_flight=0
+[0] [blk-irq] #4 ack=true woke=false irq_enter=4 irq_wake=0 in_flight=0
+[0] [blk-irq] #5 ack=true woke=false irq_enter=5 irq_wake=0 in_flight=0
+[0] [blk-irq] #6 ack=true woke=false irq_enter=6 irq_wake=0 in_flight=0
+[0] [crash] bar seq=6 sectors=5 dev_flush=6
+[0] [blk-irq] #7 ack=true woke=false irq_enter=7 irq_wake=0 in_flight=0
+[0] [blk-irq] #8 ack=true woke=false irq_enter=8 irq_wake=0 in_flight=0
+[0] [blk-irq] #7 ack=true woke=false irq_enter=7 irq_wake=0 in_flight=0
+[0] [blk-irq] #8 ack=true woke=false irq_enter=8 irq_wake=0 in_flight=0
+[0] [crash] bar seq=7 sectors=8 dev_flush=7
+[0] [tac] 59 BEGIN mode=CE_ON ino=2 fd=3 workload=8x4KiB/1commit
+[0] [tac] 59 LAST_WRITE ret=4096
+[0] [tac] 59 WRITE_PHASE wsec=0 wreq=0 wbytes=0 flush=0 buffered=true (expect all 0 / true)
+[0] [crash] bar seq=8 sectors=69 dev_flush=8
+[0] [crash] bar seq=9 sectors=8 dev_flush=9
+[0] [tac] 59 COMMIT ok=true wbytes=39424 wsec=77 wreq=13 flush=2 avg_x100=592 size=32768
+[0] [tac] 59 GATE bytes=true sectors=true flush=true buffered=true content=true size_ok=true | merge=true
+[0] [tac] 59 RESULT=PASS
+[0] [m1] DONE
+QEMU: Terminated
+[ce-ablation] run=2/3 selector=58 mode=CE_OFF
+spawn make fake_run DBFS_PERSIST=y DBFS_IMG=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/dbfs.img DBFS_CRASH_SHADOW=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/shadow.img IMG=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/selector-58.img NET=n
+qemu-system-riscv64 -M virt  -bios default -L /home/pinxiu/.local/dbfs-tools-q722/usr/share/qemu -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/selector-58.img,if=none,format=raw,id=x0 -device virtio-blk-device,drive=x0 -kernel  kernel-qemu --nographic -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/dbfs.img,if=none,format=raw,id=x1,cache=directsync -device virtio-blk-device,drive=x1 -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/shadow.img,if=none,format=raw,id=x2,cache=directsync -device virtio-blk-device,drive=x2 -initrd tools/initrd/initramfs.cpio.gz -append "rdinit=/init" -smp 1 -m 1024M -serial mon:stdio
+
+OpenSBI v1.8
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : riscv-virtio,qemu
+Platform Features           : medeleg
+Platform HART Count         : 1
+Platform HART Protection    : pmp
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 10000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : syscon-reboot
+Platform Shutdown Device    : syscon-poweroff
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 321 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 65 KB
+Firmware Heap Offset        : 0x47000
+Firmware Heap Size          : 37 KB (total), 0 KB (reserved), 12 KB (used), 23 KB (free)
+Firmware Scratch Size       : 4096 B (total), 1464 B (used), 2632 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : ipi,pmu,srst,sse,hsm,rfnc,fwft,time,base,legacy,dbcn,dbtr
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0*
+Domain0 Region00            : 0x0000000080040000-0x000000008005ffff M: (F,R,W) S/U: ()
+Domain0 Region01            : 0x0000000080000000-0x000000008003ffff M: (F,R,X) S/U: ()
+Domain0 Region02            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region03            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region04            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x00000000bfe00000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imafdch
+Boot HART ISA Extensions    : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count         : 16
+Boot HART PMP Granularity   : 2 bits
+Boot HART PMP Address Bits  : 54
+Boot HART MHPM Info         : 16 (0x0007fff8)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000001666
+Boot HART MEDELEG           : 0x0000000000f4b509
+[0] 
+     _      _   _
+    / \    | | (_)   ___   _ __
+   / _ \   | | | |  / _ \ | '_ \
+  / ___ \  | | | | |  __/ | | | |
+ /_/   \_\ |_| |_|  \___| |_| |_|
+
+[0] Init logger None
+[0] Boot hart 0
+[0] This is a device tree representation of a riscv-virtio,qemu machine
+SMP:    1
+Memory: 0x80000000..0xc0000000
+PLIC:   0xc000000..0xc600000
+CLINT:  0x2000000..0x2010000
+Initrd: Some(
+    0xa0200000..0xa02c05a8,
+)
+Bootargs: Some("rdinit=/init")
+[0] Page start:0x873ec,end:0xc0000,count:0x38c14
+[0] Bitmap manage 232460 pages using 8 pages
+[0] Frame allocator init success
+[0] Relocate initrd data to 0x00000000873f4000
+[0] Talloc allocator init success
+[0] kernel text:          0x80200000-0x80319000
+[0] kernel rodata:        0x80319000-0x803d4000
+[0] kernel init_array:    0x803d4000-0x803d4470
+[0] kernel data:          0x803d4000-0x803e9000
+[0] kernel bss:           0x803e9000-0x873ec000
+[0] kernel heap:          0x873ec000-0xc0000000
+[0] map mmio: 0x100000-0x102000
+[0] map mmio: 0x2000000-0x2010000
+[0] map mmio: 0xc000000-0xc210000
+[0] map mmio: 0x10000000-0x10009000
+[0] map mmio: 0x30000000-0x40000000
+[0] Build kernel address space success
+[0] Activate paging mode success
+[0] Init qemu plic success
+[0] Init rtc, base_addr:0x101000, irq:11
+[0] PLIC enable irq 11 for hart 0, priority 1
+[0] Init rtc success, current time: "2026-12-18 09:05:51"
+[0] Init uart, base_addr:0x10000000,irq:10
+[0] PLIC enable irq 10 for hart 0, priority 1
+[0] Init uart success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10008000,irq:8
+[0] Block device size is 58MB
+[0] [blk] backend=sda state=ReadyVerified cap_sectors=118784 cap_verified=true
+[0] PLIC enable irq 8 for hart 0, priority 1
+[0] Init block device success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10007000,irq:7
+[0] Block device size is 16MB
+[0] PLIC enable irq 7 for hart 0, priority 1
+[0] Init block device success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10006000,irq:6
+[0] Block device size is 16MB
+[0] Init shadow block device (durable image for crash tests)
+[0] PLIC enable irq 6 for hart 0, priority 1
+[0] Init block device success
+[0] Init dbfs block device (persistent virtio-blk) success
+[0] register fs success
+[0] ramfs init success
+[0] procfs init success
+[0] devfs init success
+[0] sysfs init success
+[0] pipefs init success
+[0] [dbfs] step1: lookup /dev/dbfs ...
+[0] [dbfs] step2: /dev/dbfs FOUND
+[0] [dbfs] step3: got dev inode, i_mount ...
+[0] [crash] bar seq=1 sectors=32 dev_flush=1
+[0] [crash] bar seq=2 sectors=3 dev_flush=2
+[0] [crash] bar seq=3 sectors=8 dev_flush=3
+[0] [crash] bar seq=4 sectors=3 dev_flush=4
+[0] [crash] bar seq=5 sectors=8 dev_flush=5
+[0] [dbfs] step4: i_mount OK
+[0] [dbfs] step5: mounted at /dbfs
+[0] mount fs success
+drwxr-xr-x      4KB root 
+drwxr-xr-x      4KB var 
+drwxr-xr-x      4KB etc 
+drwxr-xr-x      4KB dev 
+drwxr-xr-x      4KB proc 
+drwxr-xr-x      4KB sys 
+drwxrwxrwx      4KB tmp 
+drwxr-xr-x      4KB tests 
+drwxr-xr-x      4KB dbfs 
+[0] Initrd populate success
+[0] Init filesystem success
+[0] ++++ setup interrupt ++++
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] ++++ setup interrupt done, enable:true ++++
+[0] Init task success
+[0] Begin run task...
+[0] kthread_init start...
+[0] [m1] ============ probe begin (selector=58 MiB) ============
+[0] [blk-irq] #2 ack=true woke=false irq_enter=2 irq_wake=0 in_flight=0
+[0] [blk-irq] #3 ack=true woke=false irq_enter=3 irq_wake=0 in_flight=0
+[0] [blk-irq] #4 ack=true woke=false irq_enter=4 irq_wake=0 in_flight=0
+[0] [blk-irq] #5 ack=true woke=false irq_enter=5 irq_wake=0 in_flight=0
+[0] [blk-irq] #6 ack=true woke=false irq_enter=6 irq_wake=0 in_flight=0
+[0] [blk-irq] #2 ack=true woke=false irq_enter=2 irq_wake=0 in_flight=0
+[0] [blk-irq] #3 ack=true woke=false irq_enter=3 irq_wake=0 in_flight=0
+[0] [blk-irq] #4 ack=true woke=false irq_enter=4 irq_wake=0 in_flight=0
+[0] [blk-irq] #5 ack=true woke=false irq_enter=5 irq_wake=0 in_flight=0
+[0] [blk-irq] #6 ack=true woke=false irq_enter=6 irq_wake=0 in_flight=0
+[0] [crash] bar seq=6 sectors=5 dev_flush=6
+[0] [blk-irq] #7 ack=true woke=false irq_enter=7 irq_wake=0 in_flight=0
+[0] [blk-irq] #8 ack=true woke=false irq_enter=8 irq_wake=0 in_flight=0
+[0] [blk-irq] #7 ack=true woke=false irq_enter=7 irq_wake=0 in_flight=0
+[0] [blk-irq] #8 ack=true woke=false irq_enter=8 irq_wake=0 in_flight=0
+[0] [crash] bar seq=7 sectors=8 dev_flush=7
+[0] [tac] 58 BEGIN mode=CE_OFF ino=2 fd=3 workload=8x4KiB/8commits
+[0] [crash] bar seq=8 sectors=69 dev_flush=8
+[0] [crash] bar seq=9 sectors=8 dev_flush=9
+[0] [tac] 58 WRITE i=0 ret=4096 dwreq=13 dwsec=77 dwbytes=39424 dflush=2 immediacy=true
+[0] [crash] bar seq=10 sectors=68 dev_flush=10
+[0] [crash] bar seq=11 sectors=8 dev_flush=11
+[0] [tac] 58 WRITE i=1 ret=4096 dwreq=12 dwsec=76 dwbytes=38912 dflush=2 immediacy=true
+[0] [crash] bar seq=12 sectors=68 dev_flush=12
+[0] [crash] bar seq=13 sectors=8 dev_flush=13
+[0] [tac] 58 WRITE i=2 ret=4096 dwreq=12 dwsec=76 dwbytes=38912 dflush=2 immediacy=true
+[0] [crash] bar seq=14 sectors=68 dev_flush=14
+[0] [crash] bar seq=15 sectors=8 dev_flush=15
+[0] [tac] 58 WRITE i=3 ret=4096 dwreq=12 dwsec=76 dwbytes=38912 dflush=2 immediacy=true
+[0] [crash] bar seq=16 sectors=68 dev_flush=16
+[0] [crash] bar seq=17 sectors=8 dev_flush=17
+[0] [tac] 58 WRITE i=4 ret=4096 dwreq=12 dwsec=76 dwbytes=38912 dflush=2 immediacy=true
+[0] [crash] bar seq=18 sectors=68 dev_flush=18
+[0] [crash] bar seq=19 sectors=8 dev_flush=19
+[0] [tac] 58 WRITE i=5 ret=4096 dwreq=12 dwsec=76 dwbytes=38912 dflush=2 immediacy=true
+[0] [crash] bar seq=20 sectors=68 dev_flush=20
+[0] [crash] bar seq=21 sectors=8 dev_flush=21
+[0] [tac] 58 WRITE i=6 ret=4096 dwreq=12 dwsec=76 dwbytes=38912 dflush=2 immediacy=true
+[0] [crash] bar seq=22 sectors=68 dev_flush=22
+[0] [crash] bar seq=23 sectors=8 dev_flush=23
+[0] [tac] 58 WRITE i=7 ret=4096 dwreq=12 dwsec=76 dwbytes=38912 dflush=2 immediacy=true
+[0] [tac] 58 TOTAL wbytes=311808 wsec=609 wreq=97 flush=16/16 avg_x100=627
+[0] [tac] 58 GATE bytes=true sectors=true flush=true content=true immediacy=true | merge=true (wsec>=4*wreq)
+[0] [tac] 58 RESULT=PASS (RED = 正确性全真、合并未发生；这是 TAC-1 实现前的预期)
+[0] [m1] DONE
+QEMU: Terminated
+[ce-ablation] run=2/3 selector=59 mode=CE_ON
+spawn make fake_run DBFS_PERSIST=y DBFS_IMG=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/dbfs.img DBFS_CRASH_SHADOW=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/shadow.img IMG=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/selector-59.img NET=n
+qemu-system-riscv64 -M virt  -bios default -L /home/pinxiu/.local/dbfs-tools-q722/usr/share/qemu -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/selector-59.img,if=none,format=raw,id=x0 -device virtio-blk-device,drive=x0 -kernel  kernel-qemu --nographic -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/dbfs.img,if=none,format=raw,id=x1,cache=directsync -device virtio-blk-device,drive=x1 -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/shadow.img,if=none,format=raw,id=x2,cache=directsync -device virtio-blk-device,drive=x2 -initrd tools/initrd/initramfs.cpio.gz -append "rdinit=/init" -smp 1 -m 1024M -serial mon:stdio
+
+OpenSBI v1.8
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : riscv-virtio,qemu
+Platform Features           : medeleg
+Platform HART Count         : 1
+Platform HART Protection    : pmp
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 10000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : syscon-reboot
+Platform Shutdown Device    : syscon-poweroff
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 321 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 65 KB
+Firmware Heap Offset        : 0x47000
+Firmware Heap Size          : 37 KB (total), 0 KB (reserved), 12 KB (used), 23 KB (free)
+Firmware Scratch Size       : 4096 B (total), 1464 B (used), 2632 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : ipi,pmu,srst,sse,hsm,rfnc,fwft,time,base,legacy,dbcn,dbtr
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0*
+Domain0 Region00            : 0x0000000080040000-0x000000008005ffff M: (F,R,W) S/U: ()
+Domain0 Region01            : 0x0000000080000000-0x000000008003ffff M: (F,R,X) S/U: ()
+Domain0 Region02            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region03            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region04            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x00000000bfe00000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imafdch
+Boot HART ISA Extensions    : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count         : 16
+Boot HART PMP Granularity   : 2 bits
+Boot HART PMP Address Bits  : 54
+Boot HART MHPM Info         : 16 (0x0007fff8)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000001666
+Boot HART MEDELEG           : 0x0000000000f4b509
+[0] 
+     _      _   _
+    / \    | | (_)   ___   _ __
+   / _ \   | | | |  / _ \ | '_ \
+  / ___ \  | | | | |  __/ | | | |
+ /_/   \_\ |_| |_|  \___| |_| |_|
+
+[0] Init logger None
+[0] Boot hart 0
+[0] This is a device tree representation of a riscv-virtio,qemu machine
+SMP:    1
+Memory: 0x80000000..0xc0000000
+PLIC:   0xc000000..0xc600000
+CLINT:  0x2000000..0x2010000
+Initrd: Some(
+    0xa0200000..0xa02c05a8,
+)
+Bootargs: Some("rdinit=/init")
+[0] Page start:0x873ec,end:0xc0000,count:0x38c14
+[0] Bitmap manage 232460 pages using 8 pages
+[0] Frame allocator init success
+[0] Relocate initrd data to 0x00000000873f4000
+[0] Talloc allocator init success
+[0] kernel text:          0x80200000-0x80319000
+[0] kernel rodata:        0x80319000-0x803d4000
+[0] kernel init_array:    0x803d4000-0x803d4470
+[0] kernel data:          0x803d4000-0x803e9000
+[0] kernel bss:           0x803e9000-0x873ec000
+[0] kernel heap:          0x873ec000-0xc0000000
+[0] map mmio: 0x100000-0x102000
+[0] map mmio: 0x2000000-0x2010000
+[0] map mmio: 0xc000000-0xc210000
+[0] map mmio: 0x10000000-0x10009000
+[0] map mmio: 0x30000000-0x40000000
+[0] Build kernel address space success
+[0] Activate paging mode success
+[0] Init qemu plic success
+[0] Init rtc, base_addr:0x101000, irq:11
+[0] PLIC enable irq 11 for hart 0, priority 1
+[0] Init rtc success, current time: "2026-12-18 09:06:14"
+[0] Init uart, base_addr:0x10000000,irq:10
+[0] PLIC enable irq 10 for hart 0, priority 1
+[0] Init uart success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10008000,irq:8
+[0] Block device size is 59MB
+[0] [blk] backend=sda state=ReadyVerified cap_sectors=120832 cap_verified=true
+[0] PLIC enable irq 8 for hart 0, priority 1
+[0] Init block device success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10007000,irq:7
+[0] Block device size is 16MB
+[0] PLIC enable irq 7 for hart 0, priority 1
+[0] Init block device success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10006000,irq:6
+[0] Block device size is 16MB
+[0] Init shadow block device (durable image for crash tests)
+[0] PLIC enable irq 6 for hart 0, priority 1
+[0] Init block device success
+[0] Init dbfs block device (persistent virtio-blk) success
+[0] register fs success
+[0] ramfs init success
+[0] procfs init success
+[0] devfs init success
+[0] sysfs init success
+[0] pipefs init success
+[0] [dbfs] step1: lookup /dev/dbfs ...
+[0] [dbfs] step2: /dev/dbfs FOUND
+[0] [dbfs] step3: got dev inode, i_mount ...
+[0] [crash] bar seq=1 sectors=32 dev_flush=1
+[0] [crash] bar seq=2 sectors=3 dev_flush=2
+[0] [crash] bar seq=3 sectors=8 dev_flush=3
+[0] [crash] bar seq=4 sectors=3 dev_flush=4
+[0] [crash] bar seq=5 sectors=8 dev_flush=5
+[0] [dbfs] step4: i_mount OK
+[0] [dbfs] step5: mounted at /dbfs
+[0] mount fs success
+drwxr-xr-x      4KB root 
+drwxr-xr-x      4KB var 
+drwxr-xr-x      4KB etc 
+drwxr-xr-x      4KB dev 
+drwxr-xr-x      4KB proc 
+drwxr-xr-x      4KB sys 
+drwxrwxrwx      4KB tmp 
+drwxr-xr-x      4KB tests 
+drwxr-xr-x      4KB dbfs 
+[0] Initrd populate success
+[0] Init filesystem success
+[0] ++++ setup interrupt ++++
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] ++++ setup interrupt done, enable:true ++++
+[0] Init task success
+[0] Begin run task...
+[0] kthread_init start...
+[0] [m1] ============ probe begin (selector=59 MiB) ============
+[0] [blk-irq] #2 ack=true woke=false irq_enter=2 irq_wake=0 in_flight=0
+[0] [blk-irq] #3 ack=true woke=false irq_enter=3 irq_wake=0 in_flight=0
+[0] [blk-irq] #4 ack=true woke=false irq_enter=4 irq_wake=0 in_flight=0
+[0] [blk-irq] #5 ack=true woke=false irq_enter=5 irq_wake=0 in_flight=0
+[0] [blk-irq] #6 ack=true woke=false irq_enter=6 irq_wake=0 in_flight=0
+[0] [blk-irq] #2 ack=true woke=false irq_enter=2 irq_wake=0 in_flight=0
+[0] [blk-irq] #3 ack=true woke=false irq_enter=3 irq_wake=0 in_flight=0
+[0] [blk-irq] #4 ack=true woke=false irq_enter=4 irq_wake=0 in_flight=0
+[0] [blk-irq] #5 ack=true woke=false irq_enter=5 irq_wake=0 in_flight=0
+[0] [blk-irq] #6 ack=true woke=false irq_enter=6 irq_wake=0 in_flight=0
+[0] [crash] bar seq=6 sectors=5 dev_flush=6
+[0] [blk-irq] #7 ack=true woke=false irq_enter=7 irq_wake=0 in_flight=0
+[0] [blk-irq] #8 ack=true woke=false irq_enter=8 irq_wake=0 in_flight=0
+[0] [blk-irq] #7 ack=true woke=false irq_enter=7 irq_wake=0 in_flight=0
+[0] [blk-irq] #8 ack=true woke=false irq_enter=8 irq_wake=0 in_flight=0
+[0] [crash] bar seq=7 sectors=8 dev_flush=7
+[0] [tac] 59 BEGIN mode=CE_ON ino=2 fd=3 workload=8x4KiB/1commit
+[0] [tac] 59 LAST_WRITE ret=4096
+[0] [tac] 59 WRITE_PHASE wsec=0 wreq=0 wbytes=0 flush=0 buffered=true (expect all 0 / true)
+[0] [crash] bar seq=8 sectors=69 dev_flush=8
+[0] [crash] bar seq=9 sectors=8 dev_flush=9
+[0] [tac] 59 COMMIT ok=true wbytes=39424 wsec=77 wreq=13 flush=2 avg_x100=592 size=32768
+[0] [tac] 59 GATE bytes=true sectors=true flush=true buffered=true content=true size_ok=true | merge=true
+[0] [tac] 59 RESULT=PASS
+[0] [m1] DONE
+QEMU: Terminated
+[ce-ablation] run=3/3 selector=58 mode=CE_OFF
+spawn make fake_run DBFS_PERSIST=y DBFS_IMG=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/dbfs.img DBFS_CRASH_SHADOW=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/shadow.img IMG=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/selector-58.img NET=n
+qemu-system-riscv64 -M virt  -bios default -L /home/pinxiu/.local/dbfs-tools-q722/usr/share/qemu -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/selector-58.img,if=none,format=raw,id=x0 -device virtio-blk-device,drive=x0 -kernel  kernel-qemu --nographic -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/dbfs.img,if=none,format=raw,id=x1,cache=directsync -device virtio-blk-device,drive=x1 -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/shadow.img,if=none,format=raw,id=x2,cache=directsync -device virtio-blk-device,drive=x2 -initrd tools/initrd/initramfs.cpio.gz -append "rdinit=/init" -smp 1 -m 1024M -serial mon:stdio
+
+OpenSBI v1.8
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : riscv-virtio,qemu
+Platform Features           : medeleg
+Platform HART Count         : 1
+Platform HART Protection    : pmp
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 10000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : syscon-reboot
+Platform Shutdown Device    : syscon-poweroff
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 321 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 65 KB
+Firmware Heap Offset        : 0x47000
+Firmware Heap Size          : 37 KB (total), 0 KB (reserved), 12 KB (used), 23 KB (free)
+Firmware Scratch Size       : 4096 B (total), 1464 B (used), 2632 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : ipi,pmu,srst,sse,hsm,rfnc,fwft,time,base,legacy,dbcn,dbtr
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0*
+Domain0 Region00            : 0x0000000080040000-0x000000008005ffff M: (F,R,W) S/U: ()
+Domain0 Region01            : 0x0000000080000000-0x000000008003ffff M: (F,R,X) S/U: ()
+Domain0 Region02            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region03            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region04            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x00000000bfe00000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imafdch
+Boot HART ISA Extensions    : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count         : 16
+Boot HART PMP Granularity   : 2 bits
+Boot HART PMP Address Bits  : 54
+Boot HART MHPM Info         : 16 (0x0007fff8)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000001666
+Boot HART MEDELEG           : 0x0000000000f4b509
+[0] 
+     _      _   _
+    / \    | | (_)   ___   _ __
+   / _ \   | | | |  / _ \ | '_ \
+  / ___ \  | | | | |  __/ | | | |
+ /_/   \_\ |_| |_|  \___| |_| |_|
+
+[0] Init logger None
+[0] Boot hart 0
+[0] This is a device tree representation of a riscv-virtio,qemu machine
+SMP:    1
+Memory: 0x80000000..0xc0000000
+PLIC:   0xc000000..0xc600000
+CLINT:  0x2000000..0x2010000
+Initrd: Some(
+    0xa0200000..0xa02c05a8,
+)
+Bootargs: Some("rdinit=/init")
+[0] Page start:0x873ec,end:0xc0000,count:0x38c14
+[0] Bitmap manage 232460 pages using 8 pages
+[0] Frame allocator init success
+[0] Relocate initrd data to 0x00000000873f4000
+[0] Talloc allocator init success
+[0] kernel text:          0x80200000-0x80319000
+[0] kernel rodata:        0x80319000-0x803d4000
+[0] kernel init_array:    0x803d4000-0x803d4470
+[0] kernel data:          0x803d4000-0x803e9000
+[0] kernel bss:           0x803e9000-0x873ec000
+[0] kernel heap:          0x873ec000-0xc0000000
+[0] map mmio: 0x100000-0x102000
+[0] map mmio: 0x2000000-0x2010000
+[0] map mmio: 0xc000000-0xc210000
+[0] map mmio: 0x10000000-0x10009000
+[0] map mmio: 0x30000000-0x40000000
+[0] Build kernel address space success
+[0] Activate paging mode success
+[0] Init qemu plic success
+[0] Init rtc, base_addr:0x101000, irq:11
+[0] PLIC enable irq 11 for hart 0, priority 1
+[0] Init rtc success, current time: "2026-12-18 09:06:34"
+[0] Init uart, base_addr:0x10000000,irq:10
+[0] PLIC enable irq 10 for hart 0, priority 1
+[0] Init uart success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10008000,irq:8
+[0] Block device size is 58MB
+[0] [blk] backend=sda state=ReadyVerified cap_sectors=118784 cap_verified=true
+[0] PLIC enable irq 8 for hart 0, priority 1
+[0] Init block device success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10007000,irq:7
+[0] Block device size is 16MB
+[0] PLIC enable irq 7 for hart 0, priority 1
+[0] Init block device success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10006000,irq:6
+[0] Block device size is 16MB
+[0] Init shadow block device (durable image for crash tests)
+[0] PLIC enable irq 6 for hart 0, priority 1
+[0] Init block device success
+[0] Init dbfs block device (persistent virtio-blk) success
+[0] register fs success
+[0] ramfs init success
+[0] procfs init success
+[0] devfs init success
+[0] sysfs init success
+[0] pipefs init success
+[0] [dbfs] step1: lookup /dev/dbfs ...
+[0] [dbfs] step2: /dev/dbfs FOUND
+[0] [dbfs] step3: got dev inode, i_mount ...
+[0] [crash] bar seq=1 sectors=32 dev_flush=1
+[0] [crash] bar seq=2 sectors=3 dev_flush=2
+[0] [crash] bar seq=3 sectors=8 dev_flush=3
+[0] [crash] bar seq=4 sectors=3 dev_flush=4
+[0] [crash] bar seq=5 sectors=8 dev_flush=5
+[0] [dbfs] step4: i_mount OK
+[0] [dbfs] step5: mounted at /dbfs
+[0] mount fs success
+drwxr-xr-x      4KB root 
+drwxr-xr-x      4KB var 
+drwxr-xr-x      4KB etc 
+drwxr-xr-x      4KB dev 
+drwxr-xr-x      4KB proc 
+drwxr-xr-x      4KB sys 
+drwxrwxrwx      4KB tmp 
+drwxr-xr-x      4KB tests 
+drwxr-xr-x      4KB dbfs 
+[0] Initrd populate success
+[0] Init filesystem success
+[0] ++++ setup interrupt ++++
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] ++++ setup interrupt done, enable:true ++++
+[0] Init task success
+[0] Begin run task...
+[0] kthread_init start...
+[0] [m1] ============ probe begin (selector=58 MiB) ============
+[0] [blk-irq] #2 ack=true woke=false irq_enter=2 irq_wake=0 in_flight=0
+[0] [blk-irq] #3 ack=true woke=false irq_enter=3 irq_wake=0 in_flight=0
+[0] [blk-irq] #4 ack=true woke=false irq_enter=4 irq_wake=0 in_flight=0
+[0] [blk-irq] #5 ack=true woke=false irq_enter=5 irq_wake=0 in_flight=0
+[0] [blk-irq] #6 ack=true woke=false irq_enter=6 irq_wake=0 in_flight=0
+[0] [blk-irq] #2 ack=true woke=false irq_enter=2 irq_wake=0 in_flight=0
+[0] [blk-irq] #3 ack=true woke=false irq_enter=3 irq_wake=0 in_flight=0
+[0] [blk-irq] #4 ack=true woke=false irq_enter=4 irq_wake=0 in_flight=0
+[0] [blk-irq] #5 ack=true woke=false irq_enter=5 irq_wake=0 in_flight=0
+[0] [blk-irq] #6 ack=true woke=false irq_enter=6 irq_wake=0 in_flight=0
+[0] [crash] bar seq=6 sectors=5 dev_flush=6
+[0] [blk-irq] #7 ack=true woke=false irq_enter=7 irq_wake=0 in_flight=0
+[0] [blk-irq] #8 ack=true woke=false irq_enter=8 irq_wake=0 in_flight=0
+[0] [blk-irq] #7 ack=true woke=false irq_enter=7 irq_wake=0 in_flight=0
+[0] [blk-irq] #8 ack=true woke=false irq_enter=8 irq_wake=0 in_flight=0
+[0] [crash] bar seq=7 sectors=8 dev_flush=7
+[0] [tac] 58 BEGIN mode=CE_OFF ino=2 fd=3 workload=8x4KiB/8commits
+[0] [crash] bar seq=8 sectors=69 dev_flush=8
+[0] [crash] bar seq=9 sectors=8 dev_flush=9
+[0] [tac] 58 WRITE i=0 ret=4096 dwreq=13 dwsec=77 dwbytes=39424 dflush=2 immediacy=true
+[0] [crash] bar seq=10 sectors=68 dev_flush=10
+[0] [crash] bar seq=11 sectors=8 dev_flush=11
+[0] [tac] 58 WRITE i=1 ret=4096 dwreq=12 dwsec=76 dwbytes=38912 dflush=2 immediacy=true
+[0] [crash] bar seq=12 sectors=68 dev_flush=12
+[0] [crash] bar seq=13 sectors=8 dev_flush=13
+[0] [tac] 58 WRITE i=2 ret=4096 dwreq=12 dwsec=76 dwbytes=38912 dflush=2 immediacy=true
+[0] [crash] bar seq=14 sectors=68 dev_flush=14
+[0] [crash] bar seq=15 sectors=8 dev_flush=15
+[0] [tac] 58 WRITE i=3 ret=4096 dwreq=12 dwsec=76 dwbytes=38912 dflush=2 immediacy=true
+[0] [crash] bar seq=16 sectors=68 dev_flush=16
+[0] [crash] bar seq=17 sectors=8 dev_flush=17
+[0] [tac] 58 WRITE i=4 ret=4096 dwreq=12 dwsec=76 dwbytes=38912 dflush=2 immediacy=true
+[0] [crash] bar seq=18 sectors=68 dev_flush=18
+[0] [crash] bar seq=19 sectors=8 dev_flush=19
+[0] [tac] 58 WRITE i=5 ret=4096 dwreq=12 dwsec=76 dwbytes=38912 dflush=2 immediacy=true
+[0] [crash] bar seq=20 sectors=68 dev_flush=20
+[0] [crash] bar seq=21 sectors=8 dev_flush=21
+[0] [tac] 58 WRITE i=6 ret=4096 dwreq=12 dwsec=76 dwbytes=38912 dflush=2 immediacy=true
+[0] [crash] bar seq=22 sectors=68 dev_flush=22
+[0] [crash] bar seq=23 sectors=8 dev_flush=23
+[0] [tac] 58 WRITE i=7 ret=4096 dwreq=12 dwsec=76 dwbytes=38912 dflush=2 immediacy=true
+[0] [tac] 58 TOTAL wbytes=311808 wsec=609 wreq=97 flush=16/16 avg_x100=627
+[0] [tac] 58 GATE bytes=true sectors=true flush=true content=true immediacy=true | merge=true (wsec>=4*wreq)
+[0] [tac] 58 RESULT=PASS (RED = 正确性全真、合并未发生；这是 TAC-1 实现前的预期)
+[0] [m1] DONE
+QEMU: Terminated
+[ce-ablation] run=3/3 selector=59 mode=CE_ON
+spawn make fake_run DBFS_PERSIST=y DBFS_IMG=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/dbfs.img DBFS_CRASH_SHADOW=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/shadow.img IMG=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/selector-59.img NET=n
+qemu-system-riscv64 -M virt  -bios default -L /home/pinxiu/.local/dbfs-tools-q722/usr/share/qemu -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/selector-59.img,if=none,format=raw,id=x0 -device virtio-blk-device,drive=x0 -kernel  kernel-qemu --nographic -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/dbfs.img,if=none,format=raw,id=x1,cache=directsync -device virtio-blk-device,drive=x1 -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/shadow.img,if=none,format=raw,id=x2,cache=directsync -device virtio-blk-device,drive=x2 -initrd tools/initrd/initramfs.cpio.gz -append "rdinit=/init" -smp 1 -m 1024M -serial mon:stdio
+
+OpenSBI v1.8
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : riscv-virtio,qemu
+Platform Features           : medeleg
+Platform HART Count         : 1
+Platform HART Protection    : pmp
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 10000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : syscon-reboot
+Platform Shutdown Device    : syscon-poweroff
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 321 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 65 KB
+Firmware Heap Offset        : 0x47000
+Firmware Heap Size          : 37 KB (total), 0 KB (reserved), 12 KB (used), 23 KB (free)
+Firmware Scratch Size       : 4096 B (total), 1464 B (used), 2632 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : ipi,pmu,srst,sse,hsm,rfnc,fwft,time,base,legacy,dbcn,dbtr
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0*
+Domain0 Region00            : 0x0000000080040000-0x000000008005ffff M: (F,R,W) S/U: ()
+Domain0 Region01            : 0x0000000080000000-0x000000008003ffff M: (F,R,X) S/U: ()
+Domain0 Region02            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region03            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region04            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x00000000bfe00000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imafdch
+Boot HART ISA Extensions    : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count         : 16
+Boot HART PMP Granularity   : 2 bits
+Boot HART PMP Address Bits  : 54
+Boot HART MHPM Info         : 16 (0x0007fff8)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000001666
+Boot HART MEDELEG           : 0x0000000000f4b509
+[0] 
+     _      _   _
+    / \    | | (_)   ___   _ __
+   / _ \   | | | |  / _ \ | '_ \
+  / ___ \  | | | | |  __/ | | | |
+ /_/   \_\ |_| |_|  \___| |_| |_|
+
+[0] Init logger None
+[0] Boot hart 0
+[0] This is a device tree representation of a riscv-virtio,qemu machine
+SMP:    1
+Memory: 0x80000000..0xc0000000
+PLIC:   0xc000000..0xc600000
+CLINT:  0x2000000..0x2010000
+Initrd: Some(
+    0xa0200000..0xa02c05a8,
+)
+Bootargs: Some("rdinit=/init")
+[0] Page start:0x873ec,end:0xc0000,count:0x38c14
+[0] Bitmap manage 232460 pages using 8 pages
+[0] Frame allocator init success
+[0] Relocate initrd data to 0x00000000873f4000
+[0] Talloc allocator init success
+[0] kernel text:          0x80200000-0x80319000
+[0] kernel rodata:        0x80319000-0x803d4000
+[0] kernel init_array:    0x803d4000-0x803d4470
+[0] kernel data:          0x803d4000-0x803e9000
+[0] kernel bss:           0x803e9000-0x873ec000
+[0] kernel heap:          0x873ec000-0xc0000000
+[0] map mmio: 0x100000-0x102000
+[0] map mmio: 0x2000000-0x2010000
+[0] map mmio: 0xc000000-0xc210000
+[0] map mmio: 0x10000000-0x10009000
+[0] map mmio: 0x30000000-0x40000000
+[0] Build kernel address space success
+[0] Activate paging mode success
+[0] Init qemu plic success
+[0] Init rtc, base_addr:0x101000, irq:11
+[0] PLIC enable irq 11 for hart 0, priority 1
+[0] Init rtc success, current time: "2026-12-18 09:06:56"
+[0] Init uart, base_addr:0x10000000,irq:10
+[0] PLIC enable irq 10 for hart 0, priority 1
+[0] Init uart success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10008000,irq:8
+[0] Block device size is 59MB
+[0] [blk] backend=sda state=ReadyVerified cap_sectors=120832 cap_verified=true
+[0] PLIC enable irq 8 for hart 0, priority 1
+[0] Init block device success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10007000,irq:7
+[0] Block device size is 16MB
+[0] PLIC enable irq 7 for hart 0, priority 1
+[0] Init block device success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10006000,irq:6
+[0] Block device size is 16MB
+[0] Init shadow block device (durable image for crash tests)
+[0] PLIC enable irq 6 for hart 0, priority 1
+[0] Init block device success
+[0] Init dbfs block device (persistent virtio-blk) success
+[0] register fs success
+[0] ramfs init success
+[0] procfs init success
+[0] devfs init success
+[0] sysfs init success
+[0] pipefs init success
+[0] [dbfs] step1: lookup /dev/dbfs ...
+[0] [dbfs] step2: /dev/dbfs FOUND
+[0] [dbfs] step3: got dev inode, i_mount ...
+[0] [crash] bar seq=1 sectors=32 dev_flush=1
+[0] [crash] bar seq=2 sectors=3 dev_flush=2
+[0] [crash] bar seq=3 sectors=8 dev_flush=3
+[0] [crash] bar seq=4 sectors=3 dev_flush=4
+[0] [crash] bar seq=5 sectors=8 dev_flush=5
+[0] [dbfs] step4: i_mount OK
+[0] [dbfs] step5: mounted at /dbfs
+[0] mount fs success
+drwxr-xr-x      4KB root 
+drwxr-xr-x      4KB var 
+drwxr-xr-x      4KB etc 
+drwxr-xr-x      4KB dev 
+drwxr-xr-x      4KB proc 
+drwxr-xr-x      4KB sys 
+drwxrwxrwx      4KB tmp 
+drwxr-xr-x      4KB tests 
+drwxr-xr-x      4KB dbfs 
+[0] Initrd populate success
+[0] Init filesystem success
+[0] ++++ setup interrupt ++++
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] ++++ setup interrupt done, enable:true ++++
+[0] Init task success
+[0] Begin run task...
+[0] kthread_init start...
+[0] [m1] ============ probe begin (selector=59 MiB) ============
+[0] [blk-irq] #2 ack=true woke=false irq_enter=2 irq_wake=0 in_flight=0
+[0] [blk-irq] #3 ack=true woke=false irq_enter=3 irq_wake=0 in_flight=0
+[0] [blk-irq] #4 ack=true woke=false irq_enter=4 irq_wake=0 in_flight=0
+[0] [blk-irq] #5 ack=true woke=false irq_enter=5 irq_wake=0 in_flight=0
+[0] [blk-irq] #6 ack=true woke=false irq_enter=6 irq_wake=0 in_flight=0
+[0] [blk-irq] #2 ack=true woke=false irq_enter=2 irq_wake=0 in_flight=0
+[0] [blk-irq] #3 ack=true woke=false irq_enter=3 irq_wake=0 in_flight=0
+[0] [blk-irq] #4 ack=true woke=false irq_enter=4 irq_wake=0 in_flight=0
+[0] [blk-irq] #5 ack=true woke=false irq_enter=5 irq_wake=0 in_flight=0
+[0] [blk-irq] #6 ack=true woke=false irq_enter=6 irq_wake=0 in_flight=0
+[0] [crash] bar seq=6 sectors=5 dev_flush=6
+[0] [blk-irq] #7 ack=true woke=false irq_enter=7 irq_wake=0 in_flight=0
+[0] [blk-irq] #8 ack=true woke=false irq_enter=8 irq_wake=0 in_flight=0
+[0] [blk-irq] #7 ack=true woke=false irq_enter=7 irq_wake=0 in_flight=0
+[0] [blk-irq] #8 ack=true woke=false irq_enter=8 irq_wake=0 in_flight=0
+[0] [crash] bar seq=7 sectors=8 dev_flush=7
+[0] [tac] 59 BEGIN mode=CE_ON ino=2 fd=3 workload=8x4KiB/1commit
+[0] [tac] 59 LAST_WRITE ret=4096
+[0] [tac] 59 WRITE_PHASE wsec=0 wreq=0 wbytes=0 flush=0 buffered=true (expect all 0 / true)
+[0] [crash] bar seq=8 sectors=69 dev_flush=8
+[0] [crash] bar seq=9 sectors=8 dev_flush=9
+[0] [tac] 59 COMMIT ok=true wbytes=39424 wsec=77 wreq=13 flush=2 avg_x100=592 size=32768
+[0] [tac] 59 GATE bytes=true sectors=true flush=true buffered=true content=true size_ok=true | merge=true
+[0] [tac] 59 RESULT=PASS
+[0] [m1] DONE
+QEMU: Terminated
+[ce-ablation] RESULT=PASS runs_per_selector=3 metrics=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/results/ce-ablation-3/metrics.csv

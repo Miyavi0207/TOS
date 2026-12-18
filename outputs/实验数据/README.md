@@ -108,3 +108,16 @@ WSL2 已具备 FUSE3 和 `/dev/fuse`。pjdfstest 已获取并编译，源码提�
 ## 源码补充（2026-12-17）
 
 仓库现在同时包含 `source/Alien-main/` 源码快照。快照包括 Alien 内核、DBFS2 核心、适配入口、用户性能程序和 M3/M5 脚本，排除了构建产物、磁盘镜像和测试二进制。目录说明见仓库根目录的 [`SOURCE-README.md`](../../SOURCE-README.md)。
+
+## CE ON/OFF 提交形状消融（2026-12-18）
+
+复用了 TAC-1 selector 58/59，各执行 3 次隔离 QEMU。CE OFF 对 8 次 4 KiB 写入执行 8 次独立提交，CE ON 对同样的 8 次写入执行 1 次缓冲提交。
+
+| 模式 | 写入字节 | 扇区 | 请求 | flush |
+|---|---:|---:|---:|---:|
+| CE OFF，8 次提交 | 311,808 | 609 | 97 | 16 |
+| CE ON，1 次提交 | 39,424 | 77 | 13 | 2 |
+
+在这个固定 TAC workload 中，CE ON 相对 CE OFF 减少 87.4% 设备写入字节、86.6% 请求和 87.5% flush。两组 3/3 PASS。完整日志、CSV 和脚本见 [`CE-ablation`](CE-ablation)。
+
+这是一组提交形状机制消融，不等价于完整 `dbfs_perf` 吞吐对照。下一步应把相同开关接入用户态性能 workload，分别测 CE OFF/ON 的端到端延迟和堆峰值，再进入 M4 FUSE3 适配。
