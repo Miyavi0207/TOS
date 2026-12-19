@@ -9,8 +9,8 @@ D07,fair CE_PER_INODE vs CE_GROUP benchmark,PARTIAL,8-file fresh-image microbenc
 D08,concurrency and overlapping groups,PARTIAL,sequential overlapping-group and ticket-reuse probe passes plus commit overhead breakdown,multi-hart concurrent callers and lock contention remain
 D09,application workload,PARTIAL,9-file marker workload 3 runs/mode passes 9/9 and quantifies device savings plus latency tradeoff,add crash-marker recovery and application semantics
 D10,harness correctness,PARTIAL,existing scripts preserve logs but n small,add independent marker and fail-fast checks
-D11,environment/SMP limits,OPEN,host lacks toolchain but WSL has tools,record guest SMP and repeat environment
-D12,related work and novelty,OPEN,initial novelty claim only,complete related-work matrix and narrow claim
+D11,environment/SMP limits,PARTIAL,WSL build works and SMP=2 plus one SMP=4 matrix are recorded; intermittent SMP=4 startup stalls remain,stabilize SMP=4 or bound the supported evaluation target
+D12,related work and novelty,CLOSED,related-work matrix and narrow claim boundary are recorded in agent-novelty-review.md and the submission readiness package,keep claims limited to DBFS2 group durability handoff
 D13,application crash-marker recovery,CLOSED,8 data files plus 1 marker pass data-barrier OLD and metadata-commit NEW recovery with 9/9 uniform generations,QEMU-shadow evidence only; add SMP and physical-device validation
 D14,SMP concurrent overlap,PARTIAL,SMP=2 two-task rendezvous passes with one rejected overlapping ticket and uniform 3-inode NEW readback,repeat three times and add SMP=4 plus rejection-class logging
 D15,SMP repeat matrix,CLOSED,Three SMP=2 runs and one SMP=4 run all pass with deterministic overlap conflict handling and uniform NEW generation,expand to four concurrent callers and measure contention latency
