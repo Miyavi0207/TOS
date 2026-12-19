@@ -133,7 +133,13 @@ WSL2 已具备 FUSE3 和 `/dev/fuse`。pjdfstest 已获取并编译，源码提�
 | 100 次小写延迟 | 14935.48 us/op | 206.15 us/op |
 | 堆峰值增量 | 576,142 B | 1,744,922 B |
 
-这是端到端性能信号，说明 CE 的写回合并显著减少了同步写路径等待，但 CE ON 也增加了堆占用。当前还没有把这组 CE ON workload 做重启后持久性和崩溃恢复核对，因此暂不把上述加速写成完整 durability 结论。原始日志、统计和分组目录见 [`CE-e2e`](CE-e2e)。
+这是端到端性能信号，说明 CE 的写回合并显著减少了同步写路径等待，但 CE ON 也增加了堆占用。端到端 workload 的完整标记文件恢复核对仍需补做，当前性能加速不单独等价于完整 durability 结论。原始日志、统计和分组目录见 [`CE-e2e`](CE-e2e)。
+
+## CE ON 重启持久性和崩溃一致性（2026-12-19）
+
+完成 CE ON 聚焦故障矩阵 5/5 PASS。五个故障点分别覆盖未同步 epoch、数据屏障前、提交屏障后、数据 pre-flush 和元数据提交前 pre-flush。恢复结果依次满足 OLD、OLD、NEW、OLD、OLD，恢复 oracle 拒绝 MIXED 内容。
+
+这组结果验证了 CE ON DBFS2 提交路径在 QEMU durable-shadow 模型下的可判定恢复行为。它不是物理掉电实验，也还不是完整 `dbfs_perf` 文件集合的重启校验。原始日志和哈希见 [`CE-on-persistence`](CE-on-persistence)。
 
 ## CCFS 对比和后续方案
 
