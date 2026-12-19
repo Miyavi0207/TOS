@@ -25,7 +25,11 @@ run_one() {
     grep '\[d12\]' "$log"
 }
 
-run_one ce_group_disjoint 145
-run_one ce_per_inode_disjoint 146
+for i in 1 2 3; do
+    run_one "ce_group_disjoint_r${i}" 145
+done
+for i in 1 2 3; do
+    run_one "ce_per_inode_disjoint_r${i}" 146
+done
 echo '[d13] SUMMARY'
-grep '\[d12\] mode=' "$W"/logs/*.log
+grep '\[d12\] mode=' "$W"/logs/ce_group_disjoint_r*.log "$W"/logs/ce_per_inode_disjoint_r*.log

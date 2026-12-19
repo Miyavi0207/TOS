@@ -73,6 +73,12 @@ static D12_LAT_2: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUs
 static D12_LAT_3: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
 static D12_GROUP_MODE: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(1);
 static D12_OVERLAP_MODE: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(1);
+static D12_BASE_C_WREQ: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+static D12_BASE_C_WSEC: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+static D12_BASE_D_WREQ: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+static D12_BASE_D_WSEC: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+static D12_BASE_D_FLUSH: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+static D12_BASE_D_FLUSH_OK: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
 
 fn row(op: &str, ret: isize, before: &blkstat::Totals, after: &blkstat::Totals, us: usize) {
     let d = blkstat::delta(before, after);
@@ -954,6 +960,13 @@ fn d12_contention_worker(which: usize) {
     }
     let done_prev = D12_DONE.fetch_add(1, core::sync::atomic::Ordering::AcqRel);
     if done_prev + 1 == 4 {
+        let io_after = blkstat::totals();
+        let c_wreq = io_after.c_wreq.saturating_sub(D12_BASE_C_WREQ.load(core::sync::atomic::Ordering::Acquire) as u64);
+        let c_wsec = io_after.c_wsec.saturating_sub(D12_BASE_C_WSEC.load(core::sync::atomic::Ordering::Acquire) as u64);
+        let d_wreq = io_after.d_wreq.saturating_sub(D12_BASE_D_WREQ.load(core::sync::atomic::Ordering::Acquire) as u64);
+        let d_wsec = io_after.d_wsec.saturating_sub(D12_BASE_D_WSEC.load(core::sync::atomic::Ordering::Acquire) as u64);
+        let d_flush = io_after.d_flush.saturating_sub(D12_BASE_D_FLUSH.load(core::sync::atomic::Ordering::Acquire) as u64);
+        let d_flush_ok = io_after.d_flush_ok.saturating_sub(D12_BASE_D_FLUSH_OK.load(core::sync::atomic::Ordering::Acquire) as u64);
         let task = current_task();
         let mut classes = Vec::new();
         let mut readback_ok = true;
@@ -986,11 +999,12 @@ fn d12_contention_worker(which: usize) {
             D12_RESULT_3.load(core::sync::atomic::Ordering::Acquire),
         ].iter().filter(|x| **x == 1).count();
         let verdict = D12_SEED_OK.load(core::sync::atomic::Ordering::Acquire) == 1 && readback_ok && uniform;
-        println!("[d12] mode={} layout={} workers=4 ready={} done={} committed={} rejected={} lat_us={}/{}/{}/{} p50_us={} p95_us={} classes={} uniform={} VERDICT={}",
+        println!("[d12] mode={} layout={} workers=4 ready={} done={} committed={} rejected={} lat_us={}/{}/{}/{} p50_us={} p95_us={} c_wreq={} c_wsec={} d_wreq={} d_wsec={} d_flush={} d_flush_ok={} classes={} uniform={} VERDICT={}",
             if D12_GROUP_MODE.load(core::sync::atomic::Ordering::Acquire) == 1 { "CE_GROUP" } else { "CE_PER_INODE" },
             if D12_OVERLAP_MODE.load(core::sync::atomic::Ordering::Acquire) == 1 { "OVERLAP" } else { "DISJOINT" },
             D12_READY.load(core::sync::atomic::Ordering::Acquire), D12_DONE.load(core::sync::atomic::Ordering::Acquire),
             committed_count, 4usize.saturating_sub(committed_count), lat[0], lat[1], lat[2], lat[3], p50, p95,
+            c_wreq, c_wsec, d_wreq, d_wsec, d_flush, d_flush_ok,
             classes.join("/"), uniform, if verdict { "PASS" } else { "FAIL" });
         println!("[m1] DONE");
     }
@@ -1024,6 +1038,13 @@ fn d12_four_caller_contention_layout(grouped: bool, overlap: bool) {
     for fd in fds.iter() { let wrote = task.get_file(*fd).and_then(|f| f.write_at(0, &old).ok()).unwrap_or(0); seed_ok = seed_ok && wrote == CHUNK; }
     seed_ok = seed_ok && dbfs2_adapter::dbfs_ce_commit_group(0xD12_0001, &inos).is_ok();
     D12_SEED_OK.store(if seed_ok { 1 } else { 2 }, core::sync::atomic::Ordering::Release);
+    let io_base = blkstat::totals();
+    D12_BASE_C_WREQ.store(io_base.c_wreq as usize, core::sync::atomic::Ordering::Release);
+    D12_BASE_C_WSEC.store(io_base.c_wsec as usize, core::sync::atomic::Ordering::Release);
+    D12_BASE_D_WREQ.store(io_base.d_wreq as usize, core::sync::atomic::Ordering::Release);
+    D12_BASE_D_WSEC.store(io_base.d_wsec as usize, core::sync::atomic::Ordering::Release);
+    D12_BASE_D_FLUSH.store(io_base.d_flush as usize, core::sync::atomic::Ordering::Release);
+    D12_BASE_D_FLUSH_OK.store(io_base.d_flush_ok as usize, core::sync::atomic::Ordering::Release);
     let s0 = crate::task::spawn_kernel_thread(d12_worker_0, "d12-worker-0").is_ok();
     let s1 = crate::task::spawn_kernel_thread(d12_worker_1, "d12-worker-1").is_ok();
     let s2 = crate::task::spawn_kernel_thread(d12_worker_2, "d12-worker-2").is_ok();
