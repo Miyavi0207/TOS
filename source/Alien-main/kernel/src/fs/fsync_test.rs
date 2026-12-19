@@ -296,6 +296,7 @@ pub fn run() {
         134 => d09_application_workload(0),
         135 => d09_application_workload(1),
         136 => d09_application_workload(2),
+        137 => d08_overlap_and_ticket_probe(),
         _ => {
             println!(
                 "[m1] ERROR: unknown selector {} MiB (expect 1..=133)",
@@ -600,6 +601,7 @@ fn d09_application_workload(mode: u8) {
         let wrote = task.get_file(*fd).and_then(|f| f.write_at(0, &new).ok()).unwrap_or(0);
         writes_ok = writes_ok && wrote == CHUNK;
     }
+    let t_write_end = read_timer();
     let commit_ok = if grouped {
         dbfs2_adapter::dbfs_ce_commit_group(0xD09_1000 + mode as u64, &inos).is_ok()
     } else {
@@ -615,14 +617,62 @@ fn d09_application_workload(mode: u8) {
         readback_ok = readback_ok && got == CHUNK && buf.iter().all(|b| *b == PAT_NEW);
     }
     let us = ((t1.saturating_sub(t0) as u128 * 1_000_000u128) / CLOCK_FREQ as u128) as u64;
+    let write_us = ((t_write_end.saturating_sub(t0) as u128 * 1_000_000u128) / CLOCK_FREQ as u128) as u64;
+    let commit_us = ((t1.saturating_sub(t_write_end) as u128 * 1_000_000u128) / CLOCK_FREQ as u128) as u64;
     let wbytes = after.write_bytes().saturating_sub(before.write_bytes());
     let wreq = after.wreq.saturating_sub(before.wreq);
     let wsec = after.wsec.saturating_sub(before.wsec);
     let flush = after.flush_req.saturating_sub(before.flush_req);
     let commits = ce_after.commits.saturating_sub(ce_before.commits);
     let verdict = seed_ok && writes_ok && commit_ok && readback_ok;
-    println!("[d09] mode={} files=8 marker=true wbytes={} wreq={} wsec={} flush={} commits={} us={} seed={} writes={} commit={} readback={} VERDICT={}",
-        mode_name, wbytes, wreq, wsec, flush, commits, us, seed_ok, writes_ok, commit_ok, readback_ok,
+    println!("[d09] mode={} files=8 marker=true wbytes={} wreq={} wsec={} flush={} commits={} us={} write_us={} commit_us={} seed={} writes={} commit={} readback={} VERDICT={}",
+        mode_name, wbytes, wreq, wsec, flush, commits, us, write_us, commit_us, seed_ok, writes_ok, commit_ok, readback_ok,
+        if verdict { "PASS" } else { "FAIL" });
+    println!("[m1] DONE");
+}
+
+/// D08 sequential interleaving probe.  It exercises overlapping group
+/// membership and ticket reuse without pretending to be a multi-hart test.
+fn d08_overlap_and_ticket_probe() {
+    dbfs2_adapter::dbfs_ce_set_enabled(true);
+    let task = match current_task() {
+        Some(t) => t,
+        None => { println!("[d08] TASK=FAIL"); println!("[m1] DONE"); return; }
+    };
+    let mut fds = Vec::new();
+    let mut inos = Vec::new();
+    for i in 0..3usize {
+        let d = match open_named(&alloc::format!("d08-overlap-{}", i), true) {
+            Some(d) => d,
+            None => { println!("[d08] OPEN_FAIL i={}", i); println!("[m1] DONE"); return; }
+        };
+        inos.push(d.inode().and_then(|x| x.get_attr()).map(|s| s.st_ino).unwrap_or(0));
+        fds.push(task.add_file(Arc::new(KernelFile::new(d, constants::io::OpenFlags::O_RDWR))).unwrap_or(0));
+    }
+    let old = alloc::vec![PAT_OLD; CHUNK];
+    let one = alloc::vec![PAT_NEW; CHUNK];
+    let two = alloc::vec![PAT_POST; CHUNK];
+    for fd in fds.iter() { let _ = task.get_file(*fd).and_then(|f| f.write_at(0, &old).ok()); }
+    let seed_ok = dbfs2_adapter::dbfs_ce_commit_group(0xD08_0001, &inos).is_ok();
+    let _ = task.get_file(fds[0]).and_then(|f| f.write_at(0, &one).ok());
+    let _ = task.get_file(fds[1]).and_then(|f| f.write_at(0, &one).ok());
+    let overlap_ab = dbfs2_adapter::dbfs_ce_commit_group(0xD08_0002, &[inos[0], inos[1]]).is_ok();
+    let _ = task.get_file(fds[0]).and_then(|f| f.write_at(0, &two).ok());
+    let _ = task.get_file(fds[2]).and_then(|f| f.write_at(0, &two).ok());
+    let overlap_ac = dbfs2_adapter::dbfs_ce_commit_group(0xD08_0003, &[inos[0], inos[2]]).is_ok();
+    let _ = task.get_file(fds[0]).and_then(|f| f.write_at(0, &one).ok());
+    let _ = task.get_file(fds[2]).and_then(|f| f.write_at(0, &one).ok());
+    let duplicate_rejected = dbfs2_adapter::dbfs_ce_commit_group(0xD08_0003, &[inos[0], inos[2]]).is_err();
+    let cleanup_ok = dbfs2_adapter::dbfs_ce_commit_group(0xD08_0004, &[inos[0], inos[2]]).is_ok();
+    let mut readback_ok = true;
+    for fd in fds.iter() {
+        let mut buf = alloc::vec![0u8; CHUNK];
+        let got = task.get_file(*fd).and_then(|f| f.read_at(0, &mut buf).ok()).unwrap_or(0);
+        readback_ok = readback_ok && got == CHUNK && buf.iter().all(|b| *b == PAT_NEW);
+    }
+    let verdict = seed_ok && overlap_ab && overlap_ac && duplicate_rejected && cleanup_ok && readback_ok;
+    println!("[d08] seed={} overlap_ab={} overlap_ac={} duplicate_rejected={} cleanup={} readback={} VERDICT={}",
+        seed_ok, overlap_ab, overlap_ac, duplicate_rejected, cleanup_ok, readback_ok,
         if verdict { "PASS" } else { "FAIL" });
     println!("[m1] DONE");
 }
@@ -8128,4 +8178,5 @@ fn alien_sync_d3_nlink() {
     );
     println!("[m1] DONE");
 }
+
 
