@@ -16,7 +16,7 @@ The defensible contribution is a database-backed durability handoff for DBFS2 in
 | General ACID transactions | no read isolation or namespace transaction proof | unsupported | do not claim general ACID |
 | Physical power-loss safety | no physical-device run | unsupported | QEMU durable-shadow model only |
 | Superiority to Linux filesystems | no matched Linux ext4/XFS/FAT32 run | unsupported | do not claim external superiority |
-| Stable SMP=4 evaluation | intermittent boot stalls remain | partial | use SMP=2 for matched baseline and disclose limit |
+| Stable SMP=4 evaluation | CE_GROUP is stable but CE_PER_INODE stops after OpenSBI | partial | use SMP=2 for matched baseline and disclose limit |
 
 ## Performance evidence
 

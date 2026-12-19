@@ -1,0 +1,66 @@
+spawn make fake_run SMP=4 DBFS_PERSIST=y DBFS_IMG=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/work/d13-smp4-stability/per_inode-dbfs.img DBFS_CRASH_SHADOW=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/work/d13-smp4-stability/per_inode-shadow.img IMG=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/work/d13-smp4-stability/per_inode-selector.img NET=n
+qemu-system-riscv64 -M virt  -bios default -L /home/pinxiu/.local/dbfs-tools-q722/usr/share/qemu -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/work/d13-smp4-stability/per_inode-selector.img,if=none,format=raw,id=x0 -device virtio-blk-device,drive=x0 -kernel  kernel-qemu --nographic -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/work/d13-smp4-stability/per_inode-dbfs.img,if=none,format=raw,id=x1,cache=directsync -device virtio-blk-device,drive=x1 -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/Alien-main/work/d13-smp4-stability/per_inode-shadow.img,if=none,format=raw,id=x2,cache=directsync -device virtio-blk-device,drive=x2 -initrd tools/initrd/initramfs.cpio.gz -append "rdinit=/init" -smp 4 -m 1024M -serial mon:stdio
+
+OpenSBI v1.8
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : riscv-virtio,qemu
+Platform Features           : medeleg
+Platform HART Count         : 4
+Platform HART Protection    : pmp
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 10000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : syscon-reboot
+Platform Shutdown Device    : syscon-poweroff
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 357 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 101 KB
+Firmware Heap Offset        : 0x4d000
+Firmware Heap Size          : 49 KB (total), 0 KB (reserved), 12 KB (used), 35 KB (free)
+Firmware Scratch Size       : 4096 B (total), 1464 B (used), 2632 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : ipi,pmu,srst,sse,hsm,rfnc,fwft,time,base,legacy,dbcn,dbtr
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Boot HART           : 2
+Domain0 HARTs               : 0*,1*,2*,3*
+Domain0 Region00            : 0x0000000080040000-0x000000008005ffff M: (F,R,W) S/U: ()
+Domain0 Region01            : 0x0000000080000000-0x000000008003ffff M: (F,R,X) S/U: ()
+Domain0 Region02            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region03            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region04            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x00000000bfe00000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 2
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imafdch
+Boot HART ISA Extensions    : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count         : 16
+Boot HART PMP Granularity   : 2 bits
+Boot HART PMP Address Bits  : 54
+Boot HART MHPM Info         : 16 (0x0007fff8)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000001666
+Boot HART MEDELEG           : 0x0000000000f4b509
