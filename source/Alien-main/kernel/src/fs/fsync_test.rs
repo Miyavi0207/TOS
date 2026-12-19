@@ -293,6 +293,9 @@ pub fn run() {
         131 => ce_group_crash_verify_n(16, true, "GROUP16_META"),
         132 => ce_group_bench(8, false),
         133 => ce_group_bench(8, true),
+        134 => d09_application_workload(0),
+        135 => d09_application_workload(1),
+        136 => d09_application_workload(2),
         _ => {
             println!(
                 "[m1] ERROR: unknown selector {} MiB (expect 1..=133)",
@@ -550,6 +553,77 @@ fn ce_group_bench(n: usize, grouped: bool) {
     println!("[d07] mode={} n={} wbytes={} wreq={} wsec={} flush={} commits={} us={} writes={} commit={} readback={} VERDICT={}",
         if grouped { "CE_GROUP" } else { "CE_PER_INODE" }, n, wbytes, wreq, wsec, flush, commits, us,
         writes_ok, commit_ok, readback_ok, if verdict { "PASS" } else { "FAIL" });
+    println!("[m1] DONE");
+}
+
+/// D09 application-level logical transaction proxy.  A transaction updates
+/// eight data files and one commit-marker file.  CE_GROUP publishes all nine
+/// epochs with one ticket.  The other modes fsync each file independently.
+fn d09_application_workload(mode: u8) {
+    let grouped = mode == 2;
+    let ce_on = mode != 0;
+    dbfs2_adapter::dbfs_ce_set_enabled(ce_on);
+    let task = match current_task() {
+        Some(t) => t,
+        None => { println!("[d09] TASK=FAIL"); println!("[m1] DONE"); return; }
+    };
+    let mode_name = match mode { 0 => "CE_OFF", 1 => "CE_PER_INODE", _ => "CE_GROUP" };
+    let mut fds = Vec::new();
+    let mut inos = Vec::new();
+    for i in 0..9usize {
+        let name = alloc::format!("d09-app-{}-{}", mode_name, i);
+        let d = match open_named(&name, true) {
+            Some(d) => d,
+            None => { println!("[d09] OPEN_FAIL mode={} i={}", mode_name, i); println!("[m1] DONE"); return; }
+        };
+        let ino = d.inode().and_then(|x| x.get_attr()).map(|s| s.st_ino).unwrap_or(0);
+        let fd = task.add_file(Arc::new(KernelFile::new(d, constants::io::OpenFlags::O_RDWR))).unwrap_or(0);
+        fds.push(fd);
+        inos.push(ino);
+    }
+    let old = alloc::vec![PAT_OLD; CHUNK];
+    let new = alloc::vec![PAT_NEW; CHUNK];
+    for fd in fds.iter() {
+        let wrote = task.get_file(*fd).and_then(|f| f.write_at(0, &old).ok()).unwrap_or(0);
+        if wrote != CHUNK { println!("[d09] SEED_WRITE_FAIL mode={}", mode_name); println!("[m1] DONE"); return; }
+    }
+    let seed_ok = if grouped {
+        dbfs2_adapter::dbfs_ce_commit_group(0xD09_0000 + mode as u64, &inos).is_ok()
+    } else {
+        fds.iter().all(|fd| basic::fsync(*fd).is_ok())
+    };
+    let before = blkstat::dev_totals().0;
+    let ce_before = dbfs2_adapter::dbfs_ce_stats();
+    let t0 = read_timer();
+    let mut writes_ok = true;
+    for fd in fds.iter() {
+        let wrote = task.get_file(*fd).and_then(|f| f.write_at(0, &new).ok()).unwrap_or(0);
+        writes_ok = writes_ok && wrote == CHUNK;
+    }
+    let commit_ok = if grouped {
+        dbfs2_adapter::dbfs_ce_commit_group(0xD09_1000 + mode as u64, &inos).is_ok()
+    } else {
+        fds.iter().all(|fd| basic::fsync(*fd).is_ok())
+    };
+    let t1 = read_timer();
+    let after = blkstat::dev_totals().0;
+    let ce_after = dbfs2_adapter::dbfs_ce_stats();
+    let mut readback_ok = true;
+    for fd in fds.iter() {
+        let mut buf = alloc::vec![0u8; CHUNK];
+        let got = task.get_file(*fd).and_then(|f| f.read_at(0, &mut buf).ok()).unwrap_or(0);
+        readback_ok = readback_ok && got == CHUNK && buf.iter().all(|b| *b == PAT_NEW);
+    }
+    let us = ((t1.saturating_sub(t0) as u128 * 1_000_000u128) / CLOCK_FREQ as u128) as u64;
+    let wbytes = after.write_bytes().saturating_sub(before.write_bytes());
+    let wreq = after.wreq.saturating_sub(before.wreq);
+    let wsec = after.wsec.saturating_sub(before.wsec);
+    let flush = after.flush_req.saturating_sub(before.flush_req);
+    let commits = ce_after.commits.saturating_sub(ce_before.commits);
+    let verdict = seed_ok && writes_ok && commit_ok && readback_ok;
+    println!("[d09] mode={} files=8 marker=true wbytes={} wreq={} wsec={} flush={} commits={} us={} seed={} writes={} commit={} readback={} VERDICT={}",
+        mode_name, wbytes, wreq, wsec, flush, commits, us, seed_ok, writes_ok, commit_ok, readback_ok,
+        if verdict { "PASS" } else { "FAIL" });
     println!("[m1] DONE");
 }
 
