@@ -71,6 +71,8 @@ static D12_LAT_0: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUs
 static D12_LAT_1: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
 static D12_LAT_2: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
 static D12_LAT_3: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+static D12_GROUP_MODE: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(1);
+static D12_OVERLAP_MODE: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(1);
 
 fn row(op: &str, ret: isize, before: &blkstat::Totals, after: &blkstat::Totals, us: usize) {
     let d = blkstat::delta(before, after);
@@ -323,10 +325,13 @@ pub fn run() {
         140 => d10_application_crash(drivers::crash::Site::Meta, "APP_META"),
         141 => d10_application_crash_verify(true, "APP_META"),
         142 => d11_concurrent_overlap_probe(),
-        143 => d12_four_caller_contention(),
+        143 => d12_four_caller_contention(true),
+        144 => d12_four_caller_contention(false),
+        145 => d12_four_caller_contention_layout(true, false),
+        146 => d12_four_caller_contention_layout(false, false),
         _ => {
             println!(
-                "[m1] ERROR: unknown selector {} MiB (expect 1..=143)",
+                "[m1] ERROR: unknown selector {} MiB (expect 1..=146)",
                 mode
             );
             println!("[m1] DONE");
@@ -908,12 +913,14 @@ fn d12_contention_worker(which: usize) {
         Some(t) => t,
         None => { D12_READY.fetch_add(1, core::sync::atomic::Ordering::AcqRel); D12_DONE.fetch_add(1, core::sync::atomic::Ordering::AcqRel); loop { do_suspend(); } }
     };
-    let second = which + 1;
+    let overlap = D12_OVERLAP_MODE.load(core::sync::atomic::Ordering::Acquire) == 1;
+    let first = if overlap { 0 } else { which * 2 };
+    let second = if overlap { which + 1 } else { which * 2 + 1 };
     let ticket = 0xD12_0002u64 + which as u64;
     let mut fds = Vec::new();
     let mut inos = Vec::new();
     let mut setup_ok = true;
-    for i in [0usize, second].iter() {
+    for i in [first, second].iter() {
         let d = match open_named(&alloc::format!("d12-contention-{}", i), false) {
             Some(d) => d,
             None => { setup_ok = false; continue; }
@@ -931,7 +938,12 @@ fn d12_contention_worker(which: usize) {
     if prev + 1 >= 4 { D12_START.store(1, core::sync::atomic::Ordering::Release); }
     while D12_START.load(core::sync::atomic::Ordering::Acquire) == 0 { do_suspend(); }
     let t0 = read_timer();
-    let committed = setup_ok && dbfs2_adapter::dbfs_ce_commit_group(ticket, &inos).is_ok();
+    let grouped = D12_GROUP_MODE.load(core::sync::atomic::Ordering::Acquire) == 1;
+    let committed = if grouped {
+        setup_ok && dbfs2_adapter::dbfs_ce_commit_group(ticket, &inos).is_ok()
+    } else {
+        setup_ok && fds.iter().all(|fd| basic::fsync(*fd).is_ok())
+    };
     let t1 = read_timer();
     let us = ((t1.saturating_sub(t0) as u128 * 1_000_000u128) / CLOCK_FREQ as u128) as usize;
     match which {
@@ -946,7 +958,8 @@ fn d12_contention_worker(which: usize) {
         let mut classes = Vec::new();
         let mut readback_ok = true;
         if let Some(task) = task {
-            for i in 0..5usize {
+            let file_count = if D12_OVERLAP_MODE.load(core::sync::atomic::Ordering::Acquire) == 1 { 5 } else { 8 };
+            for i in 0..file_count {
                 let d = open_named(&alloc::format!("d12-contention-{}", i), false);
                 let fd = d.and_then(|d| task.add_file(Arc::new(KernelFile::new(d, constants::io::OpenFlags::O_RDONLY))).ok());
                 let mut buf = alloc::vec![0u8; CHUNK];
@@ -955,7 +968,8 @@ fn d12_contention_worker(which: usize) {
                 classes.push(classify(&buf[..got.min(CHUNK)]));
             }
         } else { readback_ok = false; }
-        let uniform = classes.len() == 5 && classes.iter().all(|x| *x == "OLD" || *x == "NEW");
+        let file_count = if D12_OVERLAP_MODE.load(core::sync::atomic::Ordering::Acquire) == 1 { 5 } else { 8 };
+        let uniform = classes.len() == file_count && classes.iter().all(|x| *x == "OLD" || *x == "NEW");
         let mut lat = [
             D12_LAT_0.load(core::sync::atomic::Ordering::Acquire),
             D12_LAT_1.load(core::sync::atomic::Ordering::Acquire),
@@ -972,7 +986,9 @@ fn d12_contention_worker(which: usize) {
             D12_RESULT_3.load(core::sync::atomic::Ordering::Acquire),
         ].iter().filter(|x| **x == 1).count();
         let verdict = D12_SEED_OK.load(core::sync::atomic::Ordering::Acquire) == 1 && readback_ok && uniform;
-        println!("[d12] workers=4 ready={} done={} committed={} rejected={} lat_us={}/{}/{}/{} p50_us={} p95_us={} classes={} uniform={} VERDICT={}",
+        println!("[d12] mode={} layout={} workers=4 ready={} done={} committed={} rejected={} lat_us={}/{}/{}/{} p50_us={} p95_us={} classes={} uniform={} VERDICT={}",
+            if D12_GROUP_MODE.load(core::sync::atomic::Ordering::Acquire) == 1 { "CE_GROUP" } else { "CE_PER_INODE" },
+            if D12_OVERLAP_MODE.load(core::sync::atomic::Ordering::Acquire) == 1 { "OVERLAP" } else { "DISJOINT" },
             D12_READY.load(core::sync::atomic::Ordering::Acquire), D12_DONE.load(core::sync::atomic::Ordering::Acquire),
             committed_count, 4usize.saturating_sub(committed_count), lat[0], lat[1], lat[2], lat[3], p50, p95,
             classes.join("/"), uniform, if verdict { "PASS" } else { "FAIL" });
@@ -986,12 +1002,19 @@ fn d12_worker_1() { d12_contention_worker(1); }
 fn d12_worker_2() { d12_contention_worker(2); }
 fn d12_worker_3() { d12_contention_worker(3); }
 
-fn d12_four_caller_contention() {
+fn d12_four_caller_contention(grouped: bool) {
+    d12_four_caller_contention_layout(grouped, true);
+}
+
+fn d12_four_caller_contention_layout(grouped: bool, overlap: bool) {
     dbfs2_adapter::dbfs_ce_set_enabled(true);
+    D12_GROUP_MODE.store(if grouped { 1 } else { 0 }, core::sync::atomic::Ordering::Release);
+    D12_OVERLAP_MODE.store(if overlap { 1 } else { 0 }, core::sync::atomic::Ordering::Release);
     let task = match current_task() { Some(t) => t, None => { println!("[d12] TASK=FAIL VERDICT=FAIL"); println!("[m1] DONE"); return; } };
     let mut fds = Vec::new();
     let mut inos = Vec::new();
-    for i in 0..5usize {
+    let file_count = if overlap { 5 } else { 8 };
+    for i in 0..file_count {
         let d = match open_named(&alloc::format!("d12-contention-{}", i), true) { Some(d) => d, None => { println!("[d12] OPEN_FAIL i={} VERDICT=FAIL", i); println!("[m1] DONE"); return; } };
         inos.push(d.inode().and_then(|x| x.get_attr()).map(|s| s.st_ino).unwrap_or(0));
         fds.push(task.add_file(Arc::new(KernelFile::new(d, constants::io::OpenFlags::O_RDWR))).unwrap_or(0));
@@ -1005,7 +1028,7 @@ fn d12_four_caller_contention() {
     let s1 = crate::task::spawn_kernel_thread(d12_worker_1, "d12-worker-1").is_ok();
     let s2 = crate::task::spawn_kernel_thread(d12_worker_2, "d12-worker-2").is_ok();
     let s3 = crate::task::spawn_kernel_thread(d12_worker_3, "d12-worker-3").is_ok();
-    println!("[d12] seed={} spawn={}/{}/{}/{} smp_expected=4", seed_ok, s0, s1, s2, s3);
+    println!("[d12] mode={} layout={} seed={} spawn={}/{}/{}/{} smp_expected=4", if grouped { "CE_GROUP" } else { "CE_PER_INODE" }, if overlap { "OVERLAP" } else { "DISJOINT" }, seed_ok, s0, s1, s2, s3);
 }
 
 fn ce_group_crash(site: drivers::crash::Site, tag: &str) {
