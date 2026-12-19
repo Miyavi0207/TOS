@@ -1114,6 +1114,51 @@ pub fn ce_group_ticket_present(ticket: u64) -> DbfsResult<bool> {
     result
 }
 
+/// Validate a durable group decision record after recovery.
+///
+/// Presence alone is insufficient for a recovery oracle.  The record must
+/// have the current version, contain exactly the requested inode/epoch pairs,
+/// and contain no duplicate members or zero epoch numbers.  This is still a
+/// durability-decision check, not a transaction-isolation check.
+pub fn ce_group_ticket_validate(ticket: u64, inos: &[u64]) -> DbfsResult<bool> {
+    if ticket == 0 || inos.is_empty() {
+        return Ok(false);
+    }
+    let mut expected = BTreeSet::new();
+    if inos.iter().any(|ino| !expected.insert(*ino)) {
+        return Ok(false);
+    }
+    let _guard = COMMIT_LOCK.lock();
+    let db = clone_db();
+    let tx = db.tx(false).map_err(DbfsError::from)?;
+    let bucket = match tx.get_bucket(&b"ce_group_commits_v1"[..]) {
+        Ok(bucket) => bucket,
+        Err(jammdb::Error::BucketMissing) => return Ok(false),
+        Err(e) => return Err(DbfsError::from(e)),
+    };
+    let kv = match bucket.get_kv(ticket.to_be_bytes().as_slice()) {
+        Some(kv) => kv,
+        None => return Ok(false),
+    };
+    let record = kv.value();
+    if record.len() < 17 || record[0] != 1 || (record.len() - 1) % 16 != 0 {
+        return Ok(false);
+    }
+    let count = (record.len() - 1) / 16;
+    if count != expected.len() {
+        return Ok(false);
+    }
+    let mut seen = BTreeSet::new();
+    for pair in record[1..].chunks_exact(16) {
+        let ino = u64::from_be_bytes(pair[0..8].try_into().unwrap());
+        let seq = u64::from_be_bytes(pair[8..16].try_into().unwrap());
+        if seq == 0 || !expected.contains(&ino) || !seen.insert(ino) {
+            return Ok(false);
+        }
+    }
+    Ok(seen == expected)
+}
+
 /// `fsync(fd)` 的 CE 实现：**唯一提交点**。
 ///
 /// * `Clean`（无脏数据）→ 直接 `Ok(())`，**0 FLUSH**；

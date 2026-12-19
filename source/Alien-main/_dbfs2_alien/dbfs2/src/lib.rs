@@ -36,7 +36,7 @@ pub use file::{
     dbfs_common_write, dbfs_write_direct, dbfs_m32c26_selftest,
 };
 pub use ce::{
-    ce_commit_group, ce_fsync, ce_group_ticket_present, ce_set_enabled, ce_stats_dump,
+    ce_commit_group, ce_fsync, ce_group_ticket_present, ce_group_ticket_validate, ce_set_enabled, ce_stats_dump,
     ce_syncfs,
 };
 pub use space::{free_bytes, inode_alloc};

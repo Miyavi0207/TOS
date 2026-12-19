@@ -1,0 +1,13 @@
+id,topic,status,evidence_or_gap,next_action
+D01,group durability contract,PARTIAL,ce_commit_group source comment and ticket record exist,write contract table plus negative tests
+D02,pressure flush and bypass interaction,OPEN,pressure path exists but no group-v-pressure matrix,add interleaving selectors
+D03,multi-inode failure rollback and unknown state,PARTIAL,put_back_failed freezes unknown per inode,run 2/4/8/16 inode fault matrix
+D04,ticket content validation,CLOSED,selector 114 validates version length membership epoch and rejects duplicate/zero inputs,extend malformed-record injection if ticket storage is externally corrupt
+D05,group crash matrix,PARTIAL,2/4/8/16 inode data/meta cells pass in QEMU durable-shadow with one run each,repeat cells and add torn-sector injection
+D06,fault-model boundary,DOCUMENTED,QEMU durable-shadow only,keep claims bounded and add real-device plan
+D07,fair CE_PER_INODE vs CE_GROUP benchmark,OPEN,CE ablation is not fair group benchmark,implement same workload baselines
+D08,concurrency and overlapping groups,OPEN,commit lock exists,add overlap/lock order matrix
+D09,application workload,OPEN,no BEGIN/COMMIT workload,add SQLite-like multi-file logical transaction proxy
+D10,harness correctness,PARTIAL,existing scripts preserve logs but n small,add independent marker and fail-fast checks
+D11,environment/SMP limits,OPEN,host lacks toolchain but WSL has tools,record guest SMP and repeat environment
+D12,related work and novelty,OPEN,initial novelty claim only,complete related-work matrix and narrow claim

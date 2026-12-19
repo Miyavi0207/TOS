@@ -278,6 +278,19 @@ pub fn run() {
         111 => ce_group_crash_verify(false, "GROUP_DATA"),
         112 => ce_group_crash(drivers::crash::Site::Meta, "GROUP_META"),
         113 => ce_group_crash_verify(true, "GROUP_META"),
+        114 => ce_group_contract_probe(),
+        120 => ce_group_crash_n(4, drivers::crash::Site::Data, "GROUP4_DATA"),
+        121 => ce_group_crash_verify_n(4, false, "GROUP4_DATA"),
+        122 => ce_group_crash_n(4, drivers::crash::Site::Meta, "GROUP4_META"),
+        123 => ce_group_crash_verify_n(4, true, "GROUP4_META"),
+        124 => ce_group_crash_n(8, drivers::crash::Site::Data, "GROUP8_DATA"),
+        125 => ce_group_crash_verify_n(8, false, "GROUP8_DATA"),
+        126 => ce_group_crash_n(8, drivers::crash::Site::Meta, "GROUP8_META"),
+        127 => ce_group_crash_verify_n(8, true, "GROUP8_META"),
+        128 => ce_group_crash_n(16, drivers::crash::Site::Data, "GROUP16_DATA"),
+        129 => ce_group_crash_verify_n(16, false, "GROUP16_DATA"),
+        130 => ce_group_crash_n(16, drivers::crash::Site::Meta, "GROUP16_META"),
+        131 => ce_group_crash_verify_n(16, true, "GROUP16_META"),
         _ => {
             println!(
                 "[m1] ERROR: unknown selector {} MiB (expect 1..=113)",
@@ -384,6 +397,100 @@ fn ce_group_commit_probe() {
 fn ce_group_ticket_verify() {
     let present = dbfs2_adapter::dbfs_ce_group_ticket_present(0x4D33_0001).unwrap_or(false);
     println!("[ce-group] AFTER_REBOOT ticket=0x4D330001 present={} VERDICT={}", present, if present { "PASS" } else { "FAIL" });
+    println!("[m1] DONE");
+}
+
+/// D04 contract probe.  This keeps invalid inputs side-effect free and checks
+/// that recovery validates the ticket payload rather than only its key.
+fn ce_group_contract_probe() {
+    dbfs2_adapter::dbfs_ce_set_enabled(true);
+    let da = match open_named("m33-contract-a", true) {
+        Some(d) => d,
+        None => { println!("[ce-contract] OPEN_A=FAIL VERDICT=FAIL"); println!("[m1] DONE"); return; }
+    };
+    let db = match open_named("m33-contract-b", true) {
+        Some(d) => d,
+        None => { println!("[ce-contract] OPEN_B=FAIL VERDICT=FAIL"); println!("[m1] DONE"); return; }
+    };
+    let ia = da.inode().ok().and_then(|i| i.get_attr().ok()).map(|s| s.st_ino).unwrap_or(0);
+    let ib = db.inode().ok().and_then(|i| i.get_attr().ok()).map(|s| s.st_ino).unwrap_or(0);
+    let bad_zero = dbfs2_adapter::dbfs_ce_commit_group(0, &[ia, ib]).is_err();
+    let bad_dup = dbfs2_adapter::dbfs_ce_commit_group(0x4D33_0020, &[ia, ia]).is_err();
+    let task = current_task().unwrap();
+    let fda = task.add_file(Arc::new(KernelFile::new(da, constants::io::OpenFlags::O_RDWR))).unwrap_or(0);
+    let fdb = task.add_file(Arc::new(KernelFile::new(db, constants::io::OpenFlags::O_RDWR))).unwrap_or(0);
+    let a = alloc::vec![0xC1u8; 4096];
+    let b = alloc::vec![0xC2u8; 4096];
+    let wa = task.get_file(fda).and_then(|f| f.write_at(0, &a).ok()).unwrap_or(0);
+    let wb = task.get_file(fdb).and_then(|f| f.write_at(0, &b).ok()).unwrap_or(0);
+    let ticket = 0x4D33_0021;
+    let commit_ok = dbfs2_adapter::dbfs_ce_commit_group(ticket, &[ia, ib]).is_ok();
+    let valid = dbfs2_adapter::dbfs_ce_group_ticket_validate(ticket, &[ia, ib]).unwrap_or(false);
+    let wrong_members = dbfs2_adapter::dbfs_ce_group_ticket_validate(ticket, &[ia]).unwrap_or(false);
+    println!("[ce-contract] zero_rejected={} duplicate_rejected={} write_a={} write_b={} commit={} valid={} wrong_members={} VERDICT={}",
+        bad_zero, bad_dup, wa, wb, commit_ok, valid, wrong_members,
+        if bad_zero && bad_dup && commit_ok && valid && !wrong_members { "PASS" } else { "FAIL" });
+    let _ = basic::sys_close(fda);
+    let _ = basic::sys_close(fdb);
+    println!("[m1] DONE");
+}
+
+fn ce_group_file_name(n: usize, i: usize) -> alloc::string::String {
+    alloc::format!("m33-group-{}-{}", n, i)
+}
+
+/// D05 scalable group crash probe.  Each member is seeded OLD, then all
+/// members receive NEW before one group commit.  The recovery oracle must see
+/// one complete generation for every inode and a matching decision ticket.
+fn ce_group_crash_n(n: usize, site: drivers::crash::Site, tag: &str) {
+    dbfs2_adapter::dbfs_ce_set_enabled(true);
+    let task = match current_task() { Some(t) => t, None => { println!("[ce-group-n] TASK=FAIL"); println!("[m1] DONE"); return; } };
+    let mut dentries = alloc::vec::Vec::new();
+    let mut inos = alloc::vec::Vec::new();
+    let mut fds = alloc::vec::Vec::new();
+    for i in 0..n {
+        let d = match open_named(&ce_group_file_name(n, i), true) { Some(d) => d, None => { println!("[ce-group-n] OPEN_FAIL n={} i={}", n, i); println!("[m1] DONE"); return; } };
+        let ino = match d.inode().and_then(|x| x.get_attr()).map(|s| s.st_ino) { Ok(v) => v, Err(_) => 0 };
+        let fd = task.add_file(Arc::new(KernelFile::new(d.clone(), constants::io::OpenFlags::O_RDWR))).unwrap_or(0);
+        dentries.push(d); inos.push(ino); fds.push(fd);
+    }
+    let old_ticket = 0x4D33_1000u64 + n as u64;
+    let new_ticket = old_ticket + 0x100;
+    let old = alloc::vec![PAT_OLD; CHUNK];
+    let new = alloc::vec![PAT_NEW; CHUNK];
+    for fd in fds.iter() { let _ = task.get_file(*fd).and_then(|f| f.write_at(0, &old).ok()); }
+    let old_ok = dbfs2_adapter::dbfs_ce_commit_group(old_ticket, &inos).is_ok();
+    for fd in fds.iter() { let _ = task.get_file(*fd).and_then(|f| f.write_at(0, &new).ok()); }
+    drivers::crash::arm_site(site, usize::MAX);
+    println!("[ce-group-n] ARM n={} tag={} old_seed={} expect={}", n, tag, old_ok,
+        if matches!(site, drivers::crash::Site::Data) { "OLD" } else { "NEW" });
+    let result = dbfs2_adapter::dbfs_ce_commit_group(new_ticket, &inos);
+    println!("[ce-group-n] ERROR n={} result={:?}", n, result);
+    let _ = dentries;
+    println!("[m1] DONE");
+}
+
+fn ce_group_crash_verify_n(n: usize, expect_new: bool, tag: &str) {
+    dbfs2_adapter::dbfs_ce_set_enabled(true);
+    let task = match current_task() { Some(t) => t, None => { println!("[ce-group-n] VERIFY TASK=FAIL"); println!("[m1] DONE"); return; } };
+    let mut classes = alloc::vec::Vec::new();
+    let mut inos = alloc::vec::Vec::new();
+    for i in 0..n {
+        let d = match open_named(&ce_group_file_name(n, i), false) { Some(d) => d, None => { println!("[ce-group-n] VERIFY OPEN_FAIL n={} i={}", n, i); println!("[m1] DONE"); return; } };
+        let ino = d.inode().and_then(|x| x.get_attr()).map(|s| s.st_ino).unwrap_or(0);
+        let fd = task.add_file(Arc::new(KernelFile::new(d, constants::io::OpenFlags::O_RDONLY))).unwrap_or(0);
+        let mut buf = alloc::vec![0u8; CHUNK];
+        let got = task.get_file(fd).and_then(|f| f.read_at(0, &mut buf).ok()).unwrap_or(0);
+        classes.push(classify(&buf[..got.min(CHUNK)])); inos.push(ino);
+    }
+    let new_ticket = 0x4D33_1000u64 + n as u64 + 0x100;
+    let ticket = dbfs2_adapter::dbfs_ce_group_ticket_validate(new_ticket, &inos).unwrap_or(false);
+    let expected = if expect_new { "NEW" } else { "OLD" };
+    let all_same = classes.iter().all(|x| *x == expected);
+    let ticket_ok = if expect_new { ticket } else { !ticket };
+    let pair_ok = all_same && ticket_ok;
+    println!("[ce-group-n] VERIFY n={} tag={} classes={} ticket_valid={} expect={} VERDICT={}",
+        n, tag, classes.join("/"), ticket, expected, if pair_ok { "PASS" } else { "FAIL" });
     println!("[m1] DONE");
 }
 
@@ -7888,4 +7995,3 @@ fn alien_sync_d3_nlink() {
     );
     println!("[m1] DONE");
 }
-

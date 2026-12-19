@@ -82,6 +82,11 @@ pub fn dbfs_ce_commit_group(ticket: u64, inos: &[u64]) -> Result<(), dbfs2::Dbfs
 pub fn dbfs_ce_group_ticket_present(ticket: u64) -> Result<bool, dbfs2::DbfsError> {
     dbfs2::ce_group_ticket_present(ticket)
 }
+
+/// Validate ticket version, length, inode membership and epoch numbers.
+pub fn dbfs_ce_group_ticket_validate(ticket: u64, inos: &[u64]) -> Result<bool, dbfs2::DbfsError> {
+    dbfs2::ce_group_ticket_validate(ticket, inos)
+}
 /// M2.2.4：武装提交路径故障注入点。
 pub fn dbfs_ce_arm_failure(site: u8, model: u8) -> bool {
     dbfs2::ce::arm_failure(site, model)
