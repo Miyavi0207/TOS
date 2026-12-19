@@ -5,7 +5,7 @@ D03,multi-inode failure rollback and unknown state,PARTIAL,put_back_failed freez
 D04,ticket content validation,CLOSED,selector 114 validates version length membership epoch and rejects duplicate/zero inputs,extend malformed-record injection if ticket storage is externally corrupt
 D05,group crash matrix,PARTIAL,2/4/8/16 inode data/meta cells pass with 18/18 repeated QEMU durable-shadow trials,torn-sector injection and physical-device repetition remain
 D06,fault-model boundary,DOCUMENTED,QEMU durable-shadow only,keep claims bounded and add real-device plan
-D07,fair CE_PER_INODE vs CE_GROUP benchmark,OPEN,CE ablation is not fair group benchmark,implement same workload baselines
+D07,fair CE_PER_INODE vs CE_GROUP benchmark,PARTIAL,8-file fresh-image microbenchmark 3 runs/mode shows 87.5% fewer flushes and 12.38% lower mean latency,add application workload and more group sizes
 D08,concurrency and overlapping groups,OPEN,commit lock exists,add overlap/lock order matrix
 D09,application workload,OPEN,no BEGIN/COMMIT workload,add SQLite-like multi-file logical transaction proxy
 D10,harness correctness,PARTIAL,existing scripts preserve logs but n small,add independent marker and fail-fast checks

@@ -291,9 +291,11 @@ pub fn run() {
         129 => ce_group_crash_verify_n(16, false, "GROUP16_DATA"),
         130 => ce_group_crash_n(16, drivers::crash::Site::Meta, "GROUP16_META"),
         131 => ce_group_crash_verify_n(16, true, "GROUP16_META"),
+        132 => ce_group_bench(8, false),
+        133 => ce_group_bench(8, true),
         _ => {
             println!(
-                "[m1] ERROR: unknown selector {} MiB (expect 1..=113)",
+                "[m1] ERROR: unknown selector {} MiB (expect 1..=133)",
                 mode
             );
             println!("[m1] DONE");
@@ -491,6 +493,63 @@ fn ce_group_crash_verify_n(n: usize, expect_new: bool, tag: &str) {
     let pair_ok = all_same && ticket_ok;
     println!("[ce-group-n] VERIFY n={} tag={} classes={} ticket_valid={} expect={} VERDICT={}",
         n, tag, classes.join("/"), ticket, expected, if pair_ok { "PASS" } else { "FAIL" });
+    println!("[m1] DONE");
+}
+
+/// D07 fair device-cost comparison.  Both modes write the same eight files
+/// with CE enabled and the same 4 KiB payload.  PER_INODE calls fsync on each
+/// file.  GROUP publishes all eight epochs with one durable ticket.
+fn ce_group_bench(n: usize, grouped: bool) {
+    dbfs2_adapter::dbfs_ce_set_enabled(true);
+    let task = match current_task() {
+        Some(t) => t,
+        None => { println!("[d07] TASK=FAIL"); println!("[m1] DONE"); return; }
+    };
+    let mut fds = Vec::new();
+    let mut inos = Vec::new();
+    for i in 0..n {
+        let d = match open_named(&alloc::format!("d07-bench-{}-{}", if grouped { "group" } else { "per-inode" }, i), true) {
+            Some(d) => d,
+            None => { println!("[d07] OPEN_FAIL i={}", i); println!("[m1] DONE"); return; }
+        };
+        let ino = d.inode().and_then(|x| x.get_attr()).map(|s| s.st_ino).unwrap_or(0);
+        let fd = task.add_file(Arc::new(KernelFile::new(d, constants::io::OpenFlags::O_RDWR))).unwrap_or(0);
+        fds.push(fd);
+        inos.push(ino);
+    }
+    let payload = alloc::vec![PAT_NEW; CHUNK];
+    let before = blkstat::dev_totals().0;
+    let ce_before = dbfs2_adapter::dbfs_ce_stats();
+    let t0 = read_timer();
+    let mut writes_ok = true;
+    for fd in fds.iter() {
+        let wrote = task.get_file(*fd).and_then(|f| f.write_at(0, &payload).ok()).unwrap_or(0);
+        writes_ok = writes_ok && wrote == CHUNK;
+    }
+    let commit_ok = if grouped {
+        dbfs2_adapter::dbfs_ce_commit_group(0xD07_0000 + n as u64, &inos).is_ok()
+    } else {
+        fds.iter().all(|fd| basic::fsync(*fd).is_ok())
+    };
+    let t1 = read_timer();
+    let after = blkstat::dev_totals().0;
+    let ce_after = dbfs2_adapter::dbfs_ce_stats();
+    let mut readback_ok = true;
+    for fd in fds.iter() {
+        let mut buf = alloc::vec![0u8; CHUNK];
+        let got = task.get_file(*fd).and_then(|f| f.read_at(0, &mut buf).ok()).unwrap_or(0);
+        readback_ok = readback_ok && got == CHUNK && buf.iter().all(|b| *b == PAT_NEW);
+    }
+    let us = ((t1.saturating_sub(t0) as u128 * 1_000_000u128) / CLOCK_FREQ as u128) as u64;
+    let wbytes = after.write_bytes().saturating_sub(before.write_bytes());
+    let wreq = after.wreq.saturating_sub(before.wreq);
+    let wsec = after.wsec.saturating_sub(before.wsec);
+    let flush = after.flush_req.saturating_sub(before.flush_req);
+    let commits = ce_after.commits.saturating_sub(ce_before.commits);
+    let verdict = writes_ok && commit_ok && readback_ok;
+    println!("[d07] mode={} n={} wbytes={} wreq={} wsec={} flush={} commits={} us={} writes={} commit={} readback={} VERDICT={}",
+        if grouped { "CE_GROUP" } else { "CE_PER_INODE" }, n, wbytes, wreq, wsec, flush, commits, us,
+        writes_ok, commit_ok, readback_ok, if verdict { "PASS" } else { "FAIL" });
     println!("[m1] DONE");
 }
 
@@ -7995,3 +8054,4 @@ fn alien_sync_d3_nlink() {
     );
     println!("[m1] DONE");
 }
+
