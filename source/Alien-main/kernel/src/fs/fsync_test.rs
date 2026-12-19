@@ -297,9 +297,13 @@ pub fn run() {
         135 => d09_application_workload(1),
         136 => d09_application_workload(2),
         137 => d08_overlap_and_ticket_probe(),
+        138 => d10_application_crash(drivers::crash::Site::Data, "APP_DATA"),
+        139 => d10_application_crash_verify(false, "APP_DATA"),
+        140 => d10_application_crash(drivers::crash::Site::Meta, "APP_META"),
+        141 => d10_application_crash_verify(true, "APP_META"),
         _ => {
             println!(
-                "[m1] ERROR: unknown selector {} MiB (expect 1..=133)",
+                "[m1] ERROR: unknown selector {} MiB (expect 1..=141)",
                 mode
             );
             println!("[m1] DONE");
@@ -673,6 +677,83 @@ fn d08_overlap_and_ticket_probe() {
     let verdict = seed_ok && overlap_ab && overlap_ac && duplicate_rejected && cleanup_ok && readback_ok;
     println!("[d08] seed={} overlap_ab={} overlap_ac={} duplicate_rejected={} cleanup={} readback={} VERDICT={}",
         seed_ok, overlap_ab, overlap_ac, duplicate_rejected, cleanup_ok, readback_ok,
+        if verdict { "PASS" } else { "FAIL" });
+    println!("[m1] DONE");
+}
+
+/// D10 application crash-marker probe.  The logical transaction contains
+/// eight data files and one marker file.  Recovery must observe all nine
+/// members at the same generation, including the marker.
+fn d10_application_crash(site: drivers::crash::Site, tag: &str) {
+    dbfs2_adapter::dbfs_ce_set_enabled(true);
+    let task = match current_task() {
+        Some(t) => t,
+        None => { println!("[d10] TASK=FAIL"); println!("[m1] DONE"); return; }
+    };
+    let mut fds = Vec::new();
+    let mut inos = Vec::new();
+    for i in 0..9usize {
+        let d = match open_named(&alloc::format!("d10-app-{}", i), true) {
+            Some(d) => d,
+            None => { println!("[d10] OPEN_FAIL i={}", i); println!("[m1] DONE"); return; }
+        };
+        let ino = d.inode().and_then(|x| x.get_attr()).map(|s| s.st_ino).unwrap_or(0);
+        let fd = task.add_file(Arc::new(KernelFile::new(d, constants::io::OpenFlags::O_RDWR))).unwrap_or(0);
+        fds.push(fd);
+        inos.push(ino);
+    }
+    let old = alloc::vec![PAT_OLD; CHUNK];
+    let new = alloc::vec![PAT_NEW; CHUNK];
+    let mut old_writes = true;
+    for fd in fds.iter() {
+        let wrote = task.get_file(*fd).and_then(|f| f.write_at(0, &old).ok()).unwrap_or(0);
+        old_writes = old_writes && wrote == CHUNK;
+    }
+    let old_ok = old_writes && dbfs2_adapter::dbfs_ce_commit_group(0xD10_0001, &inos).is_ok();
+    let mut new_writes = true;
+    for fd in fds.iter() {
+        let wrote = task.get_file(*fd).and_then(|f| f.write_at(0, &new).ok()).unwrap_or(0);
+        new_writes = new_writes && wrote == CHUNK;
+    }
+    drivers::crash::arm_site(site, usize::MAX);
+    println!("[d10] ARM tag={} members=9 old_seed={} writes={} expect={}",
+        tag, old_ok, new_writes,
+        if matches!(site, drivers::crash::Site::Data) { "OLD" } else { "NEW" });
+    let result = dbfs2_adapter::dbfs_ce_commit_group(0xD10_0002, &inos);
+    println!("[d10] ERROR crash point returned result={:?}", result);
+    println!("[m1] DONE");
+}
+
+fn d10_application_crash_verify(expect_new: bool, tag: &str) {
+    dbfs2_adapter::dbfs_ce_set_enabled(true);
+    let task = match current_task() {
+        Some(t) => t,
+        None => { println!("[d10] VERIFY TASK=FAIL VERDICT=FAIL"); println!("[m1] DONE"); return; }
+    };
+    let mut classes = Vec::new();
+    let mut inos = Vec::new();
+    let mut reads_ok = true;
+    for i in 0..9usize {
+        let d = match open_named(&alloc::format!("d10-app-{}", i), false) {
+            Some(d) => d,
+            None => { println!("[d10] VERIFY OPEN_FAIL i={} VERDICT=FAIL", i); println!("[m1] DONE"); return; }
+        };
+        let ino = d.inode().and_then(|x| x.get_attr()).map(|s| s.st_ino).unwrap_or(0);
+        let fd = task.add_file(Arc::new(KernelFile::new(d, constants::io::OpenFlags::O_RDONLY))).unwrap_or(0);
+        let mut buf = alloc::vec![0u8; CHUNK];
+        let got = task.get_file(fd).and_then(|f| f.read_at(0, &mut buf).ok()).unwrap_or(0);
+        reads_ok = reads_ok && got == CHUNK;
+        classes.push(classify(&buf[..got.min(CHUNK)]));
+        inos.push(ino);
+    }
+    let expected = if expect_new { "NEW" } else { "OLD" };
+    let all_same = classes.iter().all(|x| *x == expected);
+    let ticket = dbfs2_adapter::dbfs_ce_group_ticket_validate(0xD10_0002, &inos).unwrap_or(false);
+    let ticket_ok = if expect_new { ticket } else { !ticket };
+    let marker_ok = classes.get(8).copied() == Some(expected);
+    let verdict = reads_ok && all_same && marker_ok && ticket_ok;
+    println!("[d10] VERIFY tag={} classes={} marker={} ticket_valid={} expect={} VERDICT={}",
+        tag, classes.join("/"), marker_ok, ticket, expected,
         if verdict { "PASS" } else { "FAIL" });
     println!("[m1] DONE");
 }
