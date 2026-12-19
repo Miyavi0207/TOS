@@ -1,0 +1,9 @@
+claim,evidence,status,boundary
+cross-inode group commit publishes selected epochs in one JammDB commit,M3-3 group probe plus D05 4/8/16 matrix,SUPPORTED,QEMU durable-shadow only
+recovery decision ticket identifies committed group,selector 114 and D05 NEW cells with ticket validation,SUPPORTED,version/membership checked for current record format
+old/new group members do not mix at tested barriers,D05 6/6 cells,SUPPORTED,one run per cell and no torn-sector repetition
+CE pressure flush preserves data and accounting,selector 44 D02 pressure report,SUPPORTED,pressure-only interaction without group overlap
+full ACID user transactions,no user BEGIN/COMMIT/ABORT or isolation matrix,NOT_SUPPORTED,do not claim
+physical power-loss safety,QEMU durable-shadow model,NOT_SUPPORTED,requires real device testing
+fair CE_PER_INODE vs CE_GROUP application benchmark,not yet run,OPEN,required for performance claim
+FUSE3/pjdfstest compatibility,unprivileged environment only,OPEN,no Alien DBFS-FUSE adapter
