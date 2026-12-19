@@ -8,8 +8,8 @@ The evidence is stronger for a CCF-C full-paper submission because the matched b
 
 - Correctness is strong for this workload. Six runs pass, all workers complete, and all eight files remain uniformly NEW.
 - Device efficiency is reproducible. CE_GROUP consistently uses 664 low-level write requests and 8 flushes, compared with 712 requests and 16 flushes for CE_PER_INODE.
-- Latency evidence is mixed in a useful way. The p50 median improves by only 1.8%, while the p95 median increases by 26.0%. This identifies the serialization cost that must be discussed in the paper.
-- Reproducibility is improved by three runs per mode, fresh images, raw logs, and a script that records the complete counter tuple.
+- Latency evidence is mixed in a useful way. Across five runs, the p50 median improves by 7.6%, while the p95 median increases by 19.0%. This identifies the serialization cost that must be discussed in the paper.
+- Reproducibility is improved by five runs per mode, fresh images, raw logs, and a script that records the complete counter tuple.
 
 ## Current CCF-C assessment
 
@@ -17,10 +17,10 @@ The project is a credible CCF-C full-paper candidate with a focused contribution
 
 ## Remaining blockers
 
-1. Repeat the overlap case and explain the CE_PER_INODE noncompletion.
-2. Stabilize or bound the SMP=4 startup issue.
-3. Add an external filesystem baseline such as FAT32 or a host filesystem with the same workload.
+1. Stabilize or bound the SMP=4 startup issue.
+2. Add a physical-device or dm-flakey fault model beyond the QEMU durable shadow.
+3. Extend the external baseline from WSL ext4 and NTFS reference runs to a matched Linux filesystem experiment.
 4. Add physical-device or fault-injection evidence beyond the QEMU durable shadow.
 5. Report confidence intervals or a larger run count for the tail latency result.
 
-The repeat matrix had one discarded CE_PER_INODE startup interruption after OpenSBI. It was rerun successfully and is recorded as an environment limitation.
+The repeat matrix had one discarded CE_PER_INODE startup interruption after OpenSBI. It was rerun successfully and is recorded as an environment limitation. A later SMP=2 overlap diagnostic passed for both CE_PER_INODE and CE_GROUP, so the earlier noncompletion is now classified as an SMP=4 or startup instability signal rather than a general per-inode correctness failure.

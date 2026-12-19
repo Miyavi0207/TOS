@@ -20,11 +20,11 @@ The defensible contribution is a database-backed durability handoff for DBFS2 in
 
 ## Performance evidence
 
-The internal FAT32-versus-DBFS M5-30 matrix has 30 cold starts and reports latency, IOPS, scaling, sequential bandwidth, and heap peak. The D13 matrix has three fresh-image runs per mode with four scheduled callers, eight files, block request counters, sector counters, and flush counters. These two experiments are complementary. M5 is an internal backend trend comparison. D13 is the transaction-path comparison.
+The internal FAT32-versus-DBFS M5-30 matrix has 30 cold starts and reports latency, IOPS, scaling, sequential bandwidth, and heap peak. The D13 matrix now has five fresh-image runs per mode with four scheduled callers, eight files, block request counters, sector counters, and flush counters. A WSL ext4 and NTFS reference baseline adds 40 per-file fsync samples per backend. These experiments are complementary. M5 is an internal backend trend comparison. D13 is the transaction-path comparison. The WSL runs are reference data and are not presented as a matched Linux filesystem comparison.
 
 ## Reviewer-facing limitations
 
-The fault model is QEMU durable-shadow. A first CE_PER_INODE repeat attempt stopped after OpenSBI and was rerun. The three completed CE_PER_INODE rows are all PASS. The overlapping CE_PER_INODE baseline remains a noncompletion that needs a separate implementation investigation. These observations are retained as limitations rather than hidden from the paper.
+The fault model is QEMU durable-shadow. A first CE_PER_INODE repeat attempt stopped after OpenSBI and was rerun. The five completed CE_PER_INODE rows are all PASS. A later SMP=2 overlap diagnostic passed for both CE_PER_INODE and CE_GROUP. The remaining instability is concentrated in SMP=4 startup and is retained as a limitation rather than hidden from the paper.
 
 ## CCF-C assessment
 

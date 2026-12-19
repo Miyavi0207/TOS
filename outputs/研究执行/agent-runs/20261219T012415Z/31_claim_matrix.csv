@@ -8,3 +8,4 @@ general_ACID,unsupported,read isolation and namespace transaction proof absent,n
 physical_power_loss,unsupported,QEMU durable-shadow only,none,real device durability
 Linux_filesystem_superiority,unsupported,no matched Linux ext4 XFS FAT32 run,none,superior to Linux filesystems
 stable_SMP4,partial,intermittent OpenSBI startup stalls,use SMP2 matched baseline with disclosure,stable SMP4 result
+external_reference_baseline,partial,WSL ext4 and NTFS reference runs,independent per-file fsync reference,matched Linux ext4 XFS or FAT32 superiority
