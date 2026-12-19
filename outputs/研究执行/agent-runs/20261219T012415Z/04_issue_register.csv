@@ -1,6 +1,6 @@
 id,topic,status,evidence_or_gap,next_action
 D01,group durability contract,PARTIAL,ce_commit_group source comment and ticket record exist,write contract table plus negative tests
-D02,pressure flush and bypass interaction,OPEN,pressure path exists but no group-v-pressure matrix,add interleaving selectors
+D02,pressure flush and bypass interaction,PARTIAL,selector 44 pressure flush passes with oldest-victim and accounting checks,add explicit group-v-pressure interleaving selector
 D03,multi-inode failure rollback and unknown state,PARTIAL,put_back_failed freezes unknown per inode,run 2/4/8/16 inode fault matrix
 D04,ticket content validation,CLOSED,selector 114 validates version length membership epoch and rejects duplicate/zero inputs,extend malformed-record injection if ticket storage is externally corrupt
 D05,group crash matrix,PARTIAL,2/4/8/16 inode data/meta cells pass in QEMU durable-shadow with one run each,repeat cells and add torn-sector injection
