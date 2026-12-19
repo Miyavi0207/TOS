@@ -38,3 +38,5 @@ The result supports a device-work reduction claim and a tail-latency trade-off c
 ## Scope limits
 
 This is a QEMU durable-shadow experiment on SMP=2. It uses four scheduled kernel workers and two hardware threads. The result does not establish behavior on a physical storage device or on a stable SMP=4 boot.
+
+One initial CE_PER_INODE run stopped after OpenSBI before kernel output. It was terminated by its exact image path and rerun. The three rows reported above are the three completed PASS runs. The startup interruption is an environment-stability limitation and is not counted as a transaction failure.

@@ -22,3 +22,5 @@ The project is a credible CCF-C full-paper candidate with a focused contribution
 3. Add an external filesystem baseline such as FAT32 or a host filesystem with the same workload.
 4. Add physical-device or fault-injection evidence beyond the QEMU durable shadow.
 5. Report confidence intervals or a larger run count for the tail latency result.
+
+The repeat matrix had one discarded CE_PER_INODE startup interruption after OpenSBI. It was rerun successfully and is recorded as an environment limitation.
