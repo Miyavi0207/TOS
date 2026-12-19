@@ -14,3 +14,4 @@ D12,related work and novelty,OPEN,initial novelty claim only,complete related-wo
 D13,application crash-marker recovery,CLOSED,8 data files plus 1 marker pass data-barrier OLD and metadata-commit NEW recovery with 9/9 uniform generations,QEMU-shadow evidence only; add SMP and physical-device validation
 D14,SMP concurrent overlap,PARTIAL,SMP=2 two-task rendezvous passes with one rejected overlapping ticket and uniform 3-inode NEW readback,repeat three times and add SMP=4 plus rejection-class logging
 D15,SMP repeat matrix,CLOSED,Three SMP=2 runs and one SMP=4 run all pass with deterministic overlap conflict handling and uniform NEW generation,expand to four concurrent callers and measure contention latency
+D16,four-caller contention benchmark,PARTIAL,SMP=4 four-way overlap passes with 1 committed and 3 rejected tickets, uniform 5-inode NEW state, p50 31us p95 394467us,add repeated runs and matched per-inode baseline

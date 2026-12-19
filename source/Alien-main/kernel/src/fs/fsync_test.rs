@@ -59,6 +59,19 @@ static D11_RESULT_A: core::sync::atomic::AtomicUsize = core::sync::atomic::Atomi
 static D11_RESULT_B: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
 static D11_SEED_OK: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
 
+static D12_READY: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+static D12_START: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+static D12_DONE: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+static D12_SEED_OK: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+static D12_RESULT_0: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+static D12_RESULT_1: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+static D12_RESULT_2: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+static D12_RESULT_3: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+static D12_LAT_0: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+static D12_LAT_1: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+static D12_LAT_2: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+static D12_LAT_3: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+
 fn row(op: &str, ret: isize, before: &blkstat::Totals, after: &blkstat::Totals, us: usize) {
     let d = blkstat::delta(before, after);
     println!(
@@ -310,9 +323,10 @@ pub fn run() {
         140 => d10_application_crash(drivers::crash::Site::Meta, "APP_META"),
         141 => d10_application_crash_verify(true, "APP_META"),
         142 => d11_concurrent_overlap_probe(),
+        143 => d12_four_caller_contention(),
         _ => {
             println!(
-                "[m1] ERROR: unknown selector {} MiB (expect 1..=142)",
+                "[m1] ERROR: unknown selector {} MiB (expect 1..=143)",
                 mode
             );
             println!("[m1] DONE");
@@ -883,6 +897,115 @@ fn d11_concurrent_overlap_probe() {
     println!("[d11] seed={} spawn_a={} spawn_b={} workers_run_concurrently=true", seed_ok, spawn_a, spawn_b);
     // The last worker prints the verdict. Returning here keeps the scheduler
     // free to run both independent task contexts.
+}
+
+/// D12 four-caller contention benchmark. Each caller overlaps inode 0 with a
+/// distinct second inode. The benchmark records commit latency and the final
+/// generation of all five members.
+fn d12_contention_worker(which: usize) {
+    dbfs2_adapter::dbfs_ce_set_enabled(true);
+    let task = match current_task() {
+        Some(t) => t,
+        None => { D12_READY.fetch_add(1, core::sync::atomic::Ordering::AcqRel); D12_DONE.fetch_add(1, core::sync::atomic::Ordering::AcqRel); loop { do_suspend(); } }
+    };
+    let second = which + 1;
+    let ticket = 0xD12_0002u64 + which as u64;
+    let mut fds = Vec::new();
+    let mut inos = Vec::new();
+    let mut setup_ok = true;
+    for i in [0usize, second].iter() {
+        let d = match open_named(&alloc::format!("d12-contention-{}", i), false) {
+            Some(d) => d,
+            None => { setup_ok = false; continue; }
+        };
+        inos.push(d.inode().and_then(|x| x.get_attr()).map(|s| s.st_ino).unwrap_or(0));
+        fds.push(task.add_file(Arc::new(KernelFile::new(d, constants::io::OpenFlags::O_RDWR))).unwrap_or(0));
+    }
+    let payload = alloc::vec![PAT_NEW; CHUNK];
+    for fd in fds.iter() {
+        let wrote = task.get_file(*fd).and_then(|f| f.write_at(0, &payload).ok()).unwrap_or(0);
+        setup_ok = setup_ok && wrote == CHUNK;
+    }
+    setup_ok = setup_ok && fds.len() == 2 && inos.len() == 2;
+    let prev = D12_READY.fetch_add(1, core::sync::atomic::Ordering::AcqRel);
+    if prev + 1 >= 4 { D12_START.store(1, core::sync::atomic::Ordering::Release); }
+    while D12_START.load(core::sync::atomic::Ordering::Acquire) == 0 { do_suspend(); }
+    let t0 = read_timer();
+    let committed = setup_ok && dbfs2_adapter::dbfs_ce_commit_group(ticket, &inos).is_ok();
+    let t1 = read_timer();
+    let us = ((t1.saturating_sub(t0) as u128 * 1_000_000u128) / CLOCK_FREQ as u128) as usize;
+    match which {
+        0 => { D12_RESULT_0.store(if committed { 1 } else { 2 }, core::sync::atomic::Ordering::Release); D12_LAT_0.store(us, core::sync::atomic::Ordering::Release); }
+        1 => { D12_RESULT_1.store(if committed { 1 } else { 2 }, core::sync::atomic::Ordering::Release); D12_LAT_1.store(us, core::sync::atomic::Ordering::Release); }
+        2 => { D12_RESULT_2.store(if committed { 1 } else { 2 }, core::sync::atomic::Ordering::Release); D12_LAT_2.store(us, core::sync::atomic::Ordering::Release); }
+        _ => { D12_RESULT_3.store(if committed { 1 } else { 2 }, core::sync::atomic::Ordering::Release); D12_LAT_3.store(us, core::sync::atomic::Ordering::Release); }
+    }
+    let done_prev = D12_DONE.fetch_add(1, core::sync::atomic::Ordering::AcqRel);
+    if done_prev + 1 == 4 {
+        let task = current_task();
+        let mut classes = Vec::new();
+        let mut readback_ok = true;
+        if let Some(task) = task {
+            for i in 0..5usize {
+                let d = open_named(&alloc::format!("d12-contention-{}", i), false);
+                let fd = d.and_then(|d| task.add_file(Arc::new(KernelFile::new(d, constants::io::OpenFlags::O_RDONLY))).ok());
+                let mut buf = alloc::vec![0u8; CHUNK];
+                let got = fd.and_then(|fd| task.get_file(fd)).and_then(|f| f.read_at(0, &mut buf).ok()).unwrap_or(0);
+                readback_ok = readback_ok && got == CHUNK;
+                classes.push(classify(&buf[..got.min(CHUNK)]));
+            }
+        } else { readback_ok = false; }
+        let uniform = classes.len() == 5 && classes.iter().all(|x| *x == "OLD" || *x == "NEW");
+        let mut lat = [
+            D12_LAT_0.load(core::sync::atomic::Ordering::Acquire),
+            D12_LAT_1.load(core::sync::atomic::Ordering::Acquire),
+            D12_LAT_2.load(core::sync::atomic::Ordering::Acquire),
+            D12_LAT_3.load(core::sync::atomic::Ordering::Acquire),
+        ];
+        for i in 0..4 { for j in (i + 1)..4 { if lat[j] < lat[i] { let x = lat[i]; lat[i] = lat[j]; lat[j] = x; } } }
+        let p50 = (lat[1] + lat[2]) / 2;
+        let p95 = lat[3];
+        let committed_count = [
+            D12_RESULT_0.load(core::sync::atomic::Ordering::Acquire),
+            D12_RESULT_1.load(core::sync::atomic::Ordering::Acquire),
+            D12_RESULT_2.load(core::sync::atomic::Ordering::Acquire),
+            D12_RESULT_3.load(core::sync::atomic::Ordering::Acquire),
+        ].iter().filter(|x| **x == 1).count();
+        let verdict = D12_SEED_OK.load(core::sync::atomic::Ordering::Acquire) == 1 && readback_ok && uniform;
+        println!("[d12] workers=4 ready={} done={} committed={} rejected={} lat_us={}/{}/{}/{} p50_us={} p95_us={} classes={} uniform={} VERDICT={}",
+            D12_READY.load(core::sync::atomic::Ordering::Acquire), D12_DONE.load(core::sync::atomic::Ordering::Acquire),
+            committed_count, 4usize.saturating_sub(committed_count), lat[0], lat[1], lat[2], lat[3], p50, p95,
+            classes.join("/"), uniform, if verdict { "PASS" } else { "FAIL" });
+        println!("[m1] DONE");
+    }
+    loop { do_suspend(); }
+}
+
+fn d12_worker_0() { d12_contention_worker(0); }
+fn d12_worker_1() { d12_contention_worker(1); }
+fn d12_worker_2() { d12_contention_worker(2); }
+fn d12_worker_3() { d12_contention_worker(3); }
+
+fn d12_four_caller_contention() {
+    dbfs2_adapter::dbfs_ce_set_enabled(true);
+    let task = match current_task() { Some(t) => t, None => { println!("[d12] TASK=FAIL VERDICT=FAIL"); println!("[m1] DONE"); return; } };
+    let mut fds = Vec::new();
+    let mut inos = Vec::new();
+    for i in 0..5usize {
+        let d = match open_named(&alloc::format!("d12-contention-{}", i), true) { Some(d) => d, None => { println!("[d12] OPEN_FAIL i={} VERDICT=FAIL", i); println!("[m1] DONE"); return; } };
+        inos.push(d.inode().and_then(|x| x.get_attr()).map(|s| s.st_ino).unwrap_or(0));
+        fds.push(task.add_file(Arc::new(KernelFile::new(d, constants::io::OpenFlags::O_RDWR))).unwrap_or(0));
+    }
+    let old = alloc::vec![PAT_OLD; CHUNK];
+    let mut seed_ok = true;
+    for fd in fds.iter() { let wrote = task.get_file(*fd).and_then(|f| f.write_at(0, &old).ok()).unwrap_or(0); seed_ok = seed_ok && wrote == CHUNK; }
+    seed_ok = seed_ok && dbfs2_adapter::dbfs_ce_commit_group(0xD12_0001, &inos).is_ok();
+    D12_SEED_OK.store(if seed_ok { 1 } else { 2 }, core::sync::atomic::Ordering::Release);
+    let s0 = crate::task::spawn_kernel_thread(d12_worker_0, "d12-worker-0").is_ok();
+    let s1 = crate::task::spawn_kernel_thread(d12_worker_1, "d12-worker-1").is_ok();
+    let s2 = crate::task::spawn_kernel_thread(d12_worker_2, "d12-worker-2").is_ok();
+    let s3 = crate::task::spawn_kernel_thread(d12_worker_3, "d12-worker-3").is_ok();
+    println!("[d12] seed={} spawn={}/{}/{}/{} smp_expected=4", seed_ok, s0, s1, s2, s3);
 }
 
 fn ce_group_crash(site: drivers::crash::Site, tag: &str) {
