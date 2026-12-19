@@ -7,7 +7,7 @@ D05,group crash matrix,PARTIAL,2/4/8/16 inode data/meta cells pass with 18/18 re
 D06,fault-model boundary,DOCUMENTED,QEMU durable-shadow only,keep claims bounded and add real-device plan
 D07,fair CE_PER_INODE vs CE_GROUP benchmark,PARTIAL,8-file fresh-image microbenchmark 3 runs/mode shows 87.5% fewer flushes and 12.38% lower mean latency,add application workload and more group sizes
 D08,concurrency and overlapping groups,PARTIAL,sequential overlapping-group and ticket-reuse probe passes plus commit overhead breakdown,multi-hart concurrent callers and lock contention remain
-D09,application workload,PARTIAL,9-file marker workload 3 runs/mode passes 9/9 and quantifies device savings plus latency tradeoff,add crash-marker recovery and application semantics
+D09,application workload,CLOSED,9-file marker workload and crash-marker recovery validate OLD/NEW application invariants across data and metadata barriers,do not generalize to arbitrary POSIX transaction isolation
 D10,harness correctness,PARTIAL,existing scripts preserve logs but n small,add independent marker and fail-fast checks
 D11,environment/SMP limits,PARTIAL,CE_GROUP passes three SMP=4 stability runs while CE_PER_INODE still stops after OpenSBI in SMP=4; SMP=2 remains the matched baseline,stabilize four-hart CE_PER_INODE startup or bound the supported evaluation target
 D12,related work and novelty,CLOSED,related-work matrix and narrow claim boundary are recorded in agent-novelty-review.md and the submission readiness package,keep claims limited to DBFS2 group durability handoff
@@ -19,3 +19,8 @@ D17,matched concurrent baseline,PARTIAL,SMP=2 disjoint eight-file four-caller CE
 D18,external filesystem reference,PARTIAL,WSL ext4 and NTFS four-caller fsync reference runs provide 40 samples per backend,these are virtualization-aware reference data and need a matched Linux ext4 FAT32 or XFS experiment for an external claim
 D19,overlap diagnostic,CLOSED,SMP=2 CE_GROUP overlap gives 1 commit and 3 rejects while CE_PER_INODE gives 4 commits and both leave uniform NEW state,earlier SMP=4 startup noncompletion remains under D11
 D20,physical fault model,OPEN,WSL dmsetup exists but the kernel device-mapper driver and passwordless sudo are unavailable,QEMU durable-shadow remains the supported model; repeat on dm-flakey or physical test storage
+D21,application transaction validation,CLOSED,marker and data files are checked together after data-barrier and metadata-commit crashes,keep application claims limited to the tested invariant
+D22,complete crash matrix,CLOSED,2/4/8/16 inode groups and application marker states have explicit OLD/NEW/no-MIXED outcomes with 18/18 repeated group-matrix PASS,add physical-device and torn-sector repetitions for stronger evidence
+D23,ablation table,CLOSED,CE_OFF CE_PER_INODE CE_GROUP values are tabulated for application and concurrent workloads,profile CPU and lock wait for causal attribution
+D24,architecture and call graph,CLOSED,Mermaid architecture and call graph diagrams are stored in 40_architecture_and_callgraph.md,keep diagram labels consistent with implementation names
+D25,tail latency explanation,PARTIAL,source call graph and measured p50/p95 trade-off identify COMMIT_LOCK and JammDB commit as likely contributors,add phase timestamps to separate lock wait from device barrier time
