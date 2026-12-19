@@ -3,7 +3,7 @@ D01,group durability contract,PARTIAL,ce_commit_group source comment and ticket 
 D02,pressure flush and bypass interaction,PARTIAL,selector 44 pressure flush passes with oldest-victim and accounting checks,add explicit group-v-pressure interleaving selector
 D03,multi-inode failure rollback and unknown state,PARTIAL,put_back_failed freezes unknown per inode,run 2/4/8/16 inode fault matrix
 D04,ticket content validation,CLOSED,selector 114 validates version length membership epoch and rejects duplicate/zero inputs,extend malformed-record injection if ticket storage is externally corrupt
-D05,group crash matrix,PARTIAL,2/4/8/16 inode data/meta cells pass in QEMU durable-shadow with one run each,repeat cells and add torn-sector injection
+D05,group crash matrix,PARTIAL,2/4/8/16 inode data/meta cells pass with 18/18 repeated QEMU durable-shadow trials,torn-sector injection and physical-device repetition remain
 D06,fault-model boundary,DOCUMENTED,QEMU durable-shadow only,keep claims bounded and add real-device plan
 D07,fair CE_PER_INODE vs CE_GROUP benchmark,OPEN,CE ablation is not fair group benchmark,implement same workload baselines
 D08,concurrency and overlapping groups,OPEN,commit lock exists,add overlap/lock order matrix
