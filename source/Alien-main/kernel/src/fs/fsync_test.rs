@@ -662,9 +662,13 @@ fn d09_application_workload(mode: u8) {
     let wsec = after.wsec.saturating_sub(before.wsec);
     let flush = after.flush_req.saturating_sub(before.flush_req);
     let commits = ce_after.commits.saturating_sub(ce_before.commits);
+    let phase_samples = ce_after.phase_samples.saturating_sub(ce_before.phase_samples);
+    let phase_lock_ticks = ce_after.phase_lock_ticks.saturating_sub(ce_before.phase_lock_ticks);
+    let phase_build_ticks = ce_after.phase_build_ticks.saturating_sub(ce_before.phase_build_ticks);
+    let phase_commit_ticks = ce_after.phase_commit_ticks.saturating_sub(ce_before.phase_commit_ticks);
     let verdict = seed_ok && writes_ok && commit_ok && readback_ok;
-    println!("[d09] mode={} files=8 marker=true wbytes={} wreq={} wsec={} flush={} commits={} us={} write_us={} commit_us={} seed={} writes={} commit={} readback={} VERDICT={}",
-        mode_name, wbytes, wreq, wsec, flush, commits, us, write_us, commit_us, seed_ok, writes_ok, commit_ok, readback_ok,
+    println!("[d09] mode={} files=8 marker=true wbytes={} wreq={} wsec={} flush={} commits={} us={} write_us={} commit_us={} phase_samples={} phase_lock_ticks={} phase_build_ticks={} phase_commit_ticks={} seed={} writes={} commit={} readback={} VERDICT={}",
+        mode_name, wbytes, wreq, wsec, flush, commits, us, write_us, commit_us, phase_samples, phase_lock_ticks, phase_build_ticks, phase_commit_ticks, seed_ok, writes_ok, commit_ok, readback_ok,
         if verdict { "PASS" } else { "FAIL" });
     println!("[m1] DONE");
 }

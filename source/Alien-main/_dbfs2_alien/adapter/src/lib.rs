@@ -215,6 +215,13 @@ pub struct DbfsCeStats {
     pub commit_clones: u64,
     pub commit_clone_bytes: u64,
     pub max_epochs_per_inode: usize,
+    pub phase_samples: u64,
+    pub phase_lock_ticks: u64,
+    pub phase_lock_max: u64,
+    pub phase_build_ticks: u64,
+    pub phase_build_max: u64,
+    pub phase_commit_ticks: u64,
+    pub phase_commit_max: u64,
 }
 
 /// 全局剩余字节（`super_blk.disk_size`，口径 = 已分配切片之外的可用字节）。
@@ -261,5 +268,12 @@ pub fn dbfs_ce_stats() -> DbfsCeStats {
         commit_clones: dbfs2::ce::CE_COMMIT_CLONES.load(SeqCst),
         commit_clone_bytes: dbfs2::ce::CE_COMMIT_CLONE_BYTES.load(SeqCst),
         max_epochs_per_inode: dbfs2::ce::CE_MAX_EPOCHS_PER_INODE.load(SeqCst),
+        phase_samples: dbfs2::ce::CE_PHASE_SAMPLES.load(SeqCst),
+        phase_lock_ticks: dbfs2::ce::CE_PHASE_LOCK_TICKS.load(SeqCst),
+        phase_lock_max: dbfs2::ce::CE_PHASE_LOCK_MAX.load(SeqCst),
+        phase_build_ticks: dbfs2::ce::CE_PHASE_BUILD_TICKS.load(SeqCst),
+        phase_build_max: dbfs2::ce::CE_PHASE_BUILD_MAX.load(SeqCst),
+        phase_commit_ticks: dbfs2::ce::CE_PHASE_COMMIT_TICKS.load(SeqCst),
+        phase_commit_max: dbfs2::ce::CE_PHASE_COMMIT_MAX.load(SeqCst),
     }
 }

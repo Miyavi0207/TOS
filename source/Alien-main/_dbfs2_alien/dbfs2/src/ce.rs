@@ -138,8 +138,44 @@ pub static CE_DELETED_SLICES: AtomicU64 = AtomicU64::new(0);
 pub static CE_OVERLAY_SUBBLOCKS: AtomicU64 = AtomicU64::new(0);
 pub static CE_DIRTY_BYTES: AtomicUsize = AtomicUsize::new(0);
 pub static CE_HIGH_WATERMARK: AtomicUsize = AtomicUsize::new(0);
+/// 分阶段提交计时，单位为 RISC-V `rdtime` tick。只做观测，不参与裁决。
+pub static CE_PHASE_SAMPLES: AtomicU64 = AtomicU64::new(0);
+pub static CE_PHASE_LOCK_TICKS: AtomicU64 = AtomicU64::new(0);
+pub static CE_PHASE_LOCK_MAX: AtomicU64 = AtomicU64::new(0);
+pub static CE_PHASE_BUILD_TICKS: AtomicU64 = AtomicU64::new(0);
+pub static CE_PHASE_BUILD_MAX: AtomicU64 = AtomicU64::new(0);
+pub static CE_PHASE_COMMIT_TICKS: AtomicU64 = AtomicU64::new(0);
+pub static CE_PHASE_COMMIT_MAX: AtomicU64 = AtomicU64::new(0);
 /// 单调 epoch 序号：全局递增，用于"最老 epoch 优先提交"（D1）。
 static NEXT_SEQ: AtomicU64 = AtomicU64::new(1);
+
+#[inline]
+fn ce_ticks() -> u64 {
+    #[cfg(target_arch = "riscv64")]
+    {
+        let value: usize;
+        unsafe {
+            core::arch::asm!("rdtime {}", out(reg) value, options(nostack, nomem, preserves_flags));
+        }
+        value as u64
+    }
+    #[cfg(not(target_arch = "riscv64"))]
+    {
+        0
+    }
+}
+
+#[inline]
+fn record_phase(sum: &AtomicU64, max: &AtomicU64, delta: u64) {
+    sum.fetch_add(delta, Ordering::SeqCst);
+    let mut old = max.load(Ordering::Relaxed);
+    while old < delta {
+        match max.compare_exchange_weak(old, delta, Ordering::SeqCst, Ordering::Relaxed) {
+            Ok(_) => break,
+            Err(observed) => old = observed,
+        }
+    }
+}
 
 pub struct CeStats {
     pub enabled: bool,
@@ -174,6 +210,13 @@ pub struct CeStats {
     pub commit_clones: u64,
     pub commit_clone_bytes: u64,
     pub max_epochs_per_inode: usize,
+    pub phase_samples: u64,
+    pub phase_lock_ticks: u64,
+    pub phase_lock_max: u64,
+    pub phase_build_ticks: u64,
+    pub phase_build_max: u64,
+    pub phase_commit_ticks: u64,
+    pub phase_commit_max: u64,
 }
 
 pub fn stats() -> CeStats {
@@ -205,6 +248,13 @@ pub fn stats() -> CeStats {
         commit_clones: CE_COMMIT_CLONES.load(Ordering::SeqCst),
         commit_clone_bytes: CE_COMMIT_CLONE_BYTES.load(Ordering::SeqCst),
         max_epochs_per_inode: CE_MAX_EPOCHS_PER_INODE.load(Ordering::SeqCst),
+        phase_samples: CE_PHASE_SAMPLES.load(Ordering::SeqCst),
+        phase_lock_ticks: CE_PHASE_LOCK_TICKS.load(Ordering::SeqCst),
+        phase_lock_max: CE_PHASE_LOCK_MAX.load(Ordering::SeqCst),
+        phase_build_ticks: CE_PHASE_BUILD_TICKS.load(Ordering::SeqCst),
+        phase_build_max: CE_PHASE_BUILD_MAX.load(Ordering::SeqCst),
+        phase_commit_ticks: CE_PHASE_COMMIT_TICKS.load(Ordering::SeqCst),
+        phase_commit_max: CE_PHASE_COMMIT_MAX.load(Ordering::SeqCst),
     }
 }
 
@@ -248,6 +298,17 @@ pub fn dump_stats(tag: &str) {
         s.max_epochs_per_inode,
         CE_BUDGET_BYTES,
         CE_MAX_SLICES
+    );
+    log::warn!(
+        "[ce-phase] {} samples={} lock_ticks={} lock_max={} build_ticks={} build_max={} commit_ticks={} commit_max={}",
+        tag,
+        s.phase_samples,
+        s.phase_lock_ticks,
+        s.phase_lock_max,
+        s.phase_build_ticks,
+        s.phase_build_max,
+        s.phase_commit_ticks,
+        s.phase_commit_max,
     );
 }
 
@@ -926,6 +987,7 @@ fn commit_epochs(
     nonblocking: bool,
     ticket: Option<u64>,
 ) -> core::result::Result<(), (DbfsError, u64)> {
+    let phase_start = ce_ticks();
     let (db, handle_gen) = clone_db_gen();
     // 锁外钩子：句柄已是"某个代际的句柄"，此时还没有 COMMIT_LOCK。
     // 在这里让恢复换句柄发生，就是"旧句柄被调用者持有并继续提交"的真实窗口。
@@ -963,6 +1025,12 @@ fn commit_epochs(
         // 只读 `tx_id`（不建事务、不写设备），供失败分类记录基线。
         return Err((DbfsError::StaleDbHandle, db.tx_id()));
     }
+    let phase_build_start = ce_ticks();
+    record_phase(
+        &CE_PHASE_LOCK_TICKS,
+        &CE_PHASE_LOCK_MAX,
+        phase_build_start.saturating_sub(phase_start),
+    );
     // 本代提交前的持久化事务编号：失败恢复时用它与磁盘上被选中的 meta 比较。
     let base_tx = db.tx_id();
     let tx = db.tx(true).map_err(|e| (DbfsError::from(e), base_tx))?;
@@ -1041,9 +1109,22 @@ fn commit_epochs(
         decisions.put(key, record).map_err(|e| (DbfsError::from(e), base_tx))?;
     }
 
+    let phase_commit_start = ce_ticks();
+    record_phase(
+        &CE_PHASE_BUILD_TICKS,
+        &CE_PHASE_BUILD_MAX,
+        phase_commit_start.saturating_sub(phase_build_start),
+    );
     // `Tx::commit()` 内部已经是 PRE 屏障 → meta → COMMIT 屏障（M1.1–M1.4）。
     // 因此这里**不再调用 SYNC_HOOK**：多一次 FLUSH 是无意义屏障（用户明确要求）。
     tx.commit().map_err(|e| (DbfsError::from(e), base_tx))?;
+    let phase_end = ce_ticks();
+    record_phase(
+        &CE_PHASE_COMMIT_TICKS,
+        &CE_PHASE_COMMIT_MAX,
+        phase_end.saturating_sub(phase_commit_start),
+    );
+    CE_PHASE_SAMPLES.fetch_add(1, Ordering::SeqCst);
     Ok(())
 }
 
