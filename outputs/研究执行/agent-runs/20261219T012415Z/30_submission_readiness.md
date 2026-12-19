@@ -24,7 +24,7 @@ The internal FAT32-versus-DBFS M5-30 matrix has 30 cold starts and reports laten
 
 ## Reviewer-facing limitations
 
-The fault model is QEMU durable-shadow. A first CE_PER_INODE repeat attempt stopped after OpenSBI and was rerun. The five completed CE_PER_INODE rows are all PASS. A later SMP=2 overlap diagnostic passed for both CE_PER_INODE and CE_GROUP. The remaining instability is concentrated in SMP=4 startup and is retained as a limitation rather than hidden from the paper.
+The fault model is QEMU durable-shadow. A first CE_PER_INODE repeat attempt stopped after OpenSBI and was rerun. The five completed CE_PER_INODE rows are all PASS. A later SMP=2 overlap diagnostic passed for both CE_PER_INODE and CE_GROUP. The remaining instability is concentrated in SMP=4 CE_PER_INODE startup and is retained as a limitation rather than hidden from the paper. WSL cannot open the device-mapper driver, so dm-flakey and physical power-loss evidence remain future work.
 
 ## CCF-C assessment
 
