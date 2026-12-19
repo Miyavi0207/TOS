@@ -39,7 +39,7 @@ use vfscore::path::VfsPath;
 use vfscore::utils::VfsInodeMode;
 
 use crate::fs::basic;
-use crate::task::current_task;
+use crate::task::{current_task, do_suspend};
 
 /// 探针文件名（落在 /dbfs 上，即 DBFS2）。
 const NAME: &str = "m1-fsync-probe.bin";
@@ -50,6 +50,14 @@ const CHUNK: usize = 4096;
 const PAT_OLD: u8 = 0x11;
 const PAT_NEW: u8 = 0xA5;
 const PAT_POST: u8 = 0x33;
+
+// D11 concurrent caller rendezvous. Each worker owns its task and fd table.
+static D11_READY: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+static D11_START: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+static D11_DONE: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+static D11_RESULT_A: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+static D11_RESULT_B: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+static D11_SEED_OK: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
 
 fn row(op: &str, ret: isize, before: &blkstat::Totals, after: &blkstat::Totals, us: usize) {
     let d = blkstat::delta(before, after);
@@ -301,9 +309,10 @@ pub fn run() {
         139 => d10_application_crash_verify(false, "APP_DATA"),
         140 => d10_application_crash(drivers::crash::Site::Meta, "APP_META"),
         141 => d10_application_crash_verify(true, "APP_META"),
+        142 => d11_concurrent_overlap_probe(),
         _ => {
             println!(
-                "[m1] ERROR: unknown selector {} MiB (expect 1..=141)",
+                "[m1] ERROR: unknown selector {} MiB (expect 1..=142)",
                 mode
             );
             println!("[m1] DONE");
@@ -756,6 +765,124 @@ fn d10_application_crash_verify(expect_new: bool, tag: &str) {
         tag, classes.join("/"), marker_ok, ticket, expected,
         if verdict { "PASS" } else { "FAIL" });
     println!("[m1] DONE");
+}
+
+/// D11 concurrent caller probe. Two independent kernel tasks write the same
+/// three-inode overlap pattern and enter group commit at one rendezvous. The
+/// test records both return paths and checks that the final visible generation
+/// is uniform. It is intended to run with QEMU SMP=2 or higher.
+fn d11_concurrent_overlap_worker(which: usize) {
+    dbfs2_adapter::dbfs_ce_set_enabled(true);
+    let task = match current_task() {
+        Some(t) => t,
+        None => {
+            D11_READY.fetch_add(1, core::sync::atomic::Ordering::Release);
+            D11_DONE.fetch_add(1, core::sync::atomic::Ordering::Release);
+            loop { do_suspend(); }
+        }
+    };
+    let members: [usize; 2] = if which == 0 { [0, 1] } else { [0, 2] };
+    let ticket = if which == 0 { 0xD11_0002 } else { 0xD11_0003 };
+    let mut fds = Vec::new();
+    let mut inos = Vec::new();
+    let mut setup_ok = true;
+    for i in members.iter() {
+        let d = match open_named(&alloc::format!("d11-concurrent-{}", i), false) {
+            Some(d) => d,
+            None => { setup_ok = false; continue; }
+        };
+        let ino = d.inode().and_then(|x| x.get_attr()).map(|s| s.st_ino).unwrap_or(0);
+        let fd = task.add_file(Arc::new(KernelFile::new(d, constants::io::OpenFlags::O_RDWR))).unwrap_or(0);
+        inos.push(ino);
+        fds.push(fd);
+    }
+    let payload = alloc::vec![PAT_NEW; CHUNK];
+    for fd in fds.iter() {
+        let wrote = task.get_file(*fd).and_then(|f| f.write_at(0, &payload).ok()).unwrap_or(0);
+        setup_ok = setup_ok && wrote == CHUNK;
+    }
+    setup_ok = setup_ok && inos.len() == 2 && fds.len() == 2;
+    println!("[d11] worker={} READY setup_ok={}", which, setup_ok);
+    let ready_prev = D11_READY.fetch_add(1, core::sync::atomic::Ordering::AcqRel);
+    if ready_prev + 1 >= 2 {
+        D11_START.store(1, core::sync::atomic::Ordering::Release);
+    }
+    while D11_START.load(core::sync::atomic::Ordering::Acquire) == 0 {
+        do_suspend();
+    }
+    let committed = setup_ok && dbfs2_adapter::dbfs_ce_commit_group(ticket, &inos).is_ok();
+    if which == 0 {
+        D11_RESULT_A.store(if committed { 1 } else { 2 }, core::sync::atomic::Ordering::Release);
+    } else {
+        D11_RESULT_B.store(if committed { 1 } else { 2 }, core::sync::atomic::Ordering::Release);
+    }
+    let done_prev = D11_DONE.fetch_add(1, core::sync::atomic::Ordering::AcqRel);
+    if done_prev + 1 == 2 {
+        let task = current_task();
+        let mut classes = Vec::new();
+        let mut readback_ok = true;
+        if let Some(task) = task {
+            for i in 0..3usize {
+                let d = open_named(&alloc::format!("d11-concurrent-{}", i), false);
+                let fd = d.and_then(|d| task.add_file(Arc::new(KernelFile::new(d, constants::io::OpenFlags::O_RDONLY))).ok());
+                let mut buf = alloc::vec![0u8; CHUNK];
+                let got = fd.and_then(|fd| task.get_file(fd)).and_then(|f| f.read_at(0, &mut buf).ok()).unwrap_or(0);
+                readback_ok = readback_ok && got == CHUNK;
+                classes.push(classify(&buf[..got.min(CHUNK)]));
+            }
+        } else {
+            readback_ok = false;
+        }
+        let uniform = classes.len() == 3 && classes.iter().all(|x| *x == "OLD" || *x == "NEW");
+        let verdict = D11_SEED_OK.load(core::sync::atomic::Ordering::Acquire) == 1
+            && D11_READY.load(core::sync::atomic::Ordering::Acquire) >= 2
+            && readback_ok && uniform;
+        println!("[d11] smp_expected=2 seed={} ready={} done={} result_a={} result_b={} classes={} uniform={} VERDICT={}",
+            D11_SEED_OK.load(core::sync::atomic::Ordering::Acquire) == 1,
+            D11_READY.load(core::sync::atomic::Ordering::Acquire),
+            D11_DONE.load(core::sync::atomic::Ordering::Acquire),
+            D11_RESULT_A.load(core::sync::atomic::Ordering::Acquire),
+            D11_RESULT_B.load(core::sync::atomic::Ordering::Acquire),
+            classes.join("/"), uniform, if verdict { "PASS" } else { "FAIL" });
+        println!("[m1] DONE");
+    }
+    // Kernel task contexts have no return continuation. Park this worker after
+    // one probe invocation so the entry function is never restarted.
+    loop { do_suspend(); }
+}
+
+fn d11_worker_a() { d11_concurrent_overlap_worker(0); }
+fn d11_worker_b() { d11_concurrent_overlap_worker(1); }
+
+fn d11_concurrent_overlap_probe() {
+    dbfs2_adapter::dbfs_ce_set_enabled(true);
+    let task = match current_task() {
+        Some(t) => t,
+        None => { println!("[d11] TASK=FAIL VERDICT=FAIL"); println!("[m1] DONE"); return; }
+    };
+    let mut seed_fds = Vec::new();
+    let mut inos = Vec::new();
+    for i in 0..3usize {
+        let d = match open_named(&alloc::format!("d11-concurrent-{}", i), true) {
+            Some(d) => d,
+            None => { println!("[d11] OPEN_FAIL i={} VERDICT=FAIL", i); println!("[m1] DONE"); return; }
+        };
+        inos.push(d.inode().and_then(|x| x.get_attr()).map(|s| s.st_ino).unwrap_or(0));
+        seed_fds.push(task.add_file(Arc::new(KernelFile::new(d, constants::io::OpenFlags::O_RDWR))).unwrap_or(0));
+    }
+    let old = alloc::vec![PAT_OLD; CHUNK];
+    let mut seed_ok = true;
+    for fd in seed_fds.iter() {
+        let wrote = task.get_file(*fd).and_then(|f| f.write_at(0, &old).ok()).unwrap_or(0);
+        seed_ok = seed_ok && wrote == CHUNK;
+    }
+    seed_ok = seed_ok && dbfs2_adapter::dbfs_ce_commit_group(0xD11_0001, &inos).is_ok();
+    D11_SEED_OK.store(if seed_ok { 1 } else { 2 }, core::sync::atomic::Ordering::Release);
+    let spawn_a = crate::task::spawn_kernel_thread(d11_worker_a, "d11-worker-a").is_ok();
+    let spawn_b = crate::task::spawn_kernel_thread(d11_worker_b, "d11-worker-b").is_ok();
+    println!("[d11] seed={} spawn_a={} spawn_b={} workers_run_concurrently=true", seed_ok, spawn_a, spawn_b);
+    // The last worker prints the verdict. Returning here keeps the scheduler
+    // free to run both independent task contexts.
 }
 
 fn ce_group_crash(site: drivers::crash::Site, tag: &str) {

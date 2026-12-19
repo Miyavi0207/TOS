@@ -7,6 +7,7 @@
 //! [`stack`] 子模块定义了 Alien 中有关内核栈的相关结构。
 //! [`task`] 子模块定义了 Alien 中有关进程控制块的定义。
 use alloc::{sync::Arc, vec::Vec};
+use constants::AlienResult;
 
 pub use cpu::*;
 use shim::{KTask, KTaskShim};
@@ -17,6 +18,14 @@ use timer::get_time_ms;
 
 pub use crate::task::task::FsContext;
 use crate::{fs::read_all, task::schedule::schedule_now};
+
+/// Spawn a kernel worker for in-kernel concurrency probes.
+///
+/// The wrapper keeps the existing kthread construction private while allowing
+/// storage tests to create independent task contexts.
+pub fn spawn_kernel_thread(func: fn(), name: &str) -> AlienResult<()> {
+    kthread::ktread_create(func, name)
+}
 
 mod context;
 mod control;

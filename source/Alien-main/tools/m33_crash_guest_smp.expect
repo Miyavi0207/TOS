@@ -1,0 +1,39 @@
+#!/usr/bin/expect -f
+set mode [lindex $argv 0]
+set marker [lindex $argv 1]
+set selector_img [lindex $argv 2]
+set dbfs_img [lindex $argv 3]
+set shadow_img [lindex $argv 4]
+set logfile [lindex $argv 5]
+set smp [lindex $argv 6]
+if {$smp eq ""} { set smp 2 }
+log_file -noappend $logfile
+set timeout 240
+spawn make fake_run SMP=$smp DBFS_PERSIST=y DBFS_IMG=$dbfs_img DBFS_CRASH_SHADOW=$shadow_img IMG=$selector_img NET=n
+set qemu_pattern [format {^qemu-system-riscv64 .*file=%s,if=none} $selector_img]
+expect {
+    -re $marker { }
+    timeout {
+        puts "FAIL: marker timeout: $marker"
+        if {![catch {exec pgrep -f $qemu_pattern} pids]} {
+            foreach pid $pids { catch {exec kill -TERM $pid} }
+        }
+        catch {expect eof}
+        exit 2
+    }
+}
+if {$mode eq "crash"} {
+    set pids [exec pgrep -f $qemu_pattern]
+    set pid [lindex $pids end]
+    exec kill -KILL $pid
+    after 500
+} else {
+    send "\001x"
+    after 1000
+    if {![catch {exec pgrep -f $qemu_pattern} pids]} {
+        set pid [lindex $pids end]
+        catch {exec kill -TERM $pid}
+    }
+}
+catch {expect eof}
+exit 0

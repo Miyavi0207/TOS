@@ -12,3 +12,4 @@ D10,harness correctness,PARTIAL,existing scripts preserve logs but n small,add i
 D11,environment/SMP limits,OPEN,host lacks toolchain but WSL has tools,record guest SMP and repeat environment
 D12,related work and novelty,OPEN,initial novelty claim only,complete related-work matrix and narrow claim
 D13,application crash-marker recovery,CLOSED,8 data files plus 1 marker pass data-barrier OLD and metadata-commit NEW recovery with 9/9 uniform generations,QEMU-shadow evidence only; add SMP and physical-device validation
+D14,SMP concurrent overlap,PARTIAL,SMP=2 two-task rendezvous passes with one rejected overlapping ticket and uniform 3-inode NEW readback,repeat three times and add SMP=4 plus rejection-class logging
