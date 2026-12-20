@@ -49,10 +49,19 @@ def run(root, rounds):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", required=True)
+    ap.add_argument("--root", action="append", required=True,
+                    help="filesystem root to test, repeat for multiple mounted filesystems")
+    ap.add_argument("--label", action="append", default=[],
+                    help="optional label aligned with --root")
     ap.add_argument("--rounds", type=int, default=10)
     args = ap.parse_args()
-    print(json.dumps(run(args.root, args.rounds), sort_keys=True))
+    rows = []
+    for index, root in enumerate(args.root):
+        row = run(root, args.rounds)
+        if index < len(args.label):
+            row["label"] = args.label[index]
+        rows.append(row)
+    print(json.dumps(rows[0] if len(rows) == 1 else rows, sort_keys=True))
 
 if __name__ == "__main__":
     mp.set_start_method("fork")

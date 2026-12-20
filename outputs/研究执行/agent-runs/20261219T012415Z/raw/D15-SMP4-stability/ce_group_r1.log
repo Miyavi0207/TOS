@@ -1,0 +1,310 @@
+spawn make fake_run SMP=4 DBFS_PERSIST=y DBFS_IMG=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/github-upload-target/source/Alien-main/work/d15-smp4-stability/ce_group_r1-dbfs.img DBFS_CRASH_SHADOW=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/github-upload-target/source/Alien-main/work/d15-smp4-stability/ce_group_r1-shadow.img IMG=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/github-upload-target/source/Alien-main/work/d15-smp4-stability/ce_group_r1-selector.img NET=n
+qemu-system-riscv64 -M virt  -bios default -L /home/pinxiu/.local/dbfs-tools-q722/usr/share/qemu -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/github-upload-target/source/Alien-main/work/d15-smp4-stability/ce_group_r1-selector.img,if=none,format=raw,id=x0 -device virtio-blk-device,drive=x0 -kernel  kernel-qemu --nographic -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/github-upload-target/source/Alien-main/work/d15-smp4-stability/ce_group_r1-dbfs.img,if=none,format=raw,id=x1,cache=directsync -device virtio-blk-device,drive=x1 -drive file=/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/work/github-upload-target/source/Alien-main/work/d15-smp4-stability/ce_group_r1-shadow.img,if=none,format=raw,id=x2,cache=directsync -device virtio-blk-device,drive=x2 -initrd tools/initrd/initramfs.cpio.gz -append "rdinit=/init" -smp 4 -m 1024M -serial mon:stdio
+
+OpenSBI v1.8
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : riscv-virtio,qemu
+Platform Features           : medeleg
+Platform HART Count         : 4
+Platform HART Protection    : pmp
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 10000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : syscon-reboot
+Platform Shutdown Device    : syscon-poweroff
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 357 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 101 KB
+Firmware Heap Offset        : 0x4d000
+Firmware Heap Size          : 49 KB (total), 0 KB (reserved), 12 KB (used), 35 KB (free)
+Firmware Scratch Size       : 4096 B (total), 1464 B (used), 2632 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : ipi,pmu,srst,sse,hsm,rfnc,fwft,time,base,legacy,dbcn,dbtr
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Boot HART           : 2
+Domain0 HARTs               : 0*,1*,2*,3*
+Domain0 Region00            : 0x0000000080040000-0x000000008005ffff M: (F,R,W) S/U: ()
+Domain0 Region01            : 0x0000000080000000-0x000000008003ffff M: (F,R,X) S/U: ()
+Domain0 Region02            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region03            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region04            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x00000000bfe00000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 2
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imafdch
+Boot HART ISA Extensions    : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count         : 16
+Boot HART PMP Granularity   : 2 bits
+Boot HART PMP Address Bits  : 54
+Boot HART MHPM Info         : 16 (0x0007fff8)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000001666
+Boot HART MEDELEG           : 0x0000000000f4b509
+[2] 
+     _      _   _
+    / \    | | (_)   ___   _ __
+   / _ \   | | | |  / _ \ | '_ \
+  / ___ \  | | | | |  __/ | | | |
+ /_/   \_\ |_| |_|  \___| |_| |_|
+
+[2] Init logger None
+[2] Boot hart 2
+[2] This is a device tree representation of a riscv-virtio,qemu machine
+SMP:    4
+Memory: 0x80000000..0xc0000000
+PLIC:   0xc000000..0xc600000
+CLINT:  0x2000000..0x2010000
+Initrd: Some(
+    0xa0200000..0xa02c05a8,
+)
+Bootargs: Some("rdinit=/init")
+[2] Page start:0x87431,end:0xc0000,count:0x38bcf
+[2] Bitmap manage 232391 pages using 8 pages
+[2] Frame allocator init success
+[2] Relocate initrd data to 0x0000000087439000
+[2] Talloc allocator init success
+[2] kernel text:          0x80200000-0x80325000
+[2] kernel rodata:        0x80325000-0x803e8000
+[2] kernel init_array:    0x803e8000-0x803e8470
+[2] kernel data:          0x803e8000-0x8042d000
+[2] kernel bss:           0x8042d000-0x87431000
+[2] kernel heap:          0x87431000-0xc0000000
+[2] map mmio: 0x100000-0x102000
+[2] map mmio: 0x2000000-0x2010000
+[2] map mmio: 0xc000000-0xc210000
+[2] map mmio: 0x10000000-0x10009000
+[2] map mmio: 0x30000000-0x40000000
+[2] Build kernel address space success
+[2] Activate paging mode success
+[2] Init qemu plic success
+[2] Init rtc, base_addr:0x101000, irq:11
+[2] PLIC enable irq 11 for hart 2, priority 1
+[2] Init rtc success, current time: "2026-12-20 08:40:31"
+[2] Init uart, base_addr:0x10000000,irq:10
+[2] PLIC enable irq 10 for hart 2, priority 1
+[2] Init uart success
+[2] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[2] Init block device, base_addr:0x10008000,irq:8
+[2] Block device size is 145MB
+[2] [blk] backend=sda state=ReadyVerified cap_sectors=296960 cap_verified=true
+[2] PLIC enable irq 8 for hart 2, priority 1
+[2] Init block device success
+[2] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[2] Init block device, base_addr:0x10007000,irq:7
+[2] Block device size is 16MB
+[2] PLIC enable irq 7 for hart 2, priority 1
+[2] Init block device success
+[2] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[2] Init block device, base_addr:0x10006000,irq:6
+[2] Block device size is 16MB
+[2] Init shadow block device (durable image for crash tests)
+[2] PLIC enable irq 6 for hart 2, priority 1
+[2] Init block device success
+[2] Init dbfs block device (persistent virtio-blk) success
+[2] register fs success
+[2] ramfs init success
+[2] procfs init success
+[2] devfs init success
+[2] sysfs init success
+[2] pipefs init success
+[2] [dbfs] step1: lookup /dev/dbfs ...
+[2] [dbfs] step2: /dev/dbfs FOUND
+[2] [dbfs] step3: got dev inode, i_mount ...
+[2] [crash] bar seq=1 sectors=32 dev_flush=1
+[2] [crash] bar seq=2 sectors=3 dev_flush=2
+[2] [crash] bar seq=3 sectors=8 dev_flush=3
+[2] [crash] bar seq=4 sectors=3 dev_flush=4
+[2] [crash] bar seq=5 sectors=8 dev_flush=5
+[2] [dbfs] step4: i_mount OK
+[2] [dbfs] step5: mounted at /dbfs
+[2] mount fs success
+drwxr-xr-x      4KB root 
+drwxr-xr-x      4KB var 
+drwxr-xr-x      4KB etc 
+drwxr-xr-x      4KB dev 
+drwxr-xr-x      4KB proc 
+drwxr-xr-x      4KB sys 
+drwxrwxrwx      4KB tmp 
+drwxr-xr-x      4KB tests 
+drwxr-xr-x      4KB dbfs 
+[2] Initrd populate success
+[2] [dbfs-selftest] ============ DBFS2 selftest begin ============
+[2] [dbfs-selftest] part 0/6  blkstat: first-touch 4 KiB write (cold pages)
+[2] [crash] bar seq=6 sectors=5 dev_flush=6
+[2] [crash] bar seq=7 sectors=8 dev_flush=7
+[2] [crash] bar seq=8 sectors=69 dev_flush=8
+[2] [crash] bar seq=9 sectors=8 dev_flush=9
+[2] [dbfs-selftest]   [BLK] cold window = ONE write_at(1 MiB, 4096); returned 4096 bytes; 329021 us
+[2] [blkstat] ===== begin cold 4KiB write @1MiB =====
+[2] [blkstat] A_vfs     write_calls=5 write_bytes=37914 read_calls=0 read_bytes=0
+[2] [blkstat] B_cache   read_hit=0 read_miss=0 write_hit=72 write_miss=18
+[2] [blkstat] B_sector  read=144 write=154 write_bytes=78848 rmw_read=144
+[2] [blkstat] C_lowblk  read_req=144 read_sectors=144 write_req=90 write_sectors=154
+[2] [blkstat] D_virtio  read_req=144 read_sectors=144 write_req=90 write_sectors=154 flush_req=2 flush_ok=2 flush_err=0
+[2] [blkstat] D_primary read_req=72 read_sectors=72 write_req=13 write_sectors=77 write_bytes=39424 flush_req=2 flush_ok=2 flush_err=0
+[2] [blkstat] D_shadow  read_req=72 read_sectors=72 write_req=77 write_sectors=77 write_bytes=39424 flush_req=0 flush_ok=0 flush_err=0
+[2] [blkstat] ===== end cold 4KiB write @1MiB =====
+[2] [dbfs-selftest]   [BLK] derived-cold: write_pages=90 (miss=18 hit=72) write_sectors=154 virtio_req=13 rmw_read_sectors=144 (=1 x 4KiB)
+[2] [crash] bar seq=10 sectors=4 dev_flush=10
+[2] [crash] bar seq=11 sectors=8 dev_flush=11
+[2] [dbfs-selftest] part 0 PASS
+[2] [dbfs-selftest] part 1/5  transaction: drop rollback + commit visibility
+[2] [dbfs-tx] step1: begin write-tx, put k=v_rollback, read INSIDE tx -> v_rollback
+[2] [dbfs-tx] step2: tx dropped WITHOUT commit -> k is NOT visible  [Atomicity OK]
+[2] [crash] bar seq=12 sectors=3 dev_flush=12
+[2] [crash] bar seq=13 sectors=8 dev_flush=13
+[2] [dbfs-tx] step3: begin write-tx, put k=v_commit, then tx.commit()
+[2] [dbfs-tx] step4: after commit, a NEW tx reads k=v_commit  [Commit visibility OK]
+[2] [dbfs-tx] tx selftest PASS: drop rolls back; committed value is visible to a new transaction
+[2] [dbfs-selftest] part 1 PASS
+[2] [dbfs-selftest] part 2/5  file CRUD: create / write / read / readdir / unlink
+[2] [crash] bar seq=14 sectors=5 dev_flush=14
+[2] [crash] bar seq=15 sectors=8 dev_flush=15
+[2] [dbfs-selftest]   [C] create   /dbfs/hello.txt -> OK
+[2] [crash] bar seq=16 sectors=69 dev_flush=16
+[2] [crash] bar seq=17 sectors=8 dev_flush=17
+[2] [dbfs-selftest]   [U] write    21 bytes -> OK
+[2] [dbfs-selftest]   [R] read     21 bytes = "hello from alien dbfs" -> OK
+[2] [dbfs-selftest]   [Q] readdir  [".", "hello.txt"]
+[2] [crash] bar seq=18 sectors=4 dev_flush=18
+[2] [crash] bar seq=19 sectors=8 dev_flush=19
+[2] [dbfs-selftest]   [D] unlink   /dbfs/hello.txt -> OK
+[2] [dbfs-selftest]   [D] lookup   after unlink -> Err (expected) -> OK
+[2] [dbfs-selftest] part 2 PASS
+[2] [dbfs-selftest] part 3/5  dir CRUD: mkdir / readdir / rmdir
+[2] [crash] bar seq=20 sectors=6 dev_flush=20
+[2] [crash] bar seq=21 sectors=8 dev_flush=21
+[2] [dbfs-selftest]   [C] mkdir    /dbfs/selftest_dir -> OK
+[2] [dbfs-selftest]   [Q] readdir  [".", ".."] (empty dir)
+[2] [crash] bar seq=22 sectors=3 dev_flush=22
+[2] [crash] bar seq=23 sectors=8 dev_flush=23
+[2] [dbfs-selftest]   [D] rmdir    /dbfs/selftest_dir -> OK
+[2] [dbfs-selftest]   [D] lookup   after rmdir -> Err (expected) -> OK
+[2] [dbfs-selftest] part 3 PASS
+[2] [dbfs-selftest] part 4/5  write amplification: logical vs physical write
+[2] [crash] bar seq=24 sectors=5 dev_flush=24
+[2] [crash] bar seq=25 sectors=8 dev_flush=25
+[2] [crash] bar seq=26 sectors=69 dev_flush=26
+[2] [crash] bar seq=27 sectors=8 dev_flush=27
+[2] [dbfs-selftest]   [WA] logical write: 38033 bytes, physical write calls: 5 -> amp ratio ~1.00x
+[2] [dbfs-selftest]   [WA] physical_write_bytes = 38033 (logical 38033 + sync_all 0)
+[2] [dbfs-selftest]   [WA] sync_all (full-device rewrite): 2 calls / 0 bytes
+[2] [dbfs-selftest]   [WA] amplification(bytes) = 1.00x ; full-device rewrite share = 0.0%
+[2] [dbfs-selftest]   [WA] elapsed for 1 write tx (4096B) = 167 ms
+[2] [crash] bar seq=28 sectors=4 dev_flush=28
+[2] [crash] bar seq=29 sectors=8 dev_flush=29
+[2] [dbfs-selftest] part 4 PASS
+[2] [dbfs-selftest] part 5/5  blkstat: 4 KiB write -> request/sector accounting
+[2] [crash] bar seq=30 sectors=5 dev_flush=30
+[2] [crash] bar seq=31 sectors=8 dev_flush=31
+[2] [crash] bar seq=32 sectors=69 dev_flush=32
+[2] [crash] bar seq=33 sectors=8 dev_flush=33
+[2] [dbfs-selftest]   [BLK] window = ONE write_at(0, 4096); returned 4096 bytes; 263617 us
+[2] [dbfs-selftest]   [BLK] dbfs2-layer: logical_write_bytes=38033 vfs_write_calls=5 (仅作交叉参考)
+[2] [blkstat] ===== begin 4KiB write window =====
+[2] [blkstat] A_vfs     write_calls=5 write_bytes=38033 read_calls=0 read_bytes=0
+[2] [blkstat] B_cache   read_hit=0 read_miss=0 write_hit=90 write_miss=0
+[2] [blkstat] B_sector  read=0 write=154 write_bytes=78848 rmw_read=0
+[2] [blkstat] C_lowblk  read_req=0 read_sectors=0 write_req=90 write_sectors=154
+[2] [blkstat] D_virtio  read_req=0 read_sectors=0 write_req=90 write_sectors=154 flush_req=2 flush_ok=2 flush_err=0
+[2] [blkstat] D_primary read_req=0 read_sectors=0 write_req=13 write_sectors=77 write_bytes=39424 flush_req=2 flush_ok=2 flush_err=0
+[2] [blkstat] D_shadow  read_req=0 read_sectors=0 write_req=77 write_sectors=77 write_bytes=39424 flush_req=0 flush_ok=0 flush_err=0
+[2] [blkstat] ===== end 4KiB write window =====
+[2] [dbfs-selftest]   [BLK] derived: user=4096 dev_write_bytes=78848 amp=19.25x req=13 req_sectors=77 req_per_sector=0.17 rmw_read_sectors=0
+[2] [dbfs-selftest]   [BLK] note: requests < sectors -> 存在多扇区请求（5 扇区/请求）
+[2] [crash] bar seq=34 sectors=4 dev_flush=34
+[2] [crash] bar seq=35 sectors=8 dev_flush=35
+[2] [dbfs-selftest] part 5 PASS
+[2] [dbfs-selftest] ============ DBFS2 selftest PASS ============
+[2] Init filesystem success
+[2] ++++ setup interrupt ++++
+[2] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[2] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[2] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[2] ++++ setup interrupt done, enable:true ++++
+[2] [ce-default] enabled=true
+[2] Init task success
+[2] Begin run task...
+[3] ++++ setup interrupt ++++
+[1] ++++ setup interrupt ++++
+[0] ++++ setup interrupt ++++
+[2] kthread_init start...
+[3] ++++ setup interrupt done, enable:true ++++
+[2] [m1] ============ probe begin (selector=145 MiB) ============
+[0] ++++ setup interrupt done, enable:true ++++
+[1] ++++ setup interrupt done, enable:true ++++
+[3] hart 3 start
+[0] hart 0 start
+[1] hart 1 start
+[3] Begin run task...
+[0] Begin run task...
+[1] Begin run task...
+[2] [blk-irq] #2 ack=true woke=false irq_enter=2 irq_wake=0 in_flight=0
+[2] [blk-irq] #3 ack=true woke=false irq_enter=3 irq_wake=0 in_flight=0
+[2] [blk-irq] #4 ack=true woke=false irq_enter=4 irq_wake=0 in_flight=0
+[2] [blk-irq] #5 ack=true woke=false irq_enter=5 irq_wake=0 in_flight=0
+[2] [blk-irq] #6 ack=true woke=false irq_enter=6 irq_wake=0 in_flight=0
+[2] [blk-irq] #2 ack=true woke=false irq_enter=2 irq_wake=0 in_flight=0
+[2] [blk-irq] #3 ack=true woke=false irq_enter=3 irq_wake=0 in_flight=0
+[2] [blk-irq] #4 ack=true woke=false irq_enter=4 irq_wake=0 in_flight=0
+[2] [blk-irq] #5 ack=true woke=false irq_enter=5 irq_wake=0 in_flight=0
+[2] [blk-irq] #6 ack=true woke=false irq_enter=6 irq_wake=0 in_flight=0
+[2] [crash] bar seq=36 sectors=5 dev_flush=36
+[2] [blk-irq] #7 ack=true woke=false irq_enter=7 irq_wake=0 in_flight=0
+[2] [blk-irq] #8 ack=true woke=false irq_enter=8 irq_wake=0 in_flight=0
+[2] [blk-irq] #7 ack=true woke=false irq_enter=7 irq_wake=0 in_flight=0
+[2] [blk-irq] #8 ack=true woke=false irq_enter=8 irq_wake=0 in_flight=0
+[2] [crash] bar seq=37 sectors=8 dev_flush=37
+[2] [crash] bar seq=38 sectors=5 dev_flush=38
+[2] [crash] bar seq=39 sectors=8 dev_flush=39
+[2] [crash] bar seq=40 sectors=5 dev_flush=40
+[2] [crash] bar seq=41 sectors=8 dev_flush=41
+[2] [crash] bar seq=42 sectors=5 dev_flush=42
+[2] [crash] bar seq=43 sectors=8 dev_flush=43
+[2] [crash] bar seq=44 sectors=5 dev_flush=44
+[2] [crash] bar seq=45 sectors=8 dev_flush=45
+[2] [crash] bar seq=46 sectors=6 dev_flush=46
+[2] [crash] bar seq=47 sectors=8 dev_flush=47
+[2] [crash] bar seq=48 sectors=6 dev_flush=48
+[2] [crash] bar seq=49 sectors=8 dev_flush=49
+[2] [crash] bar seq=50 sectors=6 dev_flush=50
+[2] [crash] bar seq=51 sectors=8 dev_flush=51
+[2] [crash] bar seq=52 sectors=533 dev_flush=52
+[2] [crash] bar seq=53 sectors=8 dev_flush=53
+[2] [d12] mode=CE_GROUP layout=DISJOINT seed=true spawn=true/true/true/true smp_expected=4
+[1] [crash] bar seq=54 sectors=136 dev_flush=54
+[1] [crash] bar seq=55 sectors=8 dev_flush=55
+[0] [crash] bar seq=56 sectors=136 dev_flush=56
+[0] [crash] bar seq=57 sectors=8 dev_flush=57
+[2] [crash] bar seq=58 sectors=136 dev_flush=58
+[2] [crash] bar seq=59 sectors=8 dev_flush=59
+[3] [crash] bar seq=60 sectors=136 dev_flush=60
+[3] [crash] bar seq=61 sectors=8 dev_flush=61
+[3] [d12] mode=CE_GROUP layout=DISJOINT workers=4 ready=4 done=4 committed=4 rejected=0 lat_us=727206/1185796/1526077/1806044 p50_us=1355936 p95_us=1806044 c_wreq=664 c_wsec=1152 d_wreq=88 d_wsec=576 d_flush=8 d_flush_ok=8 classes=NEW/NEW/NEW/NEW/NEW/NEW/NEW/NEW uniform=true VERDICT=PASS
+[3] [m1] DONE
+QEMU: Terminated
+
