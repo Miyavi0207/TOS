@@ -15,3 +15,7 @@ This directory records the execution of `Codex-Research-Autonomous-Execution-Pla
 - Physical power loss, torn-sector repetition, application-level transactions, concurrency isolation, fair group-vs-per-inode benchmarking and FUSE3/pjdfstest compatibility remain open.
 
 The run directory preserves raw serial logs and pre-restore hashes. Historical experiment directories were not overwritten.
+
+## WP2 baseline
+
+The [WP2 baseline audit](WP2-基线审计-20261224/WP2_BASELINE_AUDIT.md) records the current implementation gap. The kernel release build passed, while initramfs/QEMU startup is blocked by the missing BusyBox configuration and riscv64-linux-musl-gcc. No C4-C7 fault injection was run because the Fault Manifest remains blocked until configuration freeze.

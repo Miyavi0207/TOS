@@ -1,0 +1,22 @@
+make -C tools/initrd
+make[1]: Entering directory '/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/tools/initrd'
+make[2]: Entering directory '/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/tools/initrd'
+Busybox exists
+make[2]: Leaving directory '/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/tools/initrd'
+make[2]: Entering directory '/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/tools/initrd'
+***
+*** Can't find default configuration "configs/alien_riscv64_defconfig"!
+***
+make[4]: *** [/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/tools/initrd/busybox/scripts/kconfig/Makefile:90: alien_riscv64_defconfig] Error 1
+make[3]: *** [Makefile:444: alien_riscv64_defconfig] Error 2
+make[2]: *** [Makefile:29: config] Error 2
+make[2]: Leaving directory '/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/tools/initrd'
+make[2]: Entering directory '/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/tools/initrd'
+CROSS_COMPILE=riscv64-linux-musl- ARCH=riscv64 make -j  -C busybox
+/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/tools/initrd/busybox/scripts/gcc-version.sh: line 11: riscv64-linux-musl-gcc: command not found
+make[2]: *** [Makefile:36: build] Terminated
+make[1]: *** [Makefile:10: all] Terminated
+make[4]: *** [/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/tools/initrd/busybox/Makefile:365: gen_build_files] Terminated
+make: *** [Makefile:165: initramfs] Terminated
+make[3]: *** [Makefile:522: include/autoconf.h] Terminated
+shell_status=True

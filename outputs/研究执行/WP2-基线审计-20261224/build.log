@@ -1,0 +1,386 @@
+cargo build --release -p kernel --target riscv64gc-unknown-none-elf --features qemu,talloc,fat,dbfs_persist,dbfs_selftest
+   Compiling config v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/subsystems/config)
+warning: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable
+ --> _dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42
+  |
+1 | #![cfg_attr(feature = "nightly", feature(maybe_uninit_ref))]
+  |                                          ^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(stable_features)]` on by default
+
+warning: `core2` (lib) generated 1 warning
+   Compiling heapless v0.7.17
+   Compiling ksync v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/subsystems/ksync)
+warning: variable does not need to be mutable
+   --> _dbfs2_alien/vendor/jammdb-patched/src/tx.rs:394:21
+    |
+394 |                 let mut page = unsafe { &mut *(buf.as_mut_ptr() as *mut Page) };
+    |                     ----^^^^
+    |                     |
+    |                     help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` on by default
+
+warning: function `phase` is never used
+  --> _dbfs2_alien/vendor/jammdb-patched/src/trace.rs:50:8
+   |
+50 | pub fn phase() -> usize {
+   |        ^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `count` is never used
+   --> _dbfs2_alien/vendor/jammdb-patched/src/trace.rs:102:8
+    |
+102 | pub fn count() -> usize {
+    |        ^^^^^
+
+warning: field `0` is never read
+  --> _dbfs2_alien/vendor/jammdb-patched/src/tx.rs:25:8
+   |
+25 |     Ro(RwLockReadGuard<'tx, ()>),
+   |     -- ^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+25 |     Ro(()),
+   |        ~~
+
+warning: the feature `const_weak_new` has been stable since 1.73.0 and no longer requires an attribute to enable
+ --> _dbfs2_alien/vendor/rvfs-patched/src/lib.rs:2:12
+  |
+2 | #![feature(const_weak_new)]
+  |            ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(stable_features)]` on by default
+
+warning: `jammdb` (lib) generated 4 warnings (run `cargo fix --lib -p jammdb` to apply 1 suggestion)
+warning: `rvfs` (lib) generated 1 warning
+   Compiling platform v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/subsystems/platform)
+warning: unused import: `u64`
+  --> _dbfs2_alien/dbfs2/src/inode.rs:23:15
+   |
+23 |     u16, u32, u64, usize, SLICE_SIZE,
+   |               ^^^
+   |
+   = note: `#[warn(unused_imports)]` on by default
+
+warning: value assigned to `snap_pending` is never read
+   --> _dbfs2_alien/dbfs2/src/ce.rs:740:13
+    |
+740 |     let mut snap_pending = PendingSize::Unchanged;
+    |             ^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` on by default
+
+warning: unnecessary `unsafe` block
+   --> _dbfs2_alien/dbfs2/src/file.rs:406:13
+    |
+406 |             unsafe { BUDDY_ALLOCATOR.lock().dealloc(p, layout) };
+    |             ^^^^^^ unnecessary `unsafe` block
+    |
+    = note: `#[warn(unused_unsafe)]` on by default
+
+warning: unnecessary `unsafe` block
+   --> _dbfs2_alien/dbfs2/src/file.rs:477:13
+    |
+477 |             unsafe { BUDDY_ALLOCATOR.lock().dealloc(last, layout) };
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> _dbfs2_alien/dbfs2/src/file.rs:509:13
+    |
+509 |             unsafe { BUDDY_ALLOCATOR.lock().dealloc(p, layout) };
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: unused variable: `current_size`
+   --> _dbfs2_alien/dbfs2/src/inode.rs:939:9
+    |
+939 |     let current_size = i_size;
+    |         ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_current_size`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: type `SafeDb` is more private than the item `clone_db_gen`
+   --> _dbfs2_alien/dbfs2/src/lib.rs:161:1
+    |
+161 | pub fn clone_db_gen() -> (Arc<SafeDb>, u64) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `clone_db_gen` is reachable at visibility `pub`
+    |
+note: but type `SafeDb` is only usable at visibility `pub(crate)`
+   --> _dbfs2_alien/dbfs2/src/lib.rs:121:1
+    |
+121 | struct SafeDb(DB);
+    | ^^^^^^^^^^^^^
+    = note: `#[warn(private_interfaces)]` on by default
+
+warning: method `fully_dirty` is never used
+   --> _dbfs2_alien/dbfs2/src/ce.rs:349:8
+    |
+344 | impl DirtySlice {
+    | --------------- method in this implementation
+...
+349 |     fn fully_dirty(&self) -> bool {
+    |        ^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: `dbfs2` (lib) generated 8 warnings (run `cargo fix --lib -p dbfs2` to apply 1 suggestion)
+   Compiling timer v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/subsystems/timer)
+   Compiling mem v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/subsystems/mem)
+   Compiling interrupt v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/subsystems/interrupt)
+   Compiling unwinder v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/subsystems/unwinder)
+   Compiling smoltcp v0.10.0 (https://github.com/rcore-os/smoltcp.git?rev=2ade274#2ade2747)
+   Compiling netcore v0.1.0 (https://github.com/os-module/simple-net#a85df281)
+   Compiling virtio-net v0.1.0 (https://github.com/os-module/simple-net#a85df281)
+   Compiling loopback v0.1.0 (https://github.com/os-module/simple-net#a85df281)
+   Compiling drivers v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/subsystems/drivers)
+warning: value assigned to `flush_offered` is never read
+    --> subsystems/drivers/src/block_device.rs:1061:17
+     |
+1061 |         let mut flush_offered = false;
+     |                 ^^^^^^^^^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+     = note: `#[warn(unused_assignments)]` on by default
+
+   Compiling devices v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/subsystems/devices)
+warning: `drivers` (lib) generated 1 warning
+warning: function `blk_init_state` is never used
+  --> subsystems/devices/src/block.rs:67:8
+   |
+67 | pub fn blk_init_state() -> Option<BlkInitState> {
+   |        ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `blk_is_production_verified` is never used
+  --> subsystems/devices/src/block.rs:85:8
+   |
+85 | pub fn blk_is_production_verified() -> bool {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+   Compiling vfs v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/subsystems/vfs)
+warning: `devices` (lib) generated 2 warnings
+warning: unused import: `core::sync::atomic::Ordering`
+   --> subsystems/vfs/src/dbfs_selftest.rs:343:9
+    |
+343 |     use core::sync::atomic::Ordering;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` on by default
+
+warning: unused import: `core::sync::atomic::Ordering`
+   --> subsystems/vfs/src/dbfs_selftest.rs:424:9
+    |
+424 |     use core::sync::atomic::Ordering;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+   Compiling knet v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/subsystems/knet)
+warning: `vfs` (lib) generated 2 warnings (run `cargo fix --lib -p vfs` to apply 2 suggestions)
+   Compiling kernel v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/kernel)
+warning: function `spawn_kernel_thread` is never used
+  --> kernel/src/task/mod.rs:26:8
+   |
+26 | pub fn spawn_kernel_thread(func: fn(), name: &str) -> AlienResult<()> {
+   |        ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: `kernel` (bin "kernel") generated 1 warning
+    Finished `release` profile [optimized] target(s) in 47.21s
+(nm -n target/riscv64gc-unknown-none-elf/release/kernel | trace_exe > subsystems/unwinder/src/kernel_symbol.S)
+cargo build --release -p kernel --target riscv64gc-unknown-none-elf --features qemu,talloc,fat,dbfs_persist,dbfs_selftest
+   Compiling config v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/subsystems/config)
+warning: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable
+ --> _dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42
+  |
+1 | #![cfg_attr(feature = "nightly", feature(maybe_uninit_ref))]
+  |                                          ^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(stable_features)]` on by default
+
+warning: `core2` (lib) generated 1 warning
+   Compiling ksync v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/subsystems/ksync)
+warning: variable does not need to be mutable
+   --> _dbfs2_alien/vendor/jammdb-patched/src/tx.rs:394:21
+    |
+394 |                 let mut page = unsafe { &mut *(buf.as_mut_ptr() as *mut Page) };
+    |                     ----^^^^
+    |                     |
+    |                     help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` on by default
+
+warning: function `phase` is never used
+  --> _dbfs2_alien/vendor/jammdb-patched/src/trace.rs:50:8
+   |
+50 | pub fn phase() -> usize {
+   |        ^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `count` is never used
+   --> _dbfs2_alien/vendor/jammdb-patched/src/trace.rs:102:8
+    |
+102 | pub fn count() -> usize {
+    |        ^^^^^
+
+warning: field `0` is never read
+  --> _dbfs2_alien/vendor/jammdb-patched/src/tx.rs:25:8
+   |
+25 |     Ro(RwLockReadGuard<'tx, ()>),
+   |     -- ^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+25 |     Ro(()),
+   |        ~~
+
+warning: `jammdb` (lib) generated 4 warnings (run `cargo fix --lib -p jammdb` to apply 1 suggestion)
+   Compiling platform v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/subsystems/platform)
+warning: the feature `const_weak_new` has been stable since 1.73.0 and no longer requires an attribute to enable
+ --> _dbfs2_alien/vendor/rvfs-patched/src/lib.rs:2:12
+  |
+2 | #![feature(const_weak_new)]
+  |            ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(stable_features)]` on by default
+
+warning: `rvfs` (lib) generated 1 warning
+warning: unused import: `u64`
+  --> _dbfs2_alien/dbfs2/src/inode.rs:23:15
+   |
+23 |     u16, u32, u64, usize, SLICE_SIZE,
+   |               ^^^
+   |
+   = note: `#[warn(unused_imports)]` on by default
+
+warning: value assigned to `snap_pending` is never read
+   --> _dbfs2_alien/dbfs2/src/ce.rs:740:13
+    |
+740 |     let mut snap_pending = PendingSize::Unchanged;
+    |             ^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` on by default
+
+warning: unnecessary `unsafe` block
+   --> _dbfs2_alien/dbfs2/src/file.rs:406:13
+    |
+406 |             unsafe { BUDDY_ALLOCATOR.lock().dealloc(p, layout) };
+    |             ^^^^^^ unnecessary `unsafe` block
+    |
+    = note: `#[warn(unused_unsafe)]` on by default
+
+warning: unnecessary `unsafe` block
+   --> _dbfs2_alien/dbfs2/src/file.rs:477:13
+    |
+477 |             unsafe { BUDDY_ALLOCATOR.lock().dealloc(last, layout) };
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> _dbfs2_alien/dbfs2/src/file.rs:509:13
+    |
+509 |             unsafe { BUDDY_ALLOCATOR.lock().dealloc(p, layout) };
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: unused variable: `current_size`
+   --> _dbfs2_alien/dbfs2/src/inode.rs:939:9
+    |
+939 |     let current_size = i_size;
+    |         ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_current_size`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: type `SafeDb` is more private than the item `clone_db_gen`
+   --> _dbfs2_alien/dbfs2/src/lib.rs:161:1
+    |
+161 | pub fn clone_db_gen() -> (Arc<SafeDb>, u64) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `clone_db_gen` is reachable at visibility `pub`
+    |
+note: but type `SafeDb` is only usable at visibility `pub(crate)`
+   --> _dbfs2_alien/dbfs2/src/lib.rs:121:1
+    |
+121 | struct SafeDb(DB);
+    | ^^^^^^^^^^^^^
+    = note: `#[warn(private_interfaces)]` on by default
+
+warning: method `fully_dirty` is never used
+   --> _dbfs2_alien/dbfs2/src/ce.rs:349:8
+    |
+344 | impl DirtySlice {
+    | --------------- method in this implementation
+...
+349 |     fn fully_dirty(&self) -> bool {
+    |        ^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: `dbfs2` (lib) generated 8 warnings (run `cargo fix --lib -p dbfs2` to apply 1 suggestion)
+   Compiling timer v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/subsystems/timer)
+   Compiling mem v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/subsystems/mem)
+   Compiling interrupt v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/subsystems/interrupt)
+   Compiling unwinder v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/subsystems/unwinder)
+   Compiling drivers v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/subsystems/drivers)
+warning: value assigned to `flush_offered` is never read
+    --> subsystems/drivers/src/block_device.rs:1061:17
+     |
+1061 |         let mut flush_offered = false;
+     |                 ^^^^^^^^^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+     = note: `#[warn(unused_assignments)]` on by default
+
+   Compiling devices v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/subsystems/devices)
+warning: `drivers` (lib) generated 1 warning
+warning: function `blk_init_state` is never used
+  --> subsystems/devices/src/block.rs:67:8
+   |
+67 | pub fn blk_init_state() -> Option<BlkInitState> {
+   |        ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `blk_is_production_verified` is never used
+  --> subsystems/devices/src/block.rs:85:8
+   |
+85 | pub fn blk_is_production_verified() -> bool {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+   Compiling vfs v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/subsystems/vfs)
+warning: `devices` (lib) generated 2 warnings
+warning: unused import: `core::sync::atomic::Ordering`
+   --> subsystems/vfs/src/dbfs_selftest.rs:343:9
+    |
+343 |     use core::sync::atomic::Ordering;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` on by default
+
+warning: unused import: `core::sync::atomic::Ordering`
+   --> subsystems/vfs/src/dbfs_selftest.rs:424:9
+    |
+424 |     use core::sync::atomic::Ordering;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+   Compiling knet v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/subsystems/knet)
+warning: `vfs` (lib) generated 2 warnings (run `cargo fix --lib -p vfs` to apply 2 suggestions)
+   Compiling kernel v0.1.0 (/mnt/c/Users/刘柏含/Documents/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/kernel)
+warning: function `spawn_kernel_thread` is never used
+  --> kernel/src/task/mod.rs:26:8
+   |
+26 | pub fn spawn_kernel_thread(func: fn(), name: &str) -> AlienResult<()> {
+   |        ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: `kernel` (bin "kernel") generated 1 warning
+    Finished `release` profile [optimized] target(s) in 46.73s
+cp target/riscv64gc-unknown-none-elf/release/kernel ./kernel-qemu
+exit_code=True
