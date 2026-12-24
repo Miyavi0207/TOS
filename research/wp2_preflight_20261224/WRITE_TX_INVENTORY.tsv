@@ -1,0 +1,31 @@
+path	line	function	transaction_kind	object_or_effect	commit_or_drop	gate_status
+github-tos/source/Alien-main/_dbfs2_alien/dbfs2/src/attr.rs	22	dbfs_common_setxattr	production metadata	inode xattr	commit line 35	no WRITE_GATE
+github-tos/source/Alien-main/_dbfs2_alien/dbfs2/src/attr.rs	115	dbfs_common_removexattr	production metadata	inode xattr	commit line 128	no WRITE_GATE
+github-tos/source/Alien-main/_dbfs2_alien/dbfs2/src/attr.rs	156	dbfs_common_chmod	production metadata	inode mode	commit line 161	no WRITE_GATE
+github-tos/source/Alien-main/_dbfs2_alien/dbfs2/src/attr.rs	211	dbfs_common_chown	production metadata	inode owner	commit line 217	no WRITE_GATE
+github-tos/source/Alien-main/_dbfs2_alien/dbfs2/src/attr.rs	246	dbfs_common_utimens	production metadata	inode timestamps	commit line 257	no WRITE_GATE
+github-tos/source/Alien-main/_dbfs2_alien/dbfs2/src/ce.rs	1036	commit_epochs	production CE publish	selected inode epoch slices and group record	commit near 1120	COMMIT_LOCK only
+github-tos/source/Alien-main/_dbfs2_alien/dbfs2/src/extend.rs	21	execute_operate	production control	control operation	commit nearby	no WRITE_GATE
+github-tos/source/Alien-main/_dbfs2_alien/dbfs2/src/extend.rs	124	extend_create_global_bucket	production init	global bucket	commit nearby	no WRITE_GATE
+github-tos/source/Alien-main/_dbfs2_alien/dbfs2/src/extend.rs	184	execute	production control	control operation	commit nearby	no WRITE_GATE
+github-tos/source/Alien-main/_dbfs2_alien/dbfs2/src/file.rs	210	dbfs_write_direct	production data bypass	inode data direct path	commit line 220	bypasses CE gate
+github-tos/source/Alien-main/_dbfs2_alien/dbfs2/src/file.rs	744	dbfs_common_copy_file_range	production data	source and destination inode data	commit nearby	no WRITE_GATE
+github-tos/source/Alien-main/_dbfs2_alien/dbfs2/src/fs_type.rs	49	dbfs_sync_fs	production fs sync	filesystem metadata	commit nearby	no WRITE_GATE
+github-tos/source/Alien-main/_dbfs2_alien/dbfs2/src/fs_type.rs	185	dbfs_common_root_inode	production mount	root metadata	commit nearby	no WRITE_GATE
+github-tos/source/Alien-main/_dbfs2_alien/dbfs2/src/fs_type.rs	290	dbfs_common_umount	production unmount	filesystem metadata	commit nearby	no WRITE_GATE
+github-tos/source/Alien-main/_dbfs2_alien/dbfs2/src/inode.rs	166	dbfs_common_link	production metadata	link count and directory entry	commit line 190	no WRITE_GATE
+github-tos/source/Alien-main/_dbfs2_alien/dbfs2/src/inode.rs	355	dbfs_setattr	production metadata	inode attributes	commit nearby	no WRITE_GATE
+github-tos/source/Alien-main/_dbfs2_alien/dbfs2/src/inode.rs	365	dbfs_removeattr	production metadata	inode attributes	commit nearby	no WRITE_GATE
+github-tos/source/Alien-main/_dbfs2_alien/dbfs2/src/inode.rs	467	dbfs_rename	production metadata	directory entries and inode metadata	commit nearby	no WRITE_GATE
+github-tos/source/Alien-main/_dbfs2_alien/dbfs2/src/inode.rs	618	dbfs_common_create	production metadata	inode and directory entry	commit nearby	no WRITE_GATE
+github-tos/source/Alien-main/_dbfs2_alien/dbfs2/src/inode.rs	790	dbfs_common_truncate	production metadata/data	inode size and data state	commit nearby	no WRITE_GATE
+github-tos/source/Alien-main/_dbfs2_alien/dbfs2/src/inode.rs	858	dbfs_common_rmdir	production metadata	 directory entry and inode	commit nearby	no WRITE_GATE
+github-tos/source/Alien-main/_dbfs2_alien/dbfs2/src/inode.rs	920	dbfs_common_fallocate	production metadata/data	inode allocation	commit nearby	no WRITE_GATE
+github-tos/source/Alien-main/_dbfs2_alien/dbfs2/src/inode.rs	1089	dbfs_common_rename	production metadata	cross-directory rename	commit nearby	no WRITE_GATE
+github-tos/source/Alien-main/_dbfs2_alien/dbfs2/src/inode.rs	1158	dbfs_common_rename	production metadata	cross-directory rename	commit nearby	no WRITE_GATE
+github-tos/source/Alien-main/_dbfs2_alien/dbfs2/src/lib.rs	222	init_dbfs_with	production initialization	root database initialization	commit line 233	out of scope for group gate
+github-tos/source/Alien-main/_dbfs2_alien/dbfs2/src/link.rs	32	dbfs_common_unlink	production metadata	 directory entry and inode	commit line 112	no WRITE_GATE
+github-tos/source/Alien-main/_dbfs2_alien/dbfs2/src/file.rs	300	dbfs_m32c26_selftest	selftest	selftest bucket	commit nearby	test only
+github-tos/source/Alien-main/_dbfs2_alien/dbfs2/src/lib.rs	302	dbfs_tx_selftest	selftest	transaction rollback/commit	commit lines 334,349	test only
+github-tos/source/Alien-main/_dbfs2_alien/dbfs2/src/lib.rs	342	dbfs_tx_selftest	selftest	transaction rollback/commit	commit line 349	test only
+github-tos/source/Alien-main/_dbfs2_alien/dbfs2/src/lib.rs	396	tx_matrix_write	selftest	transaction matrix	commit line 410	test only
