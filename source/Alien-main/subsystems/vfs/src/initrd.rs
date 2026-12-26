@@ -14,6 +14,8 @@ pub fn populate_initrd(root: Arc<dyn VfsDentry>) -> AlienResult<()> {
         .create("bin", VfsNodeType::Dir, "rwxr-xr-x".into(), None)?;
     root.inode()?
         .create("sbin", VfsNodeType::Dir, "rwxr-xr-x".into(), None)?;
+    root.inode()?
+        .create("tests", VfsNodeType::Dir, "rwxr-xr-x".into(), None)?;
     parse_initrd_data(root)?;
     println!("Initrd populate success");
     Ok(())
@@ -31,8 +33,14 @@ fn parse_initrd_data(root: Arc<dyn VfsDentry>) -> AlienResult<()> {
         let _r = decoder.read_to_end(&mut buf).unwrap();
         for entry in cpio_reader::iter_files(&buf) {
             let mode = entry.mode();
-            let name = entry.name();
-            if name.starts_with("bin/") | name.starts_with("sbin/") {
+            let raw_name = entry.name();
+            let name = if raw_name.starts_with("./") {
+                &raw_name[2..]
+            } else {
+                raw_name
+            };
+            if name.starts_with("bin/") | name.starts_with("sbin/") | name.starts_with("tests/") {
+                println!("[initrd] importing {}", name);
                 let inode_mode = VfsInodeMode::from_bits_truncate(mode.bits());
                 if mode.contains(Mode::SYMBOLIK_LINK) {
                     // create symlink
