@@ -686,6 +686,7 @@ pub fn effective_size(ino: u64, db_size: u64) -> u64 {
 
 /// CE 写入口。**永不因缓存问题失败**：预算不足时先压力提交，仍不行则退化直写（`ce_bypass++`）。
 pub fn ce_write(ino: u64, buf: &[u8], offset: u64) -> DbfsResult<usize> {
+    let _writer = crate::write_gate::enter()?;
     CE_WRITE_CALLS.fetch_add(1, Ordering::SeqCst);
     if buf.is_empty() {
         return Ok(0);
@@ -1141,6 +1142,10 @@ pub fn ce_commit_group(ticket: u64, inos: &[u64]) -> DbfsResult<()> {
     if inos.iter().any(|ino| !unique.insert(*ino)) {
         return Err(DbfsError::InvalidArgument);
     }
+    let _reservation = crate::reservation::begin(ticket, inos)?;
+    // Close admission and drain before selecting any member epochs. The
+    // SLICES critical section below is the freeze point.
+    let mut closure = crate::write_gate::close()?;
     let epochs: Vec<Epoch> = {
         let mut table = SLICES.lock();
         // Validate the entire group before changing any slot.
@@ -1173,6 +1178,9 @@ pub fn ce_commit_group(ticket: u64, inos: &[u64]) -> DbfsResult<()> {
             Ok(())
         }
         Err((err, base_tx)) => {
+            if matches!(err, DbfsError::CommitOutcomeUnknown) {
+                closure.mark_unknown();
+            }
             for epoch in epochs {
                 put_back_failed(epoch.ino, epoch, &err, base_tx);
             }
@@ -1180,6 +1188,14 @@ pub fn ce_commit_group(ticket: u64, inos: &[u64]) -> DbfsResult<()> {
         }
     }
 }
+
+/// Reserve a member set before a group commit. The ticket is the owner token.
+pub fn ce_reserve_group(ticket: u64, inos: &[u64]) -> DbfsResult<()> {
+    crate::reservation::reserve(ticket, inos)
+}
+
+/// Release an unused reservation. A commit-created reservation is released automatically.
+pub fn ce_cancel_group(ticket: u64) -> bool { crate::reservation::cancel(ticket) }
 
 /// Read the durable decision after the DB handle has been recovered. A missing
 /// bucket/key means no decision is present in the currently selected root.
@@ -1259,6 +1275,7 @@ pub fn ce_fsync_try(ino: u64) -> DbfsResult<()> {
 }
 
 fn ce_fsync_inner(ino: u64, nonblocking: bool) -> DbfsResult<()> {
+    let _writer = crate::write_gate::enter()?;
     // 目标边界（POSIX 语义）：只对"调用开始时已经存在的写"负责。
     // 调用之后新产生的代不纳入本轮义务，否则持续并发的写会让 fsync 永远追不完。
     let mut target_seq = {
@@ -1707,6 +1724,7 @@ pub fn is_dirty(ino: u64) -> bool {
 /// * 扩展：`PendingSize::Extended`，读路径按 `max(db, pending)` 返回长度；
 /// * 两种情况都不在这里提交，也不碰 JammDB —— 与"fsync 是唯一提交边界"保持一致。
 pub fn ce_truncate(ino: u64, new_size: u64) -> DbfsResult<()> {
+    let _writer = crate::write_gate::enter()?;
     CE_TRUNCATE_CALLS.fetch_add(1, Ordering::SeqCst);
     if frozen_by_unknown(ino) {
         CE_UNKNOWN_BLOCKS.fetch_add(1, Ordering::SeqCst);

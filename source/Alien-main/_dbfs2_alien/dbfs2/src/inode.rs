@@ -148,6 +148,7 @@ pub fn dbfs_common_link(
     name: &str,
     ctime: DbfsTimeSpec,
 ) -> DbfsResult<DbfsAttr> {
+    let _writer = crate::write_gate::enter()?;
     // checkout permission
     let attr = dbfs_common_attr(new_ino).map_err(|_| DbfsError::NotFound)?;
     if !checkout_access(
@@ -351,6 +352,7 @@ fn dbfs_rmdir(dir: Arc<Inode>, dentry: Arc<DirEntry>) -> StrResult<()> {
 /// if the key is already exist, it will be overwrite
 /// if the key is not exist, it will be created
 fn dbfs_setattr(dentry: Arc<DirEntry>, key: &str, val: &[u8]) -> StrResult<()> {
+    let _writer = crate::write_gate::enter_str()?;
     let db = clone_db();
     let tx = db.tx(true).unwrap();
     let number = dentry.access_inner().d_inode.number;
@@ -361,6 +363,7 @@ fn dbfs_setattr(dentry: Arc<DirEntry>, key: &str, val: &[u8]) -> StrResult<()> {
     Ok(())
 }
 fn dbfs_removeattr(dentry: Arc<DirEntry>, key: &str) -> StrResult<()> {
+    let _writer = crate::write_gate::enter_str()?;
     let db = clone_db();
     let tx = db.tx(true).unwrap();
     let number = dentry.access_inner().d_inode.number;
@@ -441,6 +444,7 @@ fn dbfs_rename(
     new_dir: Arc<Inode>,
     new_dentry: Arc<DirEntry>,
 ) -> StrResult<()> {
+    let _writer = crate::write_gate::enter_str()?;
     let db = clone_db();
     let tx = db.tx(false).unwrap();
     let old_number = old_dir.number;
@@ -612,6 +616,7 @@ pub fn dbfs_common_create(
     target_path: Option<&str>,
     dev: Option<u32>,
 ) -> DbfsResult<DbfsAttr> {
+    let _writer = crate::write_gate::enter()?;
     ddebug!("dbfs_common_create");
     let new_number = DBFS_INODE_NUMBER.fetch_add(1, core::sync::atomic::Ordering::SeqCst);
     let db = clone_db();
@@ -766,6 +771,7 @@ pub fn dbfs_common_truncate(
     ctime: DbfsTimeSpec,
     f_size: usize,
 ) -> DbfsResult<DbfsAttr> {
+    let _writer = crate::write_gate::enter()?;
     warn!("dbfs_truncate: set size to {}", f_size);
 
     // CE 开启时，截断只改缓存状态（缩短要清零尾部、扩展只抬长度），
@@ -854,6 +860,7 @@ pub fn dbfs_common_rmdir(
     name: &str,
     c_time: DbfsTimeSpec,
 ) -> DbfsResult<()> {
+    let _writer = crate::write_gate::enter()?;
     let db = clone_db();
     let tx = db.tx(true)?;
     let p_bucket = tx.get_bucket(p_ino.to_be_bytes())?;
@@ -916,6 +923,7 @@ pub fn dbfs_common_fallocate(
     mode: u32,
     ctime: DbfsTimeSpec,
 ) -> DbfsResult<()> {
+    let _writer = crate::write_gate::enter()?;
     let db = clone_db();
     let tx = db.tx(true)?;
     let bucket = tx.get_bucket(ino.to_be_bytes()).unwrap();
@@ -971,6 +979,7 @@ pub fn dbfs_common_rename(
     flags: u32,
     ctime: DbfsTimeSpec,
 ) -> DbfsResult<()> {
+    let _writer = crate::write_gate::enter()?;
     let db = clone_db();
     let (old_key, old_number, old_uid, old_gid, old_perm) = {
         let tx = db.tx(false)?;

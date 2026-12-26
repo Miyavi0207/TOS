@@ -1,0 +1,31 @@
+path	line	kind	transaction	write_gate	decision
+attr.rs	23	production	JammDB write	yes	setxattr
+attr.rs	117	production	JammDB write	yes	chmod/chown family
+attr.rs	159	production	JammDB write	yes	utimens family
+attr.rs	215	production	JammDB write	yes	removexattr family
+attr.rs	251	production	JammDB write	yes	metadata write
+ce.rs	1037	production	CE commit transaction	via group path	commit epoch
+ce.rs	1205	diagnostic	read-only	no	group ticket presence
+ce.rs	1230	diagnostic	read-only	no	group ticket validation
+extend.rs	22	initialization	JammDB write	initialization scope	global bucket init
+extend.rs	126	production	JammDB write	yes	bucket extension
+extend.rs	136	diagnostic	read-only	no	show_dbfs
+extend.rs	187	extension API	JammDB write	manual review	generic execute_operate callback
+file.rs	211	production	JammDB write	yes	direct write
+file.rs	301	test	JammDB write	out of scope	selftest transaction
+file.rs	746	production	JammDB write	yes	copy/write path
+fs_type.rs	50	production	JammDB write	yes	sync fs
+fs_type.rs	187	production	JammDB write	yes	root metadata update
+fs_type.rs	293	production	JammDB write	yes	unmount metadata
+inode.rs	167	production	JammDB write	yes	link metadata
+inode.rs	357	test	JammDB write	out of scope	selftest setup
+inode.rs	623	production	JammDB write	yes	create
+inode.rs	796	production	JammDB write	yes	truncate/size
+inode.rs	865	production	JammDB write	yes	remove/rmdir family
+inode.rs	928	production	JammDB write	yes	rename family
+inode.rs	1098	production	JammDB write	yes	fallocate family
+inode.rs	1167	production	JammDB write	yes	directory mutation
+lib.rs	226	initialization	JammDB write	initialization scope	init_dbfs_with
+lib.rs	306	test	JammDB write	out of scope	transaction selftest
+lib.rs	346	test	JammDB write	out of scope	transaction matrix
+link.rs	33	production	JammDB write	yes	unlink

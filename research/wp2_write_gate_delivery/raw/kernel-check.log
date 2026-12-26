@@ -1,0 +1,4 @@
+cargo check -p kernel --target riscv64gc-unknown-none-elf --features qemu,talloc,fat,dbfs_persist,dbfs_selftest
+first run: failed only because ce_group.rs referred to undeclared dbfs2 crate
+fix: use dbfs2_adapter::DbfsError
+rerun: blocked by WSL_E_ACCESSDENIED in current Windows session

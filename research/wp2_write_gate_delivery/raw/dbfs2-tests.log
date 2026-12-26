@@ -1,0 +1,6 @@
+cargo test -p dbfs2 --lib
+result: PASS
+new tests: write_gate::admission_and_closure_lifecycle
+new tests: reservation::overlap_and_cleanup_are_enforced
+cargo check -p dbfs2 --lib
+result: PASS

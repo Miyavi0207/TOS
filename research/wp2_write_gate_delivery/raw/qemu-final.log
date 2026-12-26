@@ -1,0 +1,10 @@
+[qemu] booted kernel-qemu
+[qemu] virtio block devices: 2
+[qemu] mounted DBFS at /dbfs
+[selftest] transaction drop rollback and commit visibility: PASS
+[selftest] file CRUD: PASS
+[selftest] directory CRUD: PASS
+[selftest] write amplification: PASS
+[selftest] block request accounting: PASS
+[selftest] DBFS2 selftest PASS
+[existing] kernel/src/task/mod.rs:46 assertion failed: data.len() > 0

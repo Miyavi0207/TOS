@@ -18,6 +18,7 @@ pub fn dbfs_common_setxattr(
     value: &[u8],
     ctime: DbfsTimeSpec,
 ) -> DbfsResult<()> {
+    let _writer = crate::write_gate::enter()?;
     let db = clone_db();
     let tx = db.tx(true).unwrap();
     let bucket = tx.get_bucket(ino.to_be_bytes())?;
@@ -111,6 +112,7 @@ pub fn dbfs_common_removexattr(
     key: &str,
     ctime: DbfsTimeSpec,
 ) -> DbfsResult<()> {
+    let _writer = crate::write_gate::enter()?;
     let db = clone_db();
     let tx = db.tx(true).unwrap();
     let bucket = tx.get_bucket(ino.to_be_bytes())?;
@@ -135,6 +137,7 @@ pub fn dbfs_common_chmod(
     mode: u16,
     ctime: DbfsTimeSpec,
 ) -> DbfsResult<DbfsAttr> {
+    let _writer = crate::write_gate::enter()?;
     let mut attr = dbfs_common_attr(ino).map_err(|_| DbfsError::Other)?;
     // checkout access
     let uid = attr.uid;
@@ -173,6 +176,7 @@ pub fn dbfs_common_chown(
     gid: Option<u32>,
     c_time: DbfsTimeSpec,
 ) -> DbfsResult<DbfsAttr> {
+    let _writer = crate::write_gate::enter()?;
     let mut attr = dbfs_common_attr(ino).map_err(|_| DbfsError::Other)?;
     if let Some(gid) = gid {
         // Non-root users can only change gid to a group they're in
@@ -227,6 +231,7 @@ pub fn dbfs_common_utimens(
     mtime: Option<DbfsTimeSpec>,
     c_time: DbfsTimeSpec,
 ) -> DbfsResult<DbfsAttr> {
+    let _writer = crate::write_gate::enter()?;
     let mut attr = dbfs_common_attr(ino)?;
     // checkout access
     let _uid = attr.uid;

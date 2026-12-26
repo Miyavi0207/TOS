@@ -16,6 +16,7 @@ use crate::clone_db;
 
 /// bucket: root:key1:key2:key3
 pub fn execute_operate(bucket: &str, operate: OperateSet) -> isize {
+    let _writer = match crate::write_gate::enter() { Ok(g) => g, Err(_) => return -1 };
     info!("execute_operate");
     let db = clone_db();
     let tx = db.tx(true).unwrap();
@@ -120,6 +121,7 @@ fn copy_bucket_data_recursive<'a, 'tx>(old_bucket: Bucket<'a, 'tx>, new_bucket: 
 }
 
 pub fn extend_create_global_bucket(key: &str) -> StrResult<()> {
+    let _writer = crate::write_gate::enter_str()?;
     let db = clone_db();
     let tx = db.tx(true).unwrap();
     let bucket = tx.create_bucket(key);
@@ -133,7 +135,8 @@ pub fn extend_create_global_bucket(key: &str) -> StrResult<()> {
 
 pub fn show_dbfs() -> StrResult<()> {
     let db = clone_db();
-    let tx = db.tx(true).unwrap();
+    // Diagnostic traversal must not create a write transaction.
+    let tx = db.tx(false).unwrap();
     tx.buckets().for_each(|(name, x)| {
         let key = name.name();
         let key = String::from_utf8_lossy(key).to_string();

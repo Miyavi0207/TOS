@@ -28,6 +28,7 @@ pub fn dbfs_common_unlink(
     ino: Option<usize>,
     c_time: DbfsTimeSpec,
 ) -> DbfsResult<()> {
+    let _writer = crate::write_gate::enter()?;
     let db = clone_db();
     let tx = db.tx(true)?;
     // find the parent dir

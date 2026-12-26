@@ -45,6 +45,7 @@ const DBFS_SB_BLK_OPS: SuperBlockOps = {
 };
 
 fn dbfs_sync_fs(_sb_blk: Arc<SuperBlock>) -> StrResult<()> {
+    let _writer = crate::write_gate::enter_str()?;
     let db = clone_db();
     let tx = db.tx(true).unwrap();
     let bucket = tx.get_or_create_bucket("super_blk".as_bytes()).unwrap();
@@ -162,6 +163,7 @@ fn dbfs_create_root_inode(sb_blk: Arc<SuperBlock>) -> StrResult<Arc<Inode>> {
 }
 
 pub fn dbfs_common_root_inode(uid: u32, gid: u32, ctime: DbfsTimeSpec) -> DbfsResult<usize> {
+    let _writer = crate::write_gate::enter()?;
     let db = clone_db();
 
     // 第一步：**只读事务**探测根 bucket 是否存在。
@@ -286,6 +288,7 @@ pub fn dbfs_common_statfs(
 }
 
 pub fn dbfs_common_umount() -> DbfsResult<()> {
+    let _writer = crate::write_gate::enter()?;
     let db = clone_db();
     let tx = db.tx(true)?;
     let bucket = tx.get_bucket("super_blk")?;

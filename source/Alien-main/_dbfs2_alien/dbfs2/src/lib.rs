@@ -4,6 +4,8 @@ extern crate alloc;
 
 pub mod ce;
 pub mod space;
+mod write_gate;
+mod reservation;
 mod dir;
 mod file;
 mod fs_type;
@@ -36,7 +38,8 @@ pub use file::{
     dbfs_common_write, dbfs_write_direct, dbfs_m32c26_selftest,
 };
 pub use ce::{
-    ce_commit_group, ce_fsync, ce_group_ticket_present, ce_group_ticket_validate, ce_set_enabled, ce_stats_dump,
+    ce_cancel_group, ce_commit_group, ce_fsync, ce_group_ticket_present, ce_group_ticket_validate,
+    ce_reserve_group, ce_set_enabled, ce_stats_dump,
     ce_syncfs,
 };
 pub use space::{free_bytes, inode_alloc};
@@ -200,6 +203,7 @@ pub fn reopen_dbfs_locked(db: DB) -> DbfsResult<()> {
     let mut slot = DB.lock();
     *slot = Some(Arc::new(SafeDb(db)));
     DB_GEN.store(next_gen, Ordering::SeqCst);
+    write_gate::recovered();
     Ok(())
 }
 

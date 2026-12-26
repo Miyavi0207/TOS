@@ -200,6 +200,7 @@ impl Drop for SliceAllocGuard {
 /// the i should be u32, because we can store 2^32 * SLICE_SIZE bytes in dbfs, == 2048 GB
 /// u32 == 4 bytes, 0x00000000 - 0xffffffff
 pub fn dbfs_write_direct(number: usize, buf: &[u8], offset: u64) -> DbfsResult<usize> {
+    let _writer = crate::write_gate::enter()?;
     warn!(
         "dbfs_common_write ino: {}, offset: {}, buf.len: {}",
         number,
@@ -724,6 +725,7 @@ pub fn dbfs_common_copy_file_range(
     len: usize,
     ctime: DbfsTimeSpec,
 ) -> DbfsResult<usize> {
+    let _writer = crate::write_gate::enter()?;
     // now we ignore the uid and gid
     let db = clone_db();
     let src_size = {
