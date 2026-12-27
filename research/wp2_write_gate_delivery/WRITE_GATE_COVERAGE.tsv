@@ -1,0 +1,11 @@
+path_family	coverage	evidence
+data_write_copy_file_range	PASS	file.rs writer admission and nested write counting
+metadata_mutation	PASS	attr.rs inode.rs link.rs write admission
+truncate_fallocate	PASS	ce.rs inode.rs writer admission
+fsync_syncfs_mount_sync	PASS	fs_type.rs and CE commit path
+group_commit	PASS	reservation closure drain freeze F single JammDB transaction
+background_pressure_flush	PASS	CE pressure path rejects frozen unknown and uses commit path
+diagnostics	PASS	extend.rs:136 uses read-only transaction
+initialization	EXCLUDED	initialization runs before DBFS2 write gate is available
+selftest_transactions	EXCLUDED	test fixtures are not production write paths
+extend_generic_execute	REVIEW	public generic API retains legacy return signature and has no current production caller
