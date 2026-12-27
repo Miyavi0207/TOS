@@ -12,6 +12,7 @@ mod alloctest;
 mod attrtest;
 mod dirtest;
 mod forktest;
+mod group_syscall;
 mod linktest;
 mod mmmap;
 mod pipe;
@@ -40,6 +41,7 @@ fn main(_argc: usize, argv: Vec<String>) -> isize {
                 println!("dbfs_crud");
                 println!("time_test");
                 println!("thread_test1");
+                println!("dbfs_group_syscall");
             }
             "time_test" => {
                 timetest::time_test();
@@ -88,6 +90,9 @@ fn main(_argc: usize, argv: Vec<String>) -> isize {
             }
             "thread_test1" => {
                 thread_create::thread_test1();
+            }
+            "dbfs_group_syscall" => {
+                group_syscall::dbfs_group_syscall();
             }
             _ => {
                 println!("test {} not found", test_name);

@@ -8,5 +8,6 @@
 | kernel syscall ABI 重编译 | PASS，2010–2013 ABI 已随测试内核编译 |
 | DBFS2 QEMU selftest | PASS，启动、virtio block、挂载和 `DBFS2 selftest PASS` 均出现 |
 | QEMU shell gate | PASS，`Init process is running` 和 `Alien OS Shell` 出现，无 panic/assertion |
+| user-mode syscall smoke | PASS，`/tests/tests dbfs_group_syscall` 返回 `DBFS_GROUP_SYSCALL_SMOKE PASS`，覆盖 2010–2013 reserve/cancel/validate |
 | M33 durable-shadow regression | PASS，21/21，详见 `outputs/研究执行/WP2-M33-20261227/M33_RESULTS.md` |
 | 正式 C4–C7、E1–E6 | NOT RUN，仍需冻结并批准 Fault Manifest/oracle |

@@ -26,7 +26,7 @@ pub mod process;
 pub mod pthread;
 pub mod socket;
 mod sys;
-mod syscall;
+pub mod syscall;
 pub mod thread;
 pub mod time;
 

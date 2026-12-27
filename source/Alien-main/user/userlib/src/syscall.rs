@@ -84,6 +84,11 @@ syscall_id!(SYSCALL_FRAME_BUFFER, 2000);
 syscall_id!(SYSCALL_FRAME_FLUSH, 2001);
 syscall_id!(SYSCALL_EVENT, 2002);
 syscall_id!(SYSCALL_SYSTEMSHUTDOWN, 2003);
+// DBFS2 cross-inode durable commit ABI
+syscall_id!(SYSCALL_DBFS_RESERVE, 2010);
+syscall_id!(SYSCALL_DBFS_COMMIT, 2011);
+syscall_id!(SYSCALL_DBFS_CANCEL, 2012);
+syscall_id!(SYSCALL_DBFS_VALIDATE, 2013);
 fn syscall(id: usize, args: [usize; 6]) -> isize {
     let mut ret: isize;
     unsafe {
@@ -352,3 +357,25 @@ syscall!(sys_framebuffer, SYSCALL_FRAME_BUFFER);
 syscall!(sys_framebuffer_flush, SYSCALL_FRAME_FLUSH);
 syscall!(sys_event, SYSCALL_EVENT, *mut u64, usize);
 syscall!(__system_shutdown, SYSCALL_SYSTEMSHUTDOWN);
+syscall!(
+    sys_dbfs_reserve,
+    SYSCALL_DBFS_RESERVE,
+    u64,
+    *const u64,
+    usize
+);
+syscall!(
+    sys_dbfs_commit,
+    SYSCALL_DBFS_COMMIT,
+    u64,
+    *const u64,
+    usize
+);
+syscall!(sys_dbfs_cancel, SYSCALL_DBFS_CANCEL, u64);
+syscall!(
+    sys_dbfs_validate,
+    SYSCALL_DBFS_VALIDATE,
+    u64,
+    *const u64,
+    usize
+);
