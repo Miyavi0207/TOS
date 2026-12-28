@@ -8,3 +8,5 @@
 - QEMU 完整收尾仍有 task assertion，已记录为限制。
 - 2026-12-28 增加 `first_pending_lba` 屏障留痕和 147–160 号跨 inode 故障入口。
 - 2026-12-28 完成 C5、C6、C7 三次重复矩阵，21/21 PASS，并保留 C4、E1–E6 的 provisional 状态。
+- 2026-12-29 增加 161–164 号 C4 DATA keep 故障入口和正式矩阵脚本。
+- 2026-12-29 完成 C4-DATA-KEEP-1SEC、C4-DATA-KEEP-4SEC 三次重复矩阵，6/6 PASS，C4 oracle 升级为 verified。

@@ -350,9 +350,13 @@ pub fn run() {
         158 => ce_group_crash_verify_n(4, false, "GROUP4_PRE_DATA"),
         159 => ce_group_crash_n_before_flush(4, drivers::crash::Site::Meta, "GROUP4_PRE_META"),
         160 => ce_group_crash_verify_n(4, false, "GROUP4_PRE_META"),
+        161 => ce_group_crash_n_keep(4, drivers::crash::Site::Data, 1, "GROUP4_DATA_KEEP1"),
+        162 => ce_group_crash_verify_n(4, false, "GROUP4_DATA_KEEP1"),
+        163 => ce_group_crash_n_keep(4, drivers::crash::Site::Data, 4, "GROUP4_DATA_KEEP4"),
+        164 => ce_group_crash_verify_n(4, false, "GROUP4_DATA_KEEP4"),
         _ => {
             println!(
-                "[m1] ERROR: unknown selector {} MiB (expect 1..=160)",
+                "[m1] ERROR: unknown selector {} MiB (expect 1..=164)",
                 mode
             );
             println!("[m1] DONE");

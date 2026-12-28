@@ -1,7 +1,7 @@
 {
-  "manifest_version": "v1.3-wp5-verified",
-  "generated_at": "2026-12-28",
-  "status": "WP5_C5_C7_VERIFIED",
+  "manifest_version": "v1.3-wp5-c4-c7-verified",
+  "generated_at": "2026-12-29",
+  "status": "WP5_C4_C7_VERIFIED",
   "common": {
     "fault_model": "QEMU durable-shadow",
     "meta_layout_verification": "VERIFIED: JammDB page=4096B, page0=LBA0, page1=LBA8, page_type=8, tx_id=88, data starts LBA16",
@@ -11,7 +11,7 @@
     "schema_version": "v1.3",
     "kernel_build": "source/Alien-main/kernel-qemu",
     "config_frozen": false,
-    "frozen_scope": ["C5-TEAR-16", "C5-TEAR-64", "C5-TEAR-96", "C5-TEAR-256", "C6-META-KEEP-1SEC", "C7-DATA-PRE-FLUSH-STOP", "C7-META-PRE-FLUSH-STOP"],
+    "frozen_scope": ["C4-DATA-KEEP-1SEC", "C4-DATA-KEEP-4SEC", "C5-TEAR-16", "C5-TEAR-64", "C5-TEAR-96", "C5-TEAR-256", "C6-META-KEEP-1SEC", "C7-DATA-PRE-FLUSH-STOP", "C7-META-PRE-FLUSH-STOP"],
     "write_sequence": "data -> PRE -> meta -> COMMIT",
     "dbfs_geometry": {
       "jammdb_page_bytes": 4096,
@@ -25,11 +25,11 @@
     },
     "qemu_version": "10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)",
     "repeats_per_config": 3,
-    "evidence_dir": "wp5-c5-c7-logs-20261228"
+    "evidence_dirs": ["c4-data-keep-logs-20261228", "wp5-c5-c7-logs-20261228"]
   },
   "configs": [
-    {"config_id":"C4-DATA-KEEP-1SEC","fault_point":"C4","oracle_status":"provisional","expected_oracle":"OLD","keep_sectors":1},
-    {"config_id":"C4-DATA-KEEP-4SEC","fault_point":"C4","oracle_status":"provisional","expected_oracle":"OLD","keep_sectors":4},
+    {"config_id":"C4-DATA-KEEP-1SEC","fault_point":"C4","site":"DATA","oracle_status":"verified","expected_oracle":"OLD","keep_sectors":1,"runs":3,"log_prefix":"c4_data_keep1"},
+    {"config_id":"C4-DATA-KEEP-4SEC","fault_point":"C4","site":"DATA","oracle_status":"verified","expected_oracle":"OLD","keep_sectors":4,"runs":3,"log_prefix":"c4_data_keep4"},
     {"config_id":"C5-TEAR-16","fault_point":"C5","oracle_status":"verified","expected_oracle":"OLD","tear_bytes":16,"runs":3,"log_prefix":"c5_tear16"},
     {"config_id":"C5-TEAR-64","fault_point":"C5","oracle_status":"verified","expected_oracle":"OLD","tear_bytes":64,"runs":3,"log_prefix":"c5_tear64"},
     {"config_id":"C5-TEAR-96","fault_point":"C5","oracle_status":"verified","expected_oracle":"OLD","tear_bytes":96,"runs":3,"log_prefix":"c5_tear96"},
