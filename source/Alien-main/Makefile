@@ -9,7 +9,10 @@ TRACE_EXE  	:= trace_exe
 EXTMKFS	:= lwext4-mkfs
 TARGET      := riscv64gc-unknown-none-elf
 OUTPUT := target/$(TARGET)/release
-KERNEL_FILE := $(OUTPUT)/kernel
+# Keep the copy step aligned with Cargo when a shared target directory is used.
+# Without this, `CARGO_TARGET_DIR=/mnt/d/...` builds a fresh kernel but the
+# recipe copies a stale `./target/.../kernel` into kernel-qemu.
+KERNEL_FILE := $(if $(CARGO_TARGET_DIR),$(CARGO_TARGET_DIR)/$(TARGET)/release/kernel,$(OUTPUT)/kernel)
 DEBUG_FILE  ?= $(KERNEL_FILE)
 KERNEL_ENTRY_PA := 0x80200000
 OBJDUMP     := rust-objdump --arch-name=riscv64
