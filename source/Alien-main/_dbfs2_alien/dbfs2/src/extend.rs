@@ -12,7 +12,7 @@ use jammdb::{Bucket, Data};
 use preprint::pprintln;
 use rvfs_old::{info, warn, StrResult};
 
-use crate::clone_db;
+use crate::{clone_db, DbfsError, DbfsResult};
 
 /// bucket: root:key1:key2:key3
 pub fn execute_operate(bucket: &str, operate: OperateSet) -> isize {
@@ -183,12 +183,29 @@ pub fn execute<T, R>(key: &str, func: T, buf: &mut [u8]) -> R
 where
     T: FnOnce(&str, MyPara, &mut [u8]) -> R,
 {
+    try_execute(key, func, buf).unwrap_or_else(|_| panic!("dbfs execute failed"))
+}
+
+/// Fallible form of [`execute`].  It participates in WRITE_GATE admission,
+/// reports transaction/open/commit failures to the caller, and commits the
+/// callback's changes exactly once.  New production callers should use this
+/// form so a failed or unknown commit cannot be mistaken for a successful
+/// return value.
+pub fn try_execute<T, R>(key: &str, func: T, buf: &mut [u8]) -> DbfsResult<R>
+where
+    T: FnOnce(&str, MyPara, &mut [u8]) -> R,
+{
+    let _writer = crate::write_gate::enter()?;
     let db = clone_db();
-    let tx = db.tx(true).unwrap();
+    let tx = db.tx(true).map_err(DbfsError::from)?;
     let component = key.split(":").collect::<Vec<&str>>();
-    let mut bucket = tx.get_bucket(component[0]).unwrap();
+    if component.is_empty() {
+        return Err(DbfsError::InvalidArgument);
+    }
+    let mut bucket = tx.get_bucket(component[0]).map_err(DbfsError::from)?;
     for i in 1..component.len() - 1 {
-        step_into(component[i].to_string(), &mut bucket).unwrap();
+        step_into(component[i].to_string(), &mut bucket)
+            .map_err(|_| DbfsError::NotFound)?;
     }
     warn!("dbfs try execute user function");
     let res = func(
@@ -196,8 +213,8 @@ where
         MyPara(Para::Bucket(bucket)),
         buf,
     );
-    tx.commit().unwrap();
-    res
+    tx.commit().map_err(DbfsError::from)?;
+    Ok(res)
 }
 
 fn step_into(key: String, bucket: &mut Bucket) -> StrResult<()> {

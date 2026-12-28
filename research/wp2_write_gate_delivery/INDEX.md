@@ -4,4 +4,4 @@
 
 阅读顺序从 `BASELINE.md`、`WRITE_GATE_DESIGN.md`、`IMPLEMENTATION_REPORT.md` 开始，再查看测试与构建结果。
 
-结论为 CONDITIONAL GO。WRITE_GATE 最小机制、reservation、跨 inode 组提交、QEMU 启动、用户态 syscall smoke 和 M33 durable-shadow 回归已经完成。M33 回归为 21/21 PASS，用户态 smoke 通过，原始日志位于 `outputs/研究执行/WP2-M33-20261227/`。正式 C4–C7、E1–E6 故障矩阵尚未冻结和执行，`extend.rs` 的通用 `execute` API 仍保留人工复核项。
+结论为 CONDITIONAL GO。WRITE_GATE 最小机制、reservation、跨 inode 组提交、QEMU 启动、用户态 syscall smoke、M33 durable-shadow 回归和 4/8/16 inode 三次重复矩阵已经完成。M33 回归为 21/21 PASS，重复矩阵为 18/18 PASS，用户态 smoke 通过。正式 C4–C7、E1–E6 故障矩阵仍未冻结和执行，`config_manifest_v1_3_draft.json` 明确保持 provisional，不能把工程矩阵升级为正式论文实验。

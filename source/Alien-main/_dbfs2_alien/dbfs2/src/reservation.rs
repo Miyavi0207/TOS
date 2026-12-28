@@ -8,6 +8,15 @@ use crate::{DbfsError, DbfsResult};
 
 static TABLE: Mutex<BTreeMap<u64, Vec<u64>>> = Mutex::new(BTreeMap::new());
 
+/// Drop all volatile reservations after a DB handle replacement or a fresh
+/// mount.  Reservation ownership is deliberately not reconstructed from the
+/// durable commit-decision bucket because an in-flight reservation has no
+/// durable meaning until its group commit succeeds.  Callers must re-reserve
+/// before retrying a group operation after recovery.
+pub(crate) fn reset_after_reopen() {
+    TABLE.lock().clear();
+}
+
 pub(crate) struct Guard {
     ticket: u64,
     release: bool,
@@ -65,5 +74,14 @@ mod tests {
         drop(first);
         let second = begin(11, &[1, 3]).expect("released inode can be reserved");
         drop(second);
+    }
+
+    #[test]
+    fn restart_releases_volatile_reservations() {
+        reserve(12, &[7, 8]).expect("reservation");
+        assert!(matches!(begin(13, &[8]), Err(DbfsError::FsyncBusy)));
+        reset_after_reopen();
+        let guard = begin(13, &[8]).expect("reopened DB accepts a fresh reservation");
+        drop(guard);
     }
 }

@@ -87,4 +87,24 @@ mod tests {
         let writer = enter().expect("second writer is admitted");
         drop(writer);
     }
+
+    #[test]
+    fn close_is_bounded_and_unknown_blocks_until_recovery() {
+        let writer = enter().expect("writer admitted before drain");
+        assert!(matches!(close(), Err(DbfsError::FsyncBusy)));
+        // A timed-out close must reopen admission and must not strand the
+        // active writer count.
+        drop(writer);
+        assert!(enter().is_ok());
+        let writer = enter().expect("writer admitted after timeout");
+        drop(writer);
+
+        let mut closure = close().expect("second close");
+        closure.mark_unknown();
+        drop(closure);
+        assert!(matches!(enter(), Err(DbfsError::CommitOutcomeUnknown)));
+        recovered();
+        let writer = enter().expect("recovery clears unknown state");
+        drop(writer);
+    }
 }

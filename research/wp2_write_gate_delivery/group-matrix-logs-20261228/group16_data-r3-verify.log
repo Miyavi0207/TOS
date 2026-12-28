@@ -1,0 +1,330 @@
+spawn make fake_run DBFS_PERSIST=y DBFS_IMG=/mnt/d/Codex/outputs/group-crash-matrix-n-20261228/dbfs.img DBFS_CRASH_SHADOW=/mnt/d/Codex/outputs/group-crash-matrix-n-20261228/shadow.img IMG=/mnt/d/Codex/outputs/group-crash-matrix-n-20261228/selector.img NET=n
+qemu-system-riscv64 -M virt  -bios default -L /home/pinxiu/.local/dbfs-tools-q722/usr/share/qemu -drive file=/mnt/d/Codex/outputs/group-crash-matrix-n-20261228/selector.img,if=none,format=raw,id=x0 -device virtio-blk-device,drive=x0 -kernel  kernel-qemu --nographic -drive file=/mnt/d/Codex/outputs/group-crash-matrix-n-20261228/dbfs.img,if=none,format=raw,id=x1,cache=directsync -device virtio-blk-device,drive=x1 -drive file=/mnt/d/Codex/outputs/group-crash-matrix-n-20261228/shadow.img,if=none,format=raw,id=x2,cache=directsync -device virtio-blk-device,drive=x2 -initrd tools/initrd/initramfs.cpio.gz -append "rdinit=/init" -smp 1 -m 1024M -serial mon:stdio
+
+OpenSBI v1.8
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : riscv-virtio,qemu
+Platform Features           : medeleg
+Platform HART Count         : 1
+Platform HART Protection    : pmp
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 10000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : syscon-reboot
+Platform Shutdown Device    : syscon-poweroff
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 321 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 65 KB
+Firmware Heap Offset        : 0x47000
+Firmware Heap Size          : 37 KB (total), 0 KB (reserved), 12 KB (used), 23 KB (free)
+Firmware Scratch Size       : 4096 B (total), 1464 B (used), 2632 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : ipi,pmu,srst,sse,hsm,rfnc,fwft,time,base,legacy,dbcn,dbtr
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0*
+Domain0 Region00            : 0x0000000080040000-0x000000008005ffff M: (F,R,W) S/U: ()
+Domain0 Region01            : 0x0000000080000000-0x000000008003ffff M: (F,R,X) S/U: ()
+Domain0 Region02            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region03            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region04            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x00000000bfe00000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imafdch
+Boot HART ISA Extensions    : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count         : 16
+Boot HART PMP Granularity   : 2 bits
+Boot HART PMP Address Bits  : 54
+Boot HART MHPM Info         : 16 (0x0007fff8)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000001666
+Boot HART MEDELEG           : 0x0000000000f4b509
+[0] 
+     _      _   _
+    / \    | | (_)   ___   _ __
+   / _ \   | | | |  / _ \ | '_ \
+  / ___ \  | | | | |  __/ | | | |
+ /_/   \_\ |_| |_|  \___| |_| |_|
+
+[0] Init logger None
+[0] Boot hart 0
+[0] This is a device tree representation of a riscv-virtio,qemu machine
+SMP:    1
+Memory: 0x80000000..0xc0000000
+PLIC:   0xc000000..0xc600000
+CLINT:  0x2000000..0x2010000
+Initrd: Some(
+    0xa0200000..0xa02caac0,
+)
+Bootargs: Some("rdinit=/init")
+[0] Page start:0x873f6,end:0xc0000,count:0x38c0a
+[0] Bitmap manage 232450 pages using 8 pages
+[0] Frame allocator init success
+[0] Relocate initrd data to 0x00000000873fe000
+[0] Talloc allocator init success
+[0] kernel text:          0x80200000-0x80320000
+[0] kernel rodata:        0x80320000-0x803de000
+[0] kernel init_array:    0x803de000-0x803de490
+[0] kernel data:          0x803de000-0x803f3000
+[0] kernel bss:           0x803f3000-0x873f6000
+[0] kernel heap:          0x873f6000-0xc0000000
+[0] map mmio: 0x100000-0x102000
+[0] map mmio: 0x2000000-0x2010000
+[0] map mmio: 0xc000000-0xc210000
+[0] map mmio: 0x10000000-0x10009000
+[0] map mmio: 0x30000000-0x40000000
+[0] Build kernel address space success
+[0] Activate paging mode success
+[0] Init qemu plic success
+[0] Init rtc, base_addr:0x101000, irq:11
+[0] PLIC enable irq 11 for hart 0, priority 1
+[0] Init rtc success, current time: "2026-12-28 20:42:20"
+[0] Init uart, base_addr:0x10000000,irq:10
+[0] PLIC enable irq 10 for hart 0, priority 1
+[0] Init uart success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10008000,irq:8
+[0] Block device size is 129MB
+[0] [blk] backend=sda state=ReadyVerified cap_sectors=264192 cap_verified=true
+[0] PLIC enable irq 8 for hart 0, priority 1
+[0] Init block device success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10007000,irq:7
+[0] Block device size is 16MB
+[0] PLIC enable irq 7 for hart 0, priority 1
+[0] Init block device success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10006000,irq:6
+[0] Block device size is 16MB
+[0] Init shadow block device (durable image for crash tests)
+[0] PLIC enable irq 6 for hart 0, priority 1
+[0] Init block device success
+[0] Init dbfs block device (persistent virtio-blk) success
+[0] register fs success
+[0] ramfs init success
+[0] procfs init success
+[0] devfs init success
+[0] sysfs init success
+[0] pipefs init success
+[0] [dbfs] step1: lookup /dev/dbfs ...
+[0] [dbfs] step2: /dev/dbfs FOUND
+[0] [dbfs] step3: got dev inode, i_mount ...
+[0] [dbfs] step4: i_mount OK
+[0] [dbfs] step5: mounted at /dbfs
+[0] mount fs success
+drwxr-xr-x      4KB root 
+drwxr-xr-x      4KB var 
+drwxr-xr-x      4KB etc 
+drwxr-xr-x      4KB dev 
+drwxr-xr-x      4KB proc 
+drwxr-xr-x      4KB sys 
+drwxrwxrwx      4KB tmp 
+drwxr-xr-x      4KB tests 
+drwxr-xr-x      4KB dbfs 
+[0] [initrd] importing bin/arch
+[0] [initrd] importing bin/ash
+[0] [initrd] importing bin/base32
+[0] [initrd] importing bin/base64
+[0] [initrd] importing bin/busybox
+[0] [initrd] importing bin/cat
+[0] [initrd] importing bin/chattr
+[0] [initrd] importing bin/chgrp
+[0] [initrd] importing bin/chmod
+[0] [initrd] importing bin/chown
+[0] [initrd] importing bin/conspy
+[0] [initrd] importing bin/cp
+[0] [initrd] importing bin/cpio
+[0] [initrd] importing bin/cttyhack
+[0] [initrd] importing bin/date
+[0] [initrd] importing bin/dd
+[0] [initrd] importing bin/df
+[0] [initrd] importing bin/dmesg
+[0] [initrd] importing bin/dnsdomainname
+[0] [initrd] importing bin/dumpkmap
+[0] [initrd] importing bin/echo
+[0] [initrd] importing bin/ed
+[0] [initrd] importing bin/egrep
+[0] [initrd] importing bin/false
+[0] [initrd] importing bin/fatattr
+[0] [initrd] importing bin/fdflush
+[0] [initrd] importing bin/fgrep
+[0] [initrd] importing bin/fsync
+[0] [initrd] importing bin/getopt
+[0] [initrd] importing bin/grep
+[0] [initrd] importing bin/gunzip
+[0] [initrd] importing bin/gzip
+[0] [initrd] importing bin/hostname
+[0] [initrd] importing bin/hush
+[0] [initrd] importing bin/ionice
+[0] [initrd] importing bin/iostat
+[0] [initrd] importing bin/ipcalc
+[0] [initrd] importing bin/kbd_mode
+[0] [initrd] importing bin/kill
+[0] [initrd] importing bin/link
+[0] [initrd] importing bin/linux32
+[0] [initrd] importing bin/linux64
+[0] [initrd] importing bin/ln
+[0] [initrd] importing bin/login
+[0] [initrd] importing bin/ls
+[0] [initrd] importing bin/lsattr
+[0] [initrd] importing bin/lzop
+[0] [initrd] importing bin/makemime
+[0] [initrd] importing bin/mkdir
+[0] [initrd] importing bin/mknod
+[0] [initrd] importing bin/mktemp
+[0] [initrd] importing bin/more
+[0] [initrd] importing bin/mount
+[0] [initrd] importing bin/mountpoint
+[0] [initrd] importing bin/mpstat
+[0] [initrd] importing bin/mt
+[0] [initrd] importing bin/mv
+[0] [initrd] importing bin/netstat
+[0] [initrd] importing bin/nice
+[0] [initrd] importing bin/nuke
+[0] [initrd] importing bin/pidof
+[0] [initrd] importing bin/ping
+[0] [initrd] importing bin/ping6
+[0] [initrd] importing bin/pipe_progress
+[0] [initrd] importing bin/printenv
+[0] [initrd] importing bin/ps
+[0] [initrd] importing bin/pwd
+[0] [initrd] importing bin/reformime
+[0] [initrd] importing bin/resume
+[0] [initrd] importing bin/rev
+[0] [initrd] importing bin/rm
+[0] [initrd] importing bin/rmdir
+[0] [initrd] importing bin/rpm
+[0] [initrd] importing bin/run-parts
+[0] [initrd] importing bin/scriptreplay
+[0] [initrd] importing bin/sed
+[0] [initrd] importing bin/setarch
+[0] [initrd] importing bin/setpriv
+[0] [initrd] importing bin/setserial
+[0] [initrd] importing bin/sh
+[0] [initrd] importing bin/sleep
+[0] [initrd] importing bin/stat
+[0] [initrd] importing bin/stty
+[0] [initrd] importing bin/su
+[0] [initrd] importing bin/sync
+[0] [initrd] importing bin/tar
+[0] [initrd] importing bin/touch
+[0] [initrd] importing bin/true
+[0] [initrd] importing bin/umount
+[0] [initrd] importing bin/uname
+[0] [initrd] importing bin/usleep
+[0] [initrd] importing bin/vi
+[0] [initrd] importing bin/watch
+[0] [initrd] importing bin/zcat
+[0] [initrd] importing sbin/acpid
+[0] [initrd] importing sbin/adjtimex
+[0] [initrd] importing sbin/arp
+[0] [initrd] importing sbin/blkid
+[0] [initrd] importing sbin/blockdev
+[0] [initrd] importing sbin/bootchartd
+[0] [initrd] importing sbin/depmod
+[0] [initrd] importing sbin/devmem
+[0] [initrd] importing sbin/fbsplash
+[0] [initrd] importing sbin/fdisk
+[0] [initrd] importing sbin/findfs
+[0] [initrd] importing sbin/freeramdisk
+[0] [initrd] importing sbin/fsck
+[0] [initrd] importing sbin/fsck.minix
+[0] [initrd] importing sbin/fstrim
+[0] [initrd] importing sbin/getty
+[0] [initrd] importing sbin/halt
+[0] [initrd] importing sbin/hdparm
+[0] [initrd] importing sbin/hwclock
+[0] [initrd] importing sbin/ifconfig
+[0] [initrd] importing sbin/ifdown
+[0] [initrd] importing sbin/ifenslave
+[0] [initrd] importing sbin/ifup
+[0] [initrd] importing sbin/init
+[0] [initrd] importing sbin/insmod
+[0] [initrd] importing sbin/ip
+[0] [initrd] importing sbin/ipaddr
+[0] [initrd] importing sbin/iplink
+[0] [initrd] importing sbin/ipneigh
+[0] [initrd] importing sbin/iproute
+[0] [initrd] importing sbin/iprule
+[0] [initrd] importing sbin/iptunnel
+[0] [initrd] importing sbin/klogd
+[0] [initrd] importing sbin/loadkmap
+[0] [initrd] importing sbin/logread
+[0] [initrd] importing sbin/losetup
+[0] [initrd] importing sbin/lsmod
+[0] [initrd] importing sbin/makedevs
+[0] [initrd] importing sbin/mdev
+[0] [initrd] importing sbin/mkdosfs
+[0] [initrd] importing sbin/mke2fs
+[0] [initrd] importing sbin/mkfs.ext2
+[0] [initrd] importing sbin/mkfs.minix
+[0] [initrd] importing sbin/mkfs.vfat
+[0] [initrd] importing sbin/mkswap
+[0] [initrd] importing sbin/modinfo
+[0] [initrd] importing sbin/modprobe
+[0] [initrd] importing sbin/nameif
+[0] [initrd] importing sbin/pivot_root
+[0] [initrd] importing sbin/poweroff
+[0] [initrd] importing sbin/raidautorun
+[0] [initrd] importing sbin/reboot
+[0] [initrd] importing sbin/rmmod
+[0] [initrd] importing sbin/route
+[0] [initrd] importing sbin/run-init
+[0] [initrd] importing sbin/runlevel
+[0] [initrd] importing sbin/setconsole
+[0] [initrd] importing sbin/slattach
+[0] [initrd] importing sbin/start-stop-daemon
+[0] [initrd] importing sbin/sulogin
+[0] [initrd] importing sbin/swapoff
+[0] [initrd] importing sbin/swapon
+[0] [initrd] importing sbin/switch_root
+[0] [initrd] importing sbin/sysctl
+[0] [initrd] importing sbin/syslogd
+[0] [initrd] importing sbin/tc
+[0] [initrd] importing sbin/tunctl
+[0] [initrd] importing sbin/udhcpc
+[0] [initrd] importing sbin/uevent
+[0] [initrd] importing sbin/vconfig
+[0] [initrd] importing sbin/watchdog
+[0] [initrd] importing sbin/zcip
+[0] [initrd] importing tests/bash
+[0] [initrd] importing tests/init
+[0] Initrd populate success
+[0] Init filesystem success
+[0] ++++ setup interrupt ++++
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] ++++ setup interrupt done, enable:true ++++
+[0] Init task success
+[0] Begin run task...
+[0] kthread_init start...
+[0] [m1] ============ probe begin (selector=129 MiB) ============
+[0] [ce-group-n] VERIFY n=16 tag=GROUP16_DATA classes=OLD/OLD/OLD/OLD/OLD/OLD/OLD/OLD/OLD/OLD/OLD/OLD/OLD/OLD/OLD/OLD ticket_valid=false expect=OLD VERDICT=PASS
+[0] [m1] DONE
+QEMU: Terminated
+

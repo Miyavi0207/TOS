@@ -203,6 +203,10 @@ pub fn reopen_dbfs_locked(db: DB) -> DbfsResult<()> {
     let mut slot = DB.lock();
     *slot = Some(Arc::new(SafeDb(db)));
     DB_GEN.store(next_gen, Ordering::SeqCst);
+    // Reservations are kernel-instance state.  A reopened handle cannot
+    // safely inherit owners from the previous instance, so force callers to
+    // acquire a fresh reservation before retrying a group commit.
+    reservation::reset_after_reopen();
     write_gate::recovered();
     Ok(())
 }
