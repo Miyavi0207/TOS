@@ -4,4 +4,4 @@
 
 已满足的放行项包括写闸最小机制、reservation 生命周期、重启后清空易失 reservation、事务清单补全、`extend.rs:136` 诊断分类、可失败的 `extend::try_execute`、锁顺序说明、QEMU shell gate、用户态 syscall smoke、21/21 M33 durable-shadow 回归和 4/8/16 inode 18/18 重复矩阵。
 
-放行正式实验前仍需冻结 Fault Manifest 与 oracle，并重新执行 C4–C7、E1–E6。`config_manifest_v1_3_draft.json` 是机器可读草案，状态为 `PROVISIONAL_NOT_RUN`。旧 `execute` 为兼容包装，新代码应使用可显式返回错误的 `extend::try_execute`。
+WP5 已完成 C5、C6、C7 的布局核实与三次重复矩阵，21/21 PASS。整体正式实验仍需执行 C4 和 E1–E6，并由人工确认最终 Fault Manifest 与 oracle。`config_manifest_v1_3_draft.json` 保留为历史草案，`config_manifest_v1_3_wp5_verified.json` 只覆盖已验证的 WP5 范围。旧 `execute` 为兼容包装，新代码应使用可显式返回错误的 `extend::try_execute`。

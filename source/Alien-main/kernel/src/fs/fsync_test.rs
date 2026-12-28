@@ -335,9 +335,24 @@ pub fn run() {
         144 => d12_four_caller_contention(false),
         145 => d12_four_caller_contention_layout(true, false),
         146 => d12_four_caller_contention_layout(false, false),
+        // WP5 evidence selectors: cross-inode byte tears and pre-flush faults.
+        147 => ce_group_crash_n_torn(4, 16),
+        148 => ce_group_crash_verify_n(4, false, "GROUP4_TORN16"),
+        149 => ce_group_crash_n_torn(4, 64),
+        150 => ce_group_crash_verify_n(4, false, "GROUP4_TORN64"),
+        151 => ce_group_crash_n_torn(4, 96),
+        152 => ce_group_crash_verify_n(4, false, "GROUP4_TORN96"),
+        153 => ce_group_crash_n_torn(4, 256),
+        154 => ce_group_crash_verify_n(4, true, "GROUP4_TORN256"),
+        155 => ce_group_crash_n_keep(4, drivers::crash::Site::Meta, 1, "GROUP4_META_KEEP1"),
+        156 => ce_group_crash_verify_n(4, true, "GROUP4_META_KEEP1"),
+        157 => ce_group_crash_n_before_flush(4, drivers::crash::Site::Data, "GROUP4_PRE_DATA"),
+        158 => ce_group_crash_verify_n(4, false, "GROUP4_PRE_DATA"),
+        159 => ce_group_crash_n_before_flush(4, drivers::crash::Site::Meta, "GROUP4_PRE_META"),
+        160 => ce_group_crash_verify_n(4, false, "GROUP4_PRE_META"),
         _ => {
             println!(
-                "[m1] ERROR: unknown selector {} MiB (expect 1..=146)",
+                "[m1] ERROR: unknown selector {} MiB (expect 1..=160)",
                 mode
             );
             println!("[m1] DONE");
@@ -508,6 +523,51 @@ fn ce_group_crash_n(n: usize, site: drivers::crash::Site, tag: &str) {
     drivers::crash::arm_site(site, usize::MAX);
     println!("[ce-group-n] ARM n={} tag={} old_seed={} expect={}", n, tag, old_ok,
         if matches!(site, drivers::crash::Site::Data) { "OLD" } else { "NEW" });
+    let result = dbfs2_adapter::dbfs_ce_commit_group(new_ticket, &inos);
+    println!("[ce-group-n] ERROR n={} result={:?}", n, result);
+    let _ = dentries;
+    println!("[m1] DONE");
+}
+
+fn ce_group_crash_n_torn(n: usize, bytes: usize) {
+    ce_group_crash_n_with_arm(n, "GROUP4_TORN", |site| {
+        let _ = site;
+        drivers::crash::arm_site_torn_bytes(drivers::crash::Site::Meta, bytes);
+    }, drivers::crash::Site::Meta, bytes);
+}
+
+fn ce_group_crash_n_keep(n: usize, site: drivers::crash::Site, keep: usize, tag: &str) {
+    ce_group_crash_n_with_arm(n, tag, |s| drivers::crash::arm_site(s, keep), site, keep);
+}
+
+fn ce_group_crash_n_before_flush(n: usize, site: drivers::crash::Site, tag: &str) {
+    ce_group_crash_n_with_arm(n, tag, |s| drivers::crash::arm_site_before_flush(s), site, usize::MAX);
+}
+
+fn ce_group_crash_n_with_arm<F>(n: usize, tag: &str, arm: F, site: drivers::crash::Site, arm_value: usize)
+where F: FnOnce(drivers::crash::Site)
+{
+    dbfs2_adapter::dbfs_ce_set_enabled(true);
+    let task = match current_task() { Some(t) => t, None => { println!("[ce-group-n] TASK=FAIL"); println!("[m1] DONE"); return; } };
+    let mut dentries = alloc::vec::Vec::new();
+    let mut inos = alloc::vec::Vec::new();
+    let mut fds = alloc::vec::Vec::new();
+    for i in 0..n {
+        let d = match open_named(&ce_group_file_name(n, i), true) { Some(d) => d, None => { println!("[ce-group-n] OPEN_FAIL n={} i={}", n, i); println!("[m1] DONE"); return; } };
+        let ino = d.inode().and_then(|x| x.get_attr()).map(|s| s.st_ino).unwrap_or(0);
+        let fd = task.add_file(Arc::new(KernelFile::new(d.clone(), constants::io::OpenFlags::O_RDWR))).unwrap_or(0);
+        dentries.push(d); inos.push(ino); fds.push(fd);
+    }
+    let old_ticket = 0x4D33_1000u64 + n as u64;
+    let new_ticket = old_ticket + 0x100;
+    let old = alloc::vec![PAT_OLD; CHUNK];
+    let new = alloc::vec![PAT_NEW; CHUNK];
+    for fd in fds.iter() { let _ = task.get_file(*fd).and_then(|f| f.write_at(0, &old).ok()); }
+    let old_ok = dbfs2_adapter::dbfs_ce_commit_group(old_ticket, &inos).is_ok();
+    for fd in fds.iter() { let _ = task.get_file(*fd).and_then(|f| f.write_at(0, &new).ok()); }
+    arm(site);
+    println!("[ce-group-n] ARM n={} tag={} arm_value={} old_seed={} expect={}", n, tag, arm_value, old_ok,
+        if tag.contains("META") && !tag.contains("PRE") { "NEW" } else { "OLD" });
     let result = dbfs2_adapter::dbfs_ce_commit_group(new_ticket, &inos);
     println!("[ce-group-n] ERROR n={} result={:?}", n, result);
     let _ = dentries;

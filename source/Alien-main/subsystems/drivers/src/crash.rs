@@ -262,6 +262,7 @@ pub fn on_flush_success() {
         core::mem::take(&mut *p)
     };
     let n = drained.len();
+    let first_pending_lba = drained.first().map(|(id, _)| *id).unwrap_or(usize::MAX);
     let seq = BARRIER_SEQ.load(Ordering::SeqCst) + 1;
     let target = TARGET.load(Ordering::SeqCst);
     let site = SITE.load(Ordering::SeqCst);
@@ -309,19 +310,21 @@ pub fn on_flush_success() {
     // 逐屏障留痕：把"crash 层看到的屏障"与"设备真正收到几次 FLUSH"并排记下来。
     // 两者若在同一屏障上不相等，说明这一层的屏障没有穿透到设备（挂载期就出现过）。
     platform::println!(
-        "[crash] bar seq={} sectors={} dev_flush={}",
+        "[crash] bar seq={} sectors={} first_pending_lba={} dev_flush={}",
         seq,
         keep,
+        first_pending_lba,
         crate::blkstat::totals().d_flush
     );
     if hit {
         // 故障点：CPU 自旋，宿主机超时后 SIGKILL QEMU。
         platform::println!(
-            "[crash] FAULT_INJECT seq={} this_flush_sectors={} dropped={} cum={} tear_bytes={} -> spinning",
+            "[crash] FAULT_INJECT seq={} this_flush_sectors={} dropped={} cum={} first_pending_lba={} tear_bytes={} -> spinning",
             seq,
             keep,
             n - keep,
             cum,
+            first_pending_lba,
             if tear_bytes == usize::MAX { alloc::string::String::from("none") } else { alloc::format!("{}", tear_bytes) }
         );
         for (s, c) in RING.lock().iter() {

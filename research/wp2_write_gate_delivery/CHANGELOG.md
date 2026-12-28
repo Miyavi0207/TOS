@@ -6,3 +6,5 @@
 - P1 增加 2010–2013 syscall ABI 与 adapter 桥接。
 - P2 完成最小机制代码、单元测试和 QEMU DBFS2 自测。
 - QEMU 完整收尾仍有 task assertion，已记录为限制。
+- 2026-12-28 增加 `first_pending_lba` 屏障留痕和 147–160 号跨 inode 故障入口。
+- 2026-12-28 完成 C5、C6、C7 三次重复矩阵，21/21 PASS，并保留 C4、E1–E6 的 provisional 状态。
