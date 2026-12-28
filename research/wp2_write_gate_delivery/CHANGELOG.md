@@ -10,3 +10,4 @@
 - 2026-12-28 完成 C5、C6、C7 三次重复矩阵，21/21 PASS，并保留 C4、E1–E6 的 provisional 状态。
 - 2026-12-29 增加 161–164 号 C4 DATA keep 故障入口和正式矩阵脚本。
 - 2026-12-29 完成 C4-DATA-KEEP-1SEC、C4-DATA-KEEP-4SEC 三次重复矩阵，6/6 PASS，C4 oracle 升级为 verified。
+- 2026-12-29 增加 E1–E6 errno 正式矩阵脚本，selector 89 三次 QEMU 运行均通过，E1–E6 共 18/18 case-runs PASS。
