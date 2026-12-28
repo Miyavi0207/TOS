@@ -11,3 +11,4 @@
 - 2026-12-29 增加 161–164 号 C4 DATA keep 故障入口和正式矩阵脚本。
 - 2026-12-29 完成 C4-DATA-KEEP-1SEC、C4-DATA-KEEP-4SEC 三次重复矩阵，6/6 PASS，C4 oracle 升级为 verified。
 - 2026-12-29 增加 E1–E6 errno 正式矩阵脚本，selector 89 三次 QEMU 运行均通过，E1–E6 共 18/18 case-runs PASS。
+- 2026-12-29 完成 C4–C7、E1–E6 的 oracle 与配置哈希复核，`config_manifest_v1_3_wp5_verified.json` 冻结为 `config_frozen=true`。
