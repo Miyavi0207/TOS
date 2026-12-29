@@ -641,7 +641,10 @@ pub fn dbfs_common_readdir(
     buf.clear();
     let mut count = 0;
 
-    let buf_len = buf.len();
+    // `buf` is cleared above, so its length is zero here. Use the reserved
+    // capacity as the page limit. Using `len()` made every readdir call return
+    // the first entry only and could make FUSE clients loop forever.
+    let buf_len = buf.capacity();
 
     let mut cursor = bucket.cursor();
     let readdir_info = get_readdir_table(ino);

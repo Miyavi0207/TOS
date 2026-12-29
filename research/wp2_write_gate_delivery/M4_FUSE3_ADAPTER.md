@@ -53,6 +53,8 @@ mkdir -p "$ROOT/work/m4-fuse3/mnt"
   --mount-point "$ROOT/work/m4-fuse3/mnt"
 ```
 
+POSIX 兼容性回归可以使用 `--no-snapshot`。该模式关闭每个变更请求的镜像同步，只用于加速内存语义测试，不能用于持久性结论。默认模式仍然在成功变更和 `fsync` 后同步镜像。
+
 另一终端执行基本检查：
 
 ```bash

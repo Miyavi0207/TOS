@@ -1,0 +1,437 @@
+/mnt/d/Codex/tools/pjdfstest/tests/open/00.t .. 
+1..47
+ok 1
+ok 2
+ok 3
+ok 4
+ok 5
+ok 6
+ok 7
+ok 8
+ok 9
+ok 10
+ok 11
+ok 12
+ok 13
+ok 14
+ok 15
+ok 16
+ok 17
+not ok 18 - tried '-u 65534 -g 65534 open pjdfstest_817f4a68b272ac8de5aaee373702c021 O_CREAT,O_WRONLY 0644', expected 0, got EACCES
+not ok 19 - tried 'lstat pjdfstest_817f4a68b272ac8de5aaee373702c021 uid,gid', expected 65534,65534, got ENOENT
+not ok 20 - tried 'unlink pjdfstest_817f4a68b272ac8de5aaee373702c021', expected 0, got ENOENT
+not ok 21 - tried '-u 65534 -g 65533 open pjdfstest_817f4a68b272ac8de5aaee373702c021 O_CREAT,O_WRONLY 0644', expected 0, got EACCES
+not ok 22 - tried 'lstat pjdfstest_817f4a68b272ac8de5aaee373702c021 uid,gid', expected 65534,6553[34], got ENOENT
+not ok 23 - tried 'unlink pjdfstest_817f4a68b272ac8de5aaee373702c021', expected 0, got ENOENT
+ok 24
+not ok 25 - tried '-u 65533 -g 65532 open pjdfstest_817f4a68b272ac8de5aaee373702c021 O_CREAT,O_WRONLY 0644', expected 0, got EACCES
+not ok 26 - tried 'lstat pjdfstest_817f4a68b272ac8de5aaee373702c021 uid,gid', expected 65533,6553[24], got ENOENT
+not ok 27 - tried 'unlink pjdfstest_817f4a68b272ac8de5aaee373702c021', expected 0, got ENOENT
+ok 28
+ok 29
+ok 30
+ok 31
+ok 32
+ok 33
+ok 34
+ok 35
+ok 36
+ok 37
+ok 38
+ok 39
+ok 40
+ok 41
+ok 42
+ok 43
+ok 44
+ok 45
+ok 46
+ok 47
+Failed 9/47 subtests 
+/mnt/d/Codex/tools/pjdfstest/tests/open/01.t .. 
+1..22
+ok 1
+ok 2
+ok 3
+ok 4
+ok 5
+ok 6
+ok 7
+ok 8
+ok 9
+ok 10
+ok 11
+ok 12
+ok 13
+ok 14
+ok 15
+ok 16
+ok 17
+ok 18
+ok 19
+ok 20
+ok 21
+ok 22
+ok
+/mnt/d/Codex/tools/pjdfstest/tests/open/02.t .. 
+1..4
+ok 1
+ok 2
+ok 3
+not ok 4 - tried 'open 7d9436acb807340ee6af443c4c55abffb09c79fc81df4ebc6552bfa84ab67a355bad7ac058ba167df19cf4c952c58004389547aa0ca036e18363c9007aa3f00aa6d3f52e44777a243ce0fe082b96d54e27fe2b6df4cac7483efb319b19e0896f168a4cdac239606aa41af286aaa6bb1a878bd15327f7f14601e1906d712b7e2x O_CREAT 0620', expected ENAMETOOLONG, got 0
+Failed 1/4 subtests 
+/mnt/d/Codex/tools/pjdfstest/tests/open/03.t .. 
+1..4
+ok 1
+ok 2
+ok 3
+ok 4
+ok
+/mnt/d/Codex/tools/pjdfstest/tests/open/04.t .. 
+1..4
+ok 1
+ok 2
+ok 3
+ok 4
+ok
+/mnt/d/Codex/tools/pjdfstest/tests/open/05.t .. 
+1..12
+ok 1
+ok 2
+ok 3
+not ok 4 - tried '-u 65534 -g 65534 create pjdfstest_1eeaef73c629777375d4fbc8f4af800c/pjdfstest_2e258148ab6552e4a5e8ca2535213638 0644', expected 0, got EACCES
+not ok 5 - tried '-u 65534 -g 65534 open pjdfstest_1eeaef73c629777375d4fbc8f4af800c/pjdfstest_2e258148ab6552e4a5e8ca2535213638 O_RDONLY', expected 0, got EACCES
+ok 6
+ok 7
+ok 8
+not ok 9 - tried '-u 65534 -g 65534 open pjdfstest_1eeaef73c629777375d4fbc8f4af800c/pjdfstest_2e258148ab6552e4a5e8ca2535213638 O_RDONLY', expected 0, got EACCES
+not ok 10 - tried '-u 65534 -g 65534 unlink pjdfstest_1eeaef73c629777375d4fbc8f4af800c/pjdfstest_2e258148ab6552e4a5e8ca2535213638', expected 0, got EACCES
+ok 11
+ok 12
+Failed 4/12 subtests 
+/mnt/d/Codex/tools/pjdfstest/tests/open/06.t .. 
+1..144
+ok 1
+ok 2
+not ok 3 - tried '-u 65534 -g 65534 create pjdfstest_69ea81c4557253919299d7bcded91afb 0644', expected 0, got EACCES
+not ok 4 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0600', expected 0, got EACCES
+not ok 5 - tried '-u 65534 -g 65534 open pjdfstest_69ea81c4557253919299d7bcded91afb O_RDONLY,', expected 0, got EACCES
+not ok 6 - tried '-u 65534 -g 65534 open pjdfstest_69ea81c4557253919299d7bcded91afb O_WRONLY,', expected 0, got EACCES
+not ok 7 - tried '-u 65534 -g 65534 open pjdfstest_69ea81c4557253919299d7bcded91afb O_RDWR,', expected 0, got EACCES
+not ok 8 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0060', expected 0, got EACCES
+not ok 9 - tried '-u 65533 -g 65534 open pjdfstest_69ea81c4557253919299d7bcded91afb O_RDONLY,', expected 0, got EACCES
+not ok 10 - tried '-u 65533 -g 65534 open pjdfstest_69ea81c4557253919299d7bcded91afb O_WRONLY,', expected 0, got EACCES
+not ok 11 - tried '-u 65533 -g 65534 open pjdfstest_69ea81c4557253919299d7bcded91afb O_RDWR,', expected 0, got EACCES
+not ok 12 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0006', expected 0, got EACCES
+not ok 13 - tried '-u 65533 -g 65533 open pjdfstest_69ea81c4557253919299d7bcded91afb O_RDONLY,', expected 0, got EACCES
+not ok 14 - tried '-u 65533 -g 65533 open pjdfstest_69ea81c4557253919299d7bcded91afb O_WRONLY,', expected 0, got EACCES
+not ok 15 - tried '-u 65533 -g 65533 open pjdfstest_69ea81c4557253919299d7bcded91afb O_RDWR,', expected 0, got EACCES
+not ok 16 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0477', expected 0, got EACCES
+not ok 17 - tried '-u 65534 -g 65534 open pjdfstest_69ea81c4557253919299d7bcded91afb O_RDONLY,', expected 0, got EACCES
+ok 18
+ok 19
+not ok 20 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0747', expected 0, got EACCES
+not ok 21 - tried '-u 65533 -g 65534 open pjdfstest_69ea81c4557253919299d7bcded91afb O_RDONLY,', expected 0, got EACCES
+ok 22
+ok 23
+not ok 24 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0774', expected 0, got EACCES
+not ok 25 - tried '-u 65533 -g 65533 open pjdfstest_69ea81c4557253919299d7bcded91afb O_RDONLY,', expected 0, got EACCES
+ok 26
+ok 27
+not ok 28 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0277', expected 0, got EACCES
+ok 29
+not ok 30 - tried '-u 65534 -g 65534 open pjdfstest_69ea81c4557253919299d7bcded91afb O_WRONLY,', expected 0, got EACCES
+ok 31
+not ok 32 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0727', expected 0, got EACCES
+ok 33
+not ok 34 - tried '-u 65533 -g 65534 open pjdfstest_69ea81c4557253919299d7bcded91afb O_WRONLY,', expected 0, got EACCES
+ok 35
+not ok 36 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0772', expected 0, got EACCES
+ok 37
+not ok 38 - tried '-u 65533 -g 65533 open pjdfstest_69ea81c4557253919299d7bcded91afb O_WRONLY,', expected 0, got EACCES
+ok 39
+not ok 40 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0177', expected 0, got EACCES
+ok 41
+ok 42
+ok 43
+not ok 44 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0717', expected 0, got EACCES
+ok 45
+ok 46
+ok 47
+not ok 48 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0771', expected 0, got EACCES
+ok 49
+ok 50
+ok 51
+not ok 52 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0077', expected 0, got EACCES
+ok 53
+ok 54
+ok 55
+not ok 56 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0707', expected 0, got EACCES
+ok 57
+ok 58
+ok 59
+not ok 60 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0770', expected 0, got EACCES
+ok 61
+ok 62
+ok 63
+not ok 64 - tried '-u 65534 -g 65534 unlink pjdfstest_69ea81c4557253919299d7bcded91afb', expected 0, got EACCES
+not ok 65 - tried '-u 65534 -g 65534 mkfifo pjdfstest_69ea81c4557253919299d7bcded91afb 0644', expected 0, got EACCES
+not ok 66 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0600', expected 0, got EACCES
+not ok 67 - tried '-u 65534 -g 65534 open pjdfstest_69ea81c4557253919299d7bcded91afb O_RDONLY,O_NONBLOCK', expected 0, got EACCES
+not ok 68 - tried '-u 65534 -g 65534 open pjdfstest_69ea81c4557253919299d7bcded91afb O_RDWR', expected 0, got EACCES
+not ok 69 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0060', expected 0, got EACCES
+not ok 70 - tried '-u 65533 -g 65534 open pjdfstest_69ea81c4557253919299d7bcded91afb O_RDONLY,O_NONBLOCK', expected 0, got EACCES
+not ok 71 - tried '-u 65533 -g 65534 open pjdfstest_69ea81c4557253919299d7bcded91afb O_RDWR', expected 0, got EACCES
+not ok 72 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0006', expected 0, got EACCES
+not ok 73 - tried '-u 65533 -g 65533 open pjdfstest_69ea81c4557253919299d7bcded91afb O_RDONLY,O_NONBLOCK', expected 0, got EACCES
+not ok 74 - tried '-u 65533 -g 65533 open pjdfstest_69ea81c4557253919299d7bcded91afb O_RDWR', expected 0, got EACCES
+not ok 75 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0477', expected 0, got EACCES
+not ok 76 - tried '-u 65534 -g 65534 open pjdfstest_69ea81c4557253919299d7bcded91afb O_RDONLY,O_NONBLOCK', expected 0, got EACCES
+ok 77
+ok 78
+not ok 79 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0747', expected 0, got EACCES
+not ok 80 - tried '-u 65533 -g 65534 open pjdfstest_69ea81c4557253919299d7bcded91afb O_RDONLY,O_NONBLOCK', expected 0, got EACCES
+ok 81
+ok 82
+not ok 83 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0774', expected 0, got EACCES
+not ok 84 - tried '-u 65533 -g 65533 open pjdfstest_69ea81c4557253919299d7bcded91afb O_RDONLY,O_NONBLOCK', expected 0, got EACCES
+ok 85
+ok 86
+not ok 87 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0177', expected 0, got EACCES
+ok 88
+ok 89
+ok 90
+not ok 91 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0717', expected 0, got EACCES
+ok 92
+ok 93
+ok 94
+not ok 95 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0771', expected 0, got EACCES
+ok 96
+ok 97
+ok 98
+not ok 99 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0077', expected 0, got EACCES
+ok 100
+ok 101
+ok 102
+not ok 103 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0707', expected 0, got EACCES
+ok 104
+ok 105
+ok 106
+not ok 107 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0770', expected 0, got EACCES
+ok 108
+ok 109
+ok 110
+not ok 111 - tried '-u 65534 -g 65534 unlink pjdfstest_69ea81c4557253919299d7bcded91afb', expected 0, got EACCES
+not ok 112 - tried '-u 65534 -g 65534 mkdir pjdfstest_69ea81c4557253919299d7bcded91afb 0755', expected 0, got EACCES
+not ok 113 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0600', expected 0, got EACCES
+not ok 114 - tried '-u 65534 -g 65534 open pjdfstest_69ea81c4557253919299d7bcded91afb O_RDONLY', expected 0, got EACCES
+not ok 115 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0060', expected 0, got EACCES
+not ok 116 - tried '-u 65533 -g 65534 open pjdfstest_69ea81c4557253919299d7bcded91afb O_RDONLY', expected 0, got EACCES
+not ok 117 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0006', expected 0, got EACCES
+not ok 118 - tried '-u 65533 -g 65533 open pjdfstest_69ea81c4557253919299d7bcded91afb O_RDONLY', expected 0, got EACCES
+not ok 119 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0477', expected 0, got EACCES
+not ok 120 - tried '-u 65534 -g 65534 open pjdfstest_69ea81c4557253919299d7bcded91afb O_RDONLY', expected 0, got EACCES
+not ok 121 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0747', expected 0, got EACCES
+not ok 122 - tried '-u 65533 -g 65534 open pjdfstest_69ea81c4557253919299d7bcded91afb O_RDONLY', expected 0, got EACCES
+not ok 123 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0774', expected 0, got EACCES
+not ok 124 - tried '-u 65533 -g 65533 open pjdfstest_69ea81c4557253919299d7bcded91afb O_RDONLY', expected 0, got EACCES
+not ok 125 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0277', expected 0, got EACCES
+ok 126
+not ok 127 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0727', expected 0, got EACCES
+ok 128
+not ok 129 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0772', expected 0, got EACCES
+ok 130
+not ok 131 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0177', expected 0, got EACCES
+ok 132
+not ok 133 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0717', expected 0, got EACCES
+ok 134
+not ok 135 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0771', expected 0, got EACCES
+ok 136
+not ok 137 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0077', expected 0, got EACCES
+ok 138
+not ok 139 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0707', expected 0, got EACCES
+ok 140
+not ok 141 - tried '-u 65534 -g 65534 chmod pjdfstest_69ea81c4557253919299d7bcded91afb 0770', expected 0, got EACCES
+ok 142
+not ok 143 - tried '-u 65534 -g 65534 rmdir pjdfstest_69ea81c4557253919299d7bcded91afb', expected 0, got EACCES
+ok 144
+Failed 78/144 subtests 
+/mnt/d/Codex/tools/pjdfstest/tests/open/07.t .. 
+1..25
+ok 1
+ok 2
+not ok 3 - tried '-u 65534 -g 65534 create pjdfstest_042a377ed8d9566d6775d179e0287851 0644', expected 0, got EACCES
+not ok 4 - tried '-u 65534 -g 65534 open pjdfstest_042a377ed8d9566d6775d179e0287851 O_WRONLY : write 0 x : fstat 0 size', expected 1, got EACCES
+not ok 5 - tried '-u 65534 -g 65534 chmod pjdfstest_042a377ed8d9566d6775d179e0287851 0477', expected 0, got EACCES
+ok 6
+not ok 7 - tried '-u 65534 -g 65534 chmod pjdfstest_042a377ed8d9566d6775d179e0287851 0747', expected 0, got EACCES
+ok 8
+not ok 9 - tried '-u 65534 -g 65534 chmod pjdfstest_042a377ed8d9566d6775d179e0287851 0774', expected 0, got EACCES
+ok 10
+not ok 11 - tried '-u 65534 -g 65534 chmod pjdfstest_042a377ed8d9566d6775d179e0287851 0177', expected 0, got EACCES
+ok 12
+not ok 13 - tried '-u 65534 -g 65534 chmod pjdfstest_042a377ed8d9566d6775d179e0287851 0717', expected 0, got EACCES
+ok 14
+not ok 15 - tried '-u 65534 -g 65534 chmod pjdfstest_042a377ed8d9566d6775d179e0287851 0771', expected 0, got EACCES
+ok 16
+not ok 17 - tried '-u 65534 -g 65534 chmod pjdfstest_042a377ed8d9566d6775d179e0287851 0077', expected 0, got EACCES
+ok 18
+not ok 19 - tried '-u 65534 -g 65534 chmod pjdfstest_042a377ed8d9566d6775d179e0287851 0707', expected 0, got EACCES
+ok 20
+not ok 21 - tried '-u 65534 -g 65534 chmod pjdfstest_042a377ed8d9566d6775d179e0287851 0770', expected 0, got EACCES
+ok 22
+not ok 23 - tried '-u 65534 -g 65534 open pjdfstest_042a377ed8d9566d6775d179e0287851 O_RDONLY : fstat 0 size', expected 1, got EACCES
+not ok 24 - tried '-u 65534 -g 65534 unlink pjdfstest_042a377ed8d9566d6775d179e0287851', expected 0, got EACCES
+ok 25
+Failed 13/25 subtests 
+/mnt/d/Codex/tools/pjdfstest/tests/open/08.t .. 
+1..3
+ok 1
+ok 2
+ok 3
+ok
+/mnt/d/Codex/tools/pjdfstest/tests/open/09.t .. 
+1..1
+ok 1
+ok
+/mnt/d/Codex/tools/pjdfstest/tests/open/10.t .. 
+1..1
+ok 1
+ok
+/mnt/d/Codex/tools/pjdfstest/tests/open/11.t .. 
+1..1
+ok 1
+ok
+/mnt/d/Codex/tools/pjdfstest/tests/open/12.t .. 
+1..6
+ok 1
+ok 2
+ok 3
+ok 4
+ok 5
+ok 6
+ok
+/mnt/d/Codex/tools/pjdfstest/tests/open/13.t .. 
+1..1
+ok 1
+ok
+/mnt/d/Codex/tools/pjdfstest/tests/open/14.t .. 
+1..1
+ok 1
+ok
+/mnt/d/Codex/tools/pjdfstest/tests/open/15.t .. 
+1..1
+ok 1
+ok
+/mnt/d/Codex/tools/pjdfstest/tests/open/16.t .. 
+1..6
+ok 1
+ok 2
+ok 3
+ok 4
+ok 5
+ok 6
+ok
+/mnt/d/Codex/tools/pjdfstest/tests/open/17.t .. 
+1..3
+ok 1
+ok 2
+ok 3
+ok
+/mnt/d/Codex/tools/pjdfstest/tests/open/18.t .. 
+1..1
+ok 1
+ok
+/mnt/d/Codex/tools/pjdfstest/tests/open/19.t .. 
+1..1
+ok 1
+ok
+/mnt/d/Codex/tools/pjdfstest/tests/open/20.t .. 
+1..1
+ok 1
+ok
+/mnt/d/Codex/tools/pjdfstest/tests/open/21.t .. 
+1..2
+ok 1
+ok 2
+ok
+/mnt/d/Codex/tools/pjdfstest/tests/open/22.t .. 
+1..21
+ok 1
+ok 2
+ok 3
+ok 4
+ok 5
+ok 6
+ok 7
+ok 8
+ok 9
+ok 10
+ok 11
+ok 12
+ok 13
+ok 14
+ok 15
+ok 16
+ok 17
+ok 18
+ok 19
+ok 20
+ok 21
+ok
+/mnt/d/Codex/tools/pjdfstest/tests/open/23.t .. 
+1..5
+ok 1
+ok 2
+ok 3
+ok 4
+ok 5
+ok
+/mnt/d/Codex/tools/pjdfstest/tests/open/24.t .. 
+1..5
+ok 1
+ok 2
+ok 3
+ok 4
+ok 5
+ok
+/mnt/d/Codex/tools/pjdfstest/tests/open/25.t .. 
+1..6
+ok 1
+ok 2
+ok 3
+ok 4
+ok 5
+ok 6
+ok
+/mnt/d/Codex/tools/pjdfstest/tests/open/26.t .. 
+1..9
+ok 1
+ok 2
+ok 3
+ok 4
+ok 5
+ok 6
+ok 7
+ok 8
+ok 9
+ok
+
+Test Summary Report
+-------------------
+/mnt/d/Codex/tools/pjdfstest/tests/open/00.t (Wstat: 0 Tests: 47 Failed: 9)
+  Failed tests:  18-23, 25-27
+/mnt/d/Codex/tools/pjdfstest/tests/open/02.t (Wstat: 0 Tests: 4 Failed: 1)
+  Failed test:  4
+/mnt/d/Codex/tools/pjdfstest/tests/open/05.t (Wstat: 0 Tests: 12 Failed: 4)
+  Failed tests:  4-5, 9-10
+/mnt/d/Codex/tools/pjdfstest/tests/open/06.t (Wstat: 0 Tests: 144 Failed: 78)
+  Failed tests:  3-17, 20-21, 24-25, 28, 30, 32, 34, 36
+                38, 40, 44, 48, 52, 56, 60, 64-76, 79-80
+                83-84, 87, 91, 95, 99, 103, 107, 111-125
+                127, 129, 131, 133, 135, 137, 139, 141
+                143
+/mnt/d/Codex/tools/pjdfstest/tests/open/07.t (Wstat: 0 Tests: 25 Failed: 13)
+  Failed tests:  3-5, 7, 9, 11, 13, 15, 17, 19, 21, 23-24
+Files=27, Tests=337, 12 wallclock secs ( 0.17 usr  0.16 sys +  3.21 cusr  5.88 csys =  9.42 CPU)
+Result: FAIL

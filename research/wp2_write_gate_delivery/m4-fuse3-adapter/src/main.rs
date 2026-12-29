@@ -169,6 +169,7 @@ fn image_snapshot(path: &Path) -> Result<(), String> {
 
 struct DbfsFuse {
     image: PathBuf,
+    persist: bool,
 }
 
 impl DbfsFuse {
@@ -179,7 +180,9 @@ impl DbfsFuse {
 
     fn finish<T>(&self, result: Result<T, DbfsError>) -> Result<T, i32> {
         let value = result.map_err(errno)?;
-        image_snapshot(&self.image).map_err(|_| libc::EIO)?;
+        if self.persist {
+            image_snapshot(&self.image).map_err(|_| libc::EIO)?;
+        }
         Ok(value)
     }
 }
@@ -272,6 +275,7 @@ impl Filesystem for DbfsFuse {
 
     fn fsync(&mut self, _r: &Request<'_>, ino: u64, _fh: u64, _datasync: bool, reply: ReplyEmpty) {
         match dbfs_common_fsync_ino(ino as usize) {
+            Ok(()) if !self.persist => reply.ok(),
             Ok(()) => match image_snapshot(&self.image) { Ok(()) => reply.ok(), Err(_) => reply.error(libc::EIO) },
             Err(e) => reply.error(errno(e)),
         }
@@ -319,10 +323,15 @@ impl Filesystem for DbfsFuse {
     fn readdir(&mut self, _r: &Request<'_>, ino: u64, _fh: u64, offset: i64, mut reply: ReplyDirectory) {
         if offset < 0 { reply.error(libc::EINVAL); return; }
         let mut entries = vec![DbfsDirEntry::default(); 4096];
-        match dbfs_common_readdir(ino as usize, &mut entries, offset as u64, false) {
+        // The DBFS2 common helper exposes a page whose entries are indexed
+        // from zero. FUSE passes back the previous cookie. Re-read the page
+        // from zero and skip the already returned entries so small directories
+        // do not repeat the first entry forever.
+        match dbfs_common_readdir(ino as usize, &mut entries, 0, false) {
             Ok(n) => {
-                for e in entries.into_iter().take(n) {
-                    if reply.add(e.ino, e.offset as i64, kind(e.kind), OsString::from(e.name)) { break; }
+                for (index, e) in entries.into_iter().take(n).enumerate().skip(offset as usize) {
+                    let cookie = (index as u64).saturating_add(1);
+                    if reply.add(e.ino, cookie as i64, kind(e.kind), OsString::from(e.name)) { break; }
                 }
                 reply.ok();
             }
@@ -355,6 +364,7 @@ impl Filesystem for DbfsFuse {
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut image = PathBuf::from("./dbfs2.m4.jammdb");
     let mut mount = None;
+    let mut persist = true;
     // Do not request auto-unmount by default. fuser 0.14 implements that
     // option through an allow-other mount, which requires a system-wide
     // /etc/fuse.conf change. The M4 harness unmounts explicitly with
@@ -365,9 +375,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         match arg.to_string_lossy().as_ref() {
             "--image" => image = PathBuf::from(args.next().ok_or("--image needs a path")?),
             "--mount-point" => mount = Some(PathBuf::from(args.next().ok_or("--mount-point needs a path")?)),
+            "--no-snapshot" => persist = false,
             "--allow-other" => options.push(MountOption::AllowOther),
             "--help" | "-h" => {
-                println!("dbfs2-fuse3-adapter --image PATH --mount-point DIR [--allow-other]");
+                println!("dbfs2-fuse3-adapter --image PATH --mount-point DIR [--allow-other] [--no-snapshot]");
                 return Ok(())
             }
             _ => return Err(format!("unknown argument: {:?}", arg).into()),
@@ -377,10 +388,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     image_init(&image)?;
     init_dbfs_mem(DBFS_IMAGE_KEY).map_err(|e| format!("init DBFS2: {e:?}"))?;
     dbfs_common_root_inode(0, 0, now()).map_err(|e| format!("init root: {e:?}"))?;
-    image_snapshot(&image)?;
+    if persist {
+        image_snapshot(&image)?;
+    }
     fs::create_dir_all(&mount)?;
     eprintln!("DBFS2 FUSE3 adapter 0.1.0, image={}, mount={}", image.display(), mount.display());
-    fuser::mount2(DbfsFuse { image }, mount, &options)?;
+    fuser::mount2(DbfsFuse { image, persist }, mount, &options)?;
     Ok(())
 }
 

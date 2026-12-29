@@ -81,7 +81,7 @@
 
 M3-2c errno 回归现已收尾：selector 89 的 10 项映射/错误路径检查 10/10 PASS；`/dbfs` 与 `/tests` 的 `O_TRUNC` 行为 4/4 PASS；独立 1 MiB 持久化 DBFS 镜像写满后，用户态 write 收到 `-ENOSPC`。修复包括 pconst Linux errno ABI 常量、VFS `NotSupported`/`RangeError` 传播和 DBFS 容量耗尽的有类型错误映射。日志及具体结论见 `M3-2c-errno-收尾记录.md` 和 `实验数据/m3-2c-*-final.log`。因此截图中的 M3-2c 可更新为“完成（限定 errno/syscall 覆盖）”。
 
-这不等于 M3-3 事务语义已完成：恢复/回滚定义、镜像漂移、事务中途故障注入与 CE-ON 崩溃矩阵仍需按限定模型表述。M4 已补充 Linux FUSE3 适配源码和基本冒烟证据，但正式 pjdfstest 通过率、权限敏感用例及 M5 性能统计与 iozone 对照仍未完成。当前可声称 errno 传播测试通过，不能声称多操作事务原子性或 crash consistency 已验证。
+这不等于 M3-3 事务语义已完成：恢复/回滚定义、镜像漂移、事务中途故障注入与 CE-ON 崩溃矩阵仍需按限定模型表述。M4 已补充 Linux FUSE3 适配源码、基本冒烟证据和一次正式 pjdfstest 全量重跑。当前结果为 5448/8798 通过，3350 项失败，不能声称 POSIX 全套通过。M5 性能统计与 iozone 对照仍未完成。当前可声称 errno 传播测试通过，不能声称多操作事务原子性或 crash consistency 已验证。
 
 ## M3-3 事务语义与崩溃矩阵更新（2026-12-16）
 
