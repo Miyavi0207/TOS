@@ -1,0 +1,31 @@
+[package]
+name = "dbfs2-fuse3-adapter"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# This is a host-side FUSE3 bridge for the DBFS2 snapshot in this repository.
+# It is intentionally a separate crate so the Alien kernel workspace is not
+# changed by the M4 compatibility experiment.
+
+[dependencies]
+dbfs2 = { path = "../../../source/Alien-main/_dbfs2_alien/dbfs2", default-features = false, features = ["rvfs", "sli32k"] }
+jammdb = { path = "../../../source/Alien-main/_dbfs2_alien/vendor/jammdb-patched" }
+fuser = { version = "0.14.0", default-features = false }
+libc = "=0.2.192"
+log = "0.4.22"
+
+# The DBFS2 snapshot is intentionally built against the vendored dependency
+# set in this repository. These patches are local to this standalone adapter.
+[patch.crates-io]
+core2 = { path = "../../../source/Alien-main/_dbfs2_alien/vendor/core2-0.4.0" }
+
+[patch."https://github.com/os-module/dbop.git"]
+dbop = { path = "../../../source/Alien-main/_dbfs2_alien/vendor/dbop-a4d2b58" }
+
+[patch."https://github.com/Godones/rvfs.git"]
+rvfs = { path = "../../../source/Alien-main/_dbfs2_alien/vendor/rvfs-patched" }
+
+[patch."https://github.com/Godones/jammdb"]
+jammdb = { path = "../../../source/Alien-main/_dbfs2_alien/vendor/jammdb-patched" }
+
