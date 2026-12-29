@@ -394,15 +394,15 @@ mkdir: can't create directory '/dbfs/.rc22': File exists
 `A1=0` 说明能建，`A2=rc1` 且报 `File exists` 说明重复建会被正确拒绝，  
 `[ -d /dbfs/rc22c/d1 ] = yes` 说明目录确实在那儿，不是假的。
 
-### 证据 4：在 `/dbfs` 上跑过标准 POSIX 一致性测试套件
+### 证据 4：在 `/dbfs` 上运行过标准 POSIX 一致性测试套件，但未全通过
 
-pjdfstest（17 个目录 / 238 个 `.t` 文件）在 `/dbfs` 上实测过。以 `rename` 目录为例：
+pjdfstest（17 个目录 / 238 个 `.t` 文件）曾在 `/dbfs` 上运行。以 `rename` 目录为例：
 
 ```text
 ok 4407 / not ok 450   （共 4857 条断言，完整跑完）
 ```
 
-能在 `/dbfs` 上跑几千条断言，前提就是它挂载可用，这本身就是对挂载的一种验证。
+结果是 4407 条断言通过、450 条断言失败。因此这份记录只能证明测试套件曾经运行到 `/dbfs`，以及部分 POSIX 操作可用，不能写成“POSIX 兼容性通过”或“pjdfstest 全套通过”。
 
 ### 证据 5：内核自带的 DBFS2 自检四部分全过
 

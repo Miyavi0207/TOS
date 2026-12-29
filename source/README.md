@@ -26,4 +26,4 @@
 
 ## M4 说明
 
-当前代码树没有 DBFS2 到 Linux FUSE3 的用户态适配程序。M4 的 pjdfstest 工具和环境记录在 `outputs/实验数据/M4/`，FUSE 适配层仍是后续实现项。
+当前源码快照原本没有 DBFS2 到 Linux FUSE3 的用户态适配程序。仓库现已补充独立适配层，位于 `research/wp2_write_gate_delivery/m4-fuse3-adapter/`。M4 的 pjdfstest 工具、环境记录和已知失败范围仍见 `outputs/实验数据/M4/`。

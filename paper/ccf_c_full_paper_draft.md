@@ -80,13 +80,17 @@ SMP4 stability runs use a kernel compiled with `SMP=4`, which generates `CPU_NUM
 
 The same four-caller fsync protocol produces 40 samples on WSL ext4 and 40 samples on the Windows NTFS path. These are virtualization-aware references. They are not presented as matched Linux ext4, XFS, or FAT32 filesystem results because loop-image mounting is unavailable in the current WSL session.
 
+### 5.7 POSIX compatibility scope
+
+The artifact must not be read as a full POSIX compatibility result. A historical `/dbfs` pjdfstest run recorded 4,407 passing assertions and 450 failing assertions in the `rename` directory. The current artifact adds a buildable FUSE3 adapter and a basic create/read/write/rename/restart smoke test, but it has not produced a formal pjdfstest pass rate on that adapter. Permission-sensitive cases such as `chown`, `mknod`, and uid/gid switching still require a root-capable Linux environment.
+
 ## 6. Results and Discussion
 
 The results show that group commit changes device work and durability granularity together. The group path shares one transaction and two persistence flushes in the D09 workload. It also creates a larger critical transaction and therefore a higher tail latency for that workload. The matched concurrent benchmark shows a modest p50 reduction for CE_GROUP, while its p95 is higher. The paper reports both views instead of reducing the evaluation to one latency number.
 
 ## 7. Limitations
 
-The prototype does not provide general transaction isolation. The evidence covers durability handoff and crash-decidable outcomes. Physical power-loss testing, dm-flakey, complete FUSE3 integration, full pjdfstest compatibility, and matched Linux XFS/FAT32 baselines remain outside the current artifact.
+The prototype does not provide general transaction isolation. The evidence covers durability handoff and crash-decidable outcomes. Physical power-loss testing, dm-flakey, formal pjdfstest pass-rate evidence, and matched Linux XFS/FAT32 baselines remain outside the current artifact. The FUSE3 adapter smoke test does not establish complete POSIX compatibility.
 
 ## 8. Reproducibility
 

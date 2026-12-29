@@ -68,4 +68,4 @@ The current artifact records WSL ext4 and the Windows NTFS path. XFS and FAT32 l
 
 ## Environment boundary
 
-The crash model is QEMU durable-shadow. It is suitable for deterministic barrier-point testing. It does not establish physical power-loss behavior. Complete FUSE3 and pjdfstest compatibility requires a Linux userspace mount environment with the relevant privileges.
+The crash model is QEMU durable-shadow. It is suitable for deterministic barrier-point testing. It does not establish physical power-loss behavior. The artifact now includes a buildable FUSE3 adapter and a basic smoke test, while a formal pjdfstest pass rate and the privilege-sensitive cases still require a root-capable Linux userspace mount environment.
