@@ -19,7 +19,8 @@
 |---|---|
 | DBFS2 library tests | **7 passed, 0 failed** |
 | RISC-V kernel `cargo check --offline --target riscv64gc-unknown-none-elf --features qemu,fat` | **通过** |
-| 生成静态事务审计 | 33 个 `tx(true)` 记录，结果仍包含 UNKNOWN/FAIL |
+| User-mode `tests` app with reserve → commit → validate entry point | **构建通过**，尚无 QEMU 运行日志 |
+| 生成静态事务审计 | 30 个 `tx(true)` 记录，结果仍包含 UNKNOWN/FAIL |
 | `git diff --check` | 通过，仅有换行格式提示 |
 
 ## 当前仍未放行

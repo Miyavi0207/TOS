@@ -1,0 +1,14 @@
+Command:
+  cargo build --offline --release --target riscv64gc-unknown-none-elf
+  (user/apps/tests, linker script user/apps/linker.ld)
+
+Result:
+  Finished `release` profile [optimized]
+
+Artifact:
+  cargo-target/wp2-user/riscv64gc-unknown-none-elf/release/tests
+  SHA256 5e945b835cdb8ee3435a98add78af59dee1142c3f682de924d67fc2a0bdaf81b
+
+Runtime status:
+  The binary contains dbfs_group_syscall_e2e, but no QEMU boot log has been
+  recorded yet. This is a build artifact, not a formal E2E PASS.

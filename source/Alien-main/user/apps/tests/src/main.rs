@@ -42,6 +42,7 @@ fn main(_argc: usize, argv: Vec<String>) -> isize {
                 println!("time_test");
                 println!("thread_test1");
                 println!("dbfs_group_syscall");
+                println!("dbfs_group_syscall_e2e");
             }
             "time_test" => {
                 timetest::time_test();
@@ -93,6 +94,9 @@ fn main(_argc: usize, argv: Vec<String>) -> isize {
             }
             "dbfs_group_syscall" => {
                 group_syscall::dbfs_group_syscall();
+            }
+            "dbfs_group_syscall_e2e" => {
+                group_syscall::dbfs_group_syscall_e2e();
             }
             _ => {
                 println!("test {} not found", test_name);
