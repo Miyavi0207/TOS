@@ -85,6 +85,10 @@ pub fn dbfs_ce_reserve_group(ticket: u64, inos: &[u64]) -> Result<(), dbfs2::Dbf
 
 pub fn dbfs_ce_cancel_group(ticket: u64) -> bool { dbfs2::ce_cancel_group(ticket) }
 
+pub fn dbfs_ce_cancel_group_result(ticket: u64) -> Result<(), dbfs2::DbfsError> {
+    dbfs2::ce::ce_cancel_group_result(ticket)
+}
+
 pub fn dbfs_ce_group_ticket_present(ticket: u64) -> Result<bool, dbfs2::DbfsError> {
     dbfs2::ce_group_ticket_present(ticket)
 }

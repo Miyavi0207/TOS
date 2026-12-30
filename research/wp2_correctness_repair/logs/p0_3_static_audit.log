@@ -1,0 +1,9 @@
+Command:
+  python3 research/wp2_correctness_repair/audit_tx_gate.py --root .
+
+Result:
+  wrote 33 transaction rows to research/wp2_correctness_repair/tx_gate_audit.tsv
+
+Interpretation:
+  This is a conservative static inventory. UNKNOWN and FAIL rows are retained
+  in the denominator. It is not a dynamic write-gate coverage pass.

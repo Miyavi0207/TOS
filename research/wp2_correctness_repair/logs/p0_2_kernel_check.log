@@ -1,0 +1,12 @@
+Command:
+  cargo check --offline --target riscv64gc-unknown-none-elf --features qemu,fat \
+    --manifest-path source/Alien-main/kernel/Cargo.toml
+
+Result:
+  Finished `dev` profile [unoptimized + debuginfo]
+  kernel compiled successfully for the repository's RISC-V target.
+
+Notes:
+  A host x86_64 check is not used as the acceptance result because the kernel
+  contains RISC-V inline assembly. The target check reached all modified
+  ce_group, adapter, and dbfs2 code and completed without errors.

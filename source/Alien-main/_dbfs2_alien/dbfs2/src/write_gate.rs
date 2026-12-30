@@ -74,8 +74,13 @@ pub(crate) fn recovered() { STATE.fetch_and(!UNKNOWN, Ordering::Release); }
 mod tests {
     use super::*;
 
+    // STATE is intentionally process-global. Serialize unit tests so one
+    // test's CLOSED/UNKNOWN transition cannot race another test's admission.
+    static TEST_LOCK: spin::Mutex<()> = spin::Mutex::new(());
+
     #[test]
     fn admission_and_closure_lifecycle() {
+        let _serial = TEST_LOCK.lock();
         let writer = enter().expect("open gate accepts writer");
         assert!(STATE.load(Ordering::Acquire) & COUNT != 0);
         drop(writer);
@@ -90,6 +95,7 @@ mod tests {
 
     #[test]
     fn close_is_bounded_and_unknown_blocks_until_recovery() {
+        let _serial = TEST_LOCK.lock();
         let writer = enter().expect("writer admitted before drain");
         assert!(matches!(close(), Err(DbfsError::FsyncBusy)));
         // A timed-out close must reopen admission and must not strand the

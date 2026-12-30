@@ -127,6 +127,10 @@ pub fn dbfs_common_removexattr(
     bucket.delete(key)?;
     //update ctime
     bucket.put("ctime", ctime.to_be_bytes())?;
+    // The delete and ctime update are part of the same metadata transaction.
+    // Without an explicit commit the writable transaction is dropped and the
+    // xattr removal is not durably published.
+    tx.commit()?;
     Ok(())
 }
 

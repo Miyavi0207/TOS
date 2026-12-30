@@ -1142,7 +1142,7 @@ pub fn ce_commit_group(ticket: u64, inos: &[u64]) -> DbfsResult<()> {
     if inos.iter().any(|ino| !unique.insert(*ino)) {
         return Err(DbfsError::InvalidArgument);
     }
-    let _reservation = crate::reservation::begin(ticket, inos)?;
+    let reservation = crate::reservation::begin(ticket, inos)?;
     // Close admission and drain before selecting any member epochs. The
     // SLICES critical section below is the freeze point.
     let mut closure = crate::write_gate::close()?;
@@ -1169,8 +1169,13 @@ pub fn ce_commit_group(ticket: u64, inos: &[u64]) -> DbfsResult<()> {
         }
         epochs
     };
+    // From this point the reservation lifecycle is decided explicitly by the
+    // commit result. Keeping the guard alive would release an UNKNOWN result
+    // through Drop, so transfer ownership to the explicit cleanup below.
+    core::mem::forget(reservation);
     match commit_epochs(&epochs, false, Some(ticket)) {
         Ok(()) => {
+            crate::reservation::finish_commit(ticket, inos, false)?;
             for epoch in &epochs {
                 finish_ok(epoch.ino, epoch.seq);
             }
@@ -1178,9 +1183,11 @@ pub fn ce_commit_group(ticket: u64, inos: &[u64]) -> DbfsResult<()> {
             Ok(())
         }
         Err((err, base_tx)) => {
-            if matches!(err, DbfsError::CommitOutcomeUnknown) {
+            let unknown = matches!(err, DbfsError::CommitOutcomeUnknown);
+            if unknown {
                 closure.mark_unknown();
             }
+            crate::reservation::finish_commit(ticket, inos, unknown)?;
             for epoch in epochs {
                 put_back_failed(epoch.ino, epoch, &err, base_tx);
             }
@@ -1196,6 +1203,13 @@ pub fn ce_reserve_group(ticket: u64, inos: &[u64]) -> DbfsResult<()> {
 
 /// Release an unused reservation. A commit-created reservation is released automatically.
 pub fn ce_cancel_group(ticket: u64) -> bool { crate::reservation::cancel(ticket) }
+
+/// Release an unused reservation while preserving the DBFS error category for
+/// the syscall adapter. In particular, an unknown or already-consumed ticket
+/// must become `EINVAL`, rather than a successful syscall returning `-1`.
+pub fn ce_cancel_group_result(ticket: u64) -> DbfsResult<()> {
+    crate::reservation::cancel_result(ticket)
+}
 
 /// Read the durable decision after the DB handle has been recovered. A missing
 /// bucket/key means no decision is present in the currently selected root.
@@ -1620,7 +1634,11 @@ pub fn flush_oldest() -> DbfsResult<()> {
         for (ino, st) in table.iter() {
             // 冻结的 inode 不能作为压力提交的候选（禁止越序）；
             // 有提交在飞的也不能选（选了只会撞入口闸门，白算一次受害者）。
-            if st.frozen() || st.committing.is_some() {
+            // reservation 成员同样不能被单 inode pressure flush 提前持久化。
+            if st.frozen()
+                || st.committing.is_some()
+                || crate::reservation::contains_inode(*ino)
+            {
                 continue;
             }
             let cand = st

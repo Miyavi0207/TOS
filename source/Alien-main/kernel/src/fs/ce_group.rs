@@ -1,7 +1,10 @@
 //! Production DBFS2 cross-inode durability ABI.
 use alloc::vec;
+use core::{cmp::min, mem::size_of, ptr};
 
+use config::FRAME_SIZE;
 use constants::{AlienResult, LinuxErrno};
+use page_table::{addr::VirtAddr, pte::MappingFlags};
 use syscall_table::syscall_func;
 
 use crate::task::current_task;
@@ -12,10 +15,37 @@ fn copy_members(ptr: *const u64, len: usize) -> AlienResult<alloc::vec::Vec<u64>
     if ptr.is_null() || len == 0 || len > MAX_MEMBERS {
         return Err(LinuxErrno::EINVAL.into());
     }
+    let size = len
+        .checked_mul(size_of::<u64>())
+        .ok_or(LinuxErrno::EFAULT)?;
+    let start = ptr as usize;
+    let end = start.checked_add(size).ok_or(LinuxErrno::EFAULT)?;
     let mut members = vec![0u64; len];
     let task = current_task().ok_or(LinuxErrno::ESRCH)?;
-    let mut inner = task.access_inner();
-    inner.copy_from_user_buffer(ptr, members.as_mut_ptr(), len);
+    let inner = task.access_inner();
+    let mut cursor = start;
+    let mut copied = 0usize;
+    while cursor < end {
+        let page_offset = cursor & (FRAME_SIZE - 1);
+        let chunk = min(FRAME_SIZE - page_offset, end - cursor);
+        let (physical, flags, _) = inner
+            .address_space
+            .lock()
+            .query(VirtAddr::from(cursor))
+            .map_err(|_| LinuxErrno::EFAULT)?;
+        if !flags.contains(MappingFlags::V) {
+            return Err(LinuxErrno::EFAULT.into());
+        }
+        unsafe {
+            ptr::copy_nonoverlapping(
+                (physical.as_usize() + page_offset) as *const u8,
+                (members.as_mut_ptr() as *mut u8).add(copied),
+                chunk,
+            );
+        }
+        cursor += chunk;
+        copied += chunk;
+    }
     Ok(members)
 }
 
@@ -50,7 +80,9 @@ pub fn sys_dbfs_commit(ticket: u64, inos: *const u64, len: usize) -> AlienResult
 /// Cancel an unused reservation.
 #[syscall_func(2012)]
 pub fn sys_dbfs_cancel(ticket: u64) -> AlienResult<isize> {
-    Ok(if dbfs2_adapter::dbfs_ce_cancel_group(ticket) { 0 } else { -1 })
+    dbfs2_adapter::dbfs_ce_cancel_group_result(ticket)
+        .map(|_| 0)
+        .map_err(|e| map_dbfs_error(e).into())
 }
 
 /// Validate the durable decision record for an inode member set.
