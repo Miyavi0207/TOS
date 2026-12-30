@@ -870,6 +870,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "dbfs_group_e2e"
+version = "0.1.0"
+dependencies = [
+ "Mstd",
+]
+
+[[package]]
 name = "dbfs_perf"
 version = "0.1.0"
 dependencies = [
