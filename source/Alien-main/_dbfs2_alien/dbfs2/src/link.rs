@@ -29,6 +29,7 @@ pub fn dbfs_common_unlink(
     c_time: DbfsTimeSpec,
 ) -> DbfsResult<()> {
     let _writer = crate::write_gate::enter()?;
+    crate::ce::deny_if_frozen(dir)?;
     let db = clone_db();
     let tx = db.tx(true)?;
     // find the parent dir
@@ -42,7 +43,8 @@ pub fn dbfs_common_unlink(
     // }
     let key = generate_data_key(name);
     let kv = p_bucket.get_kv(key);
-    let kv = kv.unwrap();
+    let kv = kv.ok_or(DbfsError::NotFound)?;
+    crate::ce::deny_if_frozen_entry(kv.value())?;
 
     warn!(
         "dbfs_common_unlink(uid:{}, gid:{}, dir:{}, name:{:?}, ino:{:?}, c_time:{})",
@@ -76,6 +78,7 @@ pub fn dbfs_common_unlink(
         (bucket, ino)
     };
 
+    crate::ce::deny_if_frozen(ino)?;
     let ino_uid = bucket.get_kv("uid").unwrap();
     let ino_uid = u32!(ino_uid.value());
 

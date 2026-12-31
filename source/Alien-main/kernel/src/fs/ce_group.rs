@@ -1,98 +1,132 @@
-//! Production DBFS2 cross-inode durability ABI.
-use alloc::vec;
-use core::{cmp::min, mem::size_of, ptr};
-
+//! Production DBFS2 group durability ABI.
+use alloc::{collections::BTreeSet, sync::Arc, vec, vec::Vec};
+use core::{cmp::min, ptr};
 use config::FRAME_SIZE;
 use constants::{AlienResult, LinuxErrno};
 use page_table::{addr::VirtAddr, pte::MappingFlags};
 use syscall_table::syscall_func;
-
+use vfscore::utils::VfsNodeType;
 use crate::task::current_task;
 
-const MAX_MEMBERS: usize = 64;
-
-fn copy_members(ptr: *const u64, len: usize) -> AlienResult<alloc::vec::Vec<u64>> {
-    if ptr.is_null() || len == 0 || len > MAX_MEMBERS {
-        return Err(LinuxErrno::EINVAL.into());
-    }
-    let size = len
-        .checked_mul(size_of::<u64>())
-        .ok_or(LinuxErrno::EFAULT)?;
-    let start = ptr as usize;
-    let end = start.checked_add(size).ok_or(LinuxErrno::EFAULT)?;
-    let mut members = vec![0u64; len];
+fn copy_user(address: usize, size: usize) -> AlienResult<Vec<u8>> {
+    if address == 0 { return Err(LinuxErrno::EFAULT.into()); }
+    let end = address.checked_add(size).ok_or(LinuxErrno::EFAULT)?;
+    if end > (1usize << 38) { return Err(LinuxErrno::EFAULT.into()); }
     let task = current_task().ok_or(LinuxErrno::ESRCH)?;
     let inner = task.access_inner();
-    let mut cursor = start;
-    let mut copied = 0usize;
+    let mut out = vec![0u8; size];
+    let mut cursor = address;
     while cursor < end {
-        let page_offset = cursor & (FRAME_SIZE - 1);
-        let chunk = min(FRAME_SIZE - page_offset, end - cursor);
-        let (physical, flags, _) = inner
-            .address_space
-            .lock()
-            .query(VirtAddr::from(cursor))
+        let chunk = min(FRAME_SIZE - (cursor & (FRAME_SIZE - 1)), end - cursor);
+        let (physical, flags, _) = inner.address_space.lock().query(VirtAddr::from(cursor))
             .map_err(|_| LinuxErrno::EFAULT)?;
-        if !flags.contains(MappingFlags::V) {
+        if !flags.contains(MappingFlags::V | MappingFlags::U | MappingFlags::R) {
             return Err(LinuxErrno::EFAULT.into());
         }
         unsafe {
-            ptr::copy_nonoverlapping(
-                // `query(VirtAddr::from(cursor))` already returns the
-                // physical address corresponding to `cursor`. Adding the
-                // virtual page offset again would read the wrong bytes.
-                physical.as_usize() as *const u8,
-                (members.as_mut_ptr() as *mut u8).add(copied),
-                chunk,
-            );
+            ptr::copy_nonoverlapping(physical.as_usize() as *const u8,
+                out.as_mut_ptr().add(cursor - address), chunk);
         }
         cursor += chunk;
-        copied += chunk;
     }
-    Ok(members)
+    Ok(out)
 }
 
-fn map_dbfs_error(err: dbfs2_adapter::DbfsError) -> LinuxErrno {
+fn members(fds: *const u32, count: usize, allow_empty: bool) -> AlienResult<Vec<u64>> {
+    if count == 0 {
+        return if allow_empty { Ok(Vec::new()) } else { Err(LinuxErrno::EINVAL.into()) };
+    }
+    if count > 64 { return Err(LinuxErrno::E2BIG.into()); }
+    let bytes = copy_user(fds as usize, count * 4)?;
+    let task = current_task().ok_or(LinuxErrno::ESRCH)?;
+    let mut inos = BTreeSet::new();
+    let mut sb: Option<Arc<dyn vfscore::superblock::VfsSuperBlock>> = None;
+    for fd in bytes.chunks_exact(4) {
+        let fd = u32::from_ne_bytes(fd.try_into().unwrap()) as usize;
+        let file = task.get_file(fd).ok_or(LinuxErrno::EBADF)?;
+        let inode = file.inode();
+        let dbfs = inode.clone().downcast_arc::<dbfs2_adapter::inode::DbfsInode>()
+            .map_err(|_| LinuxErrno::EINVAL)?;
+        if inode.inode_type() != VfsNodeType::File { return Err(LinuxErrno::EINVAL.into()); }
+        let current = inode.get_super_block().map_err(|_| LinuxErrno::EINVAL)?;
+        if let Some(ref first) = sb {
+            if !Arc::ptr_eq(first, &current) { return Err(LinuxErrno::EXDEV.into()); }
+        } else { sb = Some(current); }
+        inos.insert(dbfs.ino as u64);
+    }
+    Ok(inos.into_iter().collect())
+}
+
+fn map_error(err: dbfs2_adapter::DbfsError) -> LinuxErrno {
     match err {
         dbfs2_adapter::DbfsError::InvalidArgument => LinuxErrno::EINVAL,
+        dbfs2_adapter::DbfsError::AccessError => LinuxErrno::EACCES,
         dbfs2_adapter::DbfsError::FsyncBusy => LinuxErrno::EBUSY,
-        dbfs2_adapter::DbfsError::CommitOutcomeUnknown => LinuxErrno::EIO,
         dbfs2_adapter::DbfsError::NoSpace => LinuxErrno::ENOSPC,
+        dbfs2_adapter::DbfsError::NotSupported => LinuxErrno::EOPNOTSUPP,
         _ => LinuxErrno::EIO,
     }
 }
+fn enabled() -> AlienResult<()> {
+    if !dbfs2_adapter::dbfs_ce_enabled() { return Err(LinuxErrno::EOPNOTSUPP.into()); }
+    Ok(())
+}
+fn owner() -> AlienResult<u64> {
+    Ok(current_task().ok_or(LinuxErrno::ESRCH)?.get_pid() as u64)
+}
 
-/// Reserve an inode member set. The ticket is the owner token.
 #[syscall_func(2010)]
-pub fn sys_dbfs_reserve(ticket: u64, inos: *const u64, len: usize) -> AlienResult<isize> {
-    let members = copy_members(inos, len)?;
-    dbfs2_adapter::dbfs_ce_reserve_group(ticket, &members)
-        .map(|_| 0)
-        .map_err(|e| map_dbfs_error(e).into())
+pub fn sys_dbfs_group_commit(fds: *const u32, count: usize, flags: usize) -> AlienResult<isize> {
+    enabled()?;
+    if flags != 0 { return Err(LinuxErrno::EINVAL.into()); }
+    let inos = members(fds, count, false)?;
+    dbfs2_adapter::dbfs_ce_commit_v2(&inos).map(|t| t as isize).map_err(|e| map_error(e).into())
 }
 
-/// Close admission, drain active writers, freeze members, and publish one group commit.
 #[syscall_func(2011)]
-pub fn sys_dbfs_commit(ticket: u64, inos: *const u64, len: usize) -> AlienResult<isize> {
-    let members = copy_members(inos, len)?;
-    dbfs2_adapter::dbfs_ce_commit_group(ticket, &members)
-        .map(|_| 0)
-        .map_err(|e| map_dbfs_error(e).into())
+pub fn sys_dbfs_group_status(ticket: usize, fds: *const u32, count: usize) -> AlienResult<isize> {
+    enabled()?;
+    if ticket == 0 || ticket > i64::MAX as usize { return Err(LinuxErrno::EINVAL.into()); }
+    let inos = members(fds, count, true)?;
+    dbfs2_adapter::dbfs_ce_status_v2(ticket as u64, if count == 0 { None } else { Some(&inos) })
+        .map(|v| v as isize).map_err(|e| map_error(e).into())
 }
 
-/// Cancel an unused reservation.
 #[syscall_func(2012)]
-pub fn sys_dbfs_cancel(ticket: u64) -> AlienResult<isize> {
-    dbfs2_adapter::dbfs_ce_cancel_group_result(ticket)
-        .map(|_| 0)
-        .map_err(|e| map_dbfs_error(e).into())
+pub fn sys_dbfs_group_reserve(fds: *const u32, count: usize, flags: usize) -> AlienResult<isize> {
+    enabled()?;
+    if flags != 0 { return Err(LinuxErrno::EINVAL.into()); }
+    let inos = members(fds, count, false)?;
+    dbfs2_adapter::dbfs_ce_reserve_v2(owner()?, &inos).map(|h| h as isize).map_err(|e| map_error(e).into())
 }
 
-/// Validate the durable decision record for an inode member set.
 #[syscall_func(2013)]
-pub fn sys_dbfs_validate(ticket: u64, inos: *const u64, len: usize) -> AlienResult<isize> {
-    let members = copy_members(inos, len)?;
-    dbfs2_adapter::dbfs_ce_group_ticket_validate(ticket, &members)
-        .map(|valid| if valid { 1 } else { 0 })
-        .map_err(|e| map_dbfs_error(e).into())
+pub fn sys_dbfs_group_cancel(handle: usize) -> AlienResult<isize> {
+    enabled()?;
+    dbfs2_adapter::dbfs_ce_cancel_v2(owner()?, handle as u64).map(|_| 0).map_err(|e| map_error(e).into())
 }
+
+/// One-time identity provisioning for this single-user OS. Supply a fresh
+/// random UUID from the trusted boot environment for each newly formatted DB.
+/// No disk write occurs here. It is persisted with the first group commit.
+#[syscall_func(2014)]
+pub fn sys_dbfs_provision_uuid(uuid: *const u8) -> AlienResult<isize> {
+    enabled()?;
+    let bytes = copy_user(uuid as usize, 16)?;
+    let id: [u8; 16] = bytes.as_slice().try_into().map_err(|_| LinuxErrno::EFAULT)?;
+    dbfs2_adapter::dbfs_ce_provision_uuid(id).map(|_| 0).map_err(|e| map_error(e).into())
+}
+#[cfg(feature = "wp2_fault_test")]
+#[syscall_func(2015)]
+pub fn sys_dbfs_test_fault(site: usize, operation: usize, value: usize) -> AlienResult<isize> {
+    use drivers::crash::Site;
+    let site = match site { 1 => Site::Data, 2 => Site::Meta, _ => return Err(LinuxErrno::EINVAL.into()) };
+    match operation {
+        1 if value > 0 && value <= 8 => drivers::crash::arm_site(site, value),
+        2 if value > 0 && value < 512 => drivers::crash::arm_site_torn_bytes(site, value),
+        3 => drivers::crash::arm_site_before_flush(site),
+        _ => return Err(LinuxErrno::EINVAL.into()),
+    }
+    Ok(0)
+}
+

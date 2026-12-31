@@ -287,3 +287,35 @@ pub fn dbfs_ce_stats() -> DbfsCeStats {
         phase_commit_max: dbfs2::ce::CE_PHASE_COMMIT_MAX.load(SeqCst),
     }
 }
+
+// Task-owned syscall interface. The kernel supplies the task ID.
+pub fn dbfs_ce_reserve_owned(ticket: u64, inos: &[u64], owner: u64) -> Result<(), dbfs2::DbfsError> {
+    dbfs2::ce::ce_reserve_group_owned(ticket, inos, owner)
+}
+pub fn dbfs_ce_commit_owned(ticket: u64, inos: &[u64], owner: u64) -> Result<(), dbfs2::DbfsError> {
+    dbfs2::ce::ce_commit_group_owned(ticket, inos, owner)
+}
+pub fn dbfs_ce_cancel_owned(ticket: u64, owner: u64) -> Result<(), dbfs2::DbfsError> {
+    dbfs2::ce::ce_cancel_group_owned(ticket, owner)
+}
+pub fn dbfs_ce_release_task(owner: u64) { dbfs2::ce::release_task_reservations(owner); }
+
+// Production fd-based ABI bridge.
+pub fn dbfs_ce_enabled() -> bool { dbfs2::ce::enabled() }
+pub fn dbfs_ce_commit_v2(inos: &[u64]) -> Result<u64, dbfs2::DbfsError> {
+    dbfs2::ce::ce_commit_group_v2(inos)
+}
+pub fn dbfs_ce_reserve_v2(owner: u64, inos: &[u64]) -> Result<u64, dbfs2::DbfsError> {
+    dbfs2::ce::ce_reserve_v2(owner, inos)
+}
+pub fn dbfs_ce_cancel_v2(owner: u64, handle: u64) -> Result<(), dbfs2::DbfsError> {
+    dbfs2::ce::ce_cancel_v2(owner, handle)
+}
+pub fn dbfs_ce_status_v2(ticket: u64, inos: Option<&[u64]>) -> Result<bool, dbfs2::DbfsError> {
+    dbfs2::ce::ce_status_v2(ticket, inos)
+}
+pub fn dbfs_ce_provision_uuid(uuid: [u8; 16]) -> Result<(), dbfs2::DbfsError> {
+    dbfs2::ce::ce_provision_uuid(uuid)
+}
+pub fn dbfs_ce_release_process(owner: u64) { dbfs2::ce::ce_release_process(owner); }
+

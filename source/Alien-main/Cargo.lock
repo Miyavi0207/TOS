@@ -4774,6 +4774,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "wp2_fault_e2e"
+version = "0.1.0"
+dependencies = [
+ "Mstd",
+]
+
+[[package]]
 name = "x11rb"
 version = "0.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"

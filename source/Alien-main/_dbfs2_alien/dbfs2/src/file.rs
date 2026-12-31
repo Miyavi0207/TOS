@@ -149,10 +149,15 @@ pub fn dbfs_common_read(number: usize, buf: &mut [u8], offset: u64) -> DbfsResul
 /// 注意：CE 路径**不提交事务**，返回成功只代表"数据进了缓存，后续 read 可见"；
 /// 持久化边界是 `fsync()`（冻结文档 D1/D2）。
 pub fn dbfs_common_write(number: usize, buf: &[u8], offset: u64) -> DbfsResult<usize> {
+    let writer = crate::write_gate::enter()?;
+    dbfs_common_write_admitted(number, buf, offset, &writer)
+}
+
+pub(crate) fn dbfs_common_write_admitted(number: usize, buf: &[u8], offset: u64, writer: &crate::write_gate::Writer) -> DbfsResult<usize> {
     if ce::enabled() {
-        return ce::ce_write(number as u64, buf, offset);
+        return ce::ce_write_admitted(number as u64, buf, offset, writer);
     }
-    dbfs_write_direct(number, buf, offset)
+    dbfs_write_direct_admitted(number, buf, offset, writer)
 }
 
 /// M32-26：直写路径临时切片缓冲的 RAII 守卫。
@@ -200,7 +205,13 @@ impl Drop for SliceAllocGuard {
 /// the i should be u32, because we can store 2^32 * SLICE_SIZE bytes in dbfs, == 2048 GB
 /// u32 == 4 bytes, 0x00000000 - 0xffffffff
 pub fn dbfs_write_direct(number: usize, buf: &[u8], offset: u64) -> DbfsResult<usize> {
-    let _writer = crate::write_gate::enter()?;
+    let writer = crate::write_gate::enter()?;
+    dbfs_write_direct_admitted(number, buf, offset, &writer)
+}
+
+pub(crate) fn dbfs_write_direct_admitted(number: usize, buf: &[u8], offset: u64, _writer: &crate::write_gate::Writer) -> DbfsResult<usize> {
+    crate::ce::deny_if_frozen(number)?;
+    if crate::reservation::contains_inode(number as u64) { return Err(DbfsError::FsyncBusy); }
     warn!(
         "dbfs_common_write ino: {}, offset: {}, buf.len: {}",
         number,
@@ -728,7 +739,8 @@ pub fn dbfs_common_copy_file_range(
     len: usize,
     ctime: DbfsTimeSpec,
 ) -> DbfsResult<usize> {
-    let _writer = crate::write_gate::enter()?;
+    let writer = crate::write_gate::enter()?;
+    crate::ce::deny_if_frozen(dest)?;
     // now we ignore the uid and gid
     let db = clone_db();
     let src_size = {
@@ -742,7 +754,7 @@ pub fn dbfs_common_copy_file_range(
     let mut buf = vec![0; read_size];
     let read_size = { dbfs_common_read(src, &mut buf, offset_src as u64)? };
 
-    let write_size = { dbfs_common_write(dest, &buf[..read_size], offset_dest as u64)? };
+    let write_size = dbfs_common_write_admitted(dest, &buf[..read_size], offset_dest as u64, &writer)?;
 
     // update dest ctime/mtime
     {

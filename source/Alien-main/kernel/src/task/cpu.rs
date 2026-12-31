@@ -126,6 +126,10 @@ pub fn current_trap_frame() -> &'static mut TrapFrame {
 #[syscall_func(93)]
 pub fn do_exit(exit_code: i32, exit_group: u8) -> isize {
     let task = current_task().unwrap();
+    dbfs2_adapter::dbfs_ce_release_task(task.get_tid() as u64);
+    if task.live_group_tasks.fetch_sub(1, core::sync::atomic::Ordering::AcqRel) == 1 {
+        dbfs2_adapter::dbfs_ce_release_process(task.get_pid() as u64);
+    }
     let exit_code = (exit_code & 0xff) << 8;
     if task.get_pid() == 1 {
         println!("Init process exit with code {}", exit_code);

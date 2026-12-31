@@ -149,6 +149,7 @@ pub fn dbfs_common_link(
     ctime: DbfsTimeSpec,
 ) -> DbfsResult<DbfsAttr> {
     let _writer = crate::write_gate::enter()?;
+    crate::ce::deny_if_frozen(new_ino)?;
     // checkout permission
     let attr = dbfs_common_attr(new_ino).map_err(|_| DbfsError::NotFound)?;
     if !checkout_access(
@@ -617,14 +618,18 @@ pub fn dbfs_common_create(
     dev: Option<u32>,
 ) -> DbfsResult<DbfsAttr> {
     let _writer = crate::write_gate::enter()?;
+    crate::ce::deny_if_frozen(dir)?;
     ddebug!("dbfs_common_create");
-    let new_number = DBFS_INODE_NUMBER.fetch_add(1, core::sync::atomic::Ordering::SeqCst);
     let db = clone_db();
     let tx = db.tx(true)?;
 
     // find the dir
     let parent = tx.get_bucket(dir.to_be_bytes())?;
+    if let Some(entry) = parent.get_kv(generate_data_key(name)) {
+        crate::ce::deny_if_frozen_entry(entry.value())?;
+    }
 
+    let new_number = DBFS_INODE_NUMBER.fetch_add(1, core::sync::atomic::Ordering::SeqCst);
     // check the permission
     let p_uid = parent.get_kv("uid").unwrap();
     let p_uid = u32!(p_uid.value());
@@ -771,7 +776,8 @@ pub fn dbfs_common_truncate(
     ctime: DbfsTimeSpec,
     f_size: usize,
 ) -> DbfsResult<DbfsAttr> {
-    let _writer = crate::write_gate::enter()?;
+    let writer = crate::write_gate::enter()?;
+    crate::ce::deny_if_frozen(ino)?;
     warn!("dbfs_truncate: set size to {}", f_size);
 
     // CE 开启时，截断只改缓存状态（缩短要清零尾部、扩展只抬长度），
@@ -782,7 +788,7 @@ pub fn dbfs_common_truncate(
         if !checkout_access(attr.uid, attr.gid, attr.perm, r_uid, r_gid, ACCESS_W_OK) {
             return Err(DbfsError::AccessError);
         }
-        crate::ce::ce_truncate(ino as u64, f_size as u64)?;
+        crate::ce::ce_truncate_admitted(ino as u64, f_size as u64, &writer)?;
         return dbfs_common_attr(ino);
     }
 
@@ -871,6 +877,7 @@ pub fn dbfs_common_rmdir(
     let v_value = kv.value();
     let str = core::str::from_utf8(v_value).unwrap();
     let number = str.parse::<usize>().unwrap();
+    crate::ce::deny_if_frozen(number)?;
     let bucket = tx.get_bucket(number.to_be_bytes()).unwrap();
 
     // checkout the directory is empty
@@ -924,6 +931,7 @@ pub fn dbfs_common_fallocate(
     ctime: DbfsTimeSpec,
 ) -> DbfsResult<()> {
     let _writer = crate::write_gate::enter()?;
+    crate::ce::deny_if_frozen(ino)?;
     let db = clone_db();
     let tx = db.tx(true)?;
     let bucket = tx.get_bucket(ino.to_be_bytes()).unwrap();
@@ -980,6 +988,8 @@ pub fn dbfs_common_rename(
     ctime: DbfsTimeSpec,
 ) -> DbfsResult<()> {
     let _writer = crate::write_gate::enter()?;
+    crate::ce::deny_if_frozen(old_dir)?;
+    crate::ce::deny_if_frozen(new_dir)?;
     let db = clone_db();
     let (old_key, old_number, old_uid, old_gid, old_perm) = {
         let tx = db.tx(false)?;
@@ -1084,6 +1094,8 @@ pub fn dbfs_common_rename(
         }
     };
 
+    crate::ce::deny_if_frozen(old_number)?;
+    if let Some(ino) = new_number { crate::ce::deny_if_frozen(ino)?; }
     if new_number == Some(old_number) {
         return Ok(());
     }

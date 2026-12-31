@@ -288,7 +288,13 @@ pub fn dbfs_common_statfs(
 }
 
 pub fn dbfs_common_umount() -> DbfsResult<()> {
-    let _writer = crate::write_gate::enter()?;
+    // Close admission before checking the reservation and epoch tables.
+    // The closure itself holds the write gate through the final transaction.
+    let _closure = crate::write_gate::close()?;
+    if !crate::reservation_v2::is_empty() || !crate::reservation::reserved_members().is_empty()
+        || crate::ce::has_pending_epochs() {
+        return Err(crate::DbfsError::FsyncBusy);
+    }
     let db = clone_db();
     let tx = db.tx(true)?;
     let bucket = tx.get_bucket("super_blk")?;

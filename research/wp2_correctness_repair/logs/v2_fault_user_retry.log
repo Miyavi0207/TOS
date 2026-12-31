@@ -1,0 +1,13 @@
+warning: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable
+ --> _dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42
+  |
+1 | #![cfg_attr(feature = "nightly", feature(maybe_uninit_ref))]
+  |                                          ^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(stable_features)]` on by default
+
+warning: `core2` (lib) generated 1 warning
+   Compiling Mstd v0.1.0 (/mnt/d/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/user/userlib)
+   Compiling wp2_fault_e2e v0.1.0 (/mnt/d/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/user/apps/wp2_fault_e2e)
+   Compiling dbfs_group_e2e v0.1.0 (/mnt/d/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/user/apps/dbfs_group_e2e)
+    Finished `release` profile [optimized] target(s) in 19.00s

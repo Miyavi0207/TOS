@@ -5,7 +5,11 @@ extern crate alloc;
 pub mod ce;
 pub mod space;
 mod write_gate;
+/// Acquire before the commit lock for recovery.
+pub use write_gate::{recovery_close, Closure as RecoveryGate};
 mod reservation;
+mod reservation_v2;
+mod ticket_v2;
 mod dir;
 mod file;
 mod fs_type;
@@ -184,6 +188,7 @@ pub fn init_dbfs(db: DB) {
 /// 先替换后加锁会让另一个提交者在两者之间拿到旧句柄并通过校验。
 /// 代际溢出时**拒绝恢复**，绝不让旧 generation 重新变得有效。
 pub fn reopen_dbfs(db: DB) -> DbfsResult<()> {
+    let _gate = write_gate::recovery_close()?;
     let _guard = ce::lock_commit();
     reopen_dbfs_locked(db)
 }
@@ -203,11 +208,6 @@ pub fn reopen_dbfs_locked(db: DB) -> DbfsResult<()> {
     let mut slot = DB.lock();
     *slot = Some(Arc::new(SafeDb(db)));
     DB_GEN.store(next_gen, Ordering::SeqCst);
-    // Reservations are kernel-instance state.  A reopened handle cannot
-    // safely inherit owners from the previous instance, so force callers to
-    // acquire a fresh reservation before retrying a group commit.
-    reservation::reset_after_reopen();
-    write_gate::recovered();
     Ok(())
 }
 

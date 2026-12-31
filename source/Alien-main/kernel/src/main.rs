@@ -25,7 +25,7 @@ mod trap;
 
 use core::{
     hint::spin_loop,
-    sync::atomic::{AtomicBool, Ordering},
+    sync::atomic::{AtomicUsize, Ordering},
 };
 
 use platform::platform_machine_info;
@@ -33,12 +33,12 @@ use platform::platform_machine_info;
 use crate::task::DriverTaskImpl;
 
 /// 多核启动标志
-static STARTED: AtomicBool = AtomicBool::new(false);
+static BOOT_STATE: AtomicUsize = AtomicUsize::new(0);
 
 #[no_mangle]
 fn main(hart_id: usize) {
-    if STARTED
-        .compare_exchange(false, true, Ordering::Relaxed, Ordering::Relaxed)
+    if BOOT_STATE
+        .compare_exchange(0, 1, Ordering::AcqRel, Ordering::Acquire)
         .is_ok()
     {
         println!("Boot hart {}", hart_id);
@@ -54,9 +54,9 @@ fn main(hart_id: usize) {
         task::init_task();
         // register all syscall
         syscall_table::init_init_array!();
-        STARTED.store(false, Ordering::Relaxed);
+        BOOT_STATE.store(2, Ordering::Release);
     } else {
-        while STARTED.load(Ordering::Relaxed) {
+        while BOOT_STATE.load(Ordering::Acquire) != 2 {
             spin_loop();
         }
         mem::init_memory_system(0, false);

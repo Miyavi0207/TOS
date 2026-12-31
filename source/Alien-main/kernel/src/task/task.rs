@@ -52,6 +52,7 @@ type FdManager = MinimalManager<Arc<dyn File>>;
 
 #[derive(Debug)]
 pub struct Task {
+    pub live_group_tasks: Arc<core::sync::atomic::AtomicUsize>,
     /// 任务的唯一标识
     pub tid: TidHandle,
     /// 作为进程时，pid == tid；作为线程时，pid 为其线程组 leader (父进程)的 tid 号。
@@ -1394,6 +1395,7 @@ impl Task {
         let cwd = vfs::system_root_fs();
 
         let process = Task {
+            live_group_tasks: Arc::new(core::sync::atomic::AtomicUsize::new(1)),
             tid,
             kernel_stack: k_stack,
             pid,
@@ -1598,7 +1600,14 @@ impl Task {
         }
 
         warn!("create task pid:{}, tid:{}", pid, tid.0);
+        let live_group_tasks = if flag.contains(CloneFlags::CLONE_THREAD) {
+            self.live_group_tasks.fetch_add(1, core::sync::atomic::Ordering::AcqRel);
+            self.live_group_tasks.clone()
+        } else {
+            Arc::new(core::sync::atomic::AtomicUsize::new(1))
+        };
         let task = Task {
+            live_group_tasks,
             tid,
             kernel_stack: k_stack,
             pid,

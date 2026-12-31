@@ -686,7 +686,11 @@ pub fn effective_size(ino: u64, db_size: u64) -> u64 {
 
 /// CE 写入口。**永不因缓存问题失败**：预算不足时先压力提交，仍不行则退化直写（`ce_bypass++`）。
 pub fn ce_write(ino: u64, buf: &[u8], offset: u64) -> DbfsResult<usize> {
-    let _writer = crate::write_gate::enter()?;
+    let writer = crate::write_gate::enter()?;
+    ce_write_admitted(ino, buf, offset, &writer)
+}
+
+pub(crate) fn ce_write_admitted(ino: u64, buf: &[u8], offset: u64, writer: &crate::write_gate::Writer) -> DbfsResult<usize> {
     CE_WRITE_CALLS.fetch_add(1, Ordering::SeqCst);
     if buf.is_empty() {
         return Ok(0);
@@ -702,7 +706,7 @@ pub fn ce_write(ino: u64, buf: &[u8], offset: u64) -> DbfsResult<usize> {
         return Ok(buf.len());
     }
     // 2) 预算不足：提交全局最老可提交 epoch（D1），再试一次
-    if flush_oldest().is_ok() && try_buffer(ino, buf, offset)? {
+    if flush_oldest_admitted(writer).is_ok() && try_buffer(ino, buf, offset)? {
         CE_BUFFERED_WRITES.fetch_add(1, Ordering::SeqCst);
         return Ok(buf.len());
     }
@@ -710,11 +714,11 @@ pub fn ce_write(ino: u64, buf: &[u8], offset: u64) -> DbfsResult<usize> {
     //    否则旧 epoch 之后提交会用旧切片内容覆盖掉这条新写入（越序提交）。
     //    先把旧 epoch 提交掉；提交失败就返回错误，宁可 write 失败也不静默丢数据。
     if is_dirty(ino) {
-        ce_fsync(ino)?;
+        ce_fsync_admitted(ino, false, writer)?;
     }
     CE_BYPASS.fetch_add(1, Ordering::SeqCst);
     log::warn!("[ce] BYPASS ino={} off={} len={}", ino, offset, buf.len());
-    crate::file::dbfs_write_direct(ino as usize, buf, offset)
+    crate::file::dbfs_write_direct_admitted(ino as usize, buf, offset, writer)
 }
 
 /// 返回 `Ok(false)` 表示预算不足（未写入），`Ok(true)` 表示已写入缓存。
@@ -979,7 +983,7 @@ fn commit_epoch(
     epoch: &Epoch,
     nonblocking: bool,
 ) -> core::result::Result<(), (DbfsError, u64)> {
-    commit_epochs(core::slice::from_ref(epoch), nonblocking, None)
+    commit_epochs(core::slice::from_ref(epoch), nonblocking, None).map(|_| ())
 }
 
 /// Publish the supplied frozen inode epochs in one JammDB transaction.
@@ -987,7 +991,7 @@ fn commit_epochs(
     epochs: &[Epoch],
     nonblocking: bool,
     ticket: Option<u64>,
-) -> core::result::Result<(), (DbfsError, u64)> {
+) -> core::result::Result<u64, (DbfsError, u64)> {
     let phase_start = ce_ticks();
     let (db, handle_gen) = clone_db_gen();
     // 锁外钩子：句柄已是"某个代际的句柄"，此时还没有 COMMIT_LOCK。
@@ -1094,7 +1098,12 @@ fn commit_epochs(
 
     // A ticket is published in the same root as the data and inode metadata.
     // It is a durable decision record, not a separate write or flush.
-    if let Some(id) = ticket {
+    let mut published = 0;
+    if ticket == Some(0) {
+        let pairs: Vec<(u64, u64)> = epochs.iter().map(|e| (e.ino, e.seq)).collect();
+        published = crate::ticket_v2::write_record(&tx, &pairs).map_err(|e| (e, base_tx))?;
+    } else if let Some(id) = ticket {
+        published = id;
         let decisions = tx.get_or_create_bucket(&b"ce_group_commits_v1"[..])
             .map_err(|e| (DbfsError::from(e), base_tx))?;
         let key = id.to_be_bytes();
@@ -1126,7 +1135,7 @@ fn commit_epochs(
         phase_end.saturating_sub(phase_commit_start),
     );
     CE_PHASE_SAMPLES.fetch_add(1, Ordering::SeqCst);
-    Ok(())
+    Ok(published)
 }
 
 /// Experimental explicit durability handoff. The caller owns the ticket
@@ -1135,6 +1144,10 @@ fn commit_epochs(
 /// This is a commit-time group, not transaction isolation: earlier writes may
 /// have been flushed by other callers or pressure before this call.
 pub fn ce_commit_group(ticket: u64, inos: &[u64]) -> DbfsResult<()> {
+    ce_commit_group_owned(ticket, inos, 0)
+}
+
+pub fn ce_commit_group_owned(ticket: u64, inos: &[u64], owner: u64) -> DbfsResult<()> {
     if !enabled() || ticket == 0 || inos.is_empty() {
         return Err(DbfsError::InvalidArgument);
     }
@@ -1142,10 +1155,11 @@ pub fn ce_commit_group(ticket: u64, inos: &[u64]) -> DbfsResult<()> {
     if inos.iter().any(|ino| !unique.insert(*ino)) {
         return Err(DbfsError::InvalidArgument);
     }
-    let reservation = crate::reservation::begin(ticket, inos)?;
     // Close admission and drain before selecting any member epochs. The
     // SLICES critical section below is the freeze point.
     let mut closure = crate::write_gate::close()?;
+    let reservation = crate::reservation::begin(ticket, inos, owner)?;
+    log::debug!("[ce-group] freeze={} ticket={}", closure.freeze_id(), ticket);
     let epochs: Vec<Epoch> = {
         let mut table = SLICES.lock();
         // Validate the entire group before changing any slot.
@@ -1174,7 +1188,7 @@ pub fn ce_commit_group(ticket: u64, inos: &[u64]) -> DbfsResult<()> {
     // through Drop, so transfer ownership to the explicit cleanup below.
     core::mem::forget(reservation);
     match commit_epochs(&epochs, false, Some(ticket)) {
-        Ok(()) => {
+        Ok(_) => {
             crate::reservation::finish_commit(ticket, inos, false)?;
             for epoch in &epochs {
                 finish_ok(epoch.ino, epoch.seq);
@@ -1185,7 +1199,7 @@ pub fn ce_commit_group(ticket: u64, inos: &[u64]) -> DbfsResult<()> {
         Err((err, base_tx)) => {
             let unknown = matches!(err, DbfsError::CommitOutcomeUnknown);
             if unknown {
-                closure.mark_unknown();
+                closure.mark_unknown(inos);
             }
             crate::reservation::finish_commit(ticket, inos, unknown)?;
             for epoch in epochs {
@@ -1196,19 +1210,93 @@ pub fn ce_commit_group(ticket: u64, inos: &[u64]) -> DbfsResult<()> {
     }
 }
 
+/// Production group commit. Ticket allocation and publication share the data transaction.
+pub fn ce_commit_group_v2(inos: &[u64]) -> DbfsResult<u64> {
+    if !enabled() { return Err(DbfsError::NotSupported); }
+    if inos.is_empty() || inos.len() > 64 { return Err(DbfsError::InvalidArgument); }
+    let unique: BTreeSet<u64> = inos.iter().copied().collect();
+    if unique.len() != inos.len() { return Err(DbfsError::InvalidArgument); }
+    let mut closure = crate::write_gate::close()?;
+    let epochs: Vec<Epoch> = {
+        let mut table = SLICES.lock();
+        for ino in inos {
+            let st = table.get(ino).ok_or(DbfsError::FsyncBusy)?;
+            if st.frozen() || st.inflight.is_some() || st.committing.is_some() {
+                return Err(DbfsError::FsyncBusy);
+            }
+            if st.open.is_none() { return Err(DbfsError::FsyncBusy); }
+        }
+        let mut epochs = Vec::new();
+        for ino in inos {
+            let st = table.get_mut(ino).unwrap();
+            let mut epoch = st.open.take().unwrap();
+            epoch.state = EpochState::Committing;
+            st.committing = Some(epoch.clone());
+            note_epoch_slots(st);
+            epochs.push(epoch);
+        }
+        epochs
+    };
+    match commit_epochs(&epochs, false, Some(0)) {
+        Ok(ticket) => {
+            for epoch in &epochs { finish_ok(epoch.ino, epoch.seq); }
+            Ok(ticket)
+        }
+        Err((err, base_tx)) => {
+            if matches!(err, DbfsError::CommitOutcomeUnknown) { closure.mark_unknown(inos); }
+            for epoch in epochs { put_back_failed(epoch.ino, epoch, &err, base_tx); }
+            Err(err)
+        }
+    }
+}
+
+pub fn ce_reserve_v2(owner: u64, inos: &[u64]) -> DbfsResult<u64> {
+    if !enabled() { return Err(DbfsError::NotSupported); }
+    let _closure = crate::write_gate::close()?;
+    crate::reservation_v2::reserve(owner, inos)
+}
+
+pub fn ce_cancel_v2(owner: u64, handle: u64) -> DbfsResult<()> {
+    if !enabled() { return Err(DbfsError::NotSupported); }
+    let _closure = crate::write_gate::recovery_close()?;
+    crate::reservation_v2::cancel(owner, handle)
+}
+
+pub fn ce_release_process(owner: u64) { crate::reservation_v2::release_owner(owner); }
+
+pub fn ce_provision_uuid(uuid: [u8; 16]) -> DbfsResult<()> { crate::ticket_v2::provision(uuid) }
+
+pub fn ce_status_v2(ticket: u64, inos: Option<&[u64]>) -> DbfsResult<bool> {
+    if !enabled() { return Err(DbfsError::NotSupported); }
+    let _guard = COMMIT_LOCK.lock();
+    let db = clone_db();
+    let tx = db.tx(false).map_err(DbfsError::from)?;
+    crate::ticket_v2::status(&tx, ticket, inos)
+}
+
 /// Reserve a member set before a group commit. The ticket is the owner token.
 pub fn ce_reserve_group(ticket: u64, inos: &[u64]) -> DbfsResult<()> {
-    crate::reservation::reserve(ticket, inos)
+    ce_reserve_group_owned(ticket, inos, 0)
+}
+
+pub fn ce_reserve_group_owned(ticket: u64, inos: &[u64], owner: u64) -> DbfsResult<()> {
+    let _closure = crate::write_gate::close()?;
+    crate::reservation::reserve(ticket, inos, owner)
 }
 
 /// Release an unused reservation. A commit-created reservation is released automatically.
-pub fn ce_cancel_group(ticket: u64) -> bool { crate::reservation::cancel(ticket) }
+pub fn ce_cancel_group(ticket: u64) -> bool { ce_cancel_group_result(ticket).is_ok() }
 
 /// Release an unused reservation while preserving the DBFS error category for
 /// the syscall adapter. In particular, an unknown or already-consumed ticket
 /// must become `EINVAL`, rather than a successful syscall returning `-1`.
 pub fn ce_cancel_group_result(ticket: u64) -> DbfsResult<()> {
-    crate::reservation::cancel_result(ticket)
+    ce_cancel_group_owned(ticket, 0)
+}
+
+pub fn ce_cancel_group_owned(ticket: u64, owner: u64) -> DbfsResult<()> {
+    let _closure = crate::write_gate::close()?;
+    crate::reservation::cancel_result(ticket, owner)
 }
 
 /// Read the durable decision after the DB handle has been recovered. A missing
@@ -1289,7 +1377,12 @@ pub fn ce_fsync_try(ino: u64) -> DbfsResult<()> {
 }
 
 fn ce_fsync_inner(ino: u64, nonblocking: bool) -> DbfsResult<()> {
-    let _writer = crate::write_gate::enter()?;
+    let writer = crate::write_gate::enter()?;
+    ce_fsync_admitted(ino, nonblocking, &writer)
+}
+
+fn ce_fsync_admitted(ino: u64, nonblocking: bool, _writer: &crate::write_gate::Writer) -> DbfsResult<()> {
+    if crate::reservation::contains_inode(ino) { return Err(DbfsError::FsyncBusy); }
     // 目标边界（POSIX 语义）：只对"调用开始时已经存在的写"负责。
     // 调用之后新产生的代不纳入本轮义务，否则持续并发的写会让 fsync 永远追不完。
     let mut target_seq = {
@@ -1628,31 +1721,16 @@ fn frozen_by_unknown(ino: u64) -> bool {
 
 /// 压力处理：提交**全局最老**的可提交 epoch（D1）。返回 Err 表示没有任何可提交的。
 pub fn flush_oldest() -> DbfsResult<()> {
+    let writer = crate::write_gate::enter()?;
+    flush_oldest_admitted(&writer)
+}
+
+fn flush_oldest_admitted(writer: &crate::write_gate::Writer) -> DbfsResult<()> {
+    // Admission prevents reservation changes until this writer exits.
+    let reserved = crate::reservation::reserved_members();
     let victim = {
         let table = SLICES.lock();
-        let mut best: Option<(u64, u64)> = None; // (seq, ino)
-        for (ino, st) in table.iter() {
-            // 冻结的 inode 不能作为压力提交的候选（禁止越序）；
-            // 有提交在飞的也不能选（选了只会撞入口闸门，白算一次受害者）。
-            // reservation 成员同样不能被单 inode pressure flush 提前持久化。
-            if st.frozen()
-                || st.committing.is_some()
-                || crate::reservation::contains_inode(*ino)
-            {
-                continue;
-            }
-            let cand = st
-                .inflight
-                .as_ref()
-                .map(|e| e.seq)
-                .or_else(|| st.open.as_ref().map(|e| e.seq));
-            if let Some(seq) = cand {
-                if best.map(|(b, _)| seq < b).unwrap_or(true) {
-                    best = Some((seq, *ino));
-                }
-            }
-        }
-        best.map(|(_, ino)| ino)
+        pressure_victim(&table, &reserved)
     };
     match victim {
         Some(ino) => {
@@ -1685,10 +1763,25 @@ pub fn flush_oldest() -> DbfsResult<()> {
                 dirty_before,
                 CE_HIGH_WATERMARK.load(Ordering::SeqCst)
             );
-            ce_fsync(ino)
+            ce_fsync_admitted(ino, false, writer)
         }
         None => Err(DbfsError::NoSpace),
     }
+}
+
+fn pressure_victim(table: &BTreeMap<u64, InodeState>, reserved: &BTreeSet<u64>) -> Option<u64> {
+    let mut best: Option<(u64, u64)> = None;
+    for (&ino, st) in table.iter() {
+        if st.frozen() || st.committing.is_some() || reserved.contains(&ino) {
+            continue;
+        }
+        let cand = st.inflight.as_ref().map(|e| e.seq)
+            .or_else(|| st.open.as_ref().map(|e| e.seq));
+        if let Some(seq) = cand {
+            if best.map(|(b, _)| seq < b).unwrap_or(true) { best = Some((seq, ino)); }
+        }
+    }
+    best.map(|(_, ino)| ino)
 }
 
 /// 最近一次压力提交的受害者 inode（0 = 还没发生过）。
@@ -1742,7 +1835,11 @@ pub fn is_dirty(ino: u64) -> bool {
 /// * 扩展：`PendingSize::Extended`，读路径按 `max(db, pending)` 返回长度；
 /// * 两种情况都不在这里提交，也不碰 JammDB —— 与"fsync 是唯一提交边界"保持一致。
 pub fn ce_truncate(ino: u64, new_size: u64) -> DbfsResult<()> {
-    let _writer = crate::write_gate::enter()?;
+    let writer = crate::write_gate::enter()?;
+    ce_truncate_admitted(ino, new_size, &writer)
+}
+
+pub(crate) fn ce_truncate_admitted(ino: u64, new_size: u64, writer: &crate::write_gate::Writer) -> DbfsResult<()> {
     CE_TRUNCATE_CALLS.fetch_add(1, Ordering::SeqCst);
     if frozen_by_unknown(ino) {
         CE_UNKNOWN_BLOCKS.fetch_add(1, Ordering::SeqCst);
@@ -1765,7 +1862,7 @@ pub fn ce_truncate(ino: u64, new_size: u64) -> DbfsResult<()> {
             .unwrap_or(false)
     };
     if need_retry {
-        ce_fsync(ino)?;
+        ce_fsync_admitted(ino, false, writer)?;
     }
 
     let db_sz = db_size(ino);
@@ -2055,6 +2152,24 @@ pub fn is_frozen(ino: u64) -> bool {
     frozen_by_unknown(ino)
 }
 
+/// Call while holding writer admission. A freeze cannot be established until
+/// admitted writers drain. The SLICES lock is released before returning.
+pub(crate) fn deny_if_frozen(ino: usize) -> DbfsResult<()> {
+    if frozen_by_unknown(ino as u64) {
+        Err(DbfsError::FsyncBusy)
+    } else {
+        Ok(())
+    }
+}
+
+/// Directory entries store decimal inode numbers. Reject corrupt entries
+/// rather than allowing a mutation to bypass the frozen-member check.
+pub(crate) fn deny_if_frozen_entry(value: &[u8]) -> DbfsResult<()> {
+    let text = core::str::from_utf8(value).map_err(|_| DbfsError::Io)?;
+    let ino = text.parse::<usize>().map_err(|_| DbfsError::Io)?;
+    deny_if_frozen(ino)
+}
+
 /// 恢复裁决落地。
 ///
 /// * `durable_new == true`：磁盘已被证明是新状态 ⇒ 丢掉缓存、推进 `durable_seq`、解冻；
@@ -2081,6 +2196,10 @@ pub fn resolve_unknown(ino: u64, durable_new: bool) -> DbfsResult<()> {
         CE_RECOVERED_OLD.fetch_add(1, Ordering::SeqCst);
         log::warn!("[ce] RECOVERED OLD ino={} seq={} -> retryable", ino, e.seq);
     }
+    drop(table);
+    if crate::write_gate::recovered_member(ino) {
+        crate::reservation::release_unknown();
+    }
     Ok(())
 }
 
@@ -2092,4 +2211,52 @@ pub fn note_recovery_flush() {
 /// 记录一次"无法判定"。
 pub fn note_recovery_unknown() {
     CE_RECOVERY_UNKNOWN.fetch_add(1, Ordering::SeqCst);
+}
+
+#[cfg(test)]
+mod pressure_gate_tests {
+    use super::*;
+    #[test]
+    fn pressure_skips_reserved_frozen_and_committing_members() {
+        let mut states = BTreeMap::new();
+        for ino in 1..=4 {
+            let mut st = InodeState::new();
+            st.open = Some(Epoch::new(ino, ino));
+            states.insert(ino, st);
+        }
+        states.get_mut(&2).unwrap().open.as_mut().unwrap().state = EpochState::CommitOutcomeUnknown;
+        states.get_mut(&3).unwrap().committing = Some(Epoch::new(3, 3));
+        let mut reserved = BTreeSet::new();
+        reserved.insert(1);
+        assert_eq!(pressure_victim(&states, &reserved), Some(4));
+        reserved.insert(4);
+        assert_eq!(pressure_victim(&states, &reserved), None);
+        reserved.remove(&1);
+        assert_eq!(pressure_victim(&states, &reserved), Some(1));
+    }
+}
+
+/// Task-exit cleanup. Unknown commits remain reserved for recovery.
+pub fn release_task_reservations(owner: u64) { crate::reservation::release_owner(owner); }
+
+#[cfg(test)]
+mod metadata_guard_tests {
+    use super::*;
+    #[test]
+    fn rejects_unknown_members_and_malformed_entries() {
+        const INO: u64 = u64::MAX - 42;
+        let mut state = InodeState::new();
+        state.open = Some(Epoch::new(1, 1));
+        state.open.as_mut().unwrap().state = EpochState::CommitOutcomeUnknown;
+        assert!(SLICES.lock().insert(INO, state).is_none());
+        assert!(matches!(deny_if_frozen(INO as usize), Err(DbfsError::FsyncBusy)));
+        assert!(matches!(deny_if_frozen_entry(b"not-an-inode"), Err(DbfsError::Io)));
+        SLICES.lock().remove(&INO);
+        assert!(deny_if_frozen(INO as usize).is_ok());
+    }
+}
+
+/// Whether unmount would discard a pending data epoch.
+pub(crate) fn has_pending_epochs() -> bool {
+    SLICES.lock().values().any(|s| s.open.is_some() || s.inflight.is_some() || s.committing.is_some())
 }

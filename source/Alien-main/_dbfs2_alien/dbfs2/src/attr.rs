@@ -19,6 +19,7 @@ pub fn dbfs_common_setxattr(
     ctime: DbfsTimeSpec,
 ) -> DbfsResult<()> {
     let _writer = crate::write_gate::enter()?;
+    crate::ce::deny_if_frozen(ino)?;
     let db = clone_db();
     let tx = db.tx(true).unwrap();
     let bucket = tx.get_bucket(ino.to_be_bytes())?;
@@ -113,6 +114,7 @@ pub fn dbfs_common_removexattr(
     ctime: DbfsTimeSpec,
 ) -> DbfsResult<()> {
     let _writer = crate::write_gate::enter()?;
+    crate::ce::deny_if_frozen(ino)?;
     let db = clone_db();
     let tx = db.tx(true).unwrap();
     let bucket = tx.get_bucket(ino.to_be_bytes())?;
@@ -142,6 +144,7 @@ pub fn dbfs_common_chmod(
     ctime: DbfsTimeSpec,
 ) -> DbfsResult<DbfsAttr> {
     let _writer = crate::write_gate::enter()?;
+    crate::ce::deny_if_frozen(ino)?;
     let mut attr = dbfs_common_attr(ino).map_err(|_| DbfsError::Other)?;
     // checkout access
     let uid = attr.uid;
@@ -181,6 +184,7 @@ pub fn dbfs_common_chown(
     c_time: DbfsTimeSpec,
 ) -> DbfsResult<DbfsAttr> {
     let _writer = crate::write_gate::enter()?;
+    crate::ce::deny_if_frozen(ino)?;
     let mut attr = dbfs_common_attr(ino).map_err(|_| DbfsError::Other)?;
     if let Some(gid) = gid {
         // Non-root users can only change gid to a group they're in
@@ -236,6 +240,7 @@ pub fn dbfs_common_utimens(
     c_time: DbfsTimeSpec,
 ) -> DbfsResult<DbfsAttr> {
     let _writer = crate::write_gate::enter()?;
+    crate::ce::deny_if_frozen(ino)?;
     let mut attr = dbfs_common_attr(ino)?;
     // checkout access
     let _uid = attr.uid;

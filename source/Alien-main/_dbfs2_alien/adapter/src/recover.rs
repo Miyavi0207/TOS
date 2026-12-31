@@ -284,6 +284,10 @@ fn log_report(tag: &str, r: &ProbeReport, exp: &ce::FrozenExpect) {
 pub fn recover(ino: u64, allow_recovery_flush: bool) -> Verdict {
     // F2：从探测第一笔设备直读，到句柄替换完成，全程持有 `COMMIT_LOCK`。
     // 这样恢复读到的页不会被另一个 inode 的提交夹在中间改写。
+    let _gate = match dbfs2::recovery_close() {
+        Ok(gate) => gate,
+        Err(_) => return Verdict::Unknown,
+    };
     let _guard = dbfs2::ce::lock_commit();
     dbfs2::ce::fire_hook_ext(dbfs2::ce::HOOK_RECOVERY_BEFORE, ino, 0);
     recover_locked(ino, allow_recovery_flush)
