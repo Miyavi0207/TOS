@@ -1,0 +1,11 @@
+{
+  "config_id": "C7-META-PRE-FLUSH-STOP",
+  "config_oracle_status": "frozen",
+  "config_sha256": "dcf07d2c4b6ecb402b6a4cbc3d51e22758574175838cfe86ea1e58ccbed153b1",
+  "fault": "[crash] FAULT_INJECT_PRE_FLUSH site=META pending_sectors=8 durable_shadow_unchanged=1 -> spinning",
+  "k": 16,
+  "repeat": 2,
+  "result": "PASS",
+  "shadow_at_crash_sha256": "9861a663c0bcffb835eacf698eb30faa74ddfb263458e83413f502d440ee6cda",
+  "verify_log_sha256": "07dfc3f3a23ba07337c2ac4afa1dcba2e8c8330553707039a32fc895ff4914fe"
+}

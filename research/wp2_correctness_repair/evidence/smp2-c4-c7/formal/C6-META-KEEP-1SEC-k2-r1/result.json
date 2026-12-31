@@ -1,0 +1,11 @@
+{
+  "config_id": "C6-META-KEEP-1SEC",
+  "config_oracle_status": "frozen",
+  "config_sha256": "de6ae2855084690b33aefa65e726052af2b2d948c20398fc857e3872a596ada7",
+  "fault": "[crash] FAULT_INJECT seq=2 this_flush_sectors=1 dropped=7 cum=137 first_pending_lba=8 tear_bytes=none -> spinning",
+  "k": 2,
+  "repeat": 1,
+  "result": "PASS",
+  "shadow_at_crash_sha256": "78a3774368b3a6d750bde4c152760f72337ce55a1e91317b22e0d0aec3048516",
+  "verify_log_sha256": "ab09096a269236c2bca453a05c0fa366019fd368563e42e02a2f2ed55f2f0c18"
+}

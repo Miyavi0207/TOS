@@ -1,0 +1,11 @@
+{
+  "config_id": "C5-TEAR-64",
+  "config_oracle_status": "frozen",
+  "config_sha256": "2a974045ab66b6621ecca5359734f765ed9cbfb6d57c144e76a439db5eeaaebb",
+  "fault": "[crash] FAULT_INJECT seq=2 this_flush_sectors=8 dropped=0 cum=542 first_pending_lba=8 tear_bytes=64 -> spinning",
+  "k": 8,
+  "repeat": 3,
+  "result": "PASS",
+  "shadow_at_crash_sha256": "c4eb535aedc4fa6cf5641295e16d15f86f83e1923da7e0b65e0340c40b89771b",
+  "verify_log_sha256": "b1ceb47e2bab49cdee85c8fb3331901d7ebde028a81c8bd859949c9e192752e8"
+}

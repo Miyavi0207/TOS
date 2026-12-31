@@ -1,0 +1,11 @@
+{
+  "config_id": "C4-DATA-KEEP-4SEC",
+  "config_oracle_status": "frozen",
+  "config_sha256": "77763dd85cb5a9897942f35b0857c4c6000234846f37198d843ce4e3d9c46b35",
+  "fault": "[crash] FAULT_INJECT seq=1 this_flush_sectors=4 dropped=530 cum=4 first_pending_lba=16 tear_bytes=none -> spinning",
+  "k": 8,
+  "repeat": 2,
+  "result": "PASS",
+  "shadow_at_crash_sha256": "4ae674dcc3bd49245fcb6fd85d13b2fd3a8281ecab165b38bd4665cabfdc4f3a",
+  "verify_log_sha256": "f94f91fffe2be98a6cf35b4618ca4b72556afcfe7df950f08659676eed44c61e"
+}

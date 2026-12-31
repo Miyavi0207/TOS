@@ -33,7 +33,7 @@ def initrd(path,elf,mode,site,op,value,k,expected,ident,ticket):
              ("tests/wp2.cfg",bytes(cfg),0o100644),("TRAILER!!!",b"",0)]
     data=b"".join(cpio_entry(n,d,m,i+1) for i,(n,d,m) in enumerate(entries))
     path.write_bytes(gzip.compress(data,mtime=0))
-def guest(stage,folder,mode,site,op,value,k,expected,ident,ticket,db,shadow):
+def _guest_once(stage,folder,mode,site,op,value,k,expected,ident,ticket,db,shadow):
     folder.mkdir(parents=True,exist_ok=False)
     initrd(folder/"initrd.gz",(stage/"wp2_fault_e2e").read_bytes(),mode,site,op,value,k,expected,ident,ticket)
     sparse(stage/"selector.img",folder/"selector.img")
@@ -47,9 +47,9 @@ def guest(stage,folder,mode,site,op,value,k,expected,ident,ticket,db,shadow):
     marker={0:b"[crash] FAULT_INJECT",1:b"WP2 VERIFY PASS",2:b"WP2 CLEAN PASS",3:b"WP2 SEED PASS"}[mode]
     log=folder/"serial.log"
     with log.open("wb") as f:
-        proc=subprocess.Popen(cmd,stdout=f,stderr=subprocess.STDOUT)
+        proc=subprocess.Popen(cmd,stdin=subprocess.DEVNULL,stdout=f,stderr=subprocess.STDOUT)
         try:
-            deadline=time.monotonic()+240
+            started=time.monotonic(); deadline=started+240
             while time.monotonic()<deadline:
                 try: data=log.read_bytes()
                 except OSError as e:
@@ -57,15 +57,36 @@ def guest(stage,folder,mode,site,op,value,k,expected,ident,ticket,db,shadow):
                     raise
                 pos=data.find(marker)
                 if pos>=0 and b"\n" in data[pos:]: break
+                if b"Init task success" not in data and time.monotonic()-started > 15: break
                 if proc.poll() is not None or b"WP2 FAIL" in data or b"panicked at" in data: break
                 time.sleep(.2)
         finally:
             if proc.poll() is None: proc.kill()
             proc.wait()
     text=log.read_text(errors="replace")
+    if marker.decode() not in text and "Init task success" not in text:
+        raise BootFailure("startup failed: "+str(log))
     if marker.decode() not in text or "WP2 FAIL" in text or "WP2 VERIFY FAIL" in text or "panicked at" in text:
         raise RuntimeError("guest failed: "+str(log))
     return text
+class BootFailure(RuntimeError): pass
+
+def guest(stage,folder,mode,site,op,value,k,expected,ident,ticket,db,shadow):
+    # Only retry failures before the guest reports Init task success. Restore
+    # both disks before retrying and retain every failed startup log.
+    dbbase=db.with_suffix(".bootbase"); shbase=shadow.with_suffix(".bootbase")
+    sparse(db,dbbase); sparse(shadow,shbase)
+    try:
+        for attempt in range(1,9):
+            try:
+                return _guest_once(stage,folder,mode,site,op,value,k,expected,ident,ticket,db,shadow)
+            except BootFailure:
+                folder.rename(folder.with_name(folder.name+f"-bootfail-{attempt}"))
+                if attempt == 8: raise
+                sparse(dbbase,db); sparse(shbase,shadow)
+                print(f"BOOT_RETRY {folder} attempt={attempt}",flush=True)
+    finally:
+        dbbase.unlink(missing_ok=True); shbase.unlink(missing_ok=True)
 def layout(page):
     a=struct.unpack_from("<III",page,32); b=struct.unpack_from("<QQQQQQ",page,48)
     valid=page[8]==3 and hashlib.sha3_256(struct.pack(">IIIQQQQQQ",*a,*b)).digest()==page[96:128]

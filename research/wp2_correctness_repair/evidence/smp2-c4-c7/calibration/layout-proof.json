@@ -1,0 +1,294 @@
+{
+  "16": {
+    "after_pages": [
+      {
+        "page_size": 4096,
+        "root": 169,
+        "tx_id": 19,
+        "valid": true
+      },
+      {
+        "page_size": 4096,
+        "root": 4,
+        "tx_id": 20,
+        "valid": true
+      }
+    ],
+    "before_pages": [
+      {
+        "page_size": 4096,
+        "root": 169,
+        "tx_id": 19,
+        "valid": true
+      },
+      {
+        "page_size": 4096,
+        "root": 22,
+        "tx_id": 18,
+        "valid": true
+      }
+    ],
+    "clean_sha256": "6797c6605103c1d297c226d17bd01c76f827b1b3c3496c0675e451e066850f4a",
+    "critical_hash_offset_in_page": 96,
+    "data_barriers": [
+      {
+        "lba": 16,
+        "sectors": 1065
+      }
+    ],
+    "first_meta_lba": 8,
+    "meta_barriers": [
+      {
+        "lba": 8,
+        "sectors": 8
+      }
+    ],
+    "meta_offset": 4096,
+    "page_bytes": 4096,
+    "sector_bytes": 512,
+    "seed_sha256": "f24a0e2af1ae3af060791575e06d77bc25c6e0603cb8f68f5bffb9213898eeb9",
+    "simulated_prefix": {
+      "16": {
+        "selected": "OLD",
+        "target_valid": true
+      },
+      "256": {
+        "selected": "NEW",
+        "target_valid": true
+      },
+      "512": {
+        "selected": "NEW",
+        "target_valid": true
+      },
+      "64": {
+        "selected": "OLD",
+        "target_valid": false
+      },
+      "96": {
+        "selected": "OLD",
+        "target_valid": false
+      }
+    },
+    "target_slot": 1,
+    "trace_sha256": "5e12f7f93dc0d4e788d6da1c42f9db74557ab44e5cdcd4569b63762d9c54cdcb"
+  },
+  "2": {
+    "after_pages": [
+      {
+        "page_size": 4096,
+        "root": 29,
+        "tx_id": 5,
+        "valid": true
+      },
+      {
+        "page_size": 4096,
+        "root": 5,
+        "tx_id": 6,
+        "valid": true
+      }
+    ],
+    "before_pages": [
+      {
+        "page_size": 4096,
+        "root": 29,
+        "tx_id": 5,
+        "valid": true
+      },
+      {
+        "page_size": 4096,
+        "root": 7,
+        "tx_id": 4,
+        "valid": true
+      }
+    ],
+    "clean_sha256": "78a3774368b3a6d750bde4c152760f72337ce55a1e91317b22e0d0aec3048516",
+    "critical_hash_offset_in_page": 96,
+    "data_barriers": [
+      {
+        "lba": 16,
+        "sectors": 136
+      }
+    ],
+    "first_meta_lba": 8,
+    "meta_barriers": [
+      {
+        "lba": 8,
+        "sectors": 8
+      }
+    ],
+    "meta_offset": 4096,
+    "page_bytes": 4096,
+    "sector_bytes": 512,
+    "seed_sha256": "61e3b7a93af5c6eafc95b8420926db2d23bad61af5040a6a043868d09348981d",
+    "simulated_prefix": {
+      "16": {
+        "selected": "OLD",
+        "target_valid": true
+      },
+      "256": {
+        "selected": "NEW",
+        "target_valid": true
+      },
+      "512": {
+        "selected": "NEW",
+        "target_valid": true
+      },
+      "64": {
+        "selected": "OLD",
+        "target_valid": false
+      },
+      "96": {
+        "selected": "OLD",
+        "target_valid": false
+      }
+    },
+    "target_slot": 1,
+    "trace_sha256": "a4cabed3342d7d79b9103cec19aecde829fff1037c42b06c70673def6ad841b7"
+  },
+  "4": {
+    "after_pages": [
+      {
+        "page_size": 4096,
+        "root": 49,
+        "tx_id": 7,
+        "valid": true
+      },
+      {
+        "page_size": 4096,
+        "root": 4,
+        "tx_id": 8,
+        "valid": true
+      }
+    ],
+    "before_pages": [
+      {
+        "page_size": 4096,
+        "root": 49,
+        "tx_id": 7,
+        "valid": true
+      },
+      {
+        "page_size": 4096,
+        "root": 10,
+        "tx_id": 6,
+        "valid": true
+      }
+    ],
+    "clean_sha256": "b1df9873bd66b5617a9db3e629df711c523654a9270300d4a13fd8b2d7a684e3",
+    "critical_hash_offset_in_page": 96,
+    "data_barriers": [
+      {
+        "lba": 16,
+        "sectors": 268
+      }
+    ],
+    "first_meta_lba": 8,
+    "meta_barriers": [
+      {
+        "lba": 8,
+        "sectors": 8
+      }
+    ],
+    "meta_offset": 4096,
+    "page_bytes": 4096,
+    "sector_bytes": 512,
+    "seed_sha256": "890f9d19a898a51671f1472bb5926a25004c5320d69b42f904c356ea2f089bb0",
+    "simulated_prefix": {
+      "16": {
+        "selected": "OLD",
+        "target_valid": true
+      },
+      "256": {
+        "selected": "NEW",
+        "target_valid": true
+      },
+      "512": {
+        "selected": "NEW",
+        "target_valid": true
+      },
+      "64": {
+        "selected": "OLD",
+        "target_valid": false
+      },
+      "96": {
+        "selected": "OLD",
+        "target_valid": false
+      }
+    },
+    "target_slot": 1,
+    "trace_sha256": "94914f27e6154d9a55066f35347ff4d75767ae11c0a3a6595b84e29abafea112"
+  },
+  "8": {
+    "after_pages": [
+      {
+        "page_size": 4096,
+        "root": 89,
+        "tx_id": 11,
+        "valid": true
+      },
+      {
+        "page_size": 4096,
+        "root": 4,
+        "tx_id": 12,
+        "valid": true
+      }
+    ],
+    "before_pages": [
+      {
+        "page_size": 4096,
+        "root": 89,
+        "tx_id": 11,
+        "valid": true
+      },
+      {
+        "page_size": 4096,
+        "root": 14,
+        "tx_id": 10,
+        "valid": true
+      }
+    ],
+    "clean_sha256": "76d056bde92266e87d3fb41da22fb8a7e30fbb1f13d437e88801801bf0dfc7f5",
+    "critical_hash_offset_in_page": 96,
+    "data_barriers": [
+      {
+        "lba": 16,
+        "sectors": 534
+      }
+    ],
+    "first_meta_lba": 8,
+    "meta_barriers": [
+      {
+        "lba": 8,
+        "sectors": 8
+      }
+    ],
+    "meta_offset": 4096,
+    "page_bytes": 4096,
+    "sector_bytes": 512,
+    "seed_sha256": "0411279cc55f3e009183bbd49b0ab1500ada6a843f7ec553c9b6e3a4778bbcaa",
+    "simulated_prefix": {
+      "16": {
+        "selected": "OLD",
+        "target_valid": true
+      },
+      "256": {
+        "selected": "NEW",
+        "target_valid": true
+      },
+      "512": {
+        "selected": "NEW",
+        "target_valid": true
+      },
+      "64": {
+        "selected": "OLD",
+        "target_valid": false
+      },
+      "96": {
+        "selected": "OLD",
+        "target_valid": false
+      }
+    },
+    "target_slot": 1,
+    "trace_sha256": "258c19480a526881fd935187817f59d7ff691e25b64c5809f5eb3ca61aba7f7f"
+  }
+}
