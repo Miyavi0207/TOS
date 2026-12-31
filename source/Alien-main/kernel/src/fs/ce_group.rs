@@ -38,7 +38,10 @@ fn copy_members(ptr: *const u64, len: usize) -> AlienResult<alloc::vec::Vec<u64>
         }
         unsafe {
             ptr::copy_nonoverlapping(
-                (physical.as_usize() + page_offset) as *const u8,
+                // `query(VirtAddr::from(cursor))` already returns the
+                // physical address corresponding to `cursor`. Adding the
+                // virtual page offset again would read the wrong bytes.
+                physical.as_usize() as *const u8,
                 (members.as_mut_ptr() as *mut u8).add(copied),
                 chunk,
             );

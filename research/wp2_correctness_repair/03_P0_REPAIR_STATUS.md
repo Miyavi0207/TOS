@@ -19,7 +19,7 @@
 |---|---|
 | DBFS2 library tests | **7 passed, 0 failed** |
 | RISC-V kernel `cargo check --offline --target riscv64gc-unknown-none-elf --features qemu,fat` | **通过** |
-| User-mode `tests` app with reserve → commit → validate entry point | **构建通过**，尚未在 QEMU 中运行该程序 |
+| User-mode reserve → commit → validate E2E | **QEMU PASS**，fresh DBFS image，guest exit code 0 |
 | QEMU persistent boot smoke | **启动成功并完成 M1 probe**，因 bounded timeout 结束，尚未运行 U-mode E2E |
 | 生成静态事务审计 | 30 个 `tx(true)` 记录，结果仍包含 UNKNOWN/FAIL |
 | `git diff --check` | 通过，仅有换行格式提示 |
