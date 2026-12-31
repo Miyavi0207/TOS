@@ -141,7 +141,7 @@ pub use db::{OpenOptions, DB};
 pub use errors::*;
 pub use meta::{probe_meta, MetaProbe};
 pub mod failinj;
-pub use trace::{phase_name, set_hook as set_tx_hook, set_phase as set_tx_phase, TxRec};
+pub use trace::{count as tx_count, phase_name, set_hook as set_tx_hook, set_phase as set_tx_phase, TxRec};
 pub use fs::memfile;
 pub use fs::*;
 pub use tx::Tx;

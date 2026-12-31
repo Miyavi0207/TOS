@@ -1,0 +1,141 @@
+{
+  "configs": [
+    {
+      "config": {
+        "crash_selector": 161,
+        "expected": "OLD",
+        "id": "C4-DATA-KEEP-1SEC",
+        "kind": "keep",
+        "members": 4,
+        "model": "QEMU durable-shadow",
+        "smp": 1,
+        "value": 1,
+        "verify_selector": 162
+      },
+      "config_sha256": "c662dcdea61b1c214932f6f3e59de5af558bd372f951720b8ffd0acaffdb25e5"
+    },
+    {
+      "config": {
+        "crash_selector": 163,
+        "expected": "OLD",
+        "id": "C4-DATA-KEEP-4SEC",
+        "kind": "keep",
+        "members": 4,
+        "model": "QEMU durable-shadow",
+        "smp": 1,
+        "value": 4,
+        "verify_selector": 164
+      },
+      "config_sha256": "023bb090bec61a03af04213304859ac67f7a454ec726e536d45c4fb777be2fbb"
+    },
+    {
+      "config": {
+        "crash_selector": 147,
+        "expected": "OLD",
+        "id": "C5-TEAR-16",
+        "kind": "tear",
+        "members": 4,
+        "model": "QEMU durable-shadow",
+        "smp": 1,
+        "value": 16,
+        "verify_selector": 148
+      },
+      "config_sha256": "fbc5cbf96acf69c0c7318d8a5b938f30cf296876cfc2661e99c3136836cf051d"
+    },
+    {
+      "config": {
+        "crash_selector": 149,
+        "expected": "OLD",
+        "id": "C5-TEAR-64",
+        "kind": "tear",
+        "members": 4,
+        "model": "QEMU durable-shadow",
+        "smp": 1,
+        "value": 64,
+        "verify_selector": 150
+      },
+      "config_sha256": "8bab86643148c122c67cae80e5faff995be058893667a91f2e664008ef6566cd"
+    },
+    {
+      "config": {
+        "crash_selector": 151,
+        "expected": "OLD",
+        "id": "C5-TEAR-96",
+        "kind": "tear",
+        "members": 4,
+        "model": "QEMU durable-shadow",
+        "smp": 1,
+        "value": 96,
+        "verify_selector": 152
+      },
+      "config_sha256": "e0c1dcc02dabecbac5c7e20418e0c95c73d772abaa571280eb68ccbe07537e31"
+    },
+    {
+      "config": {
+        "crash_selector": 153,
+        "expected": "NEW",
+        "id": "C5-TEAR-256",
+        "kind": "tear",
+        "members": 4,
+        "model": "QEMU durable-shadow",
+        "smp": 1,
+        "value": 256,
+        "verify_selector": 154
+      },
+      "config_sha256": "687bbd3bf294eef9806215e17007418e441f812edd35c44cfcbbef6a6d4073f2"
+    },
+    {
+      "config": {
+        "crash_selector": 155,
+        "expected": "NEW",
+        "id": "C6-META-KEEP-1SEC",
+        "kind": "keep",
+        "members": 4,
+        "model": "QEMU durable-shadow",
+        "smp": 1,
+        "value": 1,
+        "verify_selector": 156
+      },
+      "config_sha256": "d03887967caaa8b440a288473e4c784d88061c38d019bc6ae8cd42239606f25f"
+    },
+    {
+      "config": {
+        "crash_selector": 157,
+        "expected": "OLD",
+        "id": "C7-DATA-PRE-FLUSH-STOP",
+        "kind": "pre",
+        "members": 4,
+        "model": "QEMU durable-shadow",
+        "smp": 1,
+        "value": 0,
+        "verify_selector": 158
+      },
+      "config_sha256": "d307fd60b2d51fe21fc7fa39fbebef9c7b049d3fa35d6208c400498139feaa04"
+    },
+    {
+      "config": {
+        "crash_selector": 159,
+        "expected": "OLD",
+        "id": "C7-META-PRE-FLUSH-STOP",
+        "kind": "pre",
+        "members": 4,
+        "model": "QEMU durable-shadow",
+        "smp": 1,
+        "value": 0,
+        "verify_selector": 160
+      },
+      "config_sha256": "dd116bfeffd298db72cf7c761a55b197247fe94d3cb31e1839c6851875a6f909"
+    }
+  ],
+  "errno_suite": "pb89; not paper E1-E6",
+  "formal_v1_3_2_ready": false,
+  "inputs": {
+    "initrd": "25f73aa511037cfe84e98237878c47a848b0b1e54165b5d9b632271ab2a0f2ee",
+    "kernel": "d89f353d7bbf89a336fe81060cff363e95b5efec07702caca2b3c89db7bcf148",
+    "qemu": "QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)",
+    "runner": "cc3af4b1204e66d4408c654fd7dc598547d0e9595a08653d3727d1767ee762c9",
+    "wrapper": "c81d13ad21e1647fe834f44ed1d35090e121bde84545f2144a428e07e2d95da6"
+  },
+  "qualification_results_sha256": "b16afe13778d6ff0bb1e85bd39b6bb87470707b5ade90243ccaa983a3573c0da",
+  "scope": "legacy kernel-internal k=4 regression only"
+}

@@ -1,0 +1,19 @@
+   Compiling scopeguard v1.2.0
+   Compiling memchr v2.8.3
+   Compiling bitflags v1.3.2
+   Compiling lock_api v0.4.11
+   Compiling talc v4.4.1
+   Compiling spin v0.9.8
+   Compiling core2 v0.4.0 (/mnt/d/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/_dbfs2_alien/vendor/core2-0.4.0)
+warning: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable
+ --> _dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42
+  |
+1 | #![cfg_attr(feature = "nightly", feature(maybe_uninit_ref))]
+  |                                          ^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(stable_features)]` on by default
+
+   Compiling Mstd v0.1.0 (/mnt/d/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/user/userlib)
+warning: `core2` (lib) generated 1 warning
+   Compiling dbfs_group_e2e v0.1.0 (/mnt/d/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/user/apps/dbfs_group_e2e)
+    Finished `release` profile [optimized] target(s) in 20.77s

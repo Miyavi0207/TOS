@@ -319,3 +319,15 @@ pub fn dbfs_ce_provision_uuid(uuid: [u8; 16]) -> Result<(), dbfs2::DbfsError> {
 }
 pub fn dbfs_ce_release_process(owner: u64) { dbfs2::ce::ce_release_process(owner); }
 
+
+/// WP2 experiment snapshots. Counters are monotonic unless another diagnostic resets them.
+pub fn wp2_device_counter(selector: usize) -> usize {
+    let s = blockdev::WRITE_AMPLIFY_STATS.lock();
+    match selector {
+        0 => s.physical_write_calls,
+        1 => s.physical_write_bytes,
+        2 => s.sync_all_calls,
+        3 => jammdb::tx_count(),
+        _ => 0,
+    }
+}

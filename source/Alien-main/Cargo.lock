@@ -4774,7 +4774,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "wp2_e2"
+version = "0.1.0"
+dependencies = [
+ "Mstd",
+]
+
+[[package]]
 name = "wp2_fault_e2e"
+version = "0.1.0"
+dependencies = [
+ "Mstd",
+]
+
+[[package]]
+name = "wp2_perf"
 version = "0.1.0"
 dependencies = [
  "Mstd",

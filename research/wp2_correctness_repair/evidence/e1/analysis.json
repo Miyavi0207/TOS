@@ -1,0 +1,559 @@
+{
+  "scope": "Instrumented fixed-window measurements; mode 0 OFF, 1 PER_INODE, 2 GROUP.",
+  "limitations": [
+    "Write counts are adapter write_at calls, not virtio request counts.",
+    "JammDB counter counts attempted write transactions.",
+    "Bootstrap resamples paired cold-boot blocks, 10000 draws.",
+    "Only completed batches contribute to counters; throughput uses planned window."
+  ],
+  "invalid": [],
+  "cells": [
+    {
+      "k": 1,
+      "p": 4096,
+      "interval_ms": 0,
+      "window_s": 20,
+      "modes": {
+        "1": {
+          "median_commit_us": {
+            "median": 30354.0,
+            "iqr": [
+              30226.875,
+              30494.625
+            ]
+          },
+          "tp_itt": {
+            "median": 31.65,
+            "iqr": [
+              31.412499999999998,
+              31.9875
+            ]
+          },
+          "flush": {
+            "median": 1266.0,
+            "iqr": [
+              1256.5,
+              1279.5
+            ]
+          },
+          "flush_per_batch": {
+            "median": 2.0,
+            "iqr": [
+              2.0,
+              2.0
+            ]
+          },
+          "writes": {
+            "median": 2532.0,
+            "iqr": [
+              2513.0,
+              2559.0
+            ]
+          },
+          "writes_per_batch": {
+            "median": 4.0,
+            "iqr": [
+              4.0,
+              4.0
+            ]
+          },
+          "bytes": {
+            "median": 23900181.0,
+            "iqr": [
+              23720835.25,
+              24155040.75
+            ]
+          },
+          "bytes_per_batch": {
+            "median": 37757.0,
+            "iqr": [
+              37757.0,
+              37757.0
+            ]
+          },
+          "tx_attempts": {
+            "median": 633.0,
+            "iqr": [
+              628.25,
+              639.75
+            ]
+          },
+          "tx_per_batch": {
+            "median": 1.0,
+            "iqr": [
+              1.0,
+              1.0
+            ]
+          },
+          "n": 10
+        },
+        "2": {
+          "median_commit_us": {
+            "median": 34711.75,
+            "iqr": [
+              34565.75,
+              34780.625
+            ]
+          },
+          "tp_itt": {
+            "median": 27.525,
+            "iqr": [
+              27.3125,
+              27.8125
+            ]
+          },
+          "flush": {
+            "median": 1101.0,
+            "iqr": [
+              1092.5,
+              1112.5
+            ]
+          },
+          "flush_per_batch": {
+            "median": 2.0,
+            "iqr": [
+              2.0,
+              2.0
+            ]
+          },
+          "writes": {
+            "median": 3834.5,
+            "iqr": [
+              3804.75,
+              3874.75
+            ]
+          },
+          "writes_per_batch": {
+            "median": 6.965485665637127,
+            "iqr": [
+              6.965217369467826,
+              6.965842509835439
+            ]
+          },
+          "bytes": {
+            "median": 22845896.0,
+            "iqr": [
+              22667266.0,
+              23089548.25
+            ]
+          },
+          "bytes_per_batch": {
+            "median": 41500.26025580106,
+            "iqr": [
+              41496.13889195814,
+              41509.29462648018
+            ]
+          },
+          "tx_attempts": {
+            "median": 550.5,
+            "iqr": [
+              546.25,
+              556.25
+            ]
+          },
+          "tx_per_batch": {
+            "median": 1.0,
+            "iqr": [
+              1.0,
+              1.0
+            ]
+          },
+          "n": 10
+        }
+      },
+      "paired_blocks": 10,
+      "group_over_per_inode": {
+        "median_commit_us": {
+          "ratio": 1.1400907356446344,
+          "ci95": [
+            1.1371795926811665,
+            1.148337303499673
+          ],
+          "median_paired_difference": 4264.0
+        },
+        "tp_itt": {
+          "ratio": 0.8732591438906752,
+          "ci95": [
+            0.8674397145669291,
+            0.8783971982714482
+          ],
+          "median_paired_difference": -3.9749999999999996
+        },
+        "flush": {
+          "ratio": 0.8732591438906753,
+          "ci95": [
+            0.8674397145669291,
+            0.8783971982714482
+          ],
+          "median_paired_difference": -159.0
+        },
+        "flush_per_batch": {
+          "ratio": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "median_paired_difference": 0.0
+        },
+        "writes": {
+          "ratio": 1.520674236334405,
+          "ci95": [
+            1.510568405511811,
+            1.529594921867
+          ],
+          "median_paired_difference": 1317.5
+        },
+        "writes_per_batch": {
+          "ratio": 1.7413714164092817,
+          "ci95": [
+            1.7413003663003663,
+            1.7414721723518851
+          ],
+          "median_paired_difference": 2.965485665637127
+        },
+        "bytes": {
+          "ratio": 0.9598984791431959,
+          "ci95": [
+            0.9535376490128857,
+            0.9654534746055674
+          ],
+          "median_paired_difference": -956446.0
+        },
+        "bytes_per_batch": {
+          "ratio": 1.099140828344441,
+          "ci95": [
+            1.0990270731643192,
+            1.0994167607476117
+          ],
+          "median_paired_difference": 3743.260255801062
+        },
+        "tx_attempts": {
+          "ratio": 0.8732591438906753,
+          "ci95": [
+            0.8674397145669291,
+            0.8783971982714482
+          ],
+          "median_paired_difference": -79.5
+        },
+        "tx_per_batch": {
+          "ratio": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "median_paired_difference": 0.0
+        }
+      }
+    },
+    {
+      "k": 9,
+      "p": 4096,
+      "interval_ms": 0,
+      "window_s": 20,
+      "modes": {
+        "0": {
+          "median_commit_us": {
+            "median": 7487.25,
+            "iqr": [
+              7395.25,
+              7559.25
+            ]
+          },
+          "tp_itt": {
+            "median": 2.275,
+            "iqr": [
+              2.2125000000000004,
+              2.3
+            ]
+          },
+          "flush": {
+            "median": 1638.0,
+            "iqr": [
+              1593.0,
+              1656.0
+            ]
+          },
+          "flush_per_batch": {
+            "median": 36.0,
+            "iqr": [
+              36.0,
+              36.0
+            ]
+          },
+          "writes": {
+            "median": 3276.0,
+            "iqr": [
+              3186.0,
+              3312.0
+            ]
+          },
+          "writes_per_batch": {
+            "median": 72.0,
+            "iqr": [
+              72.0,
+              72.0
+            ]
+          },
+          "bytes": {
+            "median": 31289895.0,
+            "iqr": [
+              30430282.5,
+              31633740.0
+            ]
+          },
+          "bytes_per_batch": {
+            "median": 687690.0,
+            "iqr": [
+              687690.0,
+              687690.0
+            ]
+          },
+          "tx_attempts": {
+            "median": 819.0,
+            "iqr": [
+              796.5,
+              828.0
+            ]
+          },
+          "tx_per_batch": {
+            "median": 18.0,
+            "iqr": [
+              18.0,
+              18.0
+            ]
+          },
+          "n": 10
+        },
+        "1": {
+          "median_commit_us": {
+            "median": 275607.0,
+            "iqr": [
+              273868.75,
+              278482.875
+            ]
+          },
+          "tp_itt": {
+            "median": 3.55,
+            "iqr": [
+              3.5125,
+              3.55
+            ]
+          },
+          "flush": {
+            "median": 1278.0,
+            "iqr": [
+              1264.5,
+              1278.0
+            ]
+          },
+          "flush_per_batch": {
+            "median": 18.0,
+            "iqr": [
+              18.0,
+              18.0
+            ]
+          },
+          "writes": {
+            "median": 2556.0,
+            "iqr": [
+              2529.0,
+              2556.0
+            ]
+          },
+          "writes_per_batch": {
+            "median": 36.0,
+            "iqr": [
+              36.0,
+              36.0
+            ]
+          },
+          "bytes": {
+            "median": 24412995.0,
+            "iqr": [
+              24155111.25,
+              24412995.0
+            ]
+          },
+          "bytes_per_batch": {
+            "median": 343845.0,
+            "iqr": [
+              343845.0,
+              343845.0
+            ]
+          },
+          "tx_attempts": {
+            "median": 639.0,
+            "iqr": [
+              632.25,
+              639.0
+            ]
+          },
+          "tx_per_batch": {
+            "median": 9.0,
+            "iqr": [
+              9.0,
+              9.0
+            ]
+          },
+          "n": 10
+        },
+        "2": {
+          "median_commit_us": {
+            "median": 230412.0,
+            "iqr": [
+              228879.0,
+              232778.25
+            ]
+          },
+          "tp_itt": {
+            "median": 4.15,
+            "iqr": [
+              4.15,
+              4.1875
+            ]
+          },
+          "flush": {
+            "median": 166.0,
+            "iqr": [
+              166.0,
+              167.5
+            ]
+          },
+          "flush_per_batch": {
+            "median": 2.0,
+            "iqr": [
+              2.0,
+              2.0
+            ]
+          },
+          "writes": {
+            "median": 1246.0,
+            "iqr": [
+              1246.0,
+              1257.25
+            ]
+          },
+          "writes_per_batch": {
+            "median": 15.012048192771084,
+            "iqr": [
+              15.011940619621344,
+              15.012048192771084
+            ]
+          },
+          "bytes": {
+            "median": 25641607.0,
+            "iqr": [
+              25641607.0,
+              25873224.25
+            ]
+          },
+          "bytes_per_batch": {
+            "median": 308935.0240963855,
+            "iqr": [
+              308934.82072997873,
+              308935.0240963855
+            ]
+          },
+          "tx_attempts": {
+            "median": 83.0,
+            "iqr": [
+              83.0,
+              83.75
+            ]
+          },
+          "tx_per_batch": {
+            "median": 1.0,
+            "iqr": [
+              1.0,
+              1.0
+            ]
+          },
+          "n": 10
+        }
+      },
+      "paired_blocks": 10,
+      "group_over_per_inode": {
+        "median_commit_us": {
+          "ratio": 0.8369304616067633,
+          "ci95": [
+            0.826916701065628,
+            0.847671925478436
+          ],
+          "median_paired_difference": -44647.0
+        },
+        "tp_itt": {
+          "ratio": 1.1760563380281692,
+          "ci95": [
+            1.1619718309859155,
+            1.1929985711369668
+          ],
+          "median_paired_difference": 0.6250000000000004
+        },
+        "flush": {
+          "ratio": 0.13067292644757433,
+          "ci95": [
+            0.12910798122065725,
+            0.13255539679299633
+          ],
+          "median_paired_difference": -1111.0
+        },
+        "flush_per_batch": {
+          "ratio": 0.1111111111111111,
+          "ci95": [
+            0.1111111111111111,
+            0.1111111111111111
+          ],
+          "median_paired_difference": -16.0
+        },
+        "writes": {
+          "ratio": 0.490414710485133,
+          "ci95": [
+            0.4845461658841941,
+            0.4974796443718673
+          ],
+          "median_paired_difference": -1302.5
+        },
+        "writes_per_batch": {
+          "ratio": 0.4170013386880857,
+          "ci95": [
+            0.41699735449735453,
+            0.4170033793711431
+          ],
+          "median_paired_difference": -20.987951807228917
+        },
+        "bytes": {
+          "ratio": 1.0566511196188753,
+          "ci95": [
+            1.044005293082639,
+            1.0718732377061324
+          ],
+          "median_paired_difference": 1383023.5
+        },
+        "bytes_per_batch": {
+          "ratio": 0.8984717651743824,
+          "ci95": [
+            0.8984698258991348,
+            0.8984773161741485
+          ],
+          "median_paired_difference": -34909.97590361448
+        },
+        "tx_attempts": {
+          "ratio": 0.13067292644757433,
+          "ci95": [
+            0.12910798122065725,
+            0.13255539679299633
+          ],
+          "median_paired_difference": -555.5
+        },
+        "tx_per_batch": {
+          "ratio": 0.1111111111111111,
+          "ci95": [
+            0.1111111111111111,
+            0.1111111111111111
+          ],
+          "median_paired_difference": -8.0
+        }
+      }
+    }
+  ]
+}

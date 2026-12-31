@@ -1,0 +1,214 @@
+   Compiling version_check v0.9.4
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.12
+   Compiling libc v0.2.189
+   Compiling autocfg v1.1.0
+   Compiling memchr v2.8.3
+   Compiling serde_core v1.0.229
+   Compiling typenum v1.20.1
+   Compiling serde v1.0.229
+   Compiling cfg-if v1.0.0
+   Compiling scopeguard v1.2.0
+   Compiling once_cell v1.19.0
+   Compiling spin v0.5.2
+   Compiling const-oid v0.9.6
+   Compiling lazy_static v1.4.0
+   Compiling downcast v0.11.0
+   Compiling generic-array v0.14.7
+   Compiling lock_api v0.4.11
+   Compiling ahash v0.7.8
+   Compiling serde_json v1.0.143
+   Compiling utf8parse v0.2.2
+   Compiling keccak v0.1.6
+   Compiling log v0.4.34
+   Compiling core2 v0.4.0 (/mnt/d/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/_dbfs2_alien/vendor/core2-0.4.0)
+   Compiling aho-corasick v1.1.5
+warning: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable
+ --> _dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42
+  |
+1 | #![cfg_attr(feature = "nightly", feature(maybe_uninit_ref))]
+  |                                          ^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(stable_features)]` on by default
+
+   Compiling anstyle-parse v0.2.7
+   Compiling ryu v1.0.23
+warning: `core2` (lib) generated 1 warning
+   Compiling bumpalo v3.14.0
+   Compiling itoa v1.0.18
+   Compiling regex-syntax v0.8.11
+   Compiling anstyle-query v1.1.5
+   Compiling anstyle v1.0.14
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling colorchoice v1.0.5
+   Compiling anstream v0.6.21
+   Compiling regex-automata v0.4.18
+   Compiling myn v0.2.2
+   Compiling strsim v0.10.0
+   Compiling heck v0.4.1
+   Compiling bitflags v1.3.2
+   Compiling clap_lex v0.6.0
+   Compiling onlyerror v0.1.5
+   Compiling humantime v2.4.0
+   Compiling termcolor v1.4.1
+   Compiling clap_builder v4.4.18
+   Compiling preprint v0.1.0
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling syn v3.0.5
+   Compiling syn v2.0.119
+   Compiling sha3 v0.10.9
+   Compiling regex v1.13.1
+   Compiling spin v0.9.8
+   Compiling buddy_system_allocator v0.9.1
+   Compiling getrandom v0.2.17
+   Compiling atty v0.2.14
+   Compiling env_logger v0.9.3
+   Compiling hashbrown v0.12.3
+   Compiling serde_derive v1.0.229
+   Compiling rvfs v0.2.0 (/mnt/d/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/_dbfs2_alien/vendor/rvfs-patched)
+   Compiling clap_derive v4.4.7
+warning: the feature `const_weak_new` has been stable since 1.73.0 and no longer requires an attribute to enable
+ --> _dbfs2_alien/vendor/rvfs-patched/src/lib.rs:2:12
+  |
+2 | #![feature(const_weak_new)]
+  |            ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(stable_features)]` on by default
+
+warning: `rvfs` (lib) generated 1 warning
+   Compiling clap v4.4.18
+   Compiling bytes v1.12.1
+   Compiling jammdb v0.8.6 (/mnt/d/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/_dbfs2_alien/vendor/jammdb-patched)
+warning: variable does not need to be mutable
+   --> _dbfs2_alien/vendor/jammdb-patched/src/tx.rs:394:21
+    |
+394 |                 let mut page = unsafe { &mut *(buf.as_mut_ptr() as *mut Page) };
+    |                     ----^^^^
+    |                     |
+    |                     help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` on by default
+
+warning: function `phase` is never used
+  --> _dbfs2_alien/vendor/jammdb-patched/src/trace.rs:50:8
+   |
+50 | pub fn phase() -> usize {
+   |        ^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `count` is never used
+   --> _dbfs2_alien/vendor/jammdb-patched/src/trace.rs:102:8
+    |
+102 | pub fn count() -> usize {
+    |        ^^^^^
+
+warning: field `0` is never read
+  --> _dbfs2_alien/vendor/jammdb-patched/src/tx.rs:25:8
+   |
+25 |     Ro(RwLockReadGuard<'tx, ()>),
+   |     -- ^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+25 |     Ro(()),
+   |        ~~
+
+   Compiling dbop v0.1.0 (/mnt/d/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/_dbfs2_alien/vendor/dbop-a4d2b58)
+   Compiling dbfs2 v0.2.0 (/mnt/d/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/_dbfs2_alien/dbfs2)
+warning: unused import: `u64`
+  --> _dbfs2_alien/dbfs2/src/inode.rs:23:15
+   |
+23 |     u16, u32, u64, usize, SLICE_SIZE,
+   |               ^^^
+   |
+   = note: `#[warn(unused_imports)]` on by default
+
+warning: value assigned to `snap_pending` is never read
+   --> _dbfs2_alien/dbfs2/src/ce.rs:745:13
+    |
+745 |     let mut snap_pending = PendingSize::Unchanged;
+    |             ^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` on by default
+
+warning: unnecessary `unsafe` block
+   --> _dbfs2_alien/dbfs2/src/file.rs:418:13
+    |
+418 |             unsafe { BUDDY_ALLOCATOR.lock().dealloc(p, layout) };
+    |             ^^^^^^ unnecessary `unsafe` block
+    |
+    = note: `#[warn(unused_unsafe)]` on by default
+
+warning: unnecessary `unsafe` block
+   --> _dbfs2_alien/dbfs2/src/file.rs:489:13
+    |
+489 |             unsafe { BUDDY_ALLOCATOR.lock().dealloc(last, layout) };
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> _dbfs2_alien/dbfs2/src/file.rs:521:13
+    |
+521 |             unsafe { BUDDY_ALLOCATOR.lock().dealloc(p, layout) };
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: unused variable: `current_size`
+   --> _dbfs2_alien/dbfs2/src/inode.rs:955:9
+    |
+955 |     let current_size = i_size;
+    |         ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_current_size`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: `jammdb` (lib) generated 4 warnings (run `cargo fix --lib -p jammdb` to apply 1 suggestion)
+warning: type `SafeDb` is more private than the item `clone_db_gen`
+   --> _dbfs2_alien/dbfs2/src/lib.rs:166:1
+    |
+166 | pub fn clone_db_gen() -> (Arc<SafeDb>, u64) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `clone_db_gen` is reachable at visibility `pub`
+    |
+note: but type `SafeDb` is only usable at visibility `pub(crate)`
+   --> _dbfs2_alien/dbfs2/src/lib.rs:126:1
+    |
+126 | struct SafeDb(DB);
+    | ^^^^^^^^^^^^^
+    = note: `#[warn(private_interfaces)]` on by default
+
+warning: method `fully_dirty` is never used
+   --> _dbfs2_alien/dbfs2/src/ce.rs:349:8
+    |
+344 | impl DirtySlice {
+    | --------------- method in this implementation
+...
+349 |     fn fully_dirty(&self) -> bool {
+    |        ^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: `dbfs2` (lib) generated 8 warnings (run `cargo fix --lib -p dbfs2` to apply 1 suggestion)
+warning: `dbfs2` (lib test) generated 8 warnings (8 duplicates)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3m 46s
+     Running unittests src/lib.rs (/mnt/d/Codex/cargo-target-shell/debug/deps/dbfs2-dc5e379a77ae049f)
+
+running 12 tests
+test ce::metadata_guard_tests::rejects_unknown_members_and_malformed_entries ... ok
+test write_gate::tests::admission_and_closure_lifecycle ... ok
+test reservation::tests::deterministic_commit_releases_reservation ... ok
+test reservation::tests::second_cancel_is_an_error ... ok
+test reservation::tests::restart_releases_volatile_reservations ... ok
+test reservation::tests::overlap_and_cleanup_are_enforced ... ok
+test ce::pressure_gate_tests::pressure_skips_reserved_frozen_and_committing_members ... ok
+test reservation::tests::recovered_unknown_keeps_unrelated_reservation ... ok
+test reservation::tests::task_exit_releases_only_owned_volatile_reservations ... ok
+test reservation::tests::unknown_commit_keeps_reservation_until_recovery ... ok
+test write_gate::tests::close_is_bounded_and_unknown_blocks_until_recovery ... ok
+test write_gate::tests::concurrent_admission_and_freeze ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+

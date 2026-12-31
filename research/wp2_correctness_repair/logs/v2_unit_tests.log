@@ -1,0 +1,137 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling libc v0.2.189
+   Compiling generic-array v0.14.7
+   Compiling ahash v0.7.8
+   Compiling serde v1.0.229
+   Compiling serde_core v1.0.229
+   Compiling serde_json v1.0.143
+warning: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable
+ --> _dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42
+  |
+1 | #![cfg_attr(feature = "nightly", feature(maybe_uninit_ref))]
+  |                                          ^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(stable_features)]` on by default
+
+warning: `core2` (lib) generated 1 warning
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling sha3 v0.10.9
+   Compiling getrandom v0.2.17
+   Compiling atty v0.2.14
+   Compiling env_logger v0.9.3
+   Compiling hashbrown v0.12.3
+   Compiling rvfs v0.2.0 (/mnt/d/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/_dbfs2_alien/vendor/rvfs-patched)
+   Compiling bytes v1.12.1
+   Compiling jammdb v0.8.6 (/mnt/d/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/_dbfs2_alien/vendor/jammdb-patched)
+warning: the feature `const_weak_new` has been stable since 1.73.0 and no longer requires an attribute to enable
+ --> _dbfs2_alien/vendor/rvfs-patched/src/lib.rs:2:12
+  |
+2 | #![feature(const_weak_new)]
+  |            ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(stable_features)]` on by default
+
+warning: variable does not need to be mutable
+   --> _dbfs2_alien/vendor/jammdb-patched/src/tx.rs:394:21
+    |
+394 |                 let mut page = unsafe { &mut *(buf.as_mut_ptr() as *mut Page) };
+    |                     ----^^^^
+    |                     |
+    |                     help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` on by default
+
+warning: function `phase` is never used
+  --> _dbfs2_alien/vendor/jammdb-patched/src/trace.rs:50:8
+   |
+50 | pub fn phase() -> usize {
+   |        ^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `count` is never used
+   --> _dbfs2_alien/vendor/jammdb-patched/src/trace.rs:102:8
+    |
+102 | pub fn count() -> usize {
+    |        ^^^^^
+
+warning: field `0` is never read
+  --> _dbfs2_alien/vendor/jammdb-patched/src/tx.rs:25:8
+   |
+25 |     Ro(RwLockReadGuard<'tx, ()>),
+   |     -- ^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+25 |     Ro(()),
+   |        ~~
+
+   Compiling dbop v0.1.0 (/mnt/d/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/_dbfs2_alien/vendor/dbop-a4d2b58)
+   Compiling dbfs2 v0.2.0 (/mnt/d/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/source/Alien-main/_dbfs2_alien/dbfs2)
+warning: `rvfs` (lib) generated 1 warning
+error[E0433]: failed to resolve: use of undeclared type `DbfsError`
+   --> _dbfs2_alien/dbfs2/src/fs_type.rs:296:20
+    |
+296 |         return Err(DbfsError::FsyncBusy);
+    |                    ^^^^^^^^^ use of undeclared type `DbfsError`
+    |
+help: consider importing this enum through its public re-export
+    |
+1   + use crate::DbfsError;
+    |
+
+warning: unused import: `u64`
+  --> _dbfs2_alien/dbfs2/src/inode.rs:23:15
+   |
+23 |     u16, u32, u64, usize, SLICE_SIZE,
+   |               ^^^
+   |
+   = note: `#[warn(unused_imports)]` on by default
+
+warning: `jammdb` (lib) generated 4 warnings (run `cargo fix --lib -p jammdb` to apply 1 suggestion)
+warning: value assigned to `snap_pending` is never read
+   --> _dbfs2_alien/dbfs2/src/ce.rs:745:13
+    |
+745 |     let mut snap_pending = PendingSize::Unchanged;
+    |             ^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` on by default
+
+warning: unnecessary `unsafe` block
+   --> _dbfs2_alien/dbfs2/src/file.rs:418:13
+    |
+418 |             unsafe { BUDDY_ALLOCATOR.lock().dealloc(p, layout) };
+    |             ^^^^^^ unnecessary `unsafe` block
+    |
+    = note: `#[warn(unused_unsafe)]` on by default
+
+warning: unnecessary `unsafe` block
+   --> _dbfs2_alien/dbfs2/src/file.rs:489:13
+    |
+489 |             unsafe { BUDDY_ALLOCATOR.lock().dealloc(last, layout) };
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> _dbfs2_alien/dbfs2/src/file.rs:521:13
+    |
+521 |             unsafe { BUDDY_ALLOCATOR.lock().dealloc(p, layout) };
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: unused variable: `current_size`
+   --> _dbfs2_alien/dbfs2/src/inode.rs:955:9
+    |
+955 |     let current_size = i_size;
+    |         ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_current_size`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+For more information about this error, try `rustc --explain E0433`.
+warning: `dbfs2` (lib) generated 6 warnings
+error: could not compile `dbfs2` (lib) due to 1 previous error; 6 warnings emitted

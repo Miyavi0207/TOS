@@ -364,3 +364,8 @@ syscall!(sys_dbfs_reserve, SYSCALL_DBFS_RESERVE, *const u32, usize, usize);
 syscall!(sys_dbfs_cancel, SYSCALL_DBFS_CANCEL, usize);
 syscall!(sys_dbfs_provision_uuid, SYSCALL_DBFS_PROVISION_UUID, *const u8);
 syscall!(sys_dbfs_test_fault, 2015, usize, usize, usize);
+
+syscall!(sys_wp2_stats, 2016, usize);
+
+syscall!(sys_wp2_mode, 2017, usize);
+syscall!(sys_wp2_fsync, 82, usize);

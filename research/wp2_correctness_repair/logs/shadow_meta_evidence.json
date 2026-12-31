@@ -1,0 +1,227 @@
+{
+  "C4-DATA-KEEP-1SEC-r1": {
+    "fault": "[crash] FAULT_INJECT seq=16 this_flush_sectors=1 dropped=266 cum=383 first_pending_lba=16 tear_bytes=none -> spinning",
+    "pages": [
+      {
+        "slot": 0,
+        "page_type": 3,
+        "magic": 11259375,
+        "version": 1,
+        "page_size": 4096,
+        "root": 11,
+        "tx_id": 7,
+        "hash_valid": true
+      },
+      {
+        "slot": 1,
+        "page_type": 3,
+        "magic": 11259375,
+        "version": 1,
+        "page_size": 4096,
+        "root": 10,
+        "tx_id": 6,
+        "hash_valid": true
+      }
+    ]
+  },
+  "C4-DATA-KEEP-4SEC-r1": {
+    "fault": "[crash] FAULT_INJECT seq=16 this_flush_sectors=4 dropped=263 cum=386 first_pending_lba=16 tear_bytes=none -> spinning",
+    "pages": [
+      {
+        "slot": 0,
+        "page_type": 3,
+        "magic": 11259375,
+        "version": 1,
+        "page_size": 4096,
+        "root": 11,
+        "tx_id": 7,
+        "hash_valid": true
+      },
+      {
+        "slot": 1,
+        "page_type": 3,
+        "magic": 11259375,
+        "version": 1,
+        "page_size": 4096,
+        "root": 10,
+        "tx_id": 6,
+        "hash_valid": true
+      }
+    ]
+  },
+  "C5-TEAR-16-r1": {
+    "fault": "[crash] FAULT_INJECT seq=17 this_flush_sectors=8 dropped=0 cum=657 first_pending_lba=8 tear_bytes=16 -> spinning",
+    "pages": [
+      {
+        "slot": 0,
+        "page_type": 3,
+        "magic": 11259375,
+        "version": 1,
+        "page_size": 4096,
+        "root": 11,
+        "tx_id": 7,
+        "hash_valid": true
+      },
+      {
+        "slot": 1,
+        "page_type": 3,
+        "magic": 11259375,
+        "version": 1,
+        "page_size": 4096,
+        "root": 10,
+        "tx_id": 6,
+        "hash_valid": true
+      }
+    ]
+  },
+  "C5-TEAR-256-r1": {
+    "fault": "[crash] FAULT_INJECT seq=17 this_flush_sectors=8 dropped=0 cum=657 first_pending_lba=8 tear_bytes=256 -> spinning",
+    "pages": [
+      {
+        "slot": 0,
+        "page_type": 3,
+        "magic": 11259375,
+        "version": 1,
+        "page_size": 4096,
+        "root": 11,
+        "tx_id": 7,
+        "hash_valid": true
+      },
+      {
+        "slot": 1,
+        "page_type": 3,
+        "magic": 11259375,
+        "version": 1,
+        "page_size": 4096,
+        "root": 3,
+        "tx_id": 8,
+        "hash_valid": true
+      }
+    ]
+  },
+  "C5-TEAR-64-r1": {
+    "fault": "[crash] FAULT_INJECT seq=17 this_flush_sectors=8 dropped=0 cum=657 first_pending_lba=8 tear_bytes=64 -> spinning",
+    "pages": [
+      {
+        "slot": 0,
+        "page_type": 3,
+        "magic": 11259375,
+        "version": 1,
+        "page_size": 4096,
+        "root": 11,
+        "tx_id": 7,
+        "hash_valid": true
+      },
+      {
+        "slot": 1,
+        "page_type": 3,
+        "magic": 11259375,
+        "version": 1,
+        "page_size": 4096,
+        "root": 3,
+        "tx_id": 6,
+        "hash_valid": false
+      }
+    ]
+  },
+  "C5-TEAR-96-r1": {
+    "fault": "[crash] FAULT_INJECT seq=17 this_flush_sectors=8 dropped=0 cum=657 first_pending_lba=8 tear_bytes=96 -> spinning",
+    "pages": [
+      {
+        "slot": 0,
+        "page_type": 3,
+        "magic": 11259375,
+        "version": 1,
+        "page_size": 4096,
+        "root": 11,
+        "tx_id": 7,
+        "hash_valid": true
+      },
+      {
+        "slot": 1,
+        "page_type": 3,
+        "magic": 11259375,
+        "version": 1,
+        "page_size": 4096,
+        "root": 3,
+        "tx_id": 8,
+        "hash_valid": false
+      }
+    ]
+  },
+  "C6-META-KEEP-1SEC-r1": {
+    "fault": "[crash] FAULT_INJECT seq=17 this_flush_sectors=1 dropped=7 cum=650 first_pending_lba=8 tear_bytes=none -> spinning",
+    "pages": [
+      {
+        "slot": 0,
+        "page_type": 3,
+        "magic": 11259375,
+        "version": 1,
+        "page_size": 4096,
+        "root": 11,
+        "tx_id": 7,
+        "hash_valid": true
+      },
+      {
+        "slot": 1,
+        "page_type": 3,
+        "magic": 11259375,
+        "version": 1,
+        "page_size": 4096,
+        "root": 3,
+        "tx_id": 8,
+        "hash_valid": true
+      }
+    ]
+  },
+  "C7-DATA-PRE-FLUSH-STOP-r1": {
+    "fault": "[crash] FAULT_INJECT_PRE_FLUSH site=DATA pending_sectors=267 durable_shadow_unchanged=1 -> spinning",
+    "pages": [
+      {
+        "slot": 0,
+        "page_type": 3,
+        "magic": 11259375,
+        "version": 1,
+        "page_size": 4096,
+        "root": 11,
+        "tx_id": 7,
+        "hash_valid": true
+      },
+      {
+        "slot": 1,
+        "page_type": 3,
+        "magic": 11259375,
+        "version": 1,
+        "page_size": 4096,
+        "root": 10,
+        "tx_id": 6,
+        "hash_valid": true
+      }
+    ]
+  },
+  "C7-META-PRE-FLUSH-STOP-r1": {
+    "fault": "[crash] FAULT_INJECT_PRE_FLUSH site=META pending_sectors=8 durable_shadow_unchanged=1 -> spinning",
+    "pages": [
+      {
+        "slot": 0,
+        "page_type": 3,
+        "magic": 11259375,
+        "version": 1,
+        "page_size": 4096,
+        "root": 11,
+        "tx_id": 7,
+        "hash_valid": true
+      },
+      {
+        "slot": 1,
+        "page_type": 3,
+        "magic": 11259375,
+        "version": 1,
+        "page_size": 4096,
+        "root": 10,
+        "tx_id": 6,
+        "hash_valid": true
+      }
+    ]
+  }
+}

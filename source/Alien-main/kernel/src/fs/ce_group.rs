@@ -130,3 +130,22 @@ pub fn sys_dbfs_test_fault(site: usize, operation: usize, value: usize) -> Alien
     Ok(0)
 }
 
+
+/// Read-only counters for the WP2 experiment build.
+#[cfg(feature = "wp2_fault_test")]
+#[syscall_func(2016)]
+pub fn sys_wp2_stats(selector: usize) -> AlienResult<isize> {
+    use core::sync::atomic::Ordering::SeqCst;
+    let s=dbfs2_adapter::dbfs_ce_stats();
+    let n=match selector { 0=>s.double_commit, 1=>s.dirty_bytes as u64, 2=>s.commits,
+        3=>s.pressure, 4=>s.high_watermark as u64, 5..=8=>dbfs2_adapter::wp2_device_counter(selector-5) as u64, _=>return Err(LinuxErrno::EINVAL.into()) };
+    Ok(n as isize)
+}
+/// Test builds may select CE_OFF before preparing an isolated benchmark image.
+#[cfg(feature = "wp2_fault_test")]
+#[syscall_func(2017)]
+pub fn sys_wp2_mode(mode: usize) -> AlienResult<isize> {
+    if mode > 1 { return Err(LinuxErrno::EINVAL.into()); }
+    dbfs2_adapter::dbfs_ce_set_enabled(mode == 1);
+    Ok(0)
+}

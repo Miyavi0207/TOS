@@ -1,1 +1,7 @@
 research/wp2_correctness_repair/run_production_faults.py text eol=lf
+
+research/wp2_correctness_repair/evidence/** -text
+research/wp2_correctness_repair/run_perf.py -text
+research/wp2_correctness_repair/run_e2a.py -text
+research/wp2_correctness_repair/run_sensitivity.py -text
+research/wp2_correctness_repair/analyze_perf.py -text

@@ -1,0 +1,13 @@
+C4-DATA-KEEP-1SEC 1 PASS
+Traceback (most recent call last):
+  File "/mnt/d/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/research/wp2_correctness_repair/run_formal_matrix.py", line 114, in <module>
+    run(a)
+    ~~~^^^
+  File "/mnt/d/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/research/wp2_correctness_repair/run_formal_matrix.py", line 96, in run
+    text=guest(a,d,sel,db,sh,"[pb89] SUMMARY","errno")
+  File "/mnt/d/Codex/2026-12-16/acm-transactions-on-storage-tos/github-tos/research/wp2_correctness_repair/run_formal_matrix.py", line 42, in guest
+    data=log.read_bytes()
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 779, in read_bytes
+    return f.read()
+           ~~~~~~^^
+OSError: [Errno 61] No data available
