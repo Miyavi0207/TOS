@@ -1,0 +1,197 @@
+   Compiling version_check v0.9.4
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.12
+   Compiling quote v1.0.47
+   Compiling libc v0.2.189
+   Compiling memchr v2.8.3
+   Compiling autocfg v1.1.0
+   Compiling typenum v1.20.1
+   Compiling serde_core v1.0.229
+   Compiling cfg-if v1.0.0
+   Compiling serde v1.0.229
+   Compiling scopeguard v1.2.0
+   Compiling once_cell v1.19.0
+   Compiling const-oid v0.9.6
+   Compiling spin v0.5.2
+   Compiling lazy_static v1.4.0
+   Compiling utf8parse v0.2.2
+   Compiling log v0.4.34
+   Compiling serde_json v1.0.143
+   Compiling keccak v0.1.6
+   Compiling downcast v0.11.0
+   Compiling anstyle-parse v0.2.7
+   Compiling anstyle v1.0.14
+   Compiling aho-corasick v1.1.5
+   Compiling core2 v0.4.0 (/dev/shm/wp2build/source/Alien-main/_dbfs2_alien/vendor/core2-0.4.0)
+   Compiling anstyle-query v1.1.5
+   Compiling lock_api v0.4.11
+   Compiling generic-array v0.14.7
+warning: the feature `maybe_uninit_ref` has been stable since 1.55.0 and no longer requires an attribute to enable
+ --> _dbfs2_alien/vendor/core2-0.4.0/src/lib.rs:1:42
+  |
+1 | #![cfg_attr(feature = "nightly", feature(maybe_uninit_ref))]
+  |                                          ^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(stable_features)]` on by default
+
+   Compiling ahash v0.7.8
+   Compiling ryu v1.0.23
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling itoa v1.0.18
+warning: `core2` (lib) generated 1 warning
+   Compiling regex-syntax v0.8.11
+   Compiling bumpalo v3.14.0
+   Compiling colorchoice v1.0.5
+   Compiling anstream v0.6.21
+   Compiling heck v0.4.1
+   Compiling spin v0.9.8
+   Compiling clap_lex v0.6.0
+   Compiling strsim v0.10.0
+   Compiling bitflags v1.3.2
+   Compiling myn v0.2.2
+   Compiling buddy_system_allocator v0.9.1
+   Compiling clap_builder v4.4.18
+   Compiling humantime v2.4.0
+   Compiling syn v3.0.5
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling syn v2.0.119
+   Compiling digest v0.10.7
+   Compiling termcolor v1.4.1
+   Compiling onlyerror v0.1.5
+   Compiling sha3 v0.10.9
+   Compiling preprint v0.1.0
+   Compiling getrandom v0.2.17
+   Compiling atty v0.2.14
+   Compiling hashbrown v0.12.3
+   Compiling rvfs v0.2.0 (/dev/shm/wp2build/source/Alien-main/_dbfs2_alien/vendor/rvfs-patched)
+   Compiling regex-automata v0.4.18
+warning: the feature `const_weak_new` has been stable since 1.73.0 and no longer requires an attribute to enable
+ --> _dbfs2_alien/vendor/rvfs-patched/src/lib.rs:2:12
+  |
+2 | #![feature(const_weak_new)]
+  |            ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(stable_features)]` on by default
+
+   Compiling serde_derive v1.0.229
+warning: `rvfs` (lib) generated 1 warning
+   Compiling clap_derive v4.4.7
+   Compiling regex v1.13.1
+   Compiling env_logger v0.9.3
+   Compiling clap v4.4.18
+   Compiling bytes v1.12.1
+   Compiling jammdb v0.8.6 (/dev/shm/wp2build/source/Alien-main/_dbfs2_alien/vendor/jammdb-patched)
+warning: variable does not need to be mutable
+   --> _dbfs2_alien/vendor/jammdb-patched/src/tx.rs:394:21
+    |
+394 |                 let mut page = unsafe { &mut *(buf.as_mut_ptr() as *mut Page) };
+    |                     ----^^^^
+    |                     |
+    |                     help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` on by default
+
+warning: function `phase` is never used
+  --> _dbfs2_alien/vendor/jammdb-patched/src/trace.rs:50:8
+   |
+50 | pub fn phase() -> usize {
+   |        ^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: field `0` is never read
+  --> _dbfs2_alien/vendor/jammdb-patched/src/tx.rs:25:8
+   |
+25 |     Ro(RwLockReadGuard<'tx, ()>),
+   |     -- ^^^^^^^^^^^^^^^^^^^^^^^^
+   |     |
+   |     field in this variant
+   |
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+25 |     Ro(()),
+   |        ~~
+
+   Compiling dbop v0.1.0 (/dev/shm/wp2build/source/Alien-main/_dbfs2_alien/vendor/dbop-a4d2b58)
+   Compiling dbfs2 v0.2.0 (/dev/shm/wp2build/source/Alien-main/_dbfs2_alien/dbfs2)
+warning: unused import: `u64`
+  --> _dbfs2_alien/dbfs2/src/inode.rs:23:15
+   |
+23 |     u16, u32, u64, usize, SLICE_SIZE,
+   |               ^^^
+   |
+   = note: `#[warn(unused_imports)]` on by default
+
+warning: `jammdb` (lib) generated 3 warnings (run `cargo fix --lib -p jammdb` to apply 1 suggestion)
+warning: value assigned to `snap_pending` is never read
+   --> _dbfs2_alien/dbfs2/src/ce.rs:747:13
+    |
+747 |     let mut snap_pending = PendingSize::Unchanged;
+    |             ^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` on by default
+
+warning: unnecessary `unsafe` block
+   --> _dbfs2_alien/dbfs2/src/file.rs:418:13
+    |
+418 |             unsafe { BUDDY_ALLOCATOR.lock().dealloc(p, layout) };
+    |             ^^^^^^ unnecessary `unsafe` block
+    |
+    = note: `#[warn(unused_unsafe)]` on by default
+
+warning: unnecessary `unsafe` block
+   --> _dbfs2_alien/dbfs2/src/file.rs:489:13
+    |
+489 |             unsafe { BUDDY_ALLOCATOR.lock().dealloc(last, layout) };
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> _dbfs2_alien/dbfs2/src/file.rs:521:13
+    |
+521 |             unsafe { BUDDY_ALLOCATOR.lock().dealloc(p, layout) };
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: unused variable: `current_size`
+   --> _dbfs2_alien/dbfs2/src/inode.rs:955:9
+    |
+955 |     let current_size = i_size;
+    |         ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_current_size`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: type `SafeDb` is more private than the item `clone_db_gen`
+   --> _dbfs2_alien/dbfs2/src/lib.rs:168:1
+    |
+168 | pub fn clone_db_gen() -> (Arc<SafeDb>, u64) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ function `clone_db_gen` is reachable at visibility `pub`
+    |
+note: but type `SafeDb` is only usable at visibility `pub(crate)`
+   --> _dbfs2_alien/dbfs2/src/lib.rs:128:1
+    |
+128 | struct SafeDb(DB);
+    | ^^^^^^^^^^^^^
+    = note: `#[warn(private_interfaces)]` on by default
+
+warning: method `fully_dirty` is never used
+   --> _dbfs2_alien/dbfs2/src/ce.rs:349:8
+    |
+344 | impl DirtySlice {
+    | --------------- method in this implementation
+...
+349 |     fn fully_dirty(&self) -> bool {
+    |        ^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: `dbfs2` (lib) generated 8 warnings (run `cargo fix --lib -p dbfs2` to apply 1 suggestion)
+warning: `dbfs2` (lib test) generated 8 warnings (8 duplicates)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 21.48s
+     Running unittests src/lib.rs (/dev/shm/wp2build/target/x86_64-unknown-linux-gnu/debug/deps/dbfs2-4498db5bca6ef973)
+
+running 1 test
+test ticket_v2::record_tests::ticket_record_corruption_and_legacy_rejection ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.00s
+

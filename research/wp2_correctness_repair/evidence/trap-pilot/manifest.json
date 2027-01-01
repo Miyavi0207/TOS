@@ -1,0 +1,89 @@
+{
+  "app": "e5ff8f219412f2b90a12591acc63ed225e3ce88213651a2736453123dfb3a0a6",
+  "cases": [
+    {
+      "block": 1,
+      "c": 8,
+      "k": 8,
+      "mode": 2,
+      "uuid": "8321ad64348340ffa7049799c0826ddd",
+      "window_s": 10
+    },
+    {
+      "block": 2,
+      "c": 8,
+      "k": 8,
+      "mode": 2,
+      "uuid": "45aa07c5816943f4ba0be56d415bca3b",
+      "window_s": 10
+    },
+    {
+      "block": 3,
+      "c": 8,
+      "k": 8,
+      "mode": 2,
+      "uuid": "c169da7cac244e958534fc17c04b0b57",
+      "window_s": 10
+    },
+    {
+      "block": 4,
+      "c": 8,
+      "k": 8,
+      "mode": 2,
+      "uuid": "f5b079689a4941268e33542e200633d3",
+      "window_s": 10
+    },
+    {
+      "block": 5,
+      "c": 8,
+      "k": 8,
+      "mode": 2,
+      "uuid": "2aa3f9c082ad481393fff58fd3ddaee6",
+      "window_s": 10
+    },
+    {
+      "block": 6,
+      "c": 8,
+      "k": 8,
+      "mode": 2,
+      "uuid": "c39f37f94f1b4fb6b8f2cce3e764b450",
+      "window_s": 10
+    },
+    {
+      "block": 7,
+      "c": 8,
+      "k": 8,
+      "mode": 2,
+      "uuid": "6cd7aaf947e94d79b554f3cd2871f383",
+      "window_s": 10
+    },
+    {
+      "block": 8,
+      "c": 8,
+      "k": 8,
+      "mode": 2,
+      "uuid": "a12103c3232344abb65a33f86c84b15a",
+      "window_s": 10
+    },
+    {
+      "block": 9,
+      "c": 8,
+      "k": 8,
+      "mode": 2,
+      "uuid": "e14c87acebaf42ffa4a704ccf409e2ca",
+      "window_s": 10
+    },
+    {
+      "block": 10,
+      "c": 8,
+      "k": 8,
+      "mode": 2,
+      "uuid": "d86cf39c387744759a3aa87c9444815f",
+      "window_s": 10
+    }
+  ],
+  "kernel": "7e25672d4d255405ab3e3c586f4f690938274ec0b6690063df88b21680d78a10",
+  "runner": "cd3dcca505c6ed4319480bb4fd49c118ead7af4bc6415605f1af1168fe9c23b3",
+  "scope": "Exploratory SMP4 trap regression, not formal E4",
+  "selector": "f8bf65c12616997b987b926a51a976f64c84dae4d81698a6ed101a1db9081627"
+}

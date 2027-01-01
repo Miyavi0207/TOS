@@ -1,0 +1,309 @@
+{
+  "app": "14a7910d9c3036cdf0e5de8c44ba686959c877a2da66d675e81d4107db5183c4",
+  "cases": [
+    {
+      "block": 1,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "3b2a8b322a2f44a0b5e9d507c2ad08a2",
+      "variant": "full",
+      "window_s": 30
+    },
+    {
+      "block": 1,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "d3cb1211fbcd4511be9e23582089b8ef",
+      "variant": "reserve_cancel",
+      "window_s": 30
+    },
+    {
+      "block": 1,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "ecc226f4da274c938954c384a1f81458",
+      "variant": "no_ticket",
+      "window_s": 30
+    },
+    {
+      "block": 2,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "9e4c754a06424856ba564bc3cc9aee82",
+      "variant": "no_ticket",
+      "window_s": 30
+    },
+    {
+      "block": 2,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "2df93f8094e241038ce223f95e6343ca",
+      "variant": "full",
+      "window_s": 30
+    },
+    {
+      "block": 2,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "8ae6bebba49e4f7e846daf39748eb5ef",
+      "variant": "reserve_cancel",
+      "window_s": 30
+    },
+    {
+      "block": 3,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "e08374c07ee74a0c811090901ef20e62",
+      "variant": "full",
+      "window_s": 30
+    },
+    {
+      "block": 3,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "fb2d5ea318264e59b592d63ddf44131f",
+      "variant": "reserve_cancel",
+      "window_s": 30
+    },
+    {
+      "block": 3,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "ee2ae9ea3bfd44e1b085726dd1518d6c",
+      "variant": "no_ticket",
+      "window_s": 30
+    },
+    {
+      "block": 4,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "8205e5d18dfa4289b24d8d3dda604c08",
+      "variant": "no_ticket",
+      "window_s": 30
+    },
+    {
+      "block": 4,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "27e3053c67454d53b4cb613118682988",
+      "variant": "full",
+      "window_s": 30
+    },
+    {
+      "block": 4,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "d8bd40c9583242a8bdaec67c59e6e7d2",
+      "variant": "reserve_cancel",
+      "window_s": 30
+    },
+    {
+      "block": 5,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "d1256e2f5d1c47a0a915e341470badd1",
+      "variant": "full",
+      "window_s": 30
+    },
+    {
+      "block": 5,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "55d869cfd0b3430b940b86a86d6a8260",
+      "variant": "no_ticket",
+      "window_s": 30
+    },
+    {
+      "block": 5,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "41caff9cf82b41b0b59bc90e33a57214",
+      "variant": "reserve_cancel",
+      "window_s": 30
+    },
+    {
+      "block": 6,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "fc7b82bf016c43dc97fd4e1aa2898623",
+      "variant": "no_ticket",
+      "window_s": 30
+    },
+    {
+      "block": 6,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "e014cda47e544f66b17e4cf893697137",
+      "variant": "reserve_cancel",
+      "window_s": 30
+    },
+    {
+      "block": 6,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "7da31f3a6bd24c7ebdaab302243ce730",
+      "variant": "full",
+      "window_s": 30
+    },
+    {
+      "block": 7,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "ea9d98900a0943479dcb09eaa0366a16",
+      "variant": "no_ticket",
+      "window_s": 30
+    },
+    {
+      "block": 7,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "de1c7ad59c1a40ea922f81ad420ef63e",
+      "variant": "reserve_cancel",
+      "window_s": 30
+    },
+    {
+      "block": 7,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "fd926e36d10246318a76ddf511c18b22",
+      "variant": "full",
+      "window_s": 30
+    },
+    {
+      "block": 8,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "9a7b208c3132439fa4c2f1108af9d200",
+      "variant": "full",
+      "window_s": 30
+    },
+    {
+      "block": 8,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "48a3c0be05754890a728015f07853fcf",
+      "variant": "reserve_cancel",
+      "window_s": 30
+    },
+    {
+      "block": 8,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "696664c12f4b40cdadcf57873a06ec65",
+      "variant": "no_ticket",
+      "window_s": 30
+    },
+    {
+      "block": 9,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "15832331322e43bdad1e064be2e7e0cd",
+      "variant": "no_ticket",
+      "window_s": 30
+    },
+    {
+      "block": 9,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "df765d9fb68b4d718d387aeb857241a5",
+      "variant": "full",
+      "window_s": 30
+    },
+    {
+      "block": 9,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "2db46972ff124a26920cc9cc59346f48",
+      "variant": "reserve_cancel",
+      "window_s": 30
+    },
+    {
+      "block": 10,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "72a7a03ba1a94508a8f63f46717b405c",
+      "variant": "reserve_cancel",
+      "window_s": 30
+    },
+    {
+      "block": 10,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "c6eafe2ca321467db2bd2e7d913277ce",
+      "variant": "full",
+      "window_s": 30
+    },
+    {
+      "block": 10,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "b06b32b790ab4b2d9648b16b9d8a655d",
+      "variant": "no_ticket",
+      "window_s": 30
+    }
+  ],
+  "kernel": "95482d55d63627401242a9bd4b06006118feeb667c057eae325a308629e77831",
+  "runner": "266f902b7cf361d7ce528fdc5d15f622407e76e343c68a7c2b7b16fd8394dd98",
+  "scope": "E6 A1/A2 performance; no_ticket returns success token, not a durable ticket",
+  "selector": "f8bf65c12616997b987b926a51a976f64c84dae4d81698a6ed101a1db9081627"
+}

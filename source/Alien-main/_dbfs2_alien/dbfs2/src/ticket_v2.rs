@@ -114,3 +114,62 @@ pub(crate) fn status(tx: &jammdb::Tx<'_>, ticket: u64, members: Option<&[u64]>) 
     }
     Ok(true)
 }
+
+#[cfg(test)]
+mod record_tests {
+    use super::*;
+    use alloc::sync::Arc;
+    use jammdb::DB;
+
+    fn database() -> DB {
+        DB::open::<jammdb::memfile::FileOpenOptions, _>(
+            Arc::new(jammdb::memfile::FakeMap), "wp2-ticket-record-test"
+        ).unwrap()
+    }
+
+    fn put(db: &DB, bucket: &[u8], key: &[u8], value: &[u8]) {
+        let tx = db.tx(true).unwrap();
+        tx.get_or_create_bucket(bucket).unwrap().put(key, value).unwrap();
+        tx.commit().unwrap();
+    }
+
+    #[test]
+    fn ticket_record_corruption_and_legacy_rejection() {
+        let db = database();
+        let id = [0x42u8; 16];
+        provision(id).unwrap();
+        let tx = db.tx(true).unwrap();
+        let ticket = write_record(&tx, &[(7, 1), (9, 2)]).unwrap();
+        tx.commit().unwrap();
+        let key = ticket.to_be_bytes();
+        {
+            let tx = db.tx(false).unwrap();
+            assert!(matches!(status(&tx, ticket, Some(&[7, 9])), Ok(true)));
+            assert!(matches!(status(&tx, ticket, Some(&[7])), Err(DbfsError::InvalidArgument)));
+        }
+        let mut record = alloc::vec![2];
+        record.extend_from_slice(&id);
+        record.extend_from_slice(&7u64.to_be_bytes());
+        record.extend_from_slice(&1u64.to_be_bytes());
+        let good = record.clone();
+        record[0] = 1;
+        put(&db, b"ce_group_commits_v2", &key, &record);
+        assert!(matches!(status(&db.tx(false).unwrap(), ticket, None), Err(DbfsError::Io)));
+        put(&db, b"ce_group_commits_v2", &key, &good[..20]);
+        assert!(matches!(status(&db.tx(false).unwrap(), ticket, None), Err(DbfsError::Io)));
+        let mut duplicate = good.clone();
+        duplicate.extend_from_slice(&good[17..]);
+        put(&db, b"ce_group_commits_v2", &key, &duplicate);
+        assert!(matches!(status(&db.tx(false).unwrap(), ticket, None), Err(DbfsError::Io)));
+        let mut zero_seq = good.clone();
+        zero_seq[25..33].fill(0);
+        put(&db, b"ce_group_commits_v2", &key, &zero_seq);
+        assert!(matches!(status(&db.tx(false).unwrap(), ticket, None), Err(DbfsError::Io)));
+        put(&db, b"ce_group_commits_v2", &key, &good);
+        put(&db, b"ce_meta", b"next_ticket", &[0u8; 8]);
+        assert!(matches!(status(&db.tx(false).unwrap(), ticket, None), Err(DbfsError::Io)));
+        let legacy = (ticket + 1).to_be_bytes();
+        put(&db, b"ce_group_commits_v1", &legacy, b"legacy");
+        assert!(matches!(status(&db.tx(false).unwrap(), ticket + 1, None), Err(DbfsError::InvalidArgument)));
+    }
+}

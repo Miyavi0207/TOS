@@ -1,0 +1,118 @@
+{
+  "scope": "E6 A1/A2 only; variant/full ratios within randomized blocks",
+  "invalid": [],
+  "comparisons": {
+    "no_ticket": {
+      "paired_blocks": 10,
+      "variant_over_full": {
+        "median_commit_us": {
+          "ratio": 0.9709685620147361,
+          "ci95": [
+            0.9336438476543074,
+            1.0063399547995717
+          ],
+          "median_paired_difference": -5041.0
+        },
+        "tp_itt": {
+          "ratio": 1.0270182526513238,
+          "ci95": [
+            1.0,
+            1.0837121212121212
+          ],
+          "median_paired_difference": 0.15000000000000036
+        },
+        "flush_per_batch": {
+          "ratio": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "median_paired_difference": 0.0
+        },
+        "writes_per_batch": {
+          "ratio": 0.7833618266454088,
+          "ci95": [
+            0.7824552462066252,
+            0.7839965019676433
+          ],
+          "median_paired_difference": -3.0420424211817325
+        },
+        "bytes_per_batch": {
+          "ratio": 0.9861398802714914,
+          "ci95": [
+            0.985887959368507,
+            0.98619512454075
+          ],
+          "median_paired_difference": -3819.4673928271222
+        },
+        "tx_attempts_per_batch": {
+          "ratio": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "median_paired_difference": 0.0
+        }
+      }
+    },
+    "reserve_cancel": {
+      "paired_blocks": 10,
+      "variant_over_full": {
+        "median_commit_us": {
+          "ratio": 1.0216045848005628,
+          "ci95": [
+            0.8520580007100642,
+            1.2391251465721833
+          ],
+          "median_paired_difference": 3673.25
+        },
+        "tp_itt": {
+          "ratio": 0.9763960451190642,
+          "ci95": [
+            0.8331234763040158,
+            1.196969696969697
+          ],
+          "median_paired_difference": -0.1333333333333333
+        },
+        "flush_per_batch": {
+          "ratio": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "median_paired_difference": 0.0
+        },
+        "writes_per_batch": {
+          "ratio": 1.0000762824203795,
+          "ci95": [
+            0.9986798801453973,
+            1.0016000180920772
+          ],
+          "median_paired_difference": 0.0010706396901287718
+        },
+        "bytes_per_batch": {
+          "ratio": 1.000017945255311,
+          "ci95": [
+            0.9997128123744102,
+            1.0002736067024747
+          ],
+          "median_paired_difference": 4.945179562550038
+        },
+        "tx_attempts_per_batch": {
+          "ratio": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "median_paired_difference": 0.0
+        }
+      }
+    }
+  },
+  "limitations": [
+    "No-ticket returns a synthetic success token and lacks the durable decision record.",
+    "Reserve-cancel adds a separate reservation cycle; it does not isolate all reservation costs.",
+    "Writes count adapter calls; transaction counts are attempts. QEMU durable-shadow is not physical power loss.",
+    "A3 and other ablations remain untested. Bootstrap intervals resample the ten blocks."
+  ]
+}
