@@ -1,0 +1,129 @@
+{
+  "attempts": 3,
+  "batches": [
+    {
+      "commit_us": 275882,
+      "finish_us": 279725
+    },
+    {
+      "commit_us": 253145,
+      "finish_us": 1536664
+    },
+    {
+      "commit_us": 310502,
+      "finish_us": 2850872
+    },
+    {
+      "commit_us": 260139,
+      "finish_us": 4115556
+    },
+    {
+      "commit_us": 238989,
+      "finish_us": 5358050
+    },
+    {
+      "commit_us": 248723,
+      "finish_us": 6610072
+    },
+    {
+      "commit_us": 244788,
+      "finish_us": 7858183
+    },
+    {
+      "commit_us": 234852,
+      "finish_us": 9096285
+    },
+    {
+      "commit_us": 254682,
+      "finish_us": 10354384
+    },
+    {
+      "commit_us": 249166,
+      "finish_us": 11606788
+    },
+    {
+      "commit_us": 247007,
+      "finish_us": 12857004
+    },
+    {
+      "commit_us": 237586,
+      "finish_us": 14098289
+    },
+    {
+      "commit_us": 244591,
+      "finish_us": 15346011
+    },
+    {
+      "commit_us": 248516,
+      "finish_us": 16597736
+    },
+    {
+      "commit_us": 238583,
+      "finish_us": 17839687
+    },
+    {
+      "commit_us": 237463,
+      "finish_us": 19080348
+    },
+    {
+      "commit_us": 235154,
+      "finish_us": 20319657
+    },
+    {
+      "commit_us": 242959,
+      "finish_us": 21565816
+    },
+    {
+      "commit_us": 253496,
+      "finish_us": 22822493
+    },
+    {
+      "commit_us": 238250,
+      "finish_us": 24065281
+    },
+    {
+      "commit_us": 247344,
+      "finish_us": 25315856
+    },
+    {
+      "commit_us": 234741,
+      "finish_us": 26554762
+    },
+    {
+      "commit_us": 240132,
+      "finish_us": 27799245
+    },
+    {
+      "commit_us": 236897,
+      "finish_us": 29039389
+    }
+  ],
+  "block": 10,
+  "calibration": false,
+  "interval_ms": 1000,
+  "k": 8,
+  "log_sha256": "41c6f027d120394ef3636a95956d65cedae50b062eb40ad13aef2a74af160155",
+  "metrics": {
+    "bytes": 7324608,
+    "calls": 192,
+    "elapsed_us": 30039975,
+    "flush": 384,
+    "interval_ms": 1000,
+    "k": 8,
+    "median_commit_us": 244689.5,
+    "mode": 1,
+    "n_tx_main_expected": 192,
+    "p": 4096,
+    "success": 24,
+    "tail": 0,
+    "tp_itt": 0.8,
+    "tx_attempts": 192,
+    "window_s": 30,
+    "writes": 768
+  },
+  "mode": 1,
+  "p": 4096,
+  "pass": true,
+  "uuid": "ca2f521763bd420e97b8647e26db9b22",
+  "window_s": 30
+}

@@ -1,0 +1,2210 @@
+{
+  "app": "600f222e10b6c7c552807cac092b279df25c9807db750a7ef279cb4cff55203f",
+  "cases": [
+    {
+      "block": 1,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 1,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "148a833241b7451fae8588c9501faecf",
+      "window_s": 10
+    },
+    {
+      "block": 1,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 1,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "eed72146ef05462c81c5c6dd1a2efb20",
+      "window_s": 10
+    },
+    {
+      "block": 2,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 1,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "31797cf8c4924292bbe7e47befa463cc",
+      "window_s": 10
+    },
+    {
+      "block": 2,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 1,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "17c34ba6fe9e4dc89656a37f88480403",
+      "window_s": 10
+    },
+    {
+      "block": 3,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 1,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "32b8498bcd5040a68422b20f08d52e81",
+      "window_s": 10
+    },
+    {
+      "block": 3,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 1,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "3e37872b61f2453892aecf8a4bc00cec",
+      "window_s": 10
+    },
+    {
+      "block": 4,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 1,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "9364c3b706d249d0b77d2f07f314dc65",
+      "window_s": 10
+    },
+    {
+      "block": 4,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 1,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "975a196d85fc42a385a5f638bd2f0b91",
+      "window_s": 10
+    },
+    {
+      "block": 5,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 1,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "7e87fcc04c0b4d179d3aaef8ea9d98e0",
+      "window_s": 10
+    },
+    {
+      "block": 5,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 1,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "59e0c4b68ea94991ab4f452850d7b67b",
+      "window_s": 10
+    },
+    {
+      "block": 6,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 1,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "bf0870b5b1a84153bcf6efb12719c055",
+      "window_s": 10
+    },
+    {
+      "block": 6,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 1,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "5391d80282264d779ec9e4ce2549ce64",
+      "window_s": 10
+    },
+    {
+      "block": 7,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 1,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "20fc407bbbc048ac861af5568ae0caff",
+      "window_s": 10
+    },
+    {
+      "block": 7,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 1,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "964f3059acc14e0abb0e5124cb3837ec",
+      "window_s": 10
+    },
+    {
+      "block": 8,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 1,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "7f9c4d86bff24df6b1d48d95f13ae332",
+      "window_s": 10
+    },
+    {
+      "block": 8,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 1,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "6c81bc967b27452f86d3d27e35e035f7",
+      "window_s": 10
+    },
+    {
+      "block": 9,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 1,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "20753a7504dc4652854e78224e331acc",
+      "window_s": 10
+    },
+    {
+      "block": 9,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 1,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "e6faa11a13a246958a7bda0ceadaa534",
+      "window_s": 10
+    },
+    {
+      "block": 10,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 1,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "a3c4525e02b04f80b1dfafeccc19e708",
+      "window_s": 10
+    },
+    {
+      "block": 10,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 1,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "2df6b384dc9b426195f372bbb84c3e19",
+      "window_s": 10
+    },
+    {
+      "block": 1,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 2,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "873291922ea5469fbee3729ebdf61835",
+      "window_s": 10
+    },
+    {
+      "block": 1,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 2,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "bf0a9f7fb2fd471fb66bb5a187ec1c27",
+      "window_s": 10
+    },
+    {
+      "block": 2,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 2,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "69bc6d282f1f4d43af9301f1d3f18e62",
+      "window_s": 10
+    },
+    {
+      "block": 2,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 2,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "792655b351834acb811d141ee126341d",
+      "window_s": 10
+    },
+    {
+      "block": 3,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 2,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "b852211178a8469cbd8519d1af413bad",
+      "window_s": 10
+    },
+    {
+      "block": 3,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 2,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "7b3ed87914064acf83c4f7f27e992336",
+      "window_s": 10
+    },
+    {
+      "block": 4,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 2,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "3870fa96f3d64100a1c1e1ec26ed848d",
+      "window_s": 10
+    },
+    {
+      "block": 4,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 2,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "f525cac1d23b4f789031261e084d589a",
+      "window_s": 10
+    },
+    {
+      "block": 5,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 2,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "f6d9aeef98a143079c9627bdc5f8e947",
+      "window_s": 10
+    },
+    {
+      "block": 5,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 2,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "4afd251fdc054d479dbe837631142a62",
+      "window_s": 10
+    },
+    {
+      "block": 6,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 2,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "d44578fb503c4cf8b223b89578ad89e2",
+      "window_s": 10
+    },
+    {
+      "block": 6,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 2,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "6679b46234934169872083c8a9ad75e5",
+      "window_s": 10
+    },
+    {
+      "block": 7,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 2,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "a478ca6dd9894c8ca58a051e806ab0c2",
+      "window_s": 10
+    },
+    {
+      "block": 7,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 2,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "4aa7ee7e38b24a14892c939b00acb0f7",
+      "window_s": 10
+    },
+    {
+      "block": 8,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 2,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "24bb44c42aea4886b349a7c213c7ebf3",
+      "window_s": 10
+    },
+    {
+      "block": 8,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 2,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "59b5e3e3c85a429a90d015e19e1e0793",
+      "window_s": 10
+    },
+    {
+      "block": 9,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 2,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "7dbc4b6f3b5b450e9ee27a5693157498",
+      "window_s": 10
+    },
+    {
+      "block": 9,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 2,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "ff4246946f3c49d1afdbbe7d64b9aae3",
+      "window_s": 10
+    },
+    {
+      "block": 10,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 2,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "194cd35cb1724500a69ad9706e927533",
+      "window_s": 10
+    },
+    {
+      "block": 10,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 2,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "3d27fe8d4b6b4f96921e6feb2ee9bb47",
+      "window_s": 10
+    },
+    {
+      "block": 1,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 4,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "dd8dd5515eba44d8a0da0bec6163b507",
+      "window_s": 10
+    },
+    {
+      "block": 1,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 4,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "b5d2a72d8c474ef3b78490d5830606d1",
+      "window_s": 10
+    },
+    {
+      "block": 2,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 4,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "8cbccb8ac18c49d3a5ce5a66a3364146",
+      "window_s": 10
+    },
+    {
+      "block": 2,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 4,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "161eecf5a5954ce5ab25317ea38057bf",
+      "window_s": 10
+    },
+    {
+      "block": 3,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 4,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "2b8a752fcb374b25b5d06c51f64f0f0d",
+      "window_s": 10
+    },
+    {
+      "block": 3,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 4,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "ad621eafcd6046fb932dec4bb23929a7",
+      "window_s": 10
+    },
+    {
+      "block": 4,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 4,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "bf8d85ca6c9946d4a763dcf7f0c095e5",
+      "window_s": 10
+    },
+    {
+      "block": 4,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 4,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "47eb3641d0d94a3e895043aae3680d38",
+      "window_s": 10
+    },
+    {
+      "block": 5,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 4,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "3df259544dd64948ab60ee00fd0207c8",
+      "window_s": 10
+    },
+    {
+      "block": 5,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 4,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "aa11975d78414121a0de3f47d147f965",
+      "window_s": 10
+    },
+    {
+      "block": 6,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 4,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "5f99e149b85e448b966a70797b4fcfc4",
+      "window_s": 10
+    },
+    {
+      "block": 6,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 4,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "0cac58b5c2de4a4683dc4634bd291722",
+      "window_s": 10
+    },
+    {
+      "block": 7,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 4,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "73653f4e247346c298b7c632080818ca",
+      "window_s": 10
+    },
+    {
+      "block": 7,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 4,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "c46f315aae7346e499506a7ca690e1b1",
+      "window_s": 10
+    },
+    {
+      "block": 8,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 4,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "1d578b58892e4007be65d218cc117c8c",
+      "window_s": 10
+    },
+    {
+      "block": 8,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 4,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "c9dc864248aa49c193cfd8ce9ccd7b8f",
+      "window_s": 10
+    },
+    {
+      "block": 9,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 4,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "257226c295ab4e8da6ca7eba83f3a382",
+      "window_s": 10
+    },
+    {
+      "block": 9,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 4,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "23bbeab6b0534e6c90c3b0c1838a5d7c",
+      "window_s": 10
+    },
+    {
+      "block": 10,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 4,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "6c7642575fd44744884f580af1fb6917",
+      "window_s": 10
+    },
+    {
+      "block": 10,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 4,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "391b209c0fd840f29dd5fa9be29b8e3a",
+      "window_s": 10
+    },
+    {
+      "block": 1,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "44cb2fe408cc4146a3a8bf41ace701ea",
+      "window_s": 20
+    },
+    {
+      "block": 1,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "10b58205652c4959904790bf080ec694",
+      "window_s": 20
+    },
+    {
+      "block": 2,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "a64e7518a6d74261a292f034e12e9c5d",
+      "window_s": 20
+    },
+    {
+      "block": 2,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "75567b58f3af40bf97078371f51d49db",
+      "window_s": 20
+    },
+    {
+      "block": 3,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "5163f8db784f4428affc23fc6b51acc2",
+      "window_s": 20
+    },
+    {
+      "block": 3,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "b5bcea4b99e24769ba9349121cf68dae",
+      "window_s": 20
+    },
+    {
+      "block": 4,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "539b32cbe279454fb2c8b68df678806b",
+      "window_s": 20
+    },
+    {
+      "block": 4,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "8430fb7a91ff47a8bc2a6dbb0c416c61",
+      "window_s": 20
+    },
+    {
+      "block": 5,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "4ae080f116f547a1a789f7cb80ff631b",
+      "window_s": 20
+    },
+    {
+      "block": 5,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "a28bd67bc15647099e7c3517f66860e6",
+      "window_s": 20
+    },
+    {
+      "block": 6,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "6dbf2faacd374c748ce0a86d363d1255",
+      "window_s": 20
+    },
+    {
+      "block": 6,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "50294a5d7c074fe1bbe2013311db2f73",
+      "window_s": 20
+    },
+    {
+      "block": 7,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "f45e91f657e140f2bbf96f3df74bbcb7",
+      "window_s": 20
+    },
+    {
+      "block": 7,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "ae0a0582f7d34683a77ad532bd625608",
+      "window_s": 20
+    },
+    {
+      "block": 8,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "5e67cdf3a08f49149bdb16d27c4a2fd7",
+      "window_s": 20
+    },
+    {
+      "block": 8,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "1efcd3cf7d3244eba66910b7db20ca69",
+      "window_s": 20
+    },
+    {
+      "block": 9,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "4b9eef07f4ae474e88381e19a14f9916",
+      "window_s": 20
+    },
+    {
+      "block": 9,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "7ea76fcaa17d4e5aaac7a1f768cab8fa",
+      "window_s": 20
+    },
+    {
+      "block": 10,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "e59379e9d2fa44ba898cf6ae61ed4479",
+      "window_s": 20
+    },
+    {
+      "block": 10,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "f6f717b4eaa842738d70e1d0650e90b1",
+      "window_s": 20
+    },
+    {
+      "block": 1,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 16,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "d80d1d7c57a44311b23d30b0dd32072e",
+      "window_s": 30
+    },
+    {
+      "block": 1,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 16,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "fa582c65304545b18bd62b214bc0f050",
+      "window_s": 30
+    },
+    {
+      "block": 2,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 16,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "148dee377df14c67816113eb4f36bf88",
+      "window_s": 30
+    },
+    {
+      "block": 2,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 16,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "6142b2cdb82c482d864e44d4a51b3961",
+      "window_s": 30
+    },
+    {
+      "block": 3,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 16,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "ccb4ad0e86754e8798fd2aed76bd458c",
+      "window_s": 30
+    },
+    {
+      "block": 3,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 16,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "4b7e5022e6bf4cfc9cfff01134fb4d96",
+      "window_s": 30
+    },
+    {
+      "block": 4,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 16,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "8e594cf491484378aaab05537e703612",
+      "window_s": 30
+    },
+    {
+      "block": 4,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 16,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "482d62879c934da4b8419aeb5b8df238",
+      "window_s": 30
+    },
+    {
+      "block": 5,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 16,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "7fcbc831f2424c03bb9c14ff199c91b4",
+      "window_s": 30
+    },
+    {
+      "block": 5,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 16,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "9b8cf4b301f84c4f8ebe53de50709240",
+      "window_s": 30
+    },
+    {
+      "block": 6,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 16,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "93981b3bd9584073a8e9d6bc593d6b75",
+      "window_s": 30
+    },
+    {
+      "block": 6,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 16,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "c9baee603d56462f893e53e3451a8c9c",
+      "window_s": 30
+    },
+    {
+      "block": 7,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 16,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "e0d51faa32b443368d3f46debc7d8ce6",
+      "window_s": 30
+    },
+    {
+      "block": 7,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 16,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "762620f8defc47399c62efd338ad23ce",
+      "window_s": 30
+    },
+    {
+      "block": 8,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 16,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "7082e93fb6ba41e48dcf378c1573113b",
+      "window_s": 30
+    },
+    {
+      "block": 8,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 16,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "02e4a6ed7d8c4299a5837e47fadb4a4c",
+      "window_s": 30
+    },
+    {
+      "block": 9,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 16,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "07f4bdd78b504e169fa8e305bb099755",
+      "window_s": 30
+    },
+    {
+      "block": 9,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 16,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "1a75adcda8e24924bc1d6a52c59ce583",
+      "window_s": 30
+    },
+    {
+      "block": 10,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 16,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "313e45a42a824224be2ef86e4177b25e",
+      "window_s": 30
+    },
+    {
+      "block": 10,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 16,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "c2b81f116c934632a4e5c0c2fef9ddcb",
+      "window_s": 30
+    },
+    {
+      "block": 1,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 32,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "8df3571834d143be987fe6d861e740a2",
+      "window_s": 50
+    },
+    {
+      "block": 1,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 32,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "6d155a9fb8dc471ab934952b51bbedab",
+      "window_s": 50
+    },
+    {
+      "block": 2,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 32,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "565b99a5bbba4491ba1e439e70b24fba",
+      "window_s": 50
+    },
+    {
+      "block": 2,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 32,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "31db62df8f2c4630ae3c40a1309ec75d",
+      "window_s": 50
+    },
+    {
+      "block": 3,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 32,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "e61e3ecd13584d1292e7762a78f3e297",
+      "window_s": 50
+    },
+    {
+      "block": 3,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 32,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "2f1e792632fe47a48906a74b0e792653",
+      "window_s": 50
+    },
+    {
+      "block": 4,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 32,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "73744ea0b71f4add9b91515568339ceb",
+      "window_s": 50
+    },
+    {
+      "block": 4,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 32,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "8efc46cc13d34ec2823d68a970dcda17",
+      "window_s": 50
+    },
+    {
+      "block": 5,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 32,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "9879df42d5d44b92926db207f743253d",
+      "window_s": 50
+    },
+    {
+      "block": 5,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 32,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "67e9cdcfbe974cb1b01d293652f577fe",
+      "window_s": 50
+    },
+    {
+      "block": 6,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 32,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "b5453c6767804c33b8fc75d5dc1cc3c6",
+      "window_s": 50
+    },
+    {
+      "block": 6,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 32,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "1d51292c74e84c78b72ddf4768d81531",
+      "window_s": 50
+    },
+    {
+      "block": 7,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 32,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "c6ce42ea68074f24983be8c79670bd47",
+      "window_s": 50
+    },
+    {
+      "block": 7,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 32,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "2090e05c8047438a81dad25f16fc6b63",
+      "window_s": 50
+    },
+    {
+      "block": 8,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 32,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "c5ed913abbf642e98b79e91561803154",
+      "window_s": 50
+    },
+    {
+      "block": 8,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 32,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "d165513de46a4001bb8a84c1387cfc7c",
+      "window_s": 50
+    },
+    {
+      "block": 9,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 32,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "5312f391c1754c92ac802a230ccc7860",
+      "window_s": 50
+    },
+    {
+      "block": 9,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 32,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "dbebada5469945c98610a89978edb9f0",
+      "window_s": 50
+    },
+    {
+      "block": 10,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 32,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "1ee0415def874f8e9cf25e684380f345",
+      "window_s": 50
+    },
+    {
+      "block": 10,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 32,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "04aa703fbf2c406e8a4a12da65a39035",
+      "window_s": 50
+    },
+    {
+      "block": 1,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 64,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "ad8e3fb489a643c49e24482f8579f8a1",
+      "window_s": 110
+    },
+    {
+      "block": 1,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 64,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "f2b9db401f6c4d8c81ed94eb13b615a6",
+      "window_s": 110
+    },
+    {
+      "block": 2,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 64,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "b021609f0db14f6b90fa97534b93f702",
+      "window_s": 110
+    },
+    {
+      "block": 2,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 64,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "9ef815ea138c4079a973a967944cc055",
+      "window_s": 110
+    },
+    {
+      "block": 3,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 64,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "b86f353a79f7408a9dda730e10e02211",
+      "window_s": 110
+    },
+    {
+      "block": 3,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 64,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "7a0fb3c8ba1a47deaf3f9c046970fe43",
+      "window_s": 110
+    },
+    {
+      "block": 4,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 64,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "01f0e91f81a841b381bc1812b2c2c1b5",
+      "window_s": 110
+    },
+    {
+      "block": 4,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 64,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "8912b22751a448c6a2c578e60e5742b3",
+      "window_s": 110
+    },
+    {
+      "block": 5,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 64,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "0af29a802db94243a2ff192cd3854ab7",
+      "window_s": 110
+    },
+    {
+      "block": 5,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 64,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "61ba956c3df2452d9b9238c3cc5f00fc",
+      "window_s": 110
+    },
+    {
+      "block": 6,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 64,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "704dafa7869d4393a43bca11bb5864c7",
+      "window_s": 110
+    },
+    {
+      "block": 6,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 64,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "6a8c26f8cfc64ff984c92ddb26d8eb73",
+      "window_s": 110
+    },
+    {
+      "block": 7,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 64,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "f16ca5ef16e247218c20caf7ad65bb96",
+      "window_s": 110
+    },
+    {
+      "block": 7,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 64,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "9bae3891299544959b09e2778970e3c3",
+      "window_s": 110
+    },
+    {
+      "block": 8,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 64,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "27d0531f1a7e47b082aa0802927f2612",
+      "window_s": 110
+    },
+    {
+      "block": 8,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 64,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "6f890c9e4fdd4570857687d692674abc",
+      "window_s": 110
+    },
+    {
+      "block": 9,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 64,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "a5c3de2fde444008ac836c83d2cfd57a",
+      "window_s": 110
+    },
+    {
+      "block": 9,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 64,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "74a16f5c878d4a65be105d426f3d46d5",
+      "window_s": 110
+    },
+    {
+      "block": 10,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 64,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "db95bcc97c194f22992797a7c6b7543c",
+      "window_s": 110
+    },
+    {
+      "block": 10,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 64,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "6510cc7d46e048e4ba6daf7764775c6d",
+      "window_s": 110
+    },
+    {
+      "block": 1,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 32768,
+      "uuid": "6f098a4bf99143a687cafeff93078001",
+      "window_s": 20
+    },
+    {
+      "block": 1,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 32768,
+      "uuid": "cb9091c4a735419f8973571f143092a6",
+      "window_s": 20
+    },
+    {
+      "block": 2,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 32768,
+      "uuid": "e1d2cff507f045de8748ef226b06303c",
+      "window_s": 20
+    },
+    {
+      "block": 2,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 32768,
+      "uuid": "777eb191c5b648e3bc50984460a1545f",
+      "window_s": 20
+    },
+    {
+      "block": 3,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 32768,
+      "uuid": "17505e49e75e40bda27ab47ea9649064",
+      "window_s": 20
+    },
+    {
+      "block": 3,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 32768,
+      "uuid": "83149cdce2044a5eb3545b85d5679657",
+      "window_s": 20
+    },
+    {
+      "block": 4,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 32768,
+      "uuid": "fbdbff77b0e14d3b95ab5810b2d7be8f",
+      "window_s": 20
+    },
+    {
+      "block": 4,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 32768,
+      "uuid": "56a5302edba047f09ba424d7a3dedd53",
+      "window_s": 20
+    },
+    {
+      "block": 5,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 32768,
+      "uuid": "6310d7597b7a4eb3a312fe64911e7d4b",
+      "window_s": 20
+    },
+    {
+      "block": 5,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 32768,
+      "uuid": "592b5700ad5a4a55b816694512fad060",
+      "window_s": 20
+    },
+    {
+      "block": 6,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 32768,
+      "uuid": "6f24b061805d4cbe97c2809a87169aeb",
+      "window_s": 20
+    },
+    {
+      "block": 6,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 32768,
+      "uuid": "a05fd9cedd6c46deae6593579ac5e35d",
+      "window_s": 20
+    },
+    {
+      "block": 7,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 32768,
+      "uuid": "abef3a4cc6424d02a59117b3818a8080",
+      "window_s": 20
+    },
+    {
+      "block": 7,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 32768,
+      "uuid": "8533d9f160dd44cb88d933b5847f80ae",
+      "window_s": 20
+    },
+    {
+      "block": 8,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 32768,
+      "uuid": "af858836fa1b4417a3092fb0f43bb0e9",
+      "window_s": 20
+    },
+    {
+      "block": 8,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 32768,
+      "uuid": "abaa35d751e042d4881f2013e62f2c93",
+      "window_s": 20
+    },
+    {
+      "block": 9,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 32768,
+      "uuid": "41f71b886a24495f8d1fe1d9dc601881",
+      "window_s": 20
+    },
+    {
+      "block": 9,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 32768,
+      "uuid": "e3b1421c92a54348bef0743b74848892",
+      "window_s": 20
+    },
+    {
+      "block": 10,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 32768,
+      "uuid": "83518ed3f4644610a0dc3e612ba1e8c9",
+      "window_s": 20
+    },
+    {
+      "block": 10,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 32768,
+      "uuid": "d437bc05b041469ab140962c17b01f60",
+      "window_s": 20
+    },
+    {
+      "block": 1,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 131072,
+      "uuid": "15ccbcc6db7041b18152189d7dbb5366",
+      "window_s": 50
+    },
+    {
+      "block": 1,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 131072,
+      "uuid": "f4271cc732984090b8651bfec7494d29",
+      "window_s": 50
+    },
+    {
+      "block": 2,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 131072,
+      "uuid": "7a8e6a29dd9b4f97ba2c20b911359106",
+      "window_s": 50
+    },
+    {
+      "block": 2,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 131072,
+      "uuid": "34a710fdd6444199b87b6a464d0851bb",
+      "window_s": 50
+    },
+    {
+      "block": 3,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 131072,
+      "uuid": "002d5f39e51c40999f99b4a1dddb9821",
+      "window_s": 50
+    },
+    {
+      "block": 3,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 131072,
+      "uuid": "f14a165035934297b54870191116c544",
+      "window_s": 50
+    },
+    {
+      "block": 4,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 131072,
+      "uuid": "0157559f74f24c45b6ea5ef3705d8e14",
+      "window_s": 50
+    },
+    {
+      "block": 4,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 131072,
+      "uuid": "f6939cec4be84b58987e984ac4b11a62",
+      "window_s": 50
+    },
+    {
+      "block": 5,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 131072,
+      "uuid": "930abfd9d23c4f8c99821fb80c7a7b85",
+      "window_s": 50
+    },
+    {
+      "block": 5,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 131072,
+      "uuid": "105879bd974d4c2db323cf5eccf892cc",
+      "window_s": 50
+    },
+    {
+      "block": 6,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 131072,
+      "uuid": "a0f59c0253e84a69b14550f7f48e216b",
+      "window_s": 50
+    },
+    {
+      "block": 6,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 131072,
+      "uuid": "2e18743dd56e416bb08e415692eff1d4",
+      "window_s": 50
+    },
+    {
+      "block": 7,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 131072,
+      "uuid": "f2808ca77d7449ccaad14972ab69f156",
+      "window_s": 50
+    },
+    {
+      "block": 7,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 131072,
+      "uuid": "c7717dba17c54a0cbfa72d7f558b1e58",
+      "window_s": 50
+    },
+    {
+      "block": 8,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 131072,
+      "uuid": "314c5042c4e24a2f98f6f57967c0756e",
+      "window_s": 50
+    },
+    {
+      "block": 8,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 131072,
+      "uuid": "8c8331b09454403995255588b1d508e1",
+      "window_s": 50
+    },
+    {
+      "block": 9,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 131072,
+      "uuid": "f6b9d6e1972642088f183b09e5b22ab3",
+      "window_s": 50
+    },
+    {
+      "block": 9,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 131072,
+      "uuid": "4ba7ede316d34901a7d8c9644a57739e",
+      "window_s": 50
+    },
+    {
+      "block": 10,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 131072,
+      "uuid": "a9dc30ae7c9141c597900dbb2e5c8617",
+      "window_s": 50
+    },
+    {
+      "block": 10,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 131072,
+      "uuid": "41009d5d41d94929b031f61dc801b8ca",
+      "window_s": 50
+    },
+    {
+      "block": 1,
+      "calibration": false,
+      "interval_ms": 100,
+      "k": 8,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "2c3058d587874084af2837528ce0cb22",
+      "window_s": 20
+    },
+    {
+      "block": 1,
+      "calibration": false,
+      "interval_ms": 100,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "819646884992419aad3727b5cadf1554",
+      "window_s": 20
+    },
+    {
+      "block": 2,
+      "calibration": false,
+      "interval_ms": 100,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "cad3c7f17b9440be9da46132399e8f45",
+      "window_s": 20
+    },
+    {
+      "block": 2,
+      "calibration": false,
+      "interval_ms": 100,
+      "k": 8,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "b601ac6223144308b081fea0b03c7b3b",
+      "window_s": 20
+    },
+    {
+      "block": 3,
+      "calibration": false,
+      "interval_ms": 100,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "48c0eaf059b647729b454d8f600f21e5",
+      "window_s": 20
+    },
+    {
+      "block": 3,
+      "calibration": false,
+      "interval_ms": 100,
+      "k": 8,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "5cf962fbe29747eca21e230760c72c63",
+      "window_s": 20
+    },
+    {
+      "block": 4,
+      "calibration": false,
+      "interval_ms": 100,
+      "k": 8,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "fdb093a83e7a446286f42c83e2754474",
+      "window_s": 20
+    },
+    {
+      "block": 4,
+      "calibration": false,
+      "interval_ms": 100,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "d5d66e27d7374c73868761d5e3eef4a3",
+      "window_s": 20
+    },
+    {
+      "block": 5,
+      "calibration": false,
+      "interval_ms": 100,
+      "k": 8,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "73f3d10c630e412da53e0d81a3253d22",
+      "window_s": 20
+    },
+    {
+      "block": 5,
+      "calibration": false,
+      "interval_ms": 100,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "f80dced3678c436caef81036ff405383",
+      "window_s": 20
+    },
+    {
+      "block": 6,
+      "calibration": false,
+      "interval_ms": 100,
+      "k": 8,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "aa1dbb9bbe0c4bf3bcbb02f999f15a3f",
+      "window_s": 20
+    },
+    {
+      "block": 6,
+      "calibration": false,
+      "interval_ms": 100,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "dc62ff2e776043c7a40a00d7e8337ebb",
+      "window_s": 20
+    },
+    {
+      "block": 7,
+      "calibration": false,
+      "interval_ms": 100,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "ba3ac64fcecb4efd8edc6ff5b2402ddd",
+      "window_s": 20
+    },
+    {
+      "block": 7,
+      "calibration": false,
+      "interval_ms": 100,
+      "k": 8,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "e08578311d5249eb81ab252fb05b76f4",
+      "window_s": 20
+    },
+    {
+      "block": 8,
+      "calibration": false,
+      "interval_ms": 100,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "f41a932f75ef4140a1d4fb58883bcdd8",
+      "window_s": 20
+    },
+    {
+      "block": 8,
+      "calibration": false,
+      "interval_ms": 100,
+      "k": 8,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "658b96bb494447f6ad41195c61943a36",
+      "window_s": 20
+    },
+    {
+      "block": 9,
+      "calibration": false,
+      "interval_ms": 100,
+      "k": 8,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "de5b808871c44baa860ea1dd435dc47a",
+      "window_s": 20
+    },
+    {
+      "block": 9,
+      "calibration": false,
+      "interval_ms": 100,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "e54ab06722fc4e5b93656c4f55cbfa57",
+      "window_s": 20
+    },
+    {
+      "block": 10,
+      "calibration": false,
+      "interval_ms": 100,
+      "k": 8,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "c8264f2f6d564746aea14f5723eeb765",
+      "window_s": 20
+    },
+    {
+      "block": 10,
+      "calibration": false,
+      "interval_ms": 100,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "d025cdcc21014281a8899966167fac66",
+      "window_s": 20
+    },
+    {
+      "block": 1,
+      "calibration": false,
+      "interval_ms": 1000,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "bb2f0d67534b415a87eab1aacdcf13f2",
+      "window_s": 30
+    },
+    {
+      "block": 1,
+      "calibration": false,
+      "interval_ms": 1000,
+      "k": 8,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "9a37c0bde2a44c9999a2e6524fd481a6",
+      "window_s": 30
+    },
+    {
+      "block": 2,
+      "calibration": false,
+      "interval_ms": 1000,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "fc42bf859537425b9e96de521d3cfe10",
+      "window_s": 30
+    },
+    {
+      "block": 2,
+      "calibration": false,
+      "interval_ms": 1000,
+      "k": 8,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "b93cb55293c948238b4195eefb8db087",
+      "window_s": 30
+    },
+    {
+      "block": 3,
+      "calibration": false,
+      "interval_ms": 1000,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "cc4989cdb3fd4761a25bda6242a10891",
+      "window_s": 30
+    },
+    {
+      "block": 3,
+      "calibration": false,
+      "interval_ms": 1000,
+      "k": 8,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "b5e9f3019a884577b134770b71c98c87",
+      "window_s": 30
+    },
+    {
+      "block": 4,
+      "calibration": false,
+      "interval_ms": 1000,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "24ce589788df4634a21727279e90ff84",
+      "window_s": 30
+    },
+    {
+      "block": 4,
+      "calibration": false,
+      "interval_ms": 1000,
+      "k": 8,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "85bebfb95a494e83b7cccd85b33995ef",
+      "window_s": 30
+    },
+    {
+      "block": 5,
+      "calibration": false,
+      "interval_ms": 1000,
+      "k": 8,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "57039a1590d1463dae0625a68d822cb8",
+      "window_s": 30
+    },
+    {
+      "block": 5,
+      "calibration": false,
+      "interval_ms": 1000,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "bf3f27adfc3945498836d7811d905de0",
+      "window_s": 30
+    },
+    {
+      "block": 6,
+      "calibration": false,
+      "interval_ms": 1000,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "edfbad889adf49719ee4370af0535786",
+      "window_s": 30
+    },
+    {
+      "block": 6,
+      "calibration": false,
+      "interval_ms": 1000,
+      "k": 8,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "c9629db449a148cbbae26b05ca2d5819",
+      "window_s": 30
+    },
+    {
+      "block": 7,
+      "calibration": false,
+      "interval_ms": 1000,
+      "k": 8,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "ac3151cc50644d80b5233fa94fc78f53",
+      "window_s": 30
+    },
+    {
+      "block": 7,
+      "calibration": false,
+      "interval_ms": 1000,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "d2428031ced04adc9cd5ab9bcc7ff74b",
+      "window_s": 30
+    },
+    {
+      "block": 8,
+      "calibration": false,
+      "interval_ms": 1000,
+      "k": 8,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "355fd5a762f44eaca21c98a771e3c22d",
+      "window_s": 30
+    },
+    {
+      "block": 8,
+      "calibration": false,
+      "interval_ms": 1000,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "3df010af67334edaa2864e7c9a4f4a1a",
+      "window_s": 30
+    },
+    {
+      "block": 9,
+      "calibration": false,
+      "interval_ms": 1000,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "67e84d6dd4fa4d93adabe3c4e9929aff",
+      "window_s": 30
+    },
+    {
+      "block": 9,
+      "calibration": false,
+      "interval_ms": 1000,
+      "k": 8,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "98cf6c90bfce4843895f9f1f9741cec1",
+      "window_s": 30
+    },
+    {
+      "block": 10,
+      "calibration": false,
+      "interval_ms": 1000,
+      "k": 8,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "ca2f521763bd420e97b8647e26db9b22",
+      "window_s": 30
+    },
+    {
+      "block": 10,
+      "calibration": false,
+      "interval_ms": 1000,
+      "k": 8,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "93521e4596f345338953e4dcf46f6cc5",
+      "window_s": 30
+    }
+  ],
+  "kernel": "39d0d3733de731fbb2bb42956e46dd493941d14b8e438792f6ab01faf510c7d1",
+  "runner": "cf702a0e782c9585f2a44f6c7eda5b08715edf0d04010122a79aa59980bfb72c",
+  "scope": "E5 S1-S3, c=1",
+  "selector": "f8bf65c12616997b987b926a51a976f64c84dae4d81698a6ed101a1db9081627",
+  "windows_sha256": "19e0551a034968697677964ba8693400f0ecc715b459b22d291ec0ab6df41176"
+}

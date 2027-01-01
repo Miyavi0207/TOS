@@ -1,0 +1,2578 @@
+{
+  "scope": "SMP4 E4/E5-S4; ratios conditional on valid pairs only",
+  "limitations": [
+    "Kernel exceptions and incomplete runs block correctness acceptance.",
+    "No lock-wait timing or device counters collected in this workload.",
+    "Fixed 30s windows; background task shares the same window."
+  ],
+  "cells": [
+    {
+      "k": 1,
+      "c": 1,
+      "started": 20,
+      "valid": 9,
+      "complete_pairs": 0,
+      "planned_pairs": 10,
+      "conditional_ratios": {}
+    },
+    {
+      "k": 1,
+      "c": 4,
+      "started": 20,
+      "valid": 9,
+      "complete_pairs": 2,
+      "planned_pairs": 10,
+      "conditional_ratios": {
+        "median_commit_us": {
+          "ratio": 1.1153790188092216,
+          "ci95": [
+            0.9932346439815125,
+            1.2375233936369308
+          ],
+          "median_paired_difference": 736.25
+        },
+        "tp_itt": {
+          "ratio": 0.6006554090098958,
+          "ci95": [
+            0.5704627086414535,
+            0.630848109378338
+          ],
+          "median_paired_difference": -125.36666666666667
+        },
+        "background_median_us": {
+          "ratio": 0.34254948079085984,
+          "ci95": [
+            0.327547412407586,
+            0.3575515491741337
+          ],
+          "median_paired_difference": -7159.5
+        }
+      }
+    },
+    {
+      "k": 2,
+      "c": 1,
+      "started": 20,
+      "valid": 14,
+      "complete_pairs": 5,
+      "planned_pairs": 10,
+      "conditional_ratios": {
+        "median_commit_us": {
+          "ratio": 0.9902435335047648,
+          "ci95": [
+            0.9866084863075534,
+            1.1102316036352975
+          ],
+          "median_paired_difference": -64.5
+        },
+        "tp_itt": {
+          "ratio": 0.9612211221122112,
+          "ci95": [
+            0.864032697547684,
+            0.9983664579362919
+          ],
+          "median_paired_difference": -4.700000000000003
+        },
+        "background_median_us": {
+          "ratio": 0.8046892783974505,
+          "ci95": [
+            0.782909415439536,
+            0.8928994082840237
+          ],
+          "median_paired_difference": -858.0
+        }
+      }
+    },
+    {
+      "k": 2,
+      "c": 4,
+      "started": 20,
+      "valid": 12,
+      "complete_pairs": 3,
+      "planned_pairs": 10,
+      "conditional_ratios": {
+        "median_commit_us": {
+          "ratio": 0.6701934991897818,
+          "ci95": [
+            0.6078870436026622,
+            0.7204895507125967
+          ],
+          "median_paired_difference": -5190.0
+        },
+        "tp_itt": {
+          "ratio": 0.8365051903114188,
+          "ci95": [
+            0.801279317697228,
+            0.8898628905371994
+          ],
+          "median_paired_difference": -25.19999999999999
+        },
+        "background_median_us": {
+          "ratio": 0.4360988296488947,
+          "ci95": [
+            0.3556789069171648,
+            0.8790683482506102
+          ],
+          "median_paired_difference": -5420.5
+        }
+      }
+    },
+    {
+      "k": 4,
+      "c": 1,
+      "started": 20,
+      "valid": 14,
+      "complete_pairs": 5,
+      "planned_pairs": 10,
+      "conditional_ratios": {
+        "median_commit_us": {
+          "ratio": 0.7557631399591067,
+          "ci95": [
+            0.7406669617824996,
+            0.7772355281928073
+          ],
+          "median_paired_difference": -3328.5
+        },
+        "tp_itt": {
+          "ratio": 1.2533062054933877,
+          "ci95": [
+            1.2070626003210274,
+            1.2868942731277535
+          ],
+          "median_paired_difference": 16.60000000000001
+        },
+        "background_median_us": {
+          "ratio": 0.7992142705457634,
+          "ci95": [
+            0.6082647404669914,
+            0.8534190106692532
+          ],
+          "median_paired_difference": -945.5
+        }
+      }
+    },
+    {
+      "k": 4,
+      "c": 4,
+      "started": 20,
+      "valid": 14,
+      "complete_pairs": 4,
+      "planned_pairs": 10,
+      "conditional_ratios": {
+        "median_commit_us": {
+          "ratio": 0.40791133746625985,
+          "ci95": [
+            0.3920178675470965,
+            0.42091232717940225
+          ],
+          "median_paired_difference": -18279.75
+        },
+        "tp_itt": {
+          "ratio": 1.1095018914487036,
+          "ci95": [
+            1.094627105052125,
+            1.1200990507635162
+          ],
+          "median_paired_difference": 8.56666666666667
+        },
+        "background_median_us": {
+          "ratio": 0.43333464418369516,
+          "ci95": [
+            0.24996958514132772,
+            0.6713539912428427
+          ],
+          "median_paired_difference": -6251.75
+        }
+      }
+    },
+    {
+      "k": 8,
+      "c": 1,
+      "started": 20,
+      "valid": 15,
+      "complete_pairs": 6,
+      "planned_pairs": 10,
+      "conditional_ratios": {
+        "median_commit_us": {
+          "ratio": 0.6206208373697054,
+          "ci95": [
+            0.6074557139681135,
+            0.7138631512060598
+          ],
+          "median_paired_difference": -9952.5
+        },
+        "tp_itt": {
+          "ratio": 1.4388675549599237,
+          "ci95": [
+            1.2288915971521175,
+            1.4720784112841607
+          ],
+          "median_paired_difference": 14.116666666666667
+        },
+        "background_median_us": {
+          "ratio": 0.81853404424833,
+          "ci95": [
+            0.7872459911278396,
+            0.9564384867649334
+          ],
+          "median_paired_difference": -819.75
+        }
+      }
+    },
+    {
+      "k": 8,
+      "c": 2,
+      "started": 20,
+      "valid": 14,
+      "complete_pairs": 5,
+      "planned_pairs": 10,
+      "conditional_ratios": {
+        "median_commit_us": {
+          "ratio": 0.3457428136822809,
+          "ci95": [
+            0.3379601573697323,
+            0.3799759536561373
+          ],
+          "median_paired_difference": -33549.0
+        },
+        "tp_itt": {
+          "ratio": 1.4371373307543518,
+          "ci95": [
+            1.3402417962003454,
+            1.4936086529006884
+          ],
+          "median_paired_difference": 15.066666666666663
+        },
+        "background_median_us": {
+          "ratio": 0.7159126123334366,
+          "ci95": [
+            0.6523343266638286,
+            0.8139658848614072
+          ],
+          "median_paired_difference": -1833.5
+        }
+      }
+    },
+    {
+      "k": 8,
+      "c": 4,
+      "started": 20,
+      "valid": 13,
+      "complete_pairs": 5,
+      "planned_pairs": 10,
+      "conditional_ratios": {
+        "median_commit_us": {
+          "ratio": 0.31375,
+          "ci95": [
+            0.26524696495709327,
+            0.33210962624702467
+          ],
+          "median_paired_difference": -45018.0
+        },
+        "tp_itt": {
+          "ratio": 1.3246977547495682,
+          "ci95": [
+            1.2678132678132679,
+            1.481981981981982
+          ],
+          "median_paired_difference": 12.533333333333331
+        },
+        "background_median_us": {
+          "ratio": 0.35853671228599676,
+          "ci95": [
+            0.26984709480122326,
+            0.981186365648517
+          ],
+          "median_paired_difference": -6163.5
+        }
+      }
+    },
+    {
+      "k": 8,
+      "c": 8,
+      "started": 20,
+      "valid": 5,
+      "complete_pairs": 0,
+      "planned_pairs": 10,
+      "conditional_ratios": {}
+    }
+  ],
+  "runs": [
+    {
+      "run": "run-001",
+      "k": 8,
+      "c": 1,
+      "mode": 1,
+      "block": 1,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 26123.0,
+      "tp_itt": 32.13333333333333,
+      "background_median_us": 4667.0,
+      "rejected": 0
+    },
+    {
+      "run": "run-002",
+      "k": 8,
+      "c": 1,
+      "mode": 2,
+      "block": 1,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 16271.0,
+      "tp_itt": 46.46666666666667,
+      "background_median_us": 3661,
+      "rejected": 49
+    },
+    {
+      "run": "run-003",
+      "k": 8,
+      "c": 1,
+      "mode": 1,
+      "block": 2,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 26652.5,
+      "tp_itt": 31.466666666666665,
+      "background_median_us": 4502.0,
+      "rejected": 0
+    },
+    {
+      "run": "run-004",
+      "k": 8,
+      "c": 1,
+      "mode": 2,
+      "block": 2,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 18282,
+      "tp_itt": 38.96666666666667,
+      "background_median_us": 4129.5,
+      "rejected": 38
+    },
+    {
+      "run": "run-005",
+      "k": 8,
+      "c": 1,
+      "mode": 2,
+      "block": 3,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 16063.5,
+      "tp_itt": 47.333333333333336,
+      "background_median_us": 3653.0,
+      "rejected": 20
+    },
+    {
+      "run": "run-006",
+      "k": 8,
+      "c": 1,
+      "mode": 1,
+      "block": 3,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 26507,
+      "tp_itt": 32.03333333333333,
+      "background_median_us": 4532.5,
+      "rejected": 0
+    },
+    {
+      "run": "run-007",
+      "k": 8,
+      "c": 1,
+      "mode": 1,
+      "block": 4,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 26269,
+      "tp_itt": 31.9,
+      "background_median_us": 4582,
+      "rejected": 0
+    },
+    {
+      "run": "run-008",
+      "k": 8,
+      "c": 1,
+      "mode": 2,
+      "block": 4,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 19486,
+      "tp_itt": 38.9,
+      "background_median_us": 3620,
+      "rejected": 81
+    },
+    {
+      "run": "run-009",
+      "k": 8,
+      "c": 1,
+      "mode": 1,
+      "block": 5,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 28139.5,
+      "tp_itt": 29.533333333333335,
+      "background_median_us": 4884,
+      "rejected": 0
+    },
+    {
+      "run": "run-010",
+      "k": 8,
+      "c": 1,
+      "mode": 2,
+      "block": 5,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-011",
+      "k": 8,
+      "c": 1,
+      "mode": 2,
+      "block": 6,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 16290,
+      "tp_itt": 46.1,
+      "background_median_us": 3740,
+      "rejected": 17
+    },
+    {
+      "run": "run-012",
+      "k": 8,
+      "c": 1,
+      "mode": 1,
+      "block": 6,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 26343.0,
+      "tp_itt": 32.2,
+      "background_median_us": 4500,
+      "rejected": 0
+    },
+    {
+      "run": "run-013",
+      "k": 8,
+      "c": 1,
+      "mode": 1,
+      "block": 7,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 27120,
+      "tp_itt": 30.9,
+      "background_median_us": 4711,
+      "rejected": 0
+    },
+    {
+      "run": "run-014",
+      "k": 8,
+      "c": 1,
+      "mode": 2,
+      "block": 7,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-015",
+      "k": 8,
+      "c": 1,
+      "mode": 2,
+      "block": 8,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 16061.0,
+      "tp_itt": 47.46666666666667,
+      "background_median_us": 4430.5,
+      "rejected": 25
+    },
+    {
+      "run": "run-016",
+      "k": 8,
+      "c": 1,
+      "mode": 1,
+      "block": 8,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 26377,
+      "tp_itt": 32.36666666666667,
+      "background_median_us": 4450,
+      "rejected": 0
+    },
+    {
+      "run": "run-017",
+      "k": 8,
+      "c": 1,
+      "mode": 2,
+      "block": 9,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-018",
+      "k": 8,
+      "c": 1,
+      "mode": 1,
+      "block": 9,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 26410,
+      "tp_itt": 32.03333333333333,
+      "background_median_us": 4468.5,
+      "rejected": 0
+    },
+    {
+      "run": "run-019",
+      "k": 8,
+      "c": 1,
+      "mode": 2,
+      "block": 10,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-020",
+      "k": 8,
+      "c": 1,
+      "mode": 1,
+      "block": 10,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-021",
+      "k": 8,
+      "c": 2,
+      "mode": 2,
+      "block": 1,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 17194.5,
+      "tp_itt": 52.0,
+      "background_median_us": 4438,
+      "rejected": 2221
+    },
+    {
+      "run": "run-022",
+      "k": 8,
+      "c": 2,
+      "mode": 1,
+      "block": 1,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 45585.5,
+      "tp_itt": 38.733333333333334,
+      "background_median_us": 6779,
+      "rejected": 0
+    },
+    {
+      "run": "run-023",
+      "k": 8,
+      "c": 2,
+      "mode": 1,
+      "block": 2,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 45745.0,
+      "tp_itt": 38.6,
+      "background_median_us": 7047,
+      "rejected": 0
+    },
+    {
+      "run": "run-024",
+      "k": 8,
+      "c": 2,
+      "mode": 2,
+      "block": 2,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 17382.0,
+      "tp_itt": 51.733333333333334,
+      "background_median_us": 4597,
+      "rejected": 2262
+    },
+    {
+      "run": "run-025",
+      "k": 8,
+      "c": 2,
+      "mode": 1,
+      "block": 3,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 45589.0,
+      "tp_itt": 38.6,
+      "background_median_us": 6694.0,
+      "rejected": 0
+    },
+    {
+      "run": "run-026",
+      "k": 8,
+      "c": 2,
+      "mode": 2,
+      "block": 3,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-027",
+      "k": 8,
+      "c": 2,
+      "mode": 2,
+      "block": 4,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-028",
+      "k": 8,
+      "c": 2,
+      "mode": 1,
+      "block": 4,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 46333,
+      "tp_itt": 37.96666666666667,
+      "background_median_us": 7564,
+      "rejected": 0
+    },
+    {
+      "run": "run-029",
+      "k": 8,
+      "c": 2,
+      "mode": 1,
+      "block": 5,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 51644,
+      "tp_itt": 34.03333333333333,
+      "background_median_us": 6229.0,
+      "rejected": 0
+    },
+    {
+      "run": "run-030",
+      "k": 8,
+      "c": 2,
+      "mode": 2,
+      "block": 5,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-031",
+      "k": 8,
+      "c": 2,
+      "mode": 2,
+      "block": 6,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 17729.0,
+      "tp_itt": 49.53333333333333,
+      "background_median_us": 4581.0,
+      "rejected": 1916
+    },
+    {
+      "run": "run-032",
+      "k": 8,
+      "c": 2,
+      "mode": 1,
+      "block": 6,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 51278.0,
+      "tp_itt": 34.46666666666667,
+      "background_median_us": 5628.0,
+      "rejected": 0
+    },
+    {
+      "run": "run-033",
+      "k": 8,
+      "c": 2,
+      "mode": 2,
+      "block": 7,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-034",
+      "k": 8,
+      "c": 2,
+      "mode": 1,
+      "block": 7,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-035",
+      "k": 8,
+      "c": 2,
+      "mode": 2,
+      "block": 8,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 17683,
+      "tp_itt": 50.63333333333333,
+      "background_median_us": 4531,
+      "rejected": 2410
+    },
+    {
+      "run": "run-036",
+      "k": 8,
+      "c": 2,
+      "mode": 1,
+      "block": 8,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 51797,
+      "tp_itt": 33.9,
+      "background_median_us": 5735,
+      "rejected": 0
+    },
+    {
+      "run": "run-037",
+      "k": 8,
+      "c": 2,
+      "mode": 1,
+      "block": 9,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 51979.5,
+      "tp_itt": 33.93333333333333,
+      "background_median_us": 6454.0,
+      "rejected": 0
+    },
+    {
+      "run": "run-038",
+      "k": 8,
+      "c": 2,
+      "mode": 2,
+      "block": 9,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 17567,
+      "tp_itt": 50.233333333333334,
+      "background_median_us": 4620.5,
+      "rejected": 2053
+    },
+    {
+      "run": "run-039",
+      "k": 8,
+      "c": 2,
+      "mode": 2,
+      "block": 10,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-040",
+      "k": 8,
+      "c": 2,
+      "mode": 1,
+      "block": 10,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 46408,
+      "tp_itt": 37.833333333333336,
+      "background_median_us": 6745,
+      "rejected": 0
+    },
+    {
+      "run": "run-041",
+      "k": 8,
+      "c": 4,
+      "mode": 2,
+      "block": 1,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 19182.0,
+      "tp_itt": 53.8,
+      "background_median_us": 3619.0,
+      "rejected": 4999
+    },
+    {
+      "run": "run-042",
+      "k": 8,
+      "c": 4,
+      "mode": 1,
+      "block": 1,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-043",
+      "k": 8,
+      "c": 4,
+      "mode": 2,
+      "block": 2,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 20972.5,
+      "tp_itt": 51.46666666666667,
+      "background_median_us": 4533.5,
+      "rejected": 3697
+    },
+    {
+      "run": "run-044",
+      "k": 8,
+      "c": 4,
+      "mode": 1,
+      "block": 2,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-045",
+      "k": 8,
+      "c": 4,
+      "mode": 1,
+      "block": 3,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 69686.0,
+      "tp_itt": 37.0,
+      "background_median_us": 10944,
+      "rejected": 0
+    },
+    {
+      "run": "run-046",
+      "k": 8,
+      "c": 4,
+      "mode": 2,
+      "block": 3,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 18484,
+      "tp_itt": 54.833333333333336,
+      "background_median_us": 3715,
+      "rejected": 5034
+    },
+    {
+      "run": "run-047",
+      "k": 8,
+      "c": 4,
+      "mode": 2,
+      "block": 4,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 22254.5,
+      "tp_itt": 51.13333333333333,
+      "background_median_us": 3445,
+      "rejected": 4510
+    },
+    {
+      "run": "run-048",
+      "k": 8,
+      "c": 4,
+      "mode": 1,
+      "block": 4,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 67009.5,
+      "tp_itt": 38.6,
+      "background_median_us": 9608.5,
+      "rejected": 0
+    },
+    {
+      "run": "run-049",
+      "k": 8,
+      "c": 4,
+      "mode": 2,
+      "block": 5,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-050",
+      "k": 8,
+      "c": 4,
+      "mode": 1,
+      "block": 5,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-051",
+      "k": 8,
+      "c": 4,
+      "mode": 1,
+      "block": 6,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 64795.0,
+      "tp_itt": 39.2,
+      "background_median_us": 16350,
+      "rejected": 0
+    },
+    {
+      "run": "run-052",
+      "k": 8,
+      "c": 4,
+      "mode": 2,
+      "block": 6,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 21074,
+      "tp_itt": 50.3,
+      "background_median_us": 4412,
+      "rejected": 3629
+    },
+    {
+      "run": "run-053",
+      "k": 8,
+      "c": 4,
+      "mode": 1,
+      "block": 7,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 67733,
+      "tp_itt": 38.36666666666667,
+      "background_median_us": 7323,
+      "rejected": 0
+    },
+    {
+      "run": "run-054",
+      "k": 8,
+      "c": 4,
+      "mode": 2,
+      "block": 7,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 20836.5,
+      "tp_itt": 52.0,
+      "background_median_us": 4406,
+      "rejected": 3753
+    },
+    {
+      "run": "run-055",
+      "k": 8,
+      "c": 4,
+      "mode": 1,
+      "block": 8,
+      "valid": false,
+      "reason": "minimum_batches"
+    },
+    {
+      "run": "run-056",
+      "k": 8,
+      "c": 4,
+      "mode": 2,
+      "block": 8,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 22170,
+      "tp_itt": 51.03333333333333,
+      "background_median_us": 3425.0,
+      "rejected": 4348
+    },
+    {
+      "run": "run-057",
+      "k": 8,
+      "c": 4,
+      "mode": 2,
+      "block": 9,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 20582.0,
+      "tp_itt": 51.6,
+      "background_median_us": 4433.0,
+      "rejected": 3452
+    },
+    {
+      "run": "run-058",
+      "k": 8,
+      "c": 4,
+      "mode": 1,
+      "block": 9,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 65600,
+      "tp_itt": 40.7,
+      "background_median_us": 4518,
+      "rejected": 0
+    },
+    {
+      "run": "run-059",
+      "k": 8,
+      "c": 4,
+      "mode": 1,
+      "block": 10,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-060",
+      "k": 8,
+      "c": 4,
+      "mode": 2,
+      "block": 10,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-061",
+      "k": 8,
+      "c": 8,
+      "mode": 2,
+      "block": 1,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-062",
+      "k": 8,
+      "c": 8,
+      "mode": 1,
+      "block": 1,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-063",
+      "k": 8,
+      "c": 8,
+      "mode": 2,
+      "block": 2,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 21716.0,
+      "tp_itt": 49.2,
+      "background_median_us": 4839,
+      "rejected": 3577
+    },
+    {
+      "run": "run-064",
+      "k": 8,
+      "c": 8,
+      "mode": 1,
+      "block": 2,
+      "valid": false,
+      "reason": "minimum_batches"
+    },
+    {
+      "run": "run-065",
+      "k": 8,
+      "c": 8,
+      "mode": 2,
+      "block": 3,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 22722.0,
+      "tp_itt": 48.06666666666667,
+      "background_median_us": 4913,
+      "rejected": 3746
+    },
+    {
+      "run": "run-066",
+      "k": 8,
+      "c": 8,
+      "mode": 1,
+      "block": 3,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-067",
+      "k": 8,
+      "c": 8,
+      "mode": 2,
+      "block": 4,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-068",
+      "k": 8,
+      "c": 8,
+      "mode": 1,
+      "block": 4,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-069",
+      "k": 8,
+      "c": 8,
+      "mode": 1,
+      "block": 5,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-070",
+      "k": 8,
+      "c": 8,
+      "mode": 2,
+      "block": 5,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-071",
+      "k": 8,
+      "c": 8,
+      "mode": 1,
+      "block": 6,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-072",
+      "k": 8,
+      "c": 8,
+      "mode": 2,
+      "block": 6,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-073",
+      "k": 8,
+      "c": 8,
+      "mode": 1,
+      "block": 7,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-074",
+      "k": 8,
+      "c": 8,
+      "mode": 2,
+      "block": 7,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 22638,
+      "tp_itt": 47.9,
+      "background_median_us": 5104,
+      "rejected": 3646
+    },
+    {
+      "run": "run-075",
+      "k": 8,
+      "c": 8,
+      "mode": 2,
+      "block": 8,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-076",
+      "k": 8,
+      "c": 8,
+      "mode": 1,
+      "block": 8,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-077",
+      "k": 8,
+      "c": 8,
+      "mode": 2,
+      "block": 9,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 21748,
+      "tp_itt": 49.9,
+      "background_median_us": 4933,
+      "rejected": 3892
+    },
+    {
+      "run": "run-078",
+      "k": 8,
+      "c": 8,
+      "mode": 1,
+      "block": 9,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-079",
+      "k": 8,
+      "c": 8,
+      "mode": 1,
+      "block": 10,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-080",
+      "k": 8,
+      "c": 8,
+      "mode": 2,
+      "block": 10,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 21802.0,
+      "tp_itt": 49.266666666666666,
+      "background_median_us": 5015.5,
+      "rejected": 3738
+    },
+    {
+      "run": "run-081",
+      "k": 1,
+      "c": 1,
+      "mode": 1,
+      "block": 1,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-082",
+      "k": 1,
+      "c": 1,
+      "mode": 2,
+      "block": 1,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 4683.0,
+      "tp_itt": 173.33333333333334,
+      "background_median_us": 3533.5,
+      "rejected": 496
+    },
+    {
+      "run": "run-083",
+      "k": 1,
+      "c": 1,
+      "mode": 2,
+      "block": 2,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 5624.0,
+      "tp_itt": 145.6,
+      "background_median_us": 3522.0,
+      "rejected": 391
+    },
+    {
+      "run": "run-084",
+      "k": 1,
+      "c": 1,
+      "mode": 1,
+      "block": 2,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-085",
+      "k": 1,
+      "c": 1,
+      "mode": 2,
+      "block": 3,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-086",
+      "k": 1,
+      "c": 1,
+      "mode": 1,
+      "block": 3,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 3417.0,
+      "tp_itt": 230.66666666666666,
+      "background_median_us": 4259,
+      "rejected": 0
+    },
+    {
+      "run": "run-087",
+      "k": 1,
+      "c": 1,
+      "mode": 2,
+      "block": 4,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 4638,
+      "tp_itt": 176.23333333333332,
+      "background_median_us": 3486,
+      "rejected": 409
+    },
+    {
+      "run": "run-088",
+      "k": 1,
+      "c": 1,
+      "mode": 1,
+      "block": 4,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-089",
+      "k": 1,
+      "c": 1,
+      "mode": 2,
+      "block": 5,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-090",
+      "k": 1,
+      "c": 1,
+      "mode": 1,
+      "block": 5,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 3400,
+      "tp_itt": 231.03333333333333,
+      "background_median_us": 4153,
+      "rejected": 0
+    },
+    {
+      "run": "run-091",
+      "k": 1,
+      "c": 1,
+      "mode": 1,
+      "block": 6,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 3400.0,
+      "tp_itt": 232.0,
+      "background_median_us": 4202.0,
+      "rejected": 0
+    },
+    {
+      "run": "run-092",
+      "k": 1,
+      "c": 1,
+      "mode": 2,
+      "block": 6,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-093",
+      "k": 1,
+      "c": 1,
+      "mode": 2,
+      "block": 7,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-094",
+      "k": 1,
+      "c": 1,
+      "mode": 1,
+      "block": 7,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 3379,
+      "tp_itt": 233.3,
+      "background_median_us": 4196,
+      "rejected": 0
+    },
+    {
+      "run": "run-095",
+      "k": 1,
+      "c": 1,
+      "mode": 2,
+      "block": 8,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-096",
+      "k": 1,
+      "c": 1,
+      "mode": 1,
+      "block": 8,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 4007.0,
+      "tp_itt": 201.8,
+      "background_median_us": 4549,
+      "rejected": 0
+    },
+    {
+      "run": "run-097",
+      "k": 1,
+      "c": 1,
+      "mode": 2,
+      "block": 9,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-098",
+      "k": 1,
+      "c": 1,
+      "mode": 1,
+      "block": 9,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-099",
+      "k": 1,
+      "c": 1,
+      "mode": 1,
+      "block": 10,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-100",
+      "k": 1,
+      "c": 1,
+      "mode": 2,
+      "block": 10,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 4719.0,
+      "tp_itt": 165.26666666666668,
+      "background_median_us": 4203,
+      "rejected": 449
+    },
+    {
+      "run": "run-101",
+      "k": 1,
+      "c": 4,
+      "mode": 2,
+      "block": 1,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-102",
+      "k": 1,
+      "c": 4,
+      "mode": 1,
+      "block": 1,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-103",
+      "k": 1,
+      "c": 4,
+      "mode": 2,
+      "block": 2,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 7414.0,
+      "tp_itt": 196.86666666666667,
+      "background_median_us": 3312,
+      "rejected": 18914
+    },
+    {
+      "run": "run-104",
+      "k": 1,
+      "c": 4,
+      "mode": 1,
+      "block": 2,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 7464.5,
+      "tp_itt": 312.06666666666666,
+      "background_median_us": 9263.0,
+      "rejected": 0
+    },
+    {
+      "run": "run-105",
+      "k": 1,
+      "c": 4,
+      "mode": 1,
+      "block": 3,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-106",
+      "k": 1,
+      "c": 4,
+      "mode": 2,
+      "block": 3,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 7229.0,
+      "tp_itt": 185.2,
+      "background_median_us": 3279,
+      "rejected": 13634
+    },
+    {
+      "run": "run-107",
+      "k": 1,
+      "c": 4,
+      "mode": 1,
+      "block": 4,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 7228.0,
+      "tp_itt": 315.1333333333333,
+      "background_median_us": 12263,
+      "rejected": 0
+    },
+    {
+      "run": "run-108",
+      "k": 1,
+      "c": 4,
+      "mode": 2,
+      "block": 4,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-109",
+      "k": 1,
+      "c": 4,
+      "mode": 2,
+      "block": 5,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 7797.5,
+      "tp_itt": 178.73333333333332,
+      "background_median_us": 3376.0,
+      "rejected": 14433
+    },
+    {
+      "run": "run-110",
+      "k": 1,
+      "c": 4,
+      "mode": 1,
+      "block": 5,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-111",
+      "k": 1,
+      "c": 4,
+      "mode": 1,
+      "block": 6,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-112",
+      "k": 1,
+      "c": 4,
+      "mode": 2,
+      "block": 6,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 8466.5,
+      "tp_itt": 178.0,
+      "background_median_us": 4102.0,
+      "rejected": 15030
+    },
+    {
+      "run": "run-113",
+      "k": 1,
+      "c": 4,
+      "mode": 2,
+      "block": 7,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 7935.0,
+      "tp_itt": 180.0,
+      "background_median_us": 4076,
+      "rejected": 15104
+    },
+    {
+      "run": "run-114",
+      "k": 1,
+      "c": 4,
+      "mode": 1,
+      "block": 7,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 6412.0,
+      "tp_itt": 315.53333333333336,
+      "background_median_us": 12444,
+      "rejected": 0
+    },
+    {
+      "run": "run-115",
+      "k": 1,
+      "c": 4,
+      "mode": 1,
+      "block": 8,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-116",
+      "k": 1,
+      "c": 4,
+      "mode": 2,
+      "block": 8,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-117",
+      "k": 1,
+      "c": 4,
+      "mode": 1,
+      "block": 9,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-118",
+      "k": 1,
+      "c": 4,
+      "mode": 2,
+      "block": 9,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-119",
+      "k": 1,
+      "c": 4,
+      "mode": 1,
+      "block": 10,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 5738,
+      "tp_itt": 321.3,
+      "background_median_us": 14865.0,
+      "rejected": 0
+    },
+    {
+      "run": "run-120",
+      "k": 1,
+      "c": 4,
+      "mode": 2,
+      "block": 10,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-121",
+      "k": 2,
+      "c": 1,
+      "mode": 2,
+      "block": 1,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 6511.0,
+      "tp_itt": 123.8,
+      "background_median_us": 3549.5,
+      "rejected": 271
+    },
+    {
+      "run": "run-122",
+      "k": 2,
+      "c": 1,
+      "mode": 1,
+      "block": 1,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-123",
+      "k": 2,
+      "c": 1,
+      "mode": 1,
+      "block": 2,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 6631,
+      "tp_itt": 122.63333333333334,
+      "background_median_us": 4237.0,
+      "rejected": 0
+    },
+    {
+      "run": "run-124",
+      "k": 2,
+      "c": 1,
+      "mode": 2,
+      "block": 2,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-125",
+      "k": 2,
+      "c": 1,
+      "mode": 2,
+      "block": 3,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 7574.0,
+      "tp_itt": 108.0,
+      "background_median_us": 3512.0,
+      "rejected": 232
+    },
+    {
+      "run": "run-126",
+      "k": 2,
+      "c": 1,
+      "mode": 1,
+      "block": 3,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 6822,
+      "tp_itt": 118.7,
+      "background_median_us": 4465,
+      "rejected": 0
+    },
+    {
+      "run": "run-127",
+      "k": 2,
+      "c": 1,
+      "mode": 1,
+      "block": 4,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 6646,
+      "tp_itt": 122.43333333333334,
+      "background_median_us": 4482,
+      "rejected": 0
+    },
+    {
+      "run": "run-128",
+      "k": 2,
+      "c": 1,
+      "mode": 2,
+      "block": 4,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 6557,
+      "tp_itt": 122.23333333333333,
+      "background_median_us": 3509.0,
+      "rejected": 196
+    },
+    {
+      "run": "run-129",
+      "k": 2,
+      "c": 1,
+      "mode": 2,
+      "block": 5,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 6546.5,
+      "tp_itt": 121.73333333333333,
+      "background_median_us": 3535.0,
+      "rejected": 202
+    },
+    {
+      "run": "run-130",
+      "k": 2,
+      "c": 1,
+      "mode": 1,
+      "block": 5,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 6611.0,
+      "tp_itt": 122.86666666666666,
+      "background_median_us": 4393,
+      "rejected": 0
+    },
+    {
+      "run": "run-131",
+      "k": 2,
+      "c": 1,
+      "mode": 1,
+      "block": 6,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-132",
+      "k": 2,
+      "c": 1,
+      "mode": 2,
+      "block": 6,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 7663,
+      "tp_itt": 107.1,
+      "background_median_us": 3521.5,
+      "rejected": 179
+    },
+    {
+      "run": "run-133",
+      "k": 2,
+      "c": 1,
+      "mode": 2,
+      "block": 7,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-134",
+      "k": 2,
+      "c": 1,
+      "mode": 1,
+      "block": 7,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-135",
+      "k": 2,
+      "c": 1,
+      "mode": 2,
+      "block": 8,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 6728,
+      "tp_itt": 105.7,
+      "background_median_us": 3772.5,
+      "rejected": 251
+    },
+    {
+      "run": "run-136",
+      "k": 2,
+      "c": 1,
+      "mode": 1,
+      "block": 8,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 6663.5,
+      "tp_itt": 122.33333333333333,
+      "background_median_us": 4225.0,
+      "rejected": 0
+    },
+    {
+      "run": "run-137",
+      "k": 2,
+      "c": 1,
+      "mode": 2,
+      "block": 9,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-138",
+      "k": 2,
+      "c": 1,
+      "mode": 1,
+      "block": 9,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 6722,
+      "tp_itt": 121.1,
+      "background_median_us": 4264,
+      "rejected": 0
+    },
+    {
+      "run": "run-139",
+      "k": 2,
+      "c": 1,
+      "mode": 2,
+      "block": 10,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 6613,
+      "tp_itt": 116.5,
+      "background_median_us": 3610,
+      "rejected": 217
+    },
+    {
+      "run": "run-140",
+      "k": 2,
+      "c": 1,
+      "mode": 1,
+      "block": 10,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 6700.0,
+      "tp_itt": 121.2,
+      "background_median_us": 4398.5,
+      "rejected": 0
+    },
+    {
+      "run": "run-141",
+      "k": 2,
+      "c": 4,
+      "mode": 1,
+      "block": 1,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-142",
+      "k": 2,
+      "c": 4,
+      "mode": 2,
+      "block": 1,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 10436,
+      "tp_itt": 137.03333333333333,
+      "background_median_us": 3489.5,
+      "rejected": 12271
+    },
+    {
+      "run": "run-143",
+      "k": 2,
+      "c": 4,
+      "mode": 1,
+      "block": 2,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 15793,
+      "tp_itt": 153.96666666666667,
+      "background_median_us": 4855,
+      "rejected": 0
+    },
+    {
+      "run": "run-144",
+      "k": 2,
+      "c": 4,
+      "mode": 2,
+      "block": 2,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-145",
+      "k": 2,
+      "c": 4,
+      "mode": 1,
+      "block": 3,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 15381.5,
+      "tp_itt": 155.0,
+      "background_median_us": 6660.0,
+      "rejected": 0
+    },
+    {
+      "run": "run-146",
+      "k": 2,
+      "c": 4,
+      "mode": 2,
+      "block": 3,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-147",
+      "k": 2,
+      "c": 4,
+      "mode": 1,
+      "block": 4,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 16077,
+      "tp_itt": 148.3,
+      "background_median_us": 9368,
+      "rejected": 0
+    },
+    {
+      "run": "run-148",
+      "k": 2,
+      "c": 4,
+      "mode": 2,
+      "block": 4,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 9773,
+      "tp_itt": 131.96666666666667,
+      "background_median_us": 3332,
+      "rejected": 9932
+    },
+    {
+      "run": "run-149",
+      "k": 2,
+      "c": 4,
+      "mode": 2,
+      "block": 5,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 11570,
+      "tp_itt": 126.76666666666667,
+      "background_median_us": 4340.0,
+      "rejected": 9923
+    },
+    {
+      "run": "run-150",
+      "k": 2,
+      "c": 4,
+      "mode": 1,
+      "block": 5,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-151",
+      "k": 2,
+      "c": 4,
+      "mode": 1,
+      "block": 6,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 15736.5,
+      "tp_itt": 154.13333333333333,
+      "background_median_us": 9612.5,
+      "rejected": 0
+    },
+    {
+      "run": "run-152",
+      "k": 2,
+      "c": 4,
+      "mode": 2,
+      "block": 6,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 10546.5,
+      "tp_itt": 128.93333333333334,
+      "background_median_us": 4192.0,
+      "rejected": 9263
+    },
+    {
+      "run": "run-153",
+      "k": 2,
+      "c": 4,
+      "mode": 2,
+      "block": 7,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-154",
+      "k": 2,
+      "c": 4,
+      "mode": 1,
+      "block": 7,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-155",
+      "k": 2,
+      "c": 4,
+      "mode": 1,
+      "block": 8,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 15748,
+      "tp_itt": 154.03333333333333,
+      "background_median_us": 13392.5,
+      "rejected": 0
+    },
+    {
+      "run": "run-156",
+      "k": 2,
+      "c": 4,
+      "mode": 2,
+      "block": 8,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-157",
+      "k": 2,
+      "c": 4,
+      "mode": 2,
+      "block": 9,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 11273.5,
+      "tp_itt": 125.26666666666667,
+      "background_median_us": 4321.5,
+      "rejected": 9657
+    },
+    {
+      "run": "run-158",
+      "k": 2,
+      "c": 4,
+      "mode": 1,
+      "block": 9,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 15647.0,
+      "tp_itt": 156.33333333333334,
+      "background_median_us": 4916,
+      "rejected": 0
+    },
+    {
+      "run": "run-159",
+      "k": 2,
+      "c": 4,
+      "mode": 2,
+      "block": 10,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 10965,
+      "tp_itt": 123.96666666666667,
+      "background_median_us": 4460,
+      "rejected": 9427
+    },
+    {
+      "run": "run-160",
+      "k": 2,
+      "c": 4,
+      "mode": 1,
+      "block": 10,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-161",
+      "k": 4,
+      "c": 1,
+      "mode": 2,
+      "block": 1,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 10206,
+      "tp_itt": 78.23333333333333,
+      "background_median_us": 3636,
+      "rejected": 73
+    },
+    {
+      "run": "run-162",
+      "k": 4,
+      "c": 1,
+      "mode": 1,
+      "block": 1,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-163",
+      "k": 4,
+      "c": 1,
+      "mode": 1,
+      "block": 2,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 13554.0,
+      "tp_itt": 60.53333333333333,
+      "background_median_us": 5953,
+      "rejected": 0
+    },
+    {
+      "run": "run-164",
+      "k": 4,
+      "c": 1,
+      "mode": 2,
+      "block": 2,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 10039,
+      "tp_itt": 77.9,
+      "background_median_us": 3621.0,
+      "rejected": 55
+    },
+    {
+      "run": "run-165",
+      "k": 4,
+      "c": 1,
+      "mode": 1,
+      "block": 3,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 13358,
+      "tp_itt": 61.833333333333336,
+      "background_median_us": 4504.5,
+      "rejected": 0
+    },
+    {
+      "run": "run-166",
+      "k": 4,
+      "c": 1,
+      "mode": 2,
+      "block": 3,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 10015.5,
+      "tp_itt": 78.66666666666667,
+      "background_median_us": 3489.5,
+      "rejected": 149
+    },
+    {
+      "run": "run-167",
+      "k": 4,
+      "c": 1,
+      "mode": 2,
+      "block": 4,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 10352.0,
+      "tp_itt": 75.2,
+      "background_median_us": 3735,
+      "rejected": 93
+    },
+    {
+      "run": "run-168",
+      "k": 4,
+      "c": 1,
+      "mode": 1,
+      "block": 4,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 13319,
+      "tp_itt": 62.3,
+      "background_median_us": 4504,
+      "rejected": 0
+    },
+    {
+      "run": "run-169",
+      "k": 4,
+      "c": 1,
+      "mode": 2,
+      "block": 5,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-170",
+      "k": 4,
+      "c": 1,
+      "mode": 1,
+      "block": 5,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 13622.0,
+      "tp_itt": 56.733333333333334,
+      "background_median_us": 6094,
+      "rejected": 0
+    },
+    {
+      "run": "run-171",
+      "k": 4,
+      "c": 1,
+      "mode": 2,
+      "block": 6,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 10752.5,
+      "tp_itt": 71.86666666666666,
+      "background_median_us": 4574.0,
+      "rejected": 66
+    },
+    {
+      "run": "run-172",
+      "k": 4,
+      "c": 1,
+      "mode": 1,
+      "block": 6,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-173",
+      "k": 4,
+      "c": 1,
+      "mode": 2,
+      "block": 7,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 10589,
+      "tp_itt": 72.36666666666666,
+      "background_median_us": 3763.5,
+      "rejected": 105
+    },
+    {
+      "run": "run-174",
+      "k": 4,
+      "c": 1,
+      "mode": 1,
+      "block": 7,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 13917.5,
+      "tp_itt": 59.13333333333333,
+      "background_median_us": 4709,
+      "rejected": 0
+    },
+    {
+      "run": "run-175",
+      "k": 4,
+      "c": 1,
+      "mode": 1,
+      "block": 8,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 16685.5,
+      "tp_itt": 41.46666666666667,
+      "background_median_us": 6099.0,
+      "rejected": 0
+    },
+    {
+      "run": "run-176",
+      "k": 4,
+      "c": 1,
+      "mode": 2,
+      "block": 8,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-177",
+      "k": 4,
+      "c": 1,
+      "mode": 2,
+      "block": 9,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-178",
+      "k": 4,
+      "c": 1,
+      "mode": 1,
+      "block": 9,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-179",
+      "k": 4,
+      "c": 1,
+      "mode": 1,
+      "block": 10,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 12471.5,
+      "tp_itt": 65.53333333333333,
+      "background_median_us": 4124,
+      "rejected": 0
+    },
+    {
+      "run": "run-180",
+      "k": 4,
+      "c": 1,
+      "mode": 2,
+      "block": 10,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 9425.5,
+      "tp_itt": 82.13333333333334,
+      "background_median_us": 3519.5,
+      "rejected": 39
+    },
+    {
+      "run": "run-181",
+      "k": 4,
+      "c": 4,
+      "mode": 1,
+      "block": 1,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 30394.0,
+      "tp_itt": 82.93333333333334,
+      "background_median_us": 18674,
+      "rejected": 0
+    },
+    {
+      "run": "run-182",
+      "k": 4,
+      "c": 4,
+      "mode": 2,
+      "block": 1,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-183",
+      "k": 4,
+      "c": 4,
+      "mode": 2,
+      "block": 2,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 12134.5,
+      "tp_itt": 91.53333333333333,
+      "background_median_us": 3950.5,
+      "rejected": 6041
+    },
+    {
+      "run": "run-184",
+      "k": 4,
+      "c": 4,
+      "mode": 1,
+      "block": 2,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-185",
+      "k": 4,
+      "c": 4,
+      "mode": 2,
+      "block": 3,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-186",
+      "k": 4,
+      "c": 4,
+      "mode": 1,
+      "block": 3,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 30590,
+      "tp_itt": 82.5,
+      "background_median_us": 5958.5,
+      "rejected": 0
+    },
+    {
+      "run": "run-187",
+      "k": 4,
+      "c": 4,
+      "mode": 1,
+      "block": 4,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 30894,
+      "tp_itt": 80.76666666666667,
+      "background_median_us": 7268,
+      "rejected": 0
+    },
+    {
+      "run": "run-188",
+      "k": 4,
+      "c": 4,
+      "mode": 2,
+      "block": 4,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 12111.0,
+      "tp_itt": 90.46666666666667,
+      "background_median_us": 4012,
+      "rejected": 5757
+    },
+    {
+      "run": "run-189",
+      "k": 4,
+      "c": 4,
+      "mode": 1,
+      "block": 5,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 30197.5,
+      "tp_itt": 83.13333333333334,
+      "background_median_us": 5938,
+      "rejected": 0
+    },
+    {
+      "run": "run-190",
+      "k": 4,
+      "c": 4,
+      "mode": 2,
+      "block": 5,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 12710.5,
+      "tp_itt": 91.0,
+      "background_median_us": 3986.5,
+      "rejected": 6398
+    },
+    {
+      "run": "run-191",
+      "k": 4,
+      "c": 4,
+      "mode": 1,
+      "block": 6,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 33439,
+      "tp_itt": 73.5,
+      "background_median_us": 13799,
+      "rejected": 0
+    },
+    {
+      "run": "run-192",
+      "k": 4,
+      "c": 4,
+      "mode": 2,
+      "block": 6,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 13725.5,
+      "tp_itt": 82.2,
+      "background_median_us": 4342,
+      "rejected": 5617
+    },
+    {
+      "run": "run-193",
+      "k": 4,
+      "c": 4,
+      "mode": 2,
+      "block": 7,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-194",
+      "k": 4,
+      "c": 4,
+      "mode": 1,
+      "block": 7,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 31519.5,
+      "tp_itt": 80.6,
+      "background_median_us": 16458,
+      "rejected": 0
+    },
+    {
+      "run": "run-195",
+      "k": 4,
+      "c": 4,
+      "mode": 2,
+      "block": 8,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 12310.0,
+      "tp_itt": 89.4,
+      "background_median_us": 4060,
+      "rejected": 5902
+    },
+    {
+      "run": "run-196",
+      "k": 4,
+      "c": 4,
+      "mode": 1,
+      "block": 8,
+      "valid": false,
+      "reason": "capture_or_timeout"
+    },
+    {
+      "run": "run-197",
+      "k": 4,
+      "c": 4,
+      "mode": 1,
+      "block": 9,
+      "valid": false,
+      "reason": "kernel_exception"
+    },
+    {
+      "run": "run-198",
+      "k": 4,
+      "c": 4,
+      "mode": 2,
+      "block": 9,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 12482,
+      "tp_itt": 90.03333333333333,
+      "background_median_us": 4052,
+      "rejected": 6050
+    },
+    {
+      "run": "run-199",
+      "k": 4,
+      "c": 4,
+      "mode": 1,
+      "block": 10,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 29894.5,
+      "tp_itt": 83.8,
+      "background_median_us": 12329.5,
+      "rejected": 0
+    },
+    {
+      "run": "run-200",
+      "k": 4,
+      "c": 4,
+      "mode": 2,
+      "block": 10,
+      "valid": true,
+      "reason": null,
+      "median_commit_us": 12118,
+      "tp_itt": 92.23333333333333,
+      "background_median_us": 3082,
+      "rejected": 6559
+    }
+  ]
+}

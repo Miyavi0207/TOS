@@ -1,0 +1,225 @@
+{
+  "attempts": 1,
+  "batches": [
+    {
+      "commit_us": 1073500,
+      "finish_us": 1085443
+    },
+    {
+      "commit_us": 1086833,
+      "finish_us": 2184636
+    },
+    {
+      "commit_us": 1054201,
+      "finish_us": 3250862
+    },
+    {
+      "commit_us": 1037360,
+      "finish_us": 4299123
+    },
+    {
+      "commit_us": 1010244,
+      "finish_us": 5320462
+    },
+    {
+      "commit_us": 984476,
+      "finish_us": 6315770
+    },
+    {
+      "commit_us": 1011642,
+      "finish_us": 7338117
+    },
+    {
+      "commit_us": 993445,
+      "finish_us": 8343123
+    },
+    {
+      "commit_us": 991230,
+      "finish_us": 9345116
+    },
+    {
+      "commit_us": 1013118,
+      "finish_us": 10370604
+    },
+    {
+      "commit_us": 1031045,
+      "finish_us": 11412511
+    },
+    {
+      "commit_us": 1021118,
+      "finish_us": 12444678
+    },
+    {
+      "commit_us": 1012430,
+      "finish_us": 13468509
+    },
+    {
+      "commit_us": 998064,
+      "finish_us": 14477272
+    },
+    {
+      "commit_us": 985253,
+      "finish_us": 15474813
+    },
+    {
+      "commit_us": 1017129,
+      "finish_us": 16502984
+    },
+    {
+      "commit_us": 1003136,
+      "finish_us": 17518367
+    },
+    {
+      "commit_us": 996944,
+      "finish_us": 18527529
+    },
+    {
+      "commit_us": 1001351,
+      "finish_us": 19541089
+    },
+    {
+      "commit_us": 1010793,
+      "finish_us": 20563027
+    },
+    {
+      "commit_us": 1032447,
+      "finish_us": 21606377
+    },
+    {
+      "commit_us": 1061521,
+      "finish_us": 22679068
+    },
+    {
+      "commit_us": 1032719,
+      "finish_us": 23722794
+    },
+    {
+      "commit_us": 1030645,
+      "finish_us": 24764353
+    },
+    {
+      "commit_us": 1036501,
+      "finish_us": 25813910
+    },
+    {
+      "commit_us": 1033328,
+      "finish_us": 26858005
+    },
+    {
+      "commit_us": 1030088,
+      "finish_us": 27900069
+    },
+    {
+      "commit_us": 1034558,
+      "finish_us": 28945524
+    },
+    {
+      "commit_us": 1016620,
+      "finish_us": 29973371
+    },
+    {
+      "commit_us": 1026231,
+      "finish_us": 31010456
+    },
+    {
+      "commit_us": 1092163,
+      "finish_us": 32114222
+    },
+    {
+      "commit_us": 1026244,
+      "finish_us": 33151220
+    },
+    {
+      "commit_us": 1014983,
+      "finish_us": 34177259
+    },
+    {
+      "commit_us": 1015268,
+      "finish_us": 35203496
+    },
+    {
+      "commit_us": 1011239,
+      "finish_us": 36225980
+    },
+    {
+      "commit_us": 1009443,
+      "finish_us": 37246765
+    },
+    {
+      "commit_us": 1016187,
+      "finish_us": 38274000
+    },
+    {
+      "commit_us": 1006144,
+      "finish_us": 39291799
+    },
+    {
+      "commit_us": 1008394,
+      "finish_us": 40311151
+    },
+    {
+      "commit_us": 1027690,
+      "finish_us": 41350600
+    },
+    {
+      "commit_us": 1038213,
+      "finish_us": 42399527
+    },
+    {
+      "commit_us": 1023002,
+      "finish_us": 43433357
+    },
+    {
+      "commit_us": 1015103,
+      "finish_us": 44459350
+    },
+    {
+      "commit_us": 1003623,
+      "finish_us": 45474227
+    },
+    {
+      "commit_us": 1017530,
+      "finish_us": 46502534
+    },
+    {
+      "commit_us": 1010810,
+      "finish_us": 47525287
+    },
+    {
+      "commit_us": 1010220,
+      "finish_us": 48546711
+    },
+    {
+      "commit_us": 1012890,
+      "finish_us": 49571097
+    }
+  ],
+  "block": 1,
+  "calibration": false,
+  "interval_ms": 0,
+  "k": 32,
+  "log_sha256": "ab04eb79a24f7adb609944081c8d47b82c2cb658b911e00d51f7dc18d7391cc0",
+  "metrics": {
+    "bytes": 60661248,
+    "calls": 1568,
+    "elapsed_us": 50581016,
+    "flush": 3072,
+    "interval_ms": 0,
+    "k": 32,
+    "median_commit_us": 1015727.5,
+    "mode": 1,
+    "n_tx_main_expected": 1536,
+    "p": 4096,
+    "success": 48,
+    "tail": 1,
+    "tp_itt": 0.96,
+    "tx_attempts": 1536,
+    "window_s": 50,
+    "writes": 6144
+  },
+  "mode": 1,
+  "p": 4096,
+  "pass": true,
+  "uuid": "6d155a9fb8dc471ab934952b51bbedab",
+  "window_s": 50
+}

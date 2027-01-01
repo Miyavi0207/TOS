@@ -31,8 +31,8 @@ pub fn dbfs_err_to_vfs(e: DbfsError) -> VfsError {
         DbfsError::CommitOutcomeUnknown => VfsError::IoError,
         // M2.2.5：fsync 没能排空目标序号之前的写（轮数上限）——按 IO 错上报，绝不返回成功。
         DbfsError::FsyncIncomplete => VfsError::IoError,
-        // M2.2.5 F9：该 inode 有提交在飞，本次 fsync 明确失败（不是成功）。
-        DbfsError::FsyncBusy => VfsError::IoError,
+        // Write-gate or inode contention is transient and must remain EBUSY through VFS.
+        DbfsError::FsyncBusy => VfsError::EBUSY,
         // M2.2.5 F1：句柄代际过期。磁盘未被写，重试即可；但调用方必须看到失败。
         DbfsError::StaleDbHandle => VfsError::IoError,
         DbfsError::Other => VfsError::IoError,    // 兜底：当作 IO 错

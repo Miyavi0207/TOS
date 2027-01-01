@@ -1,0 +1,42 @@
+{
+  "app": "84f8b9ff48abeb1adfa92092b8807f07cd4558a41c1764ad07833fd3e511dce6",
+  "cases": [
+    [
+      "C1",
+      7,
+      1,
+      "OLD"
+    ],
+    [
+      "C2",
+      4,
+      2,
+      "OLD"
+    ],
+    [
+      "C3",
+      5,
+      6,
+      "OLD"
+    ],
+    [
+      "C8",
+      6,
+      7,
+      "NEW"
+    ],
+    [
+      "C9",
+      8,
+      8,
+      "NEW"
+    ]
+  ],
+  "k": 8,
+  "kernel": "64c0df0bd7af3db5a6053711b226e3797a9d80aedbfaec9d8994b2a00bc5c4cf",
+  "model": "QEMU durable-shadow",
+  "repeats": 3,
+  "runner": "f99f193b5bb8937727fc84f243e8c183559d524fbbce906b3052a4045fc4febd",
+  "scope": "E3a group hooks",
+  "selector": "f8bf65c12616997b987b926a51a976f64c84dae4d81698a6ed101a1db9081627"
+}

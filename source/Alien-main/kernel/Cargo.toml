@@ -74,7 +74,7 @@ dbfs_bench = ["vfs/dbfs_bench"]
 dbfs_persist = ["devices/dbfs_persist"]# Phase 8.1：QD=1 异步块设备闭环自检（挂在 kthread_init，只读不写）。
 ## CE default-on experiment switch for end-to-end workload ablations.
 ce_default_on = []
-wp2_fault_test = []
+wp2_fault_test = ["dbfs2-adapter/wp2_experiments"]
 # 默认关闭，不影响正常构建；用 make BLK_ASYNC_TEST=y 或手动加 --features blk_async_test 开启。
 blk_async_test = []
 

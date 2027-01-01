@@ -1,0 +1,428 @@
+
+OpenSBI v1.8
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : riscv-virtio,qemu
+Platform Features           : medeleg
+Platform HART Count         : 4
+Platform HART Protection    : pmp
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 10000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : syscon-reboot
+Platform Shutdown Device    : syscon-poweroff
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 357 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 101 KB
+Firmware Heap Offset        : 0x4d000
+Firmware Heap Size          : 49 KB (total), 0 KB (reserved), 12 KB (used), 35 KB (free)
+Firmware Scratch Size       : 4096 B (total), 1464 B (used), 2632 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : ipi,pmu,srst,sse,hsm,rfnc,fwft,time,base,legacy,dbcn,dbtr
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Boot HART           : 1
+Domain0 HARTs               : 0*,1*,2*,3*
+Domain0 Region00            : 0x0000000080040000-0x000000008005ffff M: (F,R,W) S/U: ()
+Domain0 Region01            : 0x0000000080000000-0x000000008003ffff M: (F,R,X) S/U: ()
+Domain0 Region02            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region03            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region04            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x00000000bfe00000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 1
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imafdch
+Boot HART ISA Extensions    : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count         : 16
+Boot HART PMP Granularity   : 2 bits
+Boot HART PMP Address Bits  : 54
+Boot HART MHPM Info         : 16 (0x0007fff8)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000001666
+Boot HART MEDELEG           : 0x0000000000f4b509
+[1] 
+     _      _   _
+    / \    | | (_)   ___   _ __
+   / _ \   | | | |  / _ \ | '_ \
+  / ___ \  | | | | |  __/ | | | |
+ /_/   \_\ |_| |_|  \___| |_| |_|
+
+[1] Init logger None
+[1] Boot hart 1
+[1] This is a device tree representation of a riscv-virtio,qemu machine
+SMP:    4
+Memory: 0x80000000..0xc0000000
+PLIC:   0xc000000..0xc600000
+CLINT:  0x2000000..0x2010000
+Initrd: Some(
+    0xa0200000..0xa0208f6a,
+)
+Bootargs: Some("rdinit=/init")
+[1] Page start:0x873ce,end:0xc0000,count:0x38c32
+[1] Bitmap manage 232490 pages using 8 pages
+[1] Frame allocator init success
+[1] Relocate initrd data to 0x00000000873d6000
+[1] Talloc allocator init success
+[1] kernel text:          0x80200000-0x802ea000
+[1] kernel rodata:        0x802ea000-0x80388000
+[1] kernel init_array:    0x80388000-0x803884b8
+[1] kernel data:          0x80388000-0x803cd000
+[1] kernel bss:           0x803cd000-0x873ce000
+[1] kernel heap:          0x873ce000-0xc0000000
+[1] map mmio: 0x100000-0x102000
+[1] map mmio: 0x2000000-0x2010000
+[1] map mmio: 0xc000000-0xc210000
+[1] map mmio: 0x10000000-0x10009000
+[1] map mmio: 0x30000000-0x40000000
+[1] Build kernel address space success
+[1] Activate paging mode success
+[1] Init qemu plic success
+[1] Init rtc, base_addr:0x101000, irq:11
+[1] PLIC enable irq 11 for hart 1, priority 1
+[1] Init rtc success, current time: "2027-01-01 09:09:51"
+[1] Init uart, base_addr:0x10000000,irq:10
+[1] PLIC enable irq 10 for hart 1, priority 1
+[1] Init uart success
+[1] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[1] Init block device, base_addr:0x10008000,irq:8
+[1] Block device size is 128MB
+[1] [blk] backend=sda state=ReadyVerified cap_sectors=262144 cap_verified=true
+[1] PLIC enable irq 8 for hart 1, priority 1
+[1] Init block device success
+[1] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[1] Init block device, base_addr:0x10007000,irq:7
+[1] Block device size is 16MB
+[1] PLIC enable irq 7 for hart 1, priority 1
+[1] Init block device success
+[1] Init dbfs block device (persistent virtio-blk) success
+[1] register fs success
+[1] ramfs init success
+[1] procfs init success
+[1] devfs init success
+[1] sysfs init success
+[1] pipefs init success
+[1] [dbfs] step1: lookup /dev/dbfs ...
+[1] [dbfs] step2: /dev/dbfs FOUND
+[1] [dbfs] step3: got dev inode, i_mount ...
+[1] [dbfs] step4: i_mount OK
+[1] [dbfs] step5: mounted at /dbfs
+[1] mount fs success
+drwxr-xr-x      4KB root 
+drwxr-xr-x      4KB var 
+drwxr-xr-x      4KB etc 
+drwxr-xr-x      4KB dev 
+drwxr-xr-x      4KB proc 
+drwxr-xr-x      4KB sys 
+drwxrwxrwx      4KB tmp 
+drwxr-xr-x      4KB tests 
+drwxr-xr-x      4KB dbfs 
+[1] [initrd] importing tests/init
+[1] [initrd] importing tests/wp2.cfg
+[1] Initrd populate success
+[1] Init filesystem success
+[1] ++++ setup interrupt ++++
+[1] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[1] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[1] ++++ setup interrupt done, enable:true ++++
+[1] [ce-default] enabled=true
+[1] [blk-irq] #2 ack=true woke=false irq_enter=2 irq_wake=0 in_flight=0
+[1] [blk-irq] #3 ack=true woke=false irq_enter=3 irq_wake=0 in_flight=0
+[1] [blk-irq] #4 ack=true woke=false irq_enter=4 irq_wake=0 in_flight=0
+[1] [blk-irq] #5 ack=true woke=false irq_enter=5 irq_wake=0 in_flight=0
+[1] [blk-irq] #6 ack=true woke=false irq_enter=6 irq_wake=0 in_flight=0
+[1] [blk-irq] #7 ack=true woke=false irq_enter=7 irq_wake=0 in_flight=0
+[1] [blk-irq] #8 ack=true woke=false irq_enter=8 irq_wake=0 in_flight=0
+[1] Init task success
+[1] Begin run task...
+[2] ++++ setup interrupt ++++
+[3] ++++ setup interrupt ++++
+[0] ++++ setup interrupt ++++
+[1] kthread_init start...
+[3] ++++ setup interrupt done, enable:true ++++
+[2] ++++ setup interrupt done, enable:true ++++
+[0] ++++ setup interrupt done, enable:true ++++
+[3] hart 3 start
+[2] hart 2 start
+[0] hart 0 start
+[3] Begin run task...
+[2] Begin run task...
+[0] Begin run task...
+[1] [blk-irq] #2 ack=true woke=false irq_enter=2 irq_wake=0 in_flight=0
+[1] [blk-irq] #3 ack=true woke=false irq_enter=3 irq_wake=0 in_flight=0
+[1] [blk-irq] #4 ack=true woke=false irq_enter=4 irq_wake=0 in_flight=0
+[1] [blk-irq] #5 ack=true woke=false irq_enter=5 irq_wake=0 in_flight=0
+[1] [blk-irq] #6 ack=true woke=false irq_enter=6 irq_wake=0 in_flight=0
+[1] [blk-irq] #7 ack=true woke=false irq_enter=7 irq_wake=0 in_flight=0
+[1] [blk-irq] #8 ack=true woke=false irq_enter=8 irq_wake=0 in_flight=0
+WP2 CWLAT id=0 i=0 us=114975
+WP2 CWLAT id=0 i=1 us=85902
+WP2 CWLAT id=0 i=2 us=74817
+WP2 CWLAT id=0 i=3 us=51410
+WP2 CWLAT id=0 i=4 us=65709
+WP2 CWLAT id=0 i=5 us=62563
+WP2 CWLAT id=0 i=6 us=63761
+WP2 CWLAT id=0 i=7 us=46312
+WP2 CWLAT id=0 i=8 us=73826
+WP2 CWLAT id=0 i=9 us=69321
+WP2 CWLAT id=0 i=10 us=80052
+WP2 CWLAT id=0 i=11 us=54515
+WP2 CWLAT id=0 i=12 us=62569
+WP2 CWLAT id=0 i=13 us=57547
+WP2 CWLAT id=0 i=14 us=61957
+WP2 CWLAT id=0 i=15 us=69682
+WP2 CWLAT id=0 i=16 us=153588
+WP2 CWLAT id=0 i=17 us=45354
+WP2 CWLAT id=0 i=18 us=59086
+WP2 CWLAT id=0 i=19 us=48625
+WP2 CWLAT id=0 i=20 us=46775
+WP2 CWLAT id=0 i=21 us=55214
+WP2 CWLAT id=0 i=22 us=48500
+WP2 CWLAT id=0 i=23 us=56761
+WP2 CWLAT id=0 i=24 us=83383
+WP2 CWLAT id=0 i=25 us=49434
+WP2 CWLAT id=0 i=26 us=59575
+WP2 CWLAT id=0 i=27 us=49164
+WP2 CWLAT id=0 i=28 us=42515
+WP2 CWLAT id=0 i=29 us=53445
+WP2 CWLAT id=0 i=30 us=56668
+WP2 CWLAT id=0 i=31 us=54815
+WP2 CWLAT id=0 i=32 us=61065
+WP2 CWLAT id=0 i=33 us=75794
+WP2 CWLAT id=0 i=34 us=77885
+WP2 CWLAT id=0 i=35 us=75741
+WP2 CWLAT id=0 i=36 us=81384
+WP2 CWLAT id=0 i=37 us=66448
+WP2 CWLAT id=0 i=38 us=73219
+WP2 CWLAT id=0 i=39 us=71785
+WP2 CWLAT id=0 i=40 us=68192
+WP2 CWLAT id=0 i=41 us=68463
+WP2 CWLAT id=0 i=42 us=75627
+WP2 CWLAT id=0 i=43 us=56554
+WP2 CWLAT id=0 i=44 us=70309
+WP2 CWLAT id=0 i=45 us=51717
+WP2 CWLAT id=0 i=46 us=90036
+WP2 CWLAT id=0 i=47 us=47358
+WP2 CWLAT id=0 i=48 us=57323
+WP2 CWLAT id=0 i=49 us=85904
+WP2 CWLAT id=0 i=50 us=49416
+WP2 CWLAT id=0 i=51 us=84530
+WP2 CWLAT id=0 i=52 us=85285
+WP2 CWLAT id=0 i=53 us=88163
+WP2 CWLAT id=0 i=54 us=71800
+WP2 CWLAT id=0 i=55 us=85837
+WP2 CWLAT id=0 i=56 us=68608
+WP2 CWLAT id=0 i=57 us=70606
+WP2 CWLAT id=0 i=58 us=63148
+WP2 CWLAT id=0 i=59 us=70631
+WP2 CWLAT id=0 i=60 us=63302
+WP2 CWLAT id=0 i=61 us=65600
+WP2 CWLAT id=0 i=62 us=62693
+WP2 CWLAT id=0 i=63 us=66124
+WP2 CWLAT id=0 i=64 us=90182
+WP2 CWLAT id=0 i=65 us=74992
+WP2 CWLAT id=0 i=66 us=72367
+WP2 CWLAT id=0 i=67 us=59539
+WP2 CWLAT id=0 i=68 us=48496
+WP2 CWLAT id=0 i=69 us=51727
+WP2 CWLAT id=0 i=70 us=50939
+WP2 CWLAT id=0 i=71 us=54144
+WP2 CWLAT id=0 i=72 us=67864
+WP2 CWLAT id=0 i=73 us=51215
+WP2 CWLAT id=0 i=74 us=44587
+WP2 CWLAT id=0 i=75 us=61255
+WP2 CWLAT id=0 i=76 us=53674
+WP2 CWLAT id=0 i=77 us=76932
+WP2 CWLAT id=0 i=78 us=62874
+WP2 CWLAT id=0 i=79 us=73750
+WP2 CWLAT id=0 i=80 us=102842
+WP2 CWLAT id=0 i=81 us=60944
+WP2 CWLAT id=0 i=82 us=57178
+WP2 CWLAT id=0 i=83 us=56358
+WP2 CWLAT id=0 i=84 us=48026
+WP2 CWLAT id=0 i=85 us=62726
+WP2 CWLAT id=0 i=86 us=64793
+WP2 CWLAT id=0 i=87 us=64071
+WP2 CWLAT id=0 i=88 us=74310
+WP2 CWLAT id=0 i=89 us=65751
+WP2 CWLAT id=0 i=90 us=68856
+WP2 CWLAT id=0 i=91 us=52648
+WP2 CWLAT id=0 i=92 us=55722
+WP2 CWLAT id=0 i=93 us=68272
+WP2 CWLAT id=0 i=94 us=72450
+WP2 CWLAT id=0 i=95 us=44227
+WP2 CWLAT id=0 i=96 us=64360
+WP2 CWLAT id=0 i=97 us=59981
+WP2 CWLAT id=0 i=98 us=44597
+WP2 CWLAT id=0 i=99 us=50587
+WP2 CWLAT id=0 i=100 us=91956
+WP2 CWLAT id=0 i=101 us=46782
+WP2 CWLAT id=0 i=102 us=58040
+WP2 CWLAT id=0 i=103 us=66699
+WP2 CWLAT id=0 i=104 us=66457
+WP2 CWLAT id=0 i=105 us=73006
+WP2 CWLAT id=0 i=106 us=52830
+WP2 CWLAT id=0 i=107 us=58479
+WP2 CWLAT id=0 i=108 us=57674
+WP2 CWLAT id=0 i=109 us=53941
+WP2 CWLAT id=0 i=110 us=52989
+WP2 CWLAT id=0 i=111 us=57033
+WP2 CWLAT id=0 i=112 us=71112
+WP2 CWLAT id=0 i=113 us=54350
+WP2 CWLAT id=0 i=114 us=59814
+WP2 CWLAT id=0 i=115 us=64104
+WP2 CWLAT id=0 i=116 us=62072
+WP2 CWLAT id=0 i=117 us=61865
+WP2 CWLAT id=0 i=118 us=58802
+WP2 CWLAT id=0 i=119 us=53787
+WP2 CWLAT id=0 i=120 us=58968
+WP2 CWLAT id=0 i=121 us=84939
+WP2 CWLAT id=0 i=122 us=81572
+WP2 CWLAT id=0 i=123 us=55213
+WP2 CWLAT id=0 i=124 us=62305
+WP2 CWLAT id=0 i=125 us=66008
+WP2 CWLAT id=0 i=126 us=60800
+WP2 CWLAT id=0 i=127 us=47880
+WP2 CWLAT id=0 i=128 us=68823
+WP2 CWLAT id=0 i=129 us=56458
+WP2 CWLAT id=0 i=130 us=62410
+WP2 CWLAT id=0 i=131 us=67986
+WP2 CWLAT id=0 i=132 us=62971
+WP2 CWLAT id=0 i=133 us=61904
+WP2 CWLAT id=0 i=134 us=64860
+WP2 CWLAT id=0 i=135 us=50405
+WP2 CWLAT id=0 i=136 us=61389
+WP2 CWLAT id=0 i=137 us=61551
+WP2 CWLAT id=0 i=138 us=45958
+WP2 CWLAT id=0 i=139 us=55237
+WP2 CWLAT id=0 i=140 us=84071
+WP2 CWLAT id=0 i=141 us=67942
+WP2 CWLAT id=0 i=142 us=53861
+WP2 CWLAT id=0 i=143 us=49575
+WP2 CWLAT id=0 i=144 us=53253
+WP2 CWLAT id=0 i=145 us=54868
+WP2 CWLAT id=0 i=146 us=64641
+WP2 CWLAT id=0 i=147 us=57221
+WP2 CWLAT id=0 i=148 us=52431
+WP2 CWLAT id=0 i=149 us=54087
+WP2 CWLAT id=0 i=150 us=43530
+WP2 CWLAT id=0 i=151 us=48263
+WP2 CWLAT id=0 i=152 us=51445
+WP2 CWLAT id=0 i=153 us=58414
+WP2 CWLAT id=0 i=154 us=65138
+WP2 CWLAT id=0 i=155 us=55952
+WP2 CWLAT id=0 i=156 us=75284
+WP2 CWLAT id=0 i=157 us=52343
+WP2 CWLAT id=0 i=158 us=67853
+WP2 CWLAT id=0 i=159 us=53602
+WP2 CWLAT id=0 i=160 us=66486
+WP2 CWLAT id=0 i=161 us=72503
+WP2 CWLAT id=0 i=162 us=92429
+WP2 CWLAT id=0 i=163 us=64991
+WP2 CWLAT id=0 i=164 us=73925
+WP2 CWLAT id=0 i=165 us=55693
+WP2 CWLAT id=0 i=166 us=51797
+WP2 CWLAT id=0 i=167 us=59102
+WP2 CWLAT id=0 i=168 us=55066
+WP2 CWLAT id=0 i=169 us=70396
+WP2 CWLAT id=0 i=170 us=67849
+WP2 CWLAT id=0 i=171 us=58370
+WP2 CWLAT id=0 i=172 us=52501
+WP2 CWLAT id=0 i=173 us=59604
+WP2 CWLAT id=0 i=174 us=68277
+WP2 CWLAT id=0 i=175 us=56130
+WP2 CWLAT id=0 i=176 us=52727
+WP2 CWLAT id=0 i=177 us=97383
+WP2 CWLAT id=0 i=178 us=59349
+WP2 CWLAT id=0 i=179 us=95515
+WP2 CWLAT id=0 i=180 us=50094
+WP2 CWLAT id=0 i=181 us=51333
+WP2 CWLAT id=0 i=182 us=53865
+WP2 CWLAT id=0 i=183 us=86725
+WP2 CWLAT id=0 i=184 us=57021
+WP2 CWLAT id=0 i=185 us=55288
+WP2 CWLAT id=0 i=186 us=73407
+WP2 CWLAT id=0 i=187 us=92943
+WP2 CWLAT id=0 i=188 us=44667
+WP2 CWLAT id=0 i=189 us=61607
+WP2 CWLAT id=0 i=190 us=66411
+WP2 CWLAT id=0 i=191 us=67379
+WP2 CWLAT id=0 i=192 us=74436
+WP2 CWLAT id=0 i=193 us=70532
+WP2 CWLAT id=0 i=194 us=60169
+WP2 CWLAT id=0 i=195 us=117949
+WP2 CWLAT id=0 i=196 us=52650
+WP2 CWLAT id=0 i=197 us=77275
+WP2 CWLAT id=0 i=198 us=57746
+WP2 CWLAT id=0 i=199 us=89918
+WP2 CWLAT id=0 i=200 us=63782
+WP2 CWLAT id=0 i=201 us=74574
+WP2 CWLAT id=0 i=202 us=50806
+WP2 CWLAT id=0 i=203 us=53079
+WP2 CWLAT id=0 i=204 us=54929
+WP2 CWLAT id=0 i=205 us=59151
+WP2 CWLAT id=0 i=206 us=47121
+WP2 CWLAT id=0 i=207 us=56357
+WP2 CWLAT id=0 i=208 us=64845
+WP2 CWLAT id=0 i=209 us=54198
+WP2 CWLAT id=0 i=210 us=39805
+WP2 CWLAT id=0 i=211 us=59063
+WP2 CWLAT id=0 i=212 us=73124
+WP2 CWLAT id=0 i=213 us=59628
+WP2 CWLAT id=0 i=214 us=50839
+WP2 CWLAT id=0 i=215 us=79001
+WP2 CWLAT id=0 i=216 us=50025
+WP2 CWLAT id=0 i=217 us=50976
+WP2 CWLAT id=0 i=218 us=68007
+WP2 CWLAT id=0 i=219 us=67751
+WP2 CWLAT [id=0 i=220 us=51541
+WP2 CWLAT id=0 i=221 us=56001
+WP2 CWLAT id=0 i=222 us=562732
+] lineWP2 CWLAT id= 0 i=223 us=71785
+289, file WP2 CWLAT id=0 i=224 us=84092
+kernel/src/trap/moWP2 CWLd.AT irsd=0 i=225 us=48319
+: kernWP2 CWeLlAT id=_0 i=2tr26 uasp_=780v13
+ector: spp == SPP::UserWP2 CWLAT id=0 i=227 us=
+57063
+WP2 CWLAT id=0 i=228 us=50522
+[2] ---START BAWP2 CWLAT id=0 iCK=TR229 usAC=56658
+E---
+WP2 CWLAT id=0 i=230 us=71899
+WP2 CWLAT id=0 i=231 us=71861
+WP2 CWLAT id=0 i=232 us=54807
+WP2 CWLAT id=0 i=233 us=52347
+[WP2 CWLA2T id=0 i=234 u]s [=67105
+0xWP8022b6 CW7LAT id=e00 i=235 u] s=55075(+
+0WP2 CWLAT idc2=0 i=236 us=54262
+c) <T as WP2 CWLAT id=0 i=237 us=63123
+syscall_table::UniFn<(P0WP2 C,P1WLAT,P id=0 i=238 us=71487
+2),Res>>::call
+WP2 CWLAT id=0 i=239 us=70216
+[2] ---END   BAWP2 CWCKLAT id=0 i=TRAC2E-40 us=50--921
+
+[2] !TEST FINWP2 CWLAIST id=0 iH!=
+241 us=56035
+WP2 CWLAT id=0 i=242 us=66722
+WP2 CWLAT id=0 i=243 us=60093
+W

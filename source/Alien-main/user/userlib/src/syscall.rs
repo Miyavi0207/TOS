@@ -369,3 +369,7 @@ syscall!(sys_wp2_stats, 2016, usize);
 
 syscall!(sys_wp2_mode, 2017, usize);
 syscall!(sys_wp2_fsync, 82, usize);
+
+pub fn sys_wp2_stop_at(point: usize) -> isize { syscall(2018, [point, 0, 0, 0, 0, 0]) }
+
+syscall!(sys_wp2_no_ticket, 2019, usize);

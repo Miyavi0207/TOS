@@ -1,0 +1,29 @@
+{
+  "app": "78625cb187fcafa277d946080848f055cb907dd743447b3b3c3216b7d011bb3b",
+  "cases": [
+    [
+      "A-unreserved",
+      0,
+      "NOOO",
+      0
+    ],
+    [
+      "B-reserved",
+      1,
+      "OOOO",
+      0
+    ],
+    [
+      "B-commit",
+      2,
+      "NNNN",
+      1
+    ]
+  ],
+  "kernel": "95482d55d63627401242a9bd4b06006118feeb667c057eae325a308629e77831",
+  "model": "QEMU durable-shadow",
+  "repeats": 1,
+  "runner": "d1a3e7ad86bfb79989c2db7e12b7c55c92900fe9e2cb4e7851ab6b85b435071b",
+  "scope": "E2b production pressure controls",
+  "selector": "f8bf65c12616997b987b926a51a976f64c84dae4d81698a6ed101a1db9081627"
+}

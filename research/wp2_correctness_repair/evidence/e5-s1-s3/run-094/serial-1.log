@@ -1,0 +1,2197 @@
+
+OpenSBI v1.8
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : riscv-virtio,qemu
+Platform Features           : medeleg
+Platform HART Count         : 2
+Platform HART Protection    : pmp
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 10000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : syscon-reboot
+Platform Shutdown Device    : syscon-poweroff
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 333 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 77 KB
+Firmware Heap Offset        : 0x49000
+Firmware Heap Size          : 41 KB (total), 0 KB (reserved), 12 KB (used), 27 KB (free)
+Firmware Scratch Size       : 4096 B (total), 1464 B (used), 2632 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : ipi,pmu,srst,sse,hsm,rfnc,fwft,time,base,legacy,dbcn,dbtr
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0*,1*
+Domain0 Region00            : 0x0000000080040000-0x000000008005ffff M: (F,R,W) S/U: ()
+Domain0 Region01            : 0x0000000080000000-0x000000008003ffff M: (F,R,X) S/U: ()
+Domain0 Region02            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region03            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region04            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x00000000bfe00000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imafdch
+Boot HART ISA Extensions    : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count         : 16
+Boot HART PMP Granularity   : 2 bits
+Boot HART PMP Address Bits  : 54
+Boot HART MHPM Info         : 16 (0x0007fff8)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000001666
+Boot HART MEDELEG           : 0x0000000000f4b509
+[0] 
+     _      _   _
+    / \    | | (_)   ___   _ __
+   / _ \   | | | |  / _ \ | '_ \
+  / ___ \  | | | | |  __/ | | | |
+ /_/   \_\ |_| |_|  \___| |_| |_|
+
+[0] Init logger None
+[0] Boot hart 0
+[0] This is a device tree representation of a riscv-virtio,qemu machine
+SMP:    2
+Memory: 0x80000000..0xc0000000
+PLIC:   0xc000000..0xc600000
+CLINT:  0x2000000..0x2010000
+Initrd: Some(
+    0xa0200000..0xa02082bb,
+)
+Bootargs: Some("rdinit=/init")
+[0] Page start:0x8739d,end:0xc0000,count:0x38c63
+[0] Bitmap manage 232539 pages using 8 pages
+[0] Frame allocator init success
+[0] Relocate initrd data to 0x00000000873a5000
+[0] Talloc allocator init success
+[0] kernel text:          0x80200000-0x802e9000
+[0] kernel rodata:        0x802e9000-0x80387000
+[0] kernel init_array:    0x80387000-0x803874b0
+[0] kernel data:          0x80387000-0x8039c000
+[0] kernel bss:           0x8039c000-0x8739d000
+[0] kernel heap:          0x8739d000-0xc0000000
+[0] map mmio: 0x100000-0x102000
+[0] map mmio: 0x2000000-0x2010000
+[0] map mmio: 0xc000000-0xc210000
+[0] map mmio: 0x10000000-0x10009000
+[0] map mmio: 0x30000000-0x40000000
+[0] Build kernel address space success
+[0] Activate paging mode success
+[0] Init qemu plic success
+[0] Init rtc, base_addr:0x101000, irq:11
+[0] PLIC enable irq 11 for hart 0, priority 1
+[0] Init rtc success, current time: "2027-01-01 06:36:28"
+[0] Init uart, base_addr:0x10000000,irq:10
+[0] PLIC enable irq 10 for hart 0, priority 1
+[0] Init uart success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10008000,irq:8
+[0] Block device size is 128MB
+[0] [blk] backend=sda state=ReadyVerified cap_sectors=262144 cap_verified=true
+[0] PLIC enable irq 8 for hart 0, priority 1
+[0] Init block device success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10007000,irq:7
+[0] Block device size is 16MB
+[0] PLIC enable irq 7 for hart 0, priority 1
+[0] Init block device success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10006000,irq:6
+[0] Block device size is 16MB
+[0] Init shadow block device (durable image for crash tests)
+[0] PLIC enable irq 6 for hart 0, priority 1
+[0] Init block device success
+[0] Init dbfs block device (persistent virtio-blk) success
+[0] register fs success
+[0] ramfs init success
+[0] procfs init success
+[0] devfs init success
+[0] sysfs init success
+[0] pipefs init success
+[0] [dbfs] step1: lookup /dev/dbfs ...
+[0] [dbfs] step2: /dev/dbfs FOUND
+[0] [dbfs] step3: got dev inode, i_mount ...
+[0] [crash] bar seq=1 sectors=32 first_pending_lba=0 dev_flush=1
+[0] [crash] bar seq=2 sectors=3 first_pending_lba=32 dev_flush=2
+[0] [crash] bar seq=3 sectors=8 first_pending_lba=0 dev_flush=3
+[0] [crash] bar seq=4 sectors=3 first_pending_lba=16 dev_flush=4
+[0] [crash] bar seq=5 sectors=8 first_pending_lba=8 dev_flush=5
+[0] [dbfs] step4: i_mount OK
+[0] [dbfs] step5: mounted at /dbfs
+[0] mount fs success
+drwxr-xr-x      4KB root 
+drwxr-xr-x      4KB var 
+drwxr-xr-x      4KB etc 
+drwxr-xr-x      4KB dev 
+drwxr-xr-x      4KB proc 
+drwxr-xr-x      4KB sys 
+drwxrwxrwx      4KB tmp 
+drwxr-xr-x      4KB tests 
+drwxr-xr-x      4KB dbfs 
+[0] [initrd] importing tests/init
+[0] [initrd] importing tests/wp2.cfg
+[0] Initrd populate success
+[0] Init filesystem success
+[0] ++++ setup interrupt ++++
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] ++++ setup interrupt done, enable:true ++++
+[0] [ce-default] enabled=true
+[0] [blk-irq] #2 ack=true woke=false irq_enter=2 irq_wake=0 in_flight=0
+[0] [blk-irq] #3 ack=true woke=false irq_enter=3 irq_wake=0 in_flight=0
+[0] [blk-irq] #4 ack=true woke=false irq_enter=4 irq_wake=0 in_flight=0
+[0] [blk-irq] #5 ack=true woke=false irq_enter=5 irq_wake=0 in_flight=0
+[0] [blk-irq] #6 ack=true woke=false irq_enter=6 irq_wake=0 in_flight=0
+[0] [blk-irq] #7 ack=true woke=false irq_enter=7 irq_wake=0 in_flight=0
+[0] [blk-irq] #8 ack=true woke=false irq_enter=8 irq_wake=0 in_flight=0
+[0] Init task success
+[0] Begin run task...
+[0] kthread_init start...
+[0] [blk-irq] #2 ack=true woke=false irq_enter=2 irq_wake=0 in_flight=0
+[0] [blk-irq] #3 ack=true woke=false irq_enter=3 irq_wake=0 in_flight=0
+[0] [blk-irq] #4 ack=true woke=false irq_enter=4 irq_wake=0 in_flight=0
+[0] [blk-irq] #5 ack=true woke=false irq_enter=5 irq_wake=0 in_flight=0
+[0] [blk-irq] #6 ack=true woke=false irq_enter=6 irq_wake=0 in_flight=0
+[0] [blk-irq] #2 ack=true woke=false irq_enter=2 irq_wake=0 in_flight=0
+[0] [blk-irq] #3 ack=true woke=false irq_enter=3 irq_wake=0 in_flight=0
+[0] [blk-irq] #4 ack=true woke=false irq_enter=4 irq_wake=0 in_flight=0
+[0] [blk-irq] #5 ack=true woke=false irq_enter=5 irq_wake=0 in_flight=0
+[0] [blk-irq] #6 ack=true woke=false irq_enter=6 irq_wake=0 in_flight=0
+[0] [crash] bar seq=6 sectors=5 first_pending_lba=40 dev_flush=16
+[0] [blk-irq] #7 ack=true woke=false irq_enter=7 irq_wake=0 in_flight=0
+[0] [blk-irq] #8 ack=true woke=false irq_enter=8 irq_wake=0 in_flight=0
+[0] [blk-irq] #7 ack=true woke=false irq_enter=7 irq_wake=0 in_flight=0
+[0] [blk-irq] #8 ack=true woke=false irq_enter=8 irq_wake=0 in_flight=0
+[0] [crash] bar seq=7 sectors=8 first_pending_lba=0 dev_flush=17
+[0] [crash] bar seq=8 sectors=69 first_pending_lba=16 dev_flush=18
+[0] [crash] bar seq=9 sectors=8 first_pending_lba=8 dev_flush=19
+[0] [crash] bar seq=10 sectors=5 first_pending_lba=32 dev_flush=20
+[0] [crash] bar seq=11 sectors=8 first_pending_lba=0 dev_flush=21
+[0] [crash] bar seq=12 sectors=69 first_pending_lba=24 dev_flush=22
+[0] [crash] bar seq=13 sectors=8 first_pending_lba=8 dev_flush=23
+[0] [crash] bar seq=14 sectors=5 first_pending_lba=16 dev_flush=24
+[0] [crash] bar seq=15 sectors=8 first_pending_lba=0 dev_flush=25
+[0] [crash] bar seq=16 sectors=69 first_pending_lba=32 dev_flush=26
+[0] [crash] bar seq=17 sectors=8 first_pending_lba=8 dev_flush=27
+[0] [crash] bar seq=18 sectors=5 first_pending_lba=24 dev_flush=28
+[0] [crash] bar seq=19 sectors=8 first_pending_lba=0 dev_flush=29
+[0] [crash] bar seq=20 sectors=69 first_pending_lba=16 dev_flush=30
+[0] [crash] bar seq=21 sectors=8 first_pending_lba=8 dev_flush=31
+[0] [crash] bar seq=22 sectors=5 first_pending_lba=24 dev_flush=32
+[0] [crash] bar seq=23 sectors=8 first_pending_lba=0 dev_flush=33
+[0] [crash] bar seq=24 sectors=69 first_pending_lba=40 dev_flush=34
+[0] [crash] bar seq=25 sectors=8 first_pending_lba=8 dev_flush=35
+[0] [crash] bar seq=26 sectors=5 first_pending_lba=16 dev_flush=36
+[0] [crash] bar seq=27 sectors=8 first_pending_lba=0 dev_flush=37
+[0] [crash] bar seq=28 sectors=69 first_pending_lba=24 dev_flush=38
+[0] [crash] bar seq=29 sectors=8 first_pending_lba=8 dev_flush=39
+[0] [crash] bar seq=30 sectors=6 first_pending_lba=32 dev_flush=40
+[0] [crash] bar seq=31 sectors=8 first_pending_lba=0 dev_flush=41
+[0] [crash] bar seq=32 sectors=70 first_pending_lba=16 dev_flush=42
+[0] [crash] bar seq=33 sectors=8 first_pending_lba=8 dev_flush=43
+[0] [crash] bar seq=34 sectors=6 first_pending_lba=24 dev_flush=44
+[0] [crash] bar seq=35 sectors=8 first_pending_lba=0 dev_flush=45
+[0] [crash] bar seq=36 sectors=70 first_pending_lba=40 dev_flush=46
+[0] [crash] bar seq=37 sectors=8 first_pending_lba=8 dev_flush=47
+[0] [crash] bar seq=38 sectors=6 first_pending_lba=16 dev_flush=48
+[0] [crash] bar seq=39 sectors=8 first_pending_lba=0 dev_flush=49
+[0] [crash] bar seq=40 sectors=70 first_pending_lba=24 dev_flush=50
+[0] [crash] bar seq=41 sectors=8 first_pending_lba=8 dev_flush=51
+[0] [crash] bar seq=42 sectors=6 first_pending_lba=32 dev_flush=52
+[0] [crash] bar seq=43 sectors=8 first_pending_lba=0 dev_flush=53
+[0] [crash] bar seq=44 sectors=70 first_pending_lba=16 dev_flush=54
+[0] [crash] bar seq=45 sectors=8 first_pending_lba=8 dev_flush=55
+[0] [crash] bar seq=46 sectors=6 first_pending_lba=24 dev_flush=56
+[0] [crash] bar seq=47 sectors=8 first_pending_lba=0 dev_flush=57
+[0] [crash] bar seq=48 sectors=70 first_pending_lba=40 dev_flush=58
+[0] [crash] bar seq=49 sectors=8 first_pending_lba=8 dev_flush=59
+[0] [crash] bar seq=50 sectors=6 first_pending_lba=16 dev_flush=60
+[0] [crash] bar seq=51 sectors=8 first_pending_lba=0 dev_flush=61
+[0] [crash] bar seq=52 sectors=70 first_pending_lba=32 dev_flush=62
+[0] [crash] bar seq=53 sectors=8 first_pending_lba=8 dev_flush=63
+[0] [crash] bar seq=54 sectors=7 first_pending_lba=24 dev_flush=64
+[0] [crash] bar seq=55 sectors=8 first_pending_lba=0 dev_flush=65
+[0] [crash] bar seq=56 sectors=70 first_pending_lba=16 dev_flush=66
+[0] [crash] bar seq=57 sectors=8 first_pending_lba=8 dev_flush=67
+[0] [crash] bar seq=58 sectors=7 first_pending_lba=24 dev_flush=68
+[0] [crash] bar seq=59 sectors=8 first_pending_lba=0 dev_flush=69
+[0] [crash] bar seq=60 sectors=70 first_pending_lba=40 dev_flush=70
+[0] [crash] bar seq=61 sectors=8 first_pending_lba=8 dev_flush=71
+[0] [crash] bar seq=62 sectors=7 first_pending_lba=16 dev_flush=72
+[0] [crash] bar seq=63 sectors=8 first_pending_lba=0 dev_flush=73
+[0] [crash] bar seq=64 sectors=70 first_pending_lba=32 dev_flush=74
+[0] [crash] bar seq=65 sectors=8 first_pending_lba=8 dev_flush=75
+[0] [crash] bar seq=66 sectors=8 first_pending_lba=16 dev_flush=76
+[0] [crash] bar seq=67 sectors=8 first_pending_lba=0 dev_flush=77
+[0] [crash] bar seq=68 sectors=71 first_pending_lba=24 dev_flush=78
+[0] [crash] bar seq=69 sectors=8 first_pending_lba=8 dev_flush=79
+[0] [crash] bar seq=70 sectors=70 first_pending_lba=32 dev_flush=80
+[0] [crash] bar seq=71 sectors=8 first_pending_lba=0 dev_flush=81
+[0] [crash] bar seq=72 sectors=70 first_pending_lba=48 dev_flush=82
+[0] [crash] bar seq=73 sectors=8 first_pending_lba=8 dev_flush=83
+[0] [crash] bar seq=74 sectors=70 first_pending_lba=32 dev_flush=84
+[0] [crash] bar seq=75 sectors=8 first_pending_lba=0 dev_flush=85
+[0] [crash] bar seq=76 sectors=70 first_pending_lba=120 dev_flush=86
+[0] [crash] bar seq=77 sectors=8 first_pending_lba=8 dev_flush=87
+[0] [crash] bar seq=78 sectors=70 first_pending_lba=32 dev_flush=88
+[0] [crash] bar seq=79 sectors=8 first_pending_lba=0 dev_flush=89
+[0] [crash] bar seq=80 sectors=70 first_pending_lba=120 dev_flush=90
+[0] [crash] bar seq=81 sectors=8 first_pending_lba=8 dev_flush=91
+[0] [crash] bar seq=82 sectors=70 first_pending_lba=32 dev_flush=92
+[0] [crash] bar seq=83 sectors=8 first_pending_lba=0 dev_flush=93
+[0] [crash] bar seq=84 sectors=70 first_pending_lba=120 dev_flush=94
+[0] [crash] bar seq=85 sectors=8 first_pending_lba=8 dev_flush=95
+[0] [crash] bar seq=86 sectors=70 first_pending_lba=32 dev_flush=96
+[0] [crash] bar seq=87 sectors=8 first_pending_lba=0 dev_flush=97
+[0] [crash] bar seq=88 sectors=70 first_pending_lba=120 dev_flush=98
+[0] [crash] bar seq=89 sectors=8 first_pending_lba=8 dev_flush=99
+[0] [crash] bar seq=90 sectors=70 first_pending_lba=32 dev_flush=100
+[0] [crash] bar seq=91 sectors=8 first_pending_lba=0 dev_flush=101
+[0] [crash] bar seq=92 sectors=70 first_pending_lba=120 dev_flush=102
+[0] [crash] bar seq=93 sectors=8 first_pending_lba=8 dev_flush=103
+[0] [crash] bar seq=94 sectors=70 first_pending_lba=32 dev_flush=104
+[0] [crash] bar seq=95 sectors=8 first_pending_lba=0 dev_flush=105
+[0] [crash] bar seq=96 sectors=70 first_pending_lba=120 dev_flush=106
+[0] [crash] bar seq=97 sectors=8 first_pending_lba=8 dev_flush=107
+[0] [crash] bar seq=98 sectors=70 first_pending_lba=32 dev_flush=108
+[0] [crash] bar seq=99 sectors=8 first_pending_lba=0 dev_flush=109
+[0] [crash] bar seq=100 sectors=70 first_pending_lba=120 dev_flush=110
+[0] [crash] bar seq=101 sectors=8 first_pending_lba=8 dev_flush=111
+[0] [crash] bar seq=102 sectors=70 first_pending_lba=32 dev_flush=112
+[0] [crash] bar seq=103 sectors=8 first_pending_lba=0 dev_flush=113
+[0] [crash] bar seq=104 sectors=70 first_pending_lba=120 dev_flush=114
+[0] [crash] bar seq=105 sectors=8 first_pending_lba=8 dev_flush=115
+[0] [crash] bar seq=106 sectors=70 first_pending_lba=32 dev_flush=116
+[0] [crash] bar seq=107 sectors=8 first_pending_lba=0 dev_flush=117
+[0] [crash] bar seq=108 sectors=70 first_pending_lba=120 dev_flush=118
+[0] [crash] bar seq=109 sectors=8 first_pending_lba=8 dev_flush=119
+[0] [crash] bar seq=110 sectors=70 first_pending_lba=104 dev_flush=120
+[0] [crash] bar seq=111 sectors=8 first_pending_lba=0 dev_flush=121
+[0] [crash] bar seq=112 sectors=70 first_pending_lba=192 dev_flush=122
+[0] [crash] bar seq=113 sectors=8 first_pending_lba=8 dev_flush=123
+[0] [crash] bar seq=114 sectors=70 first_pending_lba=104 dev_flush=124
+[0] [crash] bar seq=115 sectors=8 first_pending_lba=0 dev_flush=125
+[0] [crash] bar seq=116 sectors=70 first_pending_lba=192 dev_flush=126
+[0] [crash] bar seq=117 sectors=8 first_pending_lba=8 dev_flush=127
+[0] [crash] bar seq=118 sectors=70 first_pending_lba=104 dev_flush=128
+[0] [crash] bar seq=119 sectors=8 first_pending_lba=0 dev_flush=129
+[0] [crash] bar seq=120 sectors=70 first_pending_lba=192 dev_flush=130
+[0] [crash] bar seq=121 sectors=8 first_pending_lba=8 dev_flush=131
+[0] [crash] bar seq=122 sectors=70 first_pending_lba=104 dev_flush=132
+[0] [crash] bar seq=123 sectors=8 first_pending_lba=0 dev_flush=133
+[0] [crash] bar seq=124 sectors=70 first_pending_lba=192 dev_flush=134
+[0] [crash] bar seq=125 sectors=8 first_pending_lba=8 dev_flush=135
+[0] [crash] bar seq=126 sectors=70 first_pending_lba=104 dev_flush=136
+[0] [crash] bar seq=127 sectors=8 first_pending_lba=0 dev_flush=137
+[0] [crash] bar seq=128 sectors=70 first_pending_lba=192 dev_flush=138
+[0] [crash] bar seq=129 sectors=8 first_pending_lba=8 dev_flush=139
+[0] [crash] bar seq=130 sectors=70 first_pending_lba=104 dev_flush=140
+[0] [crash] bar seq=131 sectors=8 first_pending_lba=0 dev_flush=141
+[0] [crash] bar seq=132 sectors=70 first_pending_lba=192 dev_flush=142
+[0] [crash] bar seq=133 sectors=8 first_pending_lba=8 dev_flush=143
+[0] [crash] bar seq=134 sectors=70 first_pending_lba=104 dev_flush=144
+[0] [crash] bar seq=135 sectors=8 first_pending_lba=0 dev_flush=145
+[0] [crash] bar seq=136 sectors=70 first_pending_lba=192 dev_flush=146
+[0] [crash] bar seq=137 sectors=8 first_pending_lba=8 dev_flush=147
+[0] [crash] bar seq=138 sectors=70 first_pending_lba=104 dev_flush=148
+[0] [crash] bar seq=139 sectors=8 first_pending_lba=0 dev_flush=149
+[0] [crash] bar seq=140 sectors=70 first_pending_lba=32 dev_flush=150
+[0] [crash] bar seq=141 sectors=8 first_pending_lba=8 dev_flush=151
+[0] [crash] bar seq=142 sectors=70 first_pending_lba=104 dev_flush=152
+[0] [crash] bar seq=143 sectors=8 first_pending_lba=0 dev_flush=153
+[0] [crash] bar seq=144 sectors=70 first_pending_lba=192 dev_flush=154
+[0] [crash] bar seq=145 sectors=8 first_pending_lba=8 dev_flush=155
+[0] [crash] bar seq=146 sectors=70 first_pending_lba=176 dev_flush=156
+[0] [crash] bar seq=147 sectors=8 first_pending_lba=0 dev_flush=157
+[0] [crash] bar seq=148 sectors=70 first_pending_lba=264 dev_flush=158
+[0] [crash] bar seq=149 sectors=8 first_pending_lba=8 dev_flush=159
+[0] [crash] bar seq=150 sectors=70 first_pending_lba=176 dev_flush=160
+[0] [crash] bar seq=151 sectors=8 first_pending_lba=0 dev_flush=161
+[0] [crash] bar seq=152 sectors=70 first_pending_lba=264 dev_flush=162
+[0] [crash] bar seq=153 sectors=8 first_pending_lba=8 dev_flush=163
+[0] [crash] bar seq=154 sectors=70 first_pending_lba=176 dev_flush=164
+[0] [crash] bar seq=155 sectors=8 first_pending_lba=0 dev_flush=165
+[0] [crash] bar seq=156 sectors=70 first_pending_lba=264 dev_flush=166
+[0] [crash] bar seq=157 sectors=8 first_pending_lba=8 dev_flush=167
+[0] [crash] bar seq=158 sectors=70 first_pending_lba=176 dev_flush=168
+[0] [crash] bar seq=159 sectors=8 first_pending_lba=0 dev_flush=169
+[0] [crash] bar seq=160 sectors=70 first_pending_lba=264 dev_flush=170
+[0] [crash] bar seq=161 sectors=8 first_pending_lba=8 dev_flush=171
+[0] [crash] bar seq=162 sectors=70 first_pending_lba=176 dev_flush=172
+[0] [crash] bar seq=163 sectors=8 first_pending_lba=0 dev_flush=173
+[0] [crash] bar seq=164 sectors=70 first_pending_lba=264 dev_flush=174
+[0] [crash] bar seq=165 sectors=8 first_pending_lba=8 dev_flush=175
+[0] [crash] bar seq=166 sectors=70 first_pending_lba=176 dev_flush=176
+[0] [crash] bar seq=167 sectors=8 first_pending_lba=0 dev_flush=177
+[0] [crash] bar seq=168 sectors=70 first_pending_lba=264 dev_flush=178
+[0] [crash] bar seq=169 sectors=8 first_pending_lba=8 dev_flush=179
+[0] [crash] bar seq=170 sectors=70 first_pending_lba=176 dev_flush=180
+[0] [crash] bar seq=171 sectors=8 first_pending_lba=0 dev_flush=181
+[0] [crash] bar seq=172 sectors=70 first_pending_lba=264 dev_flush=182
+[0] [crash] bar seq=173 sectors=8 first_pending_lba=8 dev_flush=183
+[0] [crash] bar seq=174 sectors=70 first_pending_lba=32 dev_flush=184
+[0] [crash] bar seq=175 sectors=8 first_pending_lba=0 dev_flush=185
+[0] [crash] bar seq=176 sectors=70 first_pending_lba=104 dev_flush=186
+[0] [crash] bar seq=177 sectors=8 first_pending_lba=8 dev_flush=187
+[0] [crash] bar seq=178 sectors=70 first_pending_lba=176 dev_flush=188
+[0] [crash] bar seq=179 sectors=8 first_pending_lba=0 dev_flush=189
+[0] [crash] bar seq=180 sectors=70 first_pending_lba=264 dev_flush=190
+[0] [crash] bar seq=181 sectors=8 first_pending_lba=8 dev_flush=191
+[0] [crash] bar seq=182 sectors=70 first_pending_lba=248 dev_flush=192
+[0] [crash] bar seq=183 sectors=8 first_pending_lba=0 dev_flush=193
+[0] [crash] bar seq=184 sectors=70 first_pending_lba=336 dev_flush=194
+[0] [crash] bar seq=185 sectors=8 first_pending_lba=8 dev_flush=195
+[0] [crash] bar seq=186 sectors=70 first_pending_lba=248 dev_flush=196
+[0] [crash] bar seq=187 sectors=8 first_pending_lba=0 dev_flush=197
+[0] [crash] bar seq=188 sectors=70 first_pending_lba=336 dev_flush=198
+[0] [crash] bar seq=189 sectors=8 first_pending_lba=8 dev_flush=199
+[0] [crash] bar seq=190 sectors=70 first_pending_lba=248 dev_flush=200
+[0] [crash] bar seq=191 sectors=8 first_pending_lba=0 dev_flush=201
+[0] [crash] bar seq=192 sectors=70 first_pending_lba=336 dev_flush=202
+[0] [crash] bar seq=193 sectors=8 first_pending_lba=8 dev_flush=203
+[0] [crash] bar seq=194 sectors=70 first_pending_lba=248 dev_flush=204
+[0] [crash] bar seq=195 sectors=8 first_pending_lba=0 dev_flush=205
+[0] [crash] bar seq=196 sectors=70 first_pending_lba=336 dev_flush=206
+[0] [crash] bar seq=197 sectors=8 first_pending_lba=8 dev_flush=207
+[0] [crash] bar seq=198 sectors=70 first_pending_lba=248 dev_flush=208
+[0] [crash] bar seq=199 sectors=8 first_pending_lba=0 dev_flush=209
+[0] [crash] bar seq=200 sectors=70 first_pending_lba=336 dev_flush=210
+[0] [crash] bar seq=201 sectors=8 first_pending_lba=8 dev_flush=211
+[0] [crash] bar seq=202 sectors=70 first_pending_lba=248 dev_flush=212
+[0] [crash] bar seq=203 sectors=8 first_pending_lba=0 dev_flush=213
+[0] [crash] bar seq=204 sectors=70 first_pending_lba=336 dev_flush=214
+[0] [crash] bar seq=205 sectors=8 first_pending_lba=8 dev_flush=215
+[0] [crash] bar seq=206 sectors=70 first_pending_lba=248 dev_flush=216
+[0] [crash] bar seq=207 sectors=8 first_pending_lba=0 dev_flush=217
+[0] [crash] bar seq=208 sectors=70 first_pending_lba=32 dev_flush=218
+[0] [crash] bar seq=209 sectors=8 first_pending_lba=8 dev_flush=219
+[0] [crash] bar seq=210 sectors=70 first_pending_lba=104 dev_flush=220
+[0] [crash] bar seq=211 sectors=8 first_pending_lba=0 dev_flush=221
+[0] [crash] bar seq=212 sectors=70 first_pending_lba=176 dev_flush=222
+[0] [crash] bar seq=213 sectors=8 first_pending_lba=8 dev_flush=223
+[0] [crash] bar seq=214 sectors=70 first_pending_lba=248 dev_flush=224
+[0] [crash] bar seq=215 sectors=8 first_pending_lba=0 dev_flush=225
+[0] [crash] bar seq=216 sectors=70 first_pending_lba=336 dev_flush=226
+[0] [crash] bar seq=217 sectors=8 first_pending_lba=8 dev_flush=227
+[0] [crash] bar seq=218 sectors=70 first_pending_lba=320 dev_flush=228
+[0] [crash] bar seq=219 sectors=8 first_pending_lba=0 dev_flush=229
+[0] [crash] bar seq=220 sectors=70 first_pending_lba=408 dev_flush=230
+[0] [crash] bar seq=221 sectors=8 first_pending_lba=8 dev_flush=231
+[0] [crash] bar seq=222 sectors=70 first_pending_lba=320 dev_flush=232
+[0] [crash] bar seq=223 sectors=8 first_pending_lba=0 dev_flush=233
+[0] [crash] bar seq=224 sectors=70 first_pending_lba=408 dev_flush=234
+[0] [crash] bar seq=225 sectors=8 first_pending_lba=8 dev_flush=235
+[0] [crash] bar seq=226 sectors=70 first_pending_lba=320 dev_flush=236
+[0] [crash] bar seq=227 sectors=8 first_pending_lba=0 dev_flush=237
+[0] [crash] bar seq=228 sectors=70 first_pending_lba=408 dev_flush=238
+[0] [crash] bar seq=229 sectors=8 first_pending_lba=8 dev_flush=239
+[0] [crash] bar seq=230 sectors=70 first_pending_lba=320 dev_flush=240
+[0] [crash] bar seq=231 sectors=8 first_pending_lba=0 dev_flush=241
+[0] [crash] bar seq=232 sectors=70 first_pending_lba=408 dev_flush=242
+[0] [crash] bar seq=233 sectors=8 first_pending_lba=8 dev_flush=243
+[0] [crash] bar seq=234 sectors=70 first_pending_lba=320 dev_flush=244
+[0] [crash] bar seq=235 sectors=8 first_pending_lba=0 dev_flush=245
+[0] [crash] bar seq=236 sectors=70 first_pending_lba=408 dev_flush=246
+[0] [crash] bar seq=237 sectors=8 first_pending_lba=8 dev_flush=247
+[0] [crash] bar seq=238 sectors=70 first_pending_lba=320 dev_flush=248
+[0] [crash] bar seq=239 sectors=8 first_pending_lba=0 dev_flush=249
+[0] [crash] bar seq=240 sectors=70 first_pending_lba=408 dev_flush=250
+[0] [crash] bar seq=241 sectors=8 first_pending_lba=8 dev_flush=251
+[0] [crash] bar seq=242 sectors=70 first_pending_lba=32 dev_flush=252
+[0] [crash] bar seq=243 sectors=8 first_pending_lba=0 dev_flush=253
+[0] [crash] bar seq=244 sectors=70 first_pending_lba=104 dev_flush=254
+[0] [crash] bar seq=245 sectors=8 first_pending_lba=8 dev_flush=255
+[0] [crash] bar seq=246 sectors=70 first_pending_lba=176 dev_flush=256
+[0] [crash] bar seq=247 sectors=8 first_pending_lba=0 dev_flush=257
+[0] [crash] bar seq=248 sectors=70 first_pending_lba=248 dev_flush=258
+[0] [crash] bar seq=249 sectors=8 first_pending_lba=8 dev_flush=259
+[0] [crash] bar seq=250 sectors=70 first_pending_lba=320 dev_flush=260
+[0] [crash] bar seq=251 sectors=8 first_pending_lba=0 dev_flush=261
+[0] [crash] bar seq=252 sectors=70 first_pending_lba=408 dev_flush=262
+[0] [crash] bar seq=253 sectors=8 first_pending_lba=8 dev_flush=263
+[0] [crash] bar seq=254 sectors=70 first_pending_lba=392 dev_flush=264
+[0] [crash] bar seq=255 sectors=8 first_pending_lba=0 dev_flush=265
+[0] [crash] bar seq=256 sectors=70 first_pending_lba=480 dev_flush=266
+[0] [crash] bar seq=257 sectors=8 first_pending_lba=8 dev_flush=267
+[0] [crash] bar seq=258 sectors=70 first_pending_lba=392 dev_flush=268
+[0] [crash] bar seq=259 sectors=8 first_pending_lba=0 dev_flush=269
+[0] [crash] bar seq=260 sectors=70 first_pending_lba=480 dev_flush=270
+[0] [crash] bar seq=261 sectors=8 first_pending_lba=8 dev_flush=271
+[0] [crash] bar seq=262 sectors=70 first_pending_lba=392 dev_flush=272
+[0] [crash] bar seq=263 sectors=8 first_pending_lba=0 dev_flush=273
+[0] [crash] bar seq=264 sectors=70 first_pending_lba=480 dev_flush=274
+[0] [crash] bar seq=265 sectors=8 first_pending_lba=8 dev_flush=275
+[0] [crash] bar seq=266 sectors=70 first_pending_lba=392 dev_flush=276
+[0] [crash] bar seq=267 sectors=8 first_pending_lba=0 dev_flush=277
+[0] [crash] bar seq=268 sectors=70 first_pending_lba=480 dev_flush=278
+[0] [crash] bar seq=269 sectors=8 first_pending_lba=8 dev_flush=279
+[0] [crash] bar seq=270 sectors=70 first_pending_lba=392 dev_flush=280
+[0] [crash] bar seq=271 sectors=8 first_pending_lba=0 dev_flush=281
+[0] [crash] bar seq=272 sectors=70 first_pending_lba=480 dev_flush=282
+[0] [crash] bar seq=273 sectors=8 first_pending_lba=8 dev_flush=283
+[0] [crash] bar seq=274 sectors=70 first_pending_lba=392 dev_flush=284
+[0] [crash] bar seq=275 sectors=8 first_pending_lba=0 dev_flush=285
+[0] [crash] bar seq=276 sectors=70 first_pending_lba=32 dev_flush=286
+[0] [crash] bar seq=277 sectors=8 first_pending_lba=8 dev_flush=287
+[0] [crash] bar seq=278 sectors=70 first_pending_lba=104 dev_flush=288
+[0] [crash] bar seq=279 sectors=8 first_pending_lba=0 dev_flush=289
+[0] [crash] bar seq=280 sectors=70 first_pending_lba=176 dev_flush=290
+[0] [crash] bar seq=281 sectors=8 first_pending_lba=8 dev_flush=291
+[0] [crash] bar seq=282 sectors=70 first_pending_lba=248 dev_flush=292
+[0] [crash] bar seq=283 sectors=8 first_pending_lba=0 dev_flush=293
+[0] [crash] bar seq=284 sectors=70 first_pending_lba=320 dev_flush=294
+[0] [crash] bar seq=285 sectors=8 first_pending_lba=8 dev_flush=295
+[0] [crash] bar seq=286 sectors=70 first_pending_lba=392 dev_flush=296
+[0] [crash] bar seq=287 sectors=8 first_pending_lba=0 dev_flush=297
+[0] [crash] bar seq=288 sectors=70 first_pending_lba=480 dev_flush=298
+[0] [crash] bar seq=289 sectors=8 first_pending_lba=8 dev_flush=299
+[0] [crash] bar seq=290 sectors=70 first_pending_lba=464 dev_flush=300
+[0] [crash] bar seq=291 sectors=8 first_pending_lba=0 dev_flush=301
+[0] [crash] bar seq=292 sectors=70 first_pending_lba=552 dev_flush=302
+[0] [crash] bar seq=293 sectors=8 first_pending_lba=8 dev_flush=303
+[0] [crash] bar seq=294 sectors=70 first_pending_lba=464 dev_flush=304
+[0] [crash] bar seq=295 sectors=8 first_pending_lba=0 dev_flush=305
+[0] [crash] bar seq=296 sectors=70 first_pending_lba=552 dev_flush=306
+[0] [crash] bar seq=297 sectors=8 first_pending_lba=8 dev_flush=307
+[0] [crash] bar seq=298 sectors=70 first_pending_lba=464 dev_flush=308
+[0] [crash] bar seq=299 sectors=8 first_pending_lba=0 dev_flush=309
+[0] [crash] bar seq=300 sectors=70 first_pending_lba=552 dev_flush=310
+[0] [crash] bar seq=301 sectors=8 first_pending_lba=8 dev_flush=311
+[0] [crash] bar seq=302 sectors=70 first_pending_lba=464 dev_flush=312
+[0] [crash] bar seq=303 sectors=8 first_pending_lba=0 dev_flush=313
+[0] [crash] bar seq=304 sectors=70 first_pending_lba=552 dev_flush=314
+[0] [crash] bar seq=305 sectors=8 first_pending_lba=8 dev_flush=315
+[0] [crash] bar seq=306 sectors=70 first_pending_lba=464 dev_flush=316
+[0] [crash] bar seq=307 sectors=8 first_pending_lba=0 dev_flush=317
+[0] [crash] bar seq=308 sectors=70 first_pending_lba=552 dev_flush=318
+[0] [crash] bar seq=309 sectors=8 first_pending_lba=8 dev_flush=319
+[0] [crash] bar seq=310 sectors=70 first_pending_lba=32 dev_flush=320
+[0] [crash] bar seq=311 sectors=8 first_pending_lba=0 dev_flush=321
+[0] [crash] bar seq=312 sectors=70 first_pending_lba=104 dev_flush=322
+[0] [crash] bar seq=313 sectors=8 first_pending_lba=8 dev_flush=323
+[0] [crash] bar seq=314 sectors=70 first_pending_lba=176 dev_flush=324
+[0] [crash] bar seq=315 sectors=8 first_pending_lba=0 dev_flush=325
+[0] [crash] bar seq=316 sectors=70 first_pending_lba=248 dev_flush=326
+[0] [crash] bar seq=317 sectors=8 first_pending_lba=8 dev_flush=327
+[0] [crash] bar seq=318 sectors=70 first_pending_lba=320 dev_flush=328
+[0] [crash] bar seq=319 sectors=8 first_pending_lba=0 dev_flush=329
+[0] [crash] bar seq=320 sectors=70 first_pending_lba=392 dev_flush=330
+[0] [crash] bar seq=321 sectors=8 first_pending_lba=8 dev_flush=331
+[0] [crash] bar seq=322 sectors=70 first_pending_lba=464 dev_flush=332
+[0] [crash] bar seq=323 sectors=8 first_pending_lba=0 dev_flush=333
+[0] [crash] bar seq=324 sectors=70 first_pending_lba=552 dev_flush=334
+[0] [crash] bar seq=325 sectors=8 first_pending_lba=8 dev_flush=335
+[0] [crash] bar seq=326 sectors=70 first_pending_lba=536 dev_flush=336
+[0] [crash] bar seq=327 sectors=8 first_pending_lba=0 dev_flush=337
+[0] [crash] bar seq=328 sectors=70 first_pending_lba=624 dev_flush=338
+[0] [crash] bar seq=329 sectors=8 first_pending_lba=8 dev_flush=339
+[0] [crash] bar seq=330 sectors=70 first_pending_lba=536 dev_flush=340
+[0] [crash] bar seq=331 sectors=8 first_pending_lba=0 dev_flush=341
+[0] [crash] bar seq=332 sectors=70 first_pending_lba=624 dev_flush=342
+[0] [crash] bar seq=333 sectors=8 first_pending_lba=8 dev_flush=343
+[0] [crash] bar seq=334 sectors=70 first_pending_lba=536 dev_flush=344
+[0] [crash] bar seq=335 sectors=8 first_pending_lba=0 dev_flush=345
+[0] [crash] bar seq=336 sectors=70 first_pending_lba=624 dev_flush=346
+[0] [crash] bar seq=337 sectors=8 first_pending_lba=8 dev_flush=347
+[0] [crash] bar seq=338 sectors=70 first_pending_lba=536 dev_flush=348
+[0] [crash] bar seq=339 sectors=8 first_pending_lba=0 dev_flush=349
+[0] [crash] bar seq=340 sectors=70 first_pending_lba=624 dev_flush=350
+[0] [crash] bar seq=341 sectors=8 first_pending_lba=8 dev_flush=351
+[0] [crash] bar seq=342 sectors=70 first_pending_lba=536 dev_flush=352
+[0] [crash] bar seq=343 sectors=8 first_pending_lba=0 dev_flush=353
+[0] [crash] bar seq=344 sectors=70 first_pending_lba=32 dev_flush=354
+[0] [crash] bar seq=345 sectors=8 first_pending_lba=8 dev_flush=355
+[0] [crash] bar seq=346 sectors=70 first_pending_lba=104 dev_flush=356
+[0] [crash] bar seq=347 sectors=8 first_pending_lba=0 dev_flush=357
+[0] [crash] bar seq=348 sectors=70 first_pending_lba=176 dev_flush=358
+[0] [crash] bar seq=349 sectors=8 first_pending_lba=8 dev_flush=359
+[0] [crash] bar seq=350 sectors=70 first_pending_lba=248 dev_flush=360
+[0] [crash] bar seq=351 sectors=8 first_pending_lba=0 dev_flush=361
+[0] [crash] bar seq=352 sectors=70 first_pending_lba=320 dev_flush=362
+[0] [crash] bar seq=353 sectors=8 first_pending_lba=8 dev_flush=363
+[0] [crash] bar seq=354 sectors=70 first_pending_lba=392 dev_flush=364
+[0] [crash] bar seq=355 sectors=8 first_pending_lba=0 dev_flush=365
+[0] [crash] bar seq=356 sectors=70 first_pending_lba=464 dev_flush=366
+[0] [crash] bar seq=357 sectors=8 first_pending_lba=8 dev_flush=367
+[0] [crash] bar seq=358 sectors=70 first_pending_lba=536 dev_flush=368
+[0] [crash] bar seq=359 sectors=8 first_pending_lba=0 dev_flush=369
+[0] [crash] bar seq=360 sectors=70 first_pending_lba=624 dev_flush=370
+[0] [crash] bar seq=361 sectors=8 first_pending_lba=8 dev_flush=371
+[0] [crash] bar seq=362 sectors=70 first_pending_lba=608 dev_flush=372
+[0] [crash] bar seq=363 sectors=8 first_pending_lba=0 dev_flush=373
+[0] [crash] bar seq=364 sectors=70 first_pending_lba=696 dev_flush=374
+[0] [crash] bar seq=365 sectors=8 first_pending_lba=8 dev_flush=375
+[0] [crash] bar seq=366 sectors=70 first_pending_lba=608 dev_flush=376
+[0] [crash] bar seq=367 sectors=8 first_pending_lba=0 dev_flush=377
+[0] [crash] bar seq=368 sectors=70 first_pending_lba=696 dev_flush=378
+[0] [crash] bar seq=369 sectors=8 first_pending_lba=8 dev_flush=379
+[0] [crash] bar seq=370 sectors=70 first_pending_lba=608 dev_flush=380
+[0] [crash] bar seq=371 sectors=8 first_pending_lba=0 dev_flush=381
+[0] [crash] bar seq=372 sectors=70 first_pending_lba=696 dev_flush=382
+[0] [crash] bar seq=373 sectors=8 first_pending_lba=8 dev_flush=383
+[0] [crash] bar seq=374 sectors=70 first_pending_lba=608 dev_flush=384
+[0] [crash] bar seq=375 sectors=8 first_pending_lba=0 dev_flush=385
+[0] [crash] bar seq=376 sectors=70 first_pending_lba=696 dev_flush=386
+[0] [crash] bar seq=377 sectors=8 first_pending_lba=8 dev_flush=387
+[0] [crash] bar seq=378 sectors=70 first_pending_lba=32 dev_flush=388
+[0] [crash] bar seq=379 sectors=8 first_pending_lba=0 dev_flush=389
+[0] [crash] bar seq=380 sectors=70 first_pending_lba=104 dev_flush=390
+[0] [crash] bar seq=381 sectors=8 first_pending_lba=8 dev_flush=391
+[0] [crash] bar seq=382 sectors=70 first_pending_lba=176 dev_flush=392
+[0] [crash] bar seq=383 sectors=8 first_pending_lba=0 dev_flush=393
+[0] [crash] bar seq=384 sectors=70 first_pending_lba=248 dev_flush=394
+[0] [crash] bar seq=385 sectors=8 first_pending_lba=8 dev_flush=395
+[0] [crash] bar seq=386 sectors=70 first_pending_lba=320 dev_flush=396
+[0] [crash] bar seq=387 sectors=8 first_pending_lba=0 dev_flush=397
+[0] [crash] bar seq=388 sectors=70 first_pending_lba=392 dev_flush=398
+[0] [crash] bar seq=389 sectors=8 first_pending_lba=8 dev_flush=399
+[0] [crash] bar seq=390 sectors=70 first_pending_lba=464 dev_flush=400
+[0] [crash] bar seq=391 sectors=8 first_pending_lba=0 dev_flush=401
+[0] [crash] bar seq=392 sectors=70 first_pending_lba=536 dev_flush=402
+[0] [crash] bar seq=393 sectors=8 first_pending_lba=8 dev_flush=403
+[0] [crash] bar seq=394 sectors=70 first_pending_lba=608 dev_flush=404
+[0] [crash] bar seq=395 sectors=8 first_pending_lba=0 dev_flush=405
+[0] [crash] bar seq=396 sectors=70 first_pending_lba=696 dev_flush=406
+[0] [crash] bar seq=397 sectors=8 first_pending_lba=8 dev_flush=407
+[0] [crash] bar seq=398 sectors=70 first_pending_lba=680 dev_flush=408
+[0] [crash] bar seq=399 sectors=8 first_pending_lba=0 dev_flush=409
+[0] [crash] bar seq=400 sectors=70 first_pending_lba=768 dev_flush=410
+[0] [crash] bar seq=401 sectors=8 first_pending_lba=8 dev_flush=411
+[0] [crash] bar seq=402 sectors=70 first_pending_lba=680 dev_flush=412
+[0] [crash] bar seq=403 sectors=8 first_pending_lba=0 dev_flush=413
+[0] [crash] bar seq=404 sectors=70 first_pending_lba=768 dev_flush=414
+[0] [crash] bar seq=405 sectors=8 first_pending_lba=8 dev_flush=415
+[0] [crash] bar seq=406 sectors=70 first_pending_lba=680 dev_flush=416
+[0] [crash] bar seq=407 sectors=8 first_pending_lba=0 dev_flush=417
+[0] [crash] bar seq=408 sectors=70 first_pending_lba=768 dev_flush=418
+[0] [crash] bar seq=409 sectors=8 first_pending_lba=8 dev_flush=419
+[0] [crash] bar seq=410 sectors=70 first_pending_lba=680 dev_flush=420
+[0] [crash] bar seq=411 sectors=8 first_pending_lba=0 dev_flush=421
+[0] [crash] bar seq=412 sectors=70 first_pending_lba=32 dev_flush=422
+[0] [crash] bar seq=413 sectors=8 first_pending_lba=8 dev_flush=423
+[0] [crash] bar seq=414 sectors=70 first_pending_lba=104 dev_flush=424
+[0] [crash] bar seq=415 sectors=8 first_pending_lba=0 dev_flush=425
+[0] [crash] bar seq=416 sectors=70 first_pending_lba=176 dev_flush=426
+[0] [crash] bar seq=417 sectors=8 first_pending_lba=8 dev_flush=427
+[0] [crash] bar seq=418 sectors=70 first_pending_lba=248 dev_flush=428
+[0] [crash] bar seq=419 sectors=8 first_pending_lba=0 dev_flush=429
+[0] [crash] bar seq=420 sectors=70 first_pending_lba=320 dev_flush=430
+[0] [crash] bar seq=421 sectors=8 first_pending_lba=8 dev_flush=431
+[0] [crash] bar seq=422 sectors=70 first_pending_lba=392 dev_flush=432
+[0] [crash] bar seq=423 sectors=8 first_pending_lba=0 dev_flush=433
+[0] [crash] bar seq=424 sectors=70 first_pending_lba=464 dev_flush=434
+[0] [crash] bar seq=425 sectors=8 first_pending_lba=8 dev_flush=435
+[0] [crash] bar seq=426 sectors=70 first_pending_lba=536 dev_flush=436
+[0] [crash] bar seq=427 sectors=8 first_pending_lba=0 dev_flush=437
+[0] [crash] bar seq=428 sectors=70 first_pending_lba=608 dev_flush=438
+[0] [crash] bar seq=429 sectors=8 first_pending_lba=8 dev_flush=439
+[0] [crash] bar seq=430 sectors=70 first_pending_lba=680 dev_flush=440
+[0] [crash] bar seq=431 sectors=8 first_pending_lba=0 dev_flush=441
+[0] [crash] bar seq=432 sectors=70 first_pending_lba=768 dev_flush=442
+[0] [crash] bar seq=433 sectors=8 first_pending_lba=8 dev_flush=443
+[0] [crash] bar seq=434 sectors=70 first_pending_lba=752 dev_flush=444
+[0] [crash] bar seq=435 sectors=8 first_pending_lba=0 dev_flush=445
+[0] [crash] bar seq=436 sectors=70 first_pending_lba=840 dev_flush=446
+[0] [crash] bar seq=437 sectors=8 first_pending_lba=8 dev_flush=447
+[0] [crash] bar seq=438 sectors=70 first_pending_lba=752 dev_flush=448
+[0] [crash] bar seq=439 sectors=8 first_pending_lba=0 dev_flush=449
+[0] [crash] bar seq=440 sectors=70 first_pending_lba=840 dev_flush=450
+[0] [crash] bar seq=441 sectors=8 first_pending_lba=8 dev_flush=451
+[0] [crash] bar seq=442 sectors=70 first_pending_lba=752 dev_flush=452
+[0] [crash] bar seq=443 sectors=8 first_pending_lba=0 dev_flush=453
+[0] [crash] bar seq=444 sectors=70 first_pending_lba=840 dev_flush=454
+[0] [crash] bar seq=445 sectors=8 first_pending_lba=8 dev_flush=455
+[0] [crash] bar seq=446 sectors=70 first_pending_lba=32 dev_flush=456
+[0] [crash] bar seq=447 sectors=8 first_pending_lba=0 dev_flush=457
+[0] [crash] bar seq=448 sectors=70 first_pending_lba=104 dev_flush=458
+[0] [crash] bar seq=449 sectors=8 first_pending_lba=8 dev_flush=459
+[0] [crash] bar seq=450 sectors=70 first_pending_lba=176 dev_flush=460
+[0] [crash] bar seq=451 sectors=8 first_pending_lba=0 dev_flush=461
+[0] [crash] bar seq=452 sectors=70 first_pending_lba=248 dev_flush=462
+[0] [crash] bar seq=453 sectors=8 first_pending_lba=8 dev_flush=463
+[0] [crash] bar seq=454 sectors=70 first_pending_lba=320 dev_flush=464
+[0] [crash] bar seq=455 sectors=8 first_pending_lba=0 dev_flush=465
+[0] [crash] bar seq=456 sectors=70 first_pending_lba=392 dev_flush=466
+[0] [crash] bar seq=457 sectors=8 first_pending_lba=8 dev_flush=467
+[0] [crash] bar seq=458 sectors=70 first_pending_lba=464 dev_flush=468
+[0] [crash] bar seq=459 sectors=8 first_pending_lba=0 dev_flush=469
+[0] [crash] bar seq=460 sectors=70 first_pending_lba=536 dev_flush=470
+[0] [crash] bar seq=461 sectors=8 first_pending_lba=8 dev_flush=471
+[0] [crash] bar seq=462 sectors=70 first_pending_lba=608 dev_flush=472
+[0] [crash] bar seq=463 sectors=8 first_pending_lba=0 dev_flush=473
+[0] [crash] bar seq=464 sectors=70 first_pending_lba=680 dev_flush=474
+[0] [crash] bar seq=465 sectors=8 first_pending_lba=8 dev_flush=475
+[0] [crash] bar seq=466 sectors=70 first_pending_lba=752 dev_flush=476
+[0] [crash] bar seq=467 sectors=8 first_pending_lba=0 dev_flush=477
+[0] [crash] bar seq=468 sectors=70 first_pending_lba=840 dev_flush=478
+[0] [crash] bar seq=469 sectors=8 first_pending_lba=8 dev_flush=479
+[0] [crash] bar seq=470 sectors=70 first_pending_lba=824 dev_flush=480
+[0] [crash] bar seq=471 sectors=8 first_pending_lba=0 dev_flush=481
+[0] [crash] bar seq=472 sectors=70 first_pending_lba=912 dev_flush=482
+[0] [crash] bar seq=473 sectors=8 first_pending_lba=8 dev_flush=483
+[0] [crash] bar seq=474 sectors=70 first_pending_lba=824 dev_flush=484
+[0] [crash] bar seq=475 sectors=8 first_pending_lba=0 dev_flush=485
+[0] [crash] bar seq=476 sectors=70 first_pending_lba=912 dev_flush=486
+[0] [crash] bar seq=477 sectors=8 first_pending_lba=8 dev_flush=487
+[0] [crash] bar seq=478 sectors=70 first_pending_lba=824 dev_flush=488
+[0] [crash] bar seq=479 sectors=8 first_pending_lba=0 dev_flush=489
+[0] [crash] bar seq=480 sectors=70 first_pending_lba=32 dev_flush=490
+[0] [crash] bar seq=481 sectors=8 first_pending_lba=8 dev_flush=491
+[0] [crash] bar seq=482 sectors=70 first_pending_lba=104 dev_flush=492
+[0] [crash] bar seq=483 sectors=8 first_pending_lba=0 dev_flush=493
+[0] [crash] bar seq=484 sectors=70 first_pending_lba=176 dev_flush=494
+[0] [crash] bar seq=485 sectors=8 first_pending_lba=8 dev_flush=495
+[0] [crash] bar seq=486 sectors=70 first_pending_lba=248 dev_flush=496
+[0] [crash] bar seq=487 sectors=8 first_pending_lba=0 dev_flush=497
+[0] [crash] bar seq=488 sectors=70 first_pending_lba=320 dev_flush=498
+[0] [crash] bar seq=489 sectors=8 first_pending_lba=8 dev_flush=499
+[0] [crash] bar seq=490 sectors=70 first_pending_lba=392 dev_flush=500
+[0] [crash] bar seq=491 sectors=8 first_pending_lba=0 dev_flush=501
+[0] [crash] bar seq=492 sectors=70 first_pending_lba=464 dev_flush=502
+[0] [crash] bar seq=493 sectors=8 first_pending_lba=8 dev_flush=503
+[0] [crash] bar seq=494 sectors=70 first_pending_lba=536 dev_flush=504
+[0] [crash] bar seq=495 sectors=8 first_pending_lba=0 dev_flush=505
+[0] [crash] bar seq=496 sectors=70 first_pending_lba=608 dev_flush=506
+[0] [crash] bar seq=497 sectors=8 first_pending_lba=8 dev_flush=507
+[0] [crash] bar seq=498 sectors=70 first_pending_lba=680 dev_flush=508
+[0] [crash] bar seq=499 sectors=8 first_pending_lba=0 dev_flush=509
+[0] [crash] bar seq=500 sectors=70 first_pending_lba=752 dev_flush=510
+[0] [crash] bar seq=501 sectors=8 first_pending_lba=8 dev_flush=511
+[0] [crash] bar seq=502 sectors=70 first_pending_lba=824 dev_flush=512
+[0] [crash] bar seq=503 sectors=8 first_pending_lba=0 dev_flush=513
+[0] [crash] bar seq=504 sectors=70 first_pending_lba=912 dev_flush=514
+[0] [crash] bar seq=505 sectors=8 first_pending_lba=8 dev_flush=515
+[0] [crash] bar seq=506 sectors=70 first_pending_lba=896 dev_flush=516
+[0] [crash] bar seq=507 sectors=8 first_pending_lba=0 dev_flush=517
+[0] [crash] bar seq=508 sectors=70 first_pending_lba=984 dev_flush=518
+[0] [crash] bar seq=509 sectors=8 first_pending_lba=8 dev_flush=519
+[0] [crash] bar seq=510 sectors=70 first_pending_lba=896 dev_flush=520
+[0] [crash] bar seq=511 sectors=8 first_pending_lba=0 dev_flush=521
+[0] [crash] bar seq=512 sectors=70 first_pending_lba=984 dev_flush=522
+[0] [crash] bar seq=513 sectors=8 first_pending_lba=8 dev_flush=523
+[0] [crash] bar seq=514 sectors=70 first_pending_lba=32 dev_flush=524
+[0] [crash] bar seq=515 sectors=8 first_pending_lba=0 dev_flush=525
+[0] [crash] bar seq=516 sectors=70 first_pending_lba=104 dev_flush=526
+[0] [crash] bar seq=517 sectors=8 first_pending_lba=8 dev_flush=527
+[0] [crash] bar seq=518 sectors=70 first_pending_lba=176 dev_flush=528
+[0] [crash] bar seq=519 sectors=8 first_pending_lba=0 dev_flush=529
+[0] [crash] bar seq=520 sectors=70 first_pending_lba=248 dev_flush=530
+[0] [crash] bar seq=521 sectors=8 first_pending_lba=8 dev_flush=531
+[0] [crash] bar seq=522 sectors=70 first_pending_lba=320 dev_flush=532
+[0] [crash] bar seq=523 sectors=8 first_pending_lba=0 dev_flush=533
+[0] [crash] bar seq=524 sectors=70 first_pending_lba=392 dev_flush=534
+[0] [crash] bar seq=525 sectors=8 first_pending_lba=8 dev_flush=535
+[0] [crash] bar seq=526 sectors=70 first_pending_lba=464 dev_flush=536
+[0] [crash] bar seq=527 sectors=8 first_pending_lba=0 dev_flush=537
+[0] [crash] bar seq=528 sectors=70 first_pending_lba=536 dev_flush=538
+[0] [crash] bar seq=529 sectors=8 first_pending_lba=8 dev_flush=539
+[0] [crash] bar seq=530 sectors=70 first_pending_lba=608 dev_flush=540
+[0] [crash] bar seq=531 sectors=8 first_pending_lba=0 dev_flush=541
+[0] [crash] bar seq=532 sectors=70 first_pending_lba=680 dev_flush=542
+[0] [crash] bar seq=533 sectors=8 first_pending_lba=8 dev_flush=543
+[0] [crash] bar seq=534 sectors=70 first_pending_lba=752 dev_flush=544
+[0] [crash] bar seq=535 sectors=8 first_pending_lba=0 dev_flush=545
+[0] [crash] bar seq=536 sectors=70 first_pending_lba=824 dev_flush=546
+[0] [crash] bar seq=537 sectors=8 first_pending_lba=8 dev_flush=547
+[0] [crash] bar seq=538 sectors=70 first_pending_lba=896 dev_flush=548
+[0] [crash] bar seq=539 sectors=8 first_pending_lba=0 dev_flush=549
+[0] [crash] bar seq=540 sectors=70 first_pending_lba=984 dev_flush=550
+[0] [crash] bar seq=541 sectors=8 first_pending_lba=8 dev_flush=551
+[0] [crash] bar seq=542 sectors=70 first_pending_lba=968 dev_flush=552
+[0] [crash] bar seq=543 sectors=8 first_pending_lba=0 dev_flush=553
+[0] [crash] bar seq=544 sectors=70 first_pending_lba=1056 dev_flush=554
+[0] [crash] bar seq=545 sectors=8 first_pending_lba=8 dev_flush=555
+[0] [crash] bar seq=546 sectors=70 first_pending_lba=968 dev_flush=556
+[0] [crash] bar seq=547 sectors=8 first_pending_lba=0 dev_flush=557
+[0] [crash] bar seq=548 sectors=70 first_pending_lba=32 dev_flush=558
+[0] [crash] bar seq=549 sectors=8 first_pending_lba=8 dev_flush=559
+[0] [crash] bar seq=550 sectors=70 first_pending_lba=104 dev_flush=560
+[0] [crash] bar seq=551 sectors=8 first_pending_lba=0 dev_flush=561
+[0] [crash] bar seq=552 sectors=70 first_pending_lba=176 dev_flush=562
+[0] [crash] bar seq=553 sectors=8 first_pending_lba=8 dev_flush=563
+[0] [crash] bar seq=554 sectors=70 first_pending_lba=248 dev_flush=564
+[0] [crash] bar seq=555 sectors=8 first_pending_lba=0 dev_flush=565
+[0] [crash] bar seq=556 sectors=70 first_pending_lba=320 dev_flush=566
+[0] [crash] bar seq=557 sectors=8 first_pending_lba=8 dev_flush=567
+[0] [crash] bar seq=558 sectors=70 first_pending_lba=392 dev_flush=568
+[0] [crash] bar seq=559 sectors=8 first_pending_lba=0 dev_flush=569
+[0] [crash] bar seq=560 sectors=70 first_pending_lba=464 dev_flush=570
+[0] [crash] bar seq=561 sectors=8 first_pending_lba=8 dev_flush=571
+[0] [crash] bar seq=562 sectors=70 first_pending_lba=536 dev_flush=572
+[0] [crash] bar seq=563 sectors=8 first_pending_lba=0 dev_flush=573
+[0] [crash] bar seq=564 sectors=70 first_pending_lba=608 dev_flush=574
+[0] [crash] bar seq=565 sectors=8 first_pending_lba=8 dev_flush=575
+[0] [crash] bar seq=566 sectors=70 first_pending_lba=680 dev_flush=576
+[0] [crash] bar seq=567 sectors=8 first_pending_lba=0 dev_flush=577
+[0] [crash] bar seq=568 sectors=70 first_pending_lba=752 dev_flush=578
+[0] [crash] bar seq=569 sectors=8 first_pending_lba=8 dev_flush=579
+[0] [crash] bar seq=570 sectors=70 first_pending_lba=824 dev_flush=580
+[0] [crash] bar seq=571 sectors=8 first_pending_lba=0 dev_flush=581
+[0] [crash] bar seq=572 sectors=70 first_pending_lba=896 dev_flush=582
+[0] [crash] bar seq=573 sectors=8 first_pending_lba=8 dev_flush=583
+[0] [crash] bar seq=574 sectors=70 first_pending_lba=968 dev_flush=584
+[0] [crash] bar seq=575 sectors=8 first_pending_lba=0 dev_flush=585
+[0] [crash] bar seq=576 sectors=70 first_pending_lba=1056 dev_flush=586
+[0] [crash] bar seq=577 sectors=8 first_pending_lba=8 dev_flush=587
+[0] [crash] bar seq=578 sectors=70 first_pending_lba=1040 dev_flush=588
+[0] [crash] bar seq=579 sectors=8 first_pending_lba=0 dev_flush=589
+[0] [crash] bar seq=580 sectors=70 first_pending_lba=1128 dev_flush=590
+[0] [crash] bar seq=581 sectors=8 first_pending_lba=8 dev_flush=591
+[0] [crash] bar seq=582 sectors=70 first_pending_lba=32 dev_flush=592
+[0] [crash] bar seq=583 sectors=8 first_pending_lba=0 dev_flush=593
+[0] [crash] bar seq=584 sectors=70 first_pending_lba=104 dev_flush=594
+[0] [crash] bar seq=585 sectors=8 first_pending_lba=8 dev_flush=595
+[0] [crash] bar seq=586 sectors=70 first_pending_lba=176 dev_flush=596
+[0] [crash] bar seq=587 sectors=8 first_pending_lba=0 dev_flush=597
+[0] [crash] bar seq=588 sectors=70 first_pending_lba=248 dev_flush=598
+[0] [crash] bar seq=589 sectors=8 first_pending_lba=8 dev_flush=599
+[0] [crash] bar seq=590 sectors=70 first_pending_lba=320 dev_flush=600
+[0] [crash] bar seq=591 sectors=8 first_pending_lba=0 dev_flush=601
+[0] [crash] bar seq=592 sectors=70 first_pending_lba=392 dev_flush=602
+[0] [crash] bar seq=593 sectors=8 first_pending_lba=8 dev_flush=603
+[0] [crash] bar seq=594 sectors=70 first_pending_lba=464 dev_flush=604
+[0] [crash] bar seq=595 sectors=8 first_pending_lba=0 dev_flush=605
+[0] [crash] bar seq=596 sectors=70 first_pending_lba=536 dev_flush=606
+[0] [crash] bar seq=597 sectors=8 first_pending_lba=8 dev_flush=607
+[0] [crash] bar seq=598 sectors=70 first_pending_lba=608 dev_flush=608
+[0] [crash] bar seq=599 sectors=8 first_pending_lba=0 dev_flush=609
+[0] [crash] bar seq=600 sectors=70 first_pending_lba=680 dev_flush=610
+[0] [crash] bar seq=601 sectors=8 first_pending_lba=8 dev_flush=611
+[0] [crash] bar seq=602 sectors=70 first_pending_lba=752 dev_flush=612
+[0] [crash] bar seq=603 sectors=8 first_pending_lba=0 dev_flush=613
+[0] [crash] bar seq=604 sectors=70 first_pending_lba=824 dev_flush=614
+[0] [crash] bar seq=605 sectors=8 first_pending_lba=8 dev_flush=615
+[0] [crash] bar seq=606 sectors=70 first_pending_lba=896 dev_flush=616
+[0] [crash] bar seq=607 sectors=8 first_pending_lba=0 dev_flush=617
+[0] [crash] bar seq=608 sectors=70 first_pending_lba=968 dev_flush=618
+[0] [crash] bar seq=609 sectors=8 first_pending_lba=8 dev_flush=619
+[0] [crash] bar seq=610 sectors=70 first_pending_lba=1040 dev_flush=620
+[0] [crash] bar seq=611 sectors=8 first_pending_lba=0 dev_flush=621
+[0] [crash] bar seq=612 sectors=70 first_pending_lba=1128 dev_flush=622
+[0] [crash] bar seq=613 sectors=8 first_pending_lba=8 dev_flush=623
+[0] [crash] bar seq=614 sectors=70 first_pending_lba=1112 dev_flush=624
+[0] [crash] bar seq=615 sectors=8 first_pending_lba=0 dev_flush=625
+[0] [crash] bar seq=616 sectors=70 first_pending_lba=32 dev_flush=626
+[0] [crash] bar seq=617 sectors=8 first_pending_lba=8 dev_flush=627
+[0] [crash] bar seq=618 sectors=70 first_pending_lba=104 dev_flush=628
+[0] [crash] bar seq=619 sectors=8 first_pending_lba=0 dev_flush=629
+[0] [crash] bar seq=620 sectors=70 first_pending_lba=176 dev_flush=630
+[0] [crash] bar seq=621 sectors=8 first_pending_lba=8 dev_flush=631
+[0] [crash] bar seq=622 sectors=70 first_pending_lba=248 dev_flush=632
+[0] [crash] bar seq=623 sectors=8 first_pending_lba=0 dev_flush=633
+[0] [crash] bar seq=624 sectors=70 first_pending_lba=320 dev_flush=634
+[0] [crash] bar seq=625 sectors=8 first_pending_lba=8 dev_flush=635
+[0] [crash] bar seq=626 sectors=70 first_pending_lba=392 dev_flush=636
+[0] [crash] bar seq=627 sectors=8 first_pending_lba=0 dev_flush=637
+[0] [crash] bar seq=628 sectors=70 first_pending_lba=464 dev_flush=638
+[0] [crash] bar seq=629 sectors=8 first_pending_lba=8 dev_flush=639
+[0] [crash] bar seq=630 sectors=70 first_pending_lba=536 dev_flush=640
+[0] [crash] bar seq=631 sectors=8 first_pending_lba=0 dev_flush=641
+[0] [crash] bar seq=632 sectors=70 first_pending_lba=608 dev_flush=642
+[0] [crash] bar seq=633 sectors=8 first_pending_lba=8 dev_flush=643
+[0] [crash] bar seq=634 sectors=70 first_pending_lba=680 dev_flush=644
+[0] [crash] bar seq=635 sectors=8 first_pending_lba=0 dev_flush=645
+[0] [crash] bar seq=636 sectors=70 first_pending_lba=752 dev_flush=646
+[0] [crash] bar seq=637 sectors=8 first_pending_lba=8 dev_flush=647
+[0] [crash] bar seq=638 sectors=70 first_pending_lba=824 dev_flush=648
+[0] [crash] bar seq=639 sectors=8 first_pending_lba=0 dev_flush=649
+[0] [crash] bar seq=640 sectors=70 first_pending_lba=896 dev_flush=650
+[0] [crash] bar seq=641 sectors=8 first_pending_lba=8 dev_flush=651
+[0] [crash] bar seq=642 sectors=70 first_pending_lba=968 dev_flush=652
+[0] [crash] bar seq=643 sectors=8 first_pending_lba=0 dev_flush=653
+[0] [crash] bar seq=644 sectors=70 first_pending_lba=1040 dev_flush=654
+[0] [crash] bar seq=645 sectors=8 first_pending_lba=8 dev_flush=655
+[0] [crash] bar seq=646 sectors=70 first_pending_lba=1112 dev_flush=656
+[0] [crash] bar seq=647 sectors=8 first_pending_lba=0 dev_flush=657
+[0] [crash] bar seq=648 sectors=70 first_pending_lba=1200 dev_flush=658
+[0] [crash] bar seq=649 sectors=8 first_pending_lba=8 dev_flush=659
+[0] [crash] bar seq=650 sectors=70 first_pending_lba=32 dev_flush=660
+[0] [crash] bar seq=651 sectors=8 first_pending_lba=0 dev_flush=661
+[0] [crash] bar seq=652 sectors=70 first_pending_lba=104 dev_flush=662
+[0] [crash] bar seq=653 sectors=8 first_pending_lba=8 dev_flush=663
+[0] [crash] bar seq=654 sectors=70 first_pending_lba=176 dev_flush=664
+[0] [crash] bar seq=655 sectors=8 first_pending_lba=0 dev_flush=665
+[0] [crash] bar seq=656 sectors=70 first_pending_lba=248 dev_flush=666
+[0] [crash] bar seq=657 sectors=8 first_pending_lba=8 dev_flush=667
+[0] [crash] bar seq=658 sectors=70 first_pending_lba=320 dev_flush=668
+[0] [crash] bar seq=659 sectors=8 first_pending_lba=0 dev_flush=669
+[0] [crash] bar seq=660 sectors=70 first_pending_lba=392 dev_flush=670
+[0] [crash] bar seq=661 sectors=8 first_pending_lba=8 dev_flush=671
+[0] [crash] bar seq=662 sectors=70 first_pending_lba=464 dev_flush=672
+[0] [crash] bar seq=663 sectors=8 first_pending_lba=0 dev_flush=673
+[0] [crash] bar seq=664 sectors=70 first_pending_lba=536 dev_flush=674
+[0] [crash] bar seq=665 sectors=8 first_pending_lba=8 dev_flush=675
+[0] [crash] bar seq=666 sectors=70 first_pending_lba=608 dev_flush=676
+[0] [crash] bar seq=667 sectors=8 first_pending_lba=0 dev_flush=677
+[0] [crash] bar seq=668 sectors=70 first_pending_lba=680 dev_flush=678
+[0] [crash] bar seq=669 sectors=8 first_pending_lba=8 dev_flush=679
+[0] [crash] bar seq=670 sectors=70 first_pending_lba=752 dev_flush=680
+[0] [crash] bar seq=671 sectors=8 first_pending_lba=0 dev_flush=681
+[0] [crash] bar seq=672 sectors=70 first_pending_lba=824 dev_flush=682
+[0] [crash] bar seq=673 sectors=8 first_pending_lba=8 dev_flush=683
+[0] [crash] bar seq=674 sectors=70 first_pending_lba=896 dev_flush=684
+[0] [crash] bar seq=675 sectors=8 first_pending_lba=0 dev_flush=685
+[0] [crash] bar seq=676 sectors=70 first_pending_lba=968 dev_flush=686
+[0] [crash] bar seq=677 sectors=8 first_pending_lba=8 dev_flush=687
+[0] [crash] bar seq=678 sectors=70 first_pending_lba=1040 dev_flush=688
+[0] [crash] bar seq=679 sectors=8 first_pending_lba=0 dev_flush=689
+[0] [crash] bar seq=680 sectors=70 first_pending_lba=1112 dev_flush=690
+[0] [crash] bar seq=681 sectors=8 first_pending_lba=8 dev_flush=691
+[0] [crash] bar seq=682 sectors=70 first_pending_lba=1184 dev_flush=692
+[0] [crash] bar seq=683 sectors=8 first_pending_lba=0 dev_flush=693
+[0] [crash] bar seq=684 sectors=70 first_pending_lba=32 dev_flush=694
+[0] [crash] bar seq=685 sectors=8 first_pending_lba=8 dev_flush=695
+[0] [crash] bar seq=686 sectors=70 first_pending_lba=104 dev_flush=696
+[0] [crash] bar seq=687 sectors=8 first_pending_lba=0 dev_flush=697
+[0] [crash] bar seq=688 sectors=70 first_pending_lba=176 dev_flush=698
+[0] [crash] bar seq=689 sectors=8 first_pending_lba=8 dev_flush=699
+[0] [crash] bar seq=690 sectors=70 first_pending_lba=248 dev_flush=700
+[0] [crash] bar seq=691 sectors=8 first_pending_lba=0 dev_flush=701
+[0] [crash] bar seq=692 sectors=70 first_pending_lba=320 dev_flush=702
+[0] [crash] bar seq=693 sectors=8 first_pending_lba=8 dev_flush=703
+[0] [crash] bar seq=694 sectors=70 first_pending_lba=392 dev_flush=704
+[0] [crash] bar seq=695 sectors=8 first_pending_lba=0 dev_flush=705
+[0] [crash] bar seq=696 sectors=70 first_pending_lba=464 dev_flush=706
+[0] [crash] bar seq=697 sectors=8 first_pending_lba=8 dev_flush=707
+[0] [crash] bar seq=698 sectors=70 first_pending_lba=536 dev_flush=708
+[0] [crash] bar seq=699 sectors=8 first_pending_lba=0 dev_flush=709
+[0] [crash] bar seq=700 sectors=70 first_pending_lba=608 dev_flush=710
+[0] [crash] bar seq=701 sectors=8 first_pending_lba=8 dev_flush=711
+[0] [crash] bar seq=702 sectors=70 first_pending_lba=680 dev_flush=712
+[0] [crash] bar seq=703 sectors=8 first_pending_lba=0 dev_flush=713
+[0] [crash] bar seq=704 sectors=70 first_pending_lba=752 dev_flush=714
+[0] [crash] bar seq=705 sectors=8 first_pending_lba=8 dev_flush=715
+[0] [crash] bar seq=706 sectors=70 first_pending_lba=824 dev_flush=716
+[0] [crash] bar seq=707 sectors=8 first_pending_lba=0 dev_flush=717
+[0] [crash] bar seq=708 sectors=70 first_pending_lba=896 dev_flush=718
+[0] [crash] bar seq=709 sectors=8 first_pending_lba=8 dev_flush=719
+[0] [crash] bar seq=710 sectors=70 first_pending_lba=968 dev_flush=720
+[0] [crash] bar seq=711 sectors=8 first_pending_lba=0 dev_flush=721
+[0] [crash] bar seq=712 sectors=70 first_pending_lba=1040 dev_flush=722
+[0] [crash] bar seq=713 sectors=8 first_pending_lba=8 dev_flush=723
+[0] [crash] bar seq=714 sectors=70 first_pending_lba=1112 dev_flush=724
+[0] [crash] bar seq=715 sectors=8 first_pending_lba=0 dev_flush=725
+[0] [crash] bar seq=716 sectors=70 first_pending_lba=1184 dev_flush=726
+[0] [crash] bar seq=717 sectors=8 first_pending_lba=8 dev_flush=727
+[0] [crash] bar seq=718 sectors=70 first_pending_lba=32 dev_flush=728
+[0] [crash] bar seq=719 sectors=8 first_pending_lba=0 dev_flush=729
+[0] [crash] bar seq=720 sectors=70 first_pending_lba=104 dev_flush=730
+[0] [crash] bar seq=721 sectors=8 first_pending_lba=8 dev_flush=731
+[0] [crash] bar seq=722 sectors=70 first_pending_lba=176 dev_flush=732
+[0] [crash] bar seq=723 sectors=8 first_pending_lba=0 dev_flush=733
+[0] [crash] bar seq=724 sectors=70 first_pending_lba=248 dev_flush=734
+[0] [crash] bar seq=725 sectors=8 first_pending_lba=8 dev_flush=735
+[0] [crash] bar seq=726 sectors=70 first_pending_lba=320 dev_flush=736
+[0] [crash] bar seq=727 sectors=8 first_pending_lba=0 dev_flush=737
+[0] [crash] bar seq=728 sectors=70 first_pending_lba=392 dev_flush=738
+[0] [crash] bar seq=729 sectors=8 first_pending_lba=8 dev_flush=739
+[0] [crash] bar seq=730 sectors=70 first_pending_lba=464 dev_flush=740
+[0] [crash] bar seq=731 sectors=8 first_pending_lba=0 dev_flush=741
+[0] [crash] bar seq=732 sectors=70 first_pending_lba=536 dev_flush=742
+[0] [crash] bar seq=733 sectors=8 first_pending_lba=8 dev_flush=743
+[0] [crash] bar seq=734 sectors=70 first_pending_lba=608 dev_flush=744
+[0] [crash] bar seq=735 sectors=8 first_pending_lba=0 dev_flush=745
+[0] [crash] bar seq=736 sectors=70 first_pending_lba=680 dev_flush=746
+[0] [crash] bar seq=737 sectors=8 first_pending_lba=8 dev_flush=747
+[0] [crash] bar seq=738 sectors=70 first_pending_lba=752 dev_flush=748
+[0] [crash] bar seq=739 sectors=8 first_pending_lba=0 dev_flush=749
+[0] [crash] bar seq=740 sectors=70 first_pending_lba=824 dev_flush=750
+[0] [crash] bar seq=741 sectors=8 first_pending_lba=8 dev_flush=751
+[0] [crash] bar seq=742 sectors=70 first_pending_lba=896 dev_flush=752
+[0] [crash] bar seq=743 sectors=8 first_pending_lba=0 dev_flush=753
+[0] [crash] bar seq=744 sectors=70 first_pending_lba=968 dev_flush=754
+[0] [crash] bar seq=745 sectors=8 first_pending_lba=8 dev_flush=755
+[0] [crash] bar seq=746 sectors=70 first_pending_lba=1040 dev_flush=756
+[0] [crash] bar seq=747 sectors=8 first_pending_lba=0 dev_flush=757
+[0] [crash] bar seq=748 sectors=70 first_pending_lba=1112 dev_flush=758
+[0] [crash] bar seq=749 sectors=8 first_pending_lba=8 dev_flush=759
+[0] [crash] bar seq=750 sectors=70 first_pending_lba=1184 dev_flush=760
+[0] [crash] bar seq=751 sectors=8 first_pending_lba=0 dev_flush=761
+[0] [crash] bar seq=752 sectors=70 first_pending_lba=32 dev_flush=762
+[0] [crash] bar seq=753 sectors=8 first_pending_lba=8 dev_flush=763
+[0] [crash] bar seq=754 sectors=70 first_pending_lba=104 dev_flush=764
+[0] [crash] bar seq=755 sectors=8 first_pending_lba=0 dev_flush=765
+[0] [crash] bar seq=756 sectors=70 first_pending_lba=176 dev_flush=766
+[0] [crash] bar seq=757 sectors=8 first_pending_lba=8 dev_flush=767
+[0] [crash] bar seq=758 sectors=70 first_pending_lba=248 dev_flush=768
+[0] [crash] bar seq=759 sectors=8 first_pending_lba=0 dev_flush=769
+[0] [crash] bar seq=760 sectors=70 first_pending_lba=320 dev_flush=770
+[0] [crash] bar seq=761 sectors=8 first_pending_lba=8 dev_flush=771
+[0] [crash] bar seq=762 sectors=70 first_pending_lba=392 dev_flush=772
+[0] [crash] bar seq=763 sectors=8 first_pending_lba=0 dev_flush=773
+[0] [crash] bar seq=764 sectors=70 first_pending_lba=464 dev_flush=774
+[0] [crash] bar seq=765 sectors=8 first_pending_lba=8 dev_flush=775
+[0] [crash] bar seq=766 sectors=70 first_pending_lba=536 dev_flush=776
+[0] [crash] bar seq=767 sectors=8 first_pending_lba=0 dev_flush=777
+[0] [crash] bar seq=768 sectors=70 first_pending_lba=608 dev_flush=778
+[0] [crash] bar seq=769 sectors=8 first_pending_lba=8 dev_flush=779
+[0] [crash] bar seq=770 sectors=70 first_pending_lba=680 dev_flush=780
+[0] [crash] bar seq=771 sectors=8 first_pending_lba=0 dev_flush=781
+[0] [crash] bar seq=772 sectors=70 first_pending_lba=752 dev_flush=782
+[0] [crash] bar seq=773 sectors=8 first_pending_lba=8 dev_flush=783
+[0] [crash] bar seq=774 sectors=70 first_pending_lba=824 dev_flush=784
+[0] [crash] bar seq=775 sectors=8 first_pending_lba=0 dev_flush=785
+[0] [crash] bar seq=776 sectors=70 first_pending_lba=896 dev_flush=786
+[0] [crash] bar seq=777 sectors=8 first_pending_lba=8 dev_flush=787
+[0] [crash] bar seq=778 sectors=70 first_pending_lba=968 dev_flush=788
+[0] [crash] bar seq=779 sectors=8 first_pending_lba=0 dev_flush=789
+[0] [crash] bar seq=780 sectors=70 first_pending_lba=1040 dev_flush=790
+[0] [crash] bar seq=781 sectors=8 first_pending_lba=8 dev_flush=791
+[0] [crash] bar seq=782 sectors=70 first_pending_lba=1112 dev_flush=792
+[0] [crash] bar seq=783 sectors=8 first_pending_lba=0 dev_flush=793
+[0] [crash] bar seq=784 sectors=70 first_pending_lba=1184 dev_flush=794
+[0] [crash] bar seq=785 sectors=8 first_pending_lba=8 dev_flush=795
+[0] [crash] bar seq=786 sectors=70 first_pending_lba=32 dev_flush=796
+[0] [crash] bar seq=787 sectors=8 first_pending_lba=0 dev_flush=797
+[0] [crash] bar seq=788 sectors=70 first_pending_lba=104 dev_flush=798
+[0] [crash] bar seq=789 sectors=8 first_pending_lba=8 dev_flush=799
+[0] [crash] bar seq=790 sectors=70 first_pending_lba=176 dev_flush=800
+[0] [crash] bar seq=791 sectors=8 first_pending_lba=0 dev_flush=801
+[0] [crash] bar seq=792 sectors=70 first_pending_lba=248 dev_flush=802
+[0] [crash] bar seq=793 sectors=8 first_pending_lba=8 dev_flush=803
+[0] [crash] bar seq=794 sectors=70 first_pending_lba=320 dev_flush=804
+[0] [crash] bar seq=795 sectors=8 first_pending_lba=0 dev_flush=805
+[0] [crash] bar seq=796 sectors=70 first_pending_lba=392 dev_flush=806
+[0] [crash] bar seq=797 sectors=8 first_pending_lba=8 dev_flush=807
+[0] [crash] bar seq=798 sectors=70 first_pending_lba=464 dev_flush=808
+[0] [crash] bar seq=799 sectors=8 first_pending_lba=0 dev_flush=809
+[0] [crash] bar seq=800 sectors=70 first_pending_lba=536 dev_flush=810
+[0] [crash] bar seq=801 sectors=8 first_pending_lba=8 dev_flush=811
+[0] [crash] bar seq=802 sectors=70 first_pending_lba=608 dev_flush=812
+[0] [crash] bar seq=803 sectors=8 first_pending_lba=0 dev_flush=813
+[0] [crash] bar seq=804 sectors=70 first_pending_lba=680 dev_flush=814
+[0] [crash] bar seq=805 sectors=8 first_pending_lba=8 dev_flush=815
+[0] [crash] bar seq=806 sectors=70 first_pending_lba=752 dev_flush=816
+[0] [crash] bar seq=807 sectors=8 first_pending_lba=0 dev_flush=817
+[0] [crash] bar seq=808 sectors=70 first_pending_lba=824 dev_flush=818
+[0] [crash] bar seq=809 sectors=8 first_pending_lba=8 dev_flush=819
+[0] [crash] bar seq=810 sectors=70 first_pending_lba=896 dev_flush=820
+[0] [crash] bar seq=811 sectors=8 first_pending_lba=0 dev_flush=821
+[0] [crash] bar seq=812 sectors=70 first_pending_lba=968 dev_flush=822
+[0] [crash] bar seq=813 sectors=8 first_pending_lba=8 dev_flush=823
+[0] [crash] bar seq=814 sectors=70 first_pending_lba=1040 dev_flush=824
+[0] [crash] bar seq=815 sectors=8 first_pending_lba=0 dev_flush=825
+[0] [crash] bar seq=816 sectors=70 first_pending_lba=1112 dev_flush=826
+[0] [crash] bar seq=817 sectors=8 first_pending_lba=8 dev_flush=827
+[0] [crash] bar seq=818 sectors=70 first_pending_lba=1184 dev_flush=828
+[0] [crash] bar seq=819 sectors=8 first_pending_lba=0 dev_flush=829
+[0] [crash] bar seq=820 sectors=70 first_pending_lba=32 dev_flush=830
+[0] [crash] bar seq=821 sectors=8 first_pending_lba=8 dev_flush=831
+[0] [crash] bar seq=822 sectors=70 first_pending_lba=104 dev_flush=832
+[0] [crash] bar seq=823 sectors=8 first_pending_lba=0 dev_flush=833
+[0] [crash] bar seq=824 sectors=70 first_pending_lba=176 dev_flush=834
+[0] [crash] bar seq=825 sectors=8 first_pending_lba=8 dev_flush=835
+[0] [crash] bar seq=826 sectors=70 first_pending_lba=248 dev_flush=836
+[0] [crash] bar seq=827 sectors=8 first_pending_lba=0 dev_flush=837
+[0] [crash] bar seq=828 sectors=70 first_pending_lba=320 dev_flush=838
+[0] [crash] bar seq=829 sectors=8 first_pending_lba=8 dev_flush=839
+[0] [crash] bar seq=830 sectors=70 first_pending_lba=392 dev_flush=840
+[0] [crash] bar seq=831 sectors=8 first_pending_lba=0 dev_flush=841
+[0] [crash] bar seq=832 sectors=70 first_pending_lba=464 dev_flush=842
+[0] [crash] bar seq=833 sectors=8 first_pending_lba=8 dev_flush=843
+[0] [crash] bar seq=834 sectors=70 first_pending_lba=536 dev_flush=844
+[0] [crash] bar seq=835 sectors=8 first_pending_lba=0 dev_flush=845
+[0] [crash] bar seq=836 sectors=70 first_pending_lba=608 dev_flush=846
+[0] [crash] bar seq=837 sectors=8 first_pending_lba=8 dev_flush=847
+[0] [crash] bar seq=838 sectors=70 first_pending_lba=680 dev_flush=848
+[0] [crash] bar seq=839 sectors=8 first_pending_lba=0 dev_flush=849
+[0] [crash] bar seq=840 sectors=70 first_pending_lba=752 dev_flush=850
+[0] [crash] bar seq=841 sectors=8 first_pending_lba=8 dev_flush=851
+[0] [crash] bar seq=842 sectors=70 first_pending_lba=824 dev_flush=852
+[0] [crash] bar seq=843 sectors=8 first_pending_lba=0 dev_flush=853
+[0] [crash] bar seq=844 sectors=70 first_pending_lba=896 dev_flush=854
+[0] [crash] bar seq=845 sectors=8 first_pending_lba=8 dev_flush=855
+[0] [crash] bar seq=846 sectors=70 first_pending_lba=968 dev_flush=856
+[0] [crash] bar seq=847 sectors=8 first_pending_lba=0 dev_flush=857
+[0] [crash] bar seq=848 sectors=70 first_pending_lba=1040 dev_flush=858
+[0] [crash] bar seq=849 sectors=8 first_pending_lba=8 dev_flush=859
+[0] [crash] bar seq=850 sectors=70 first_pending_lba=1112 dev_flush=860
+[0] [crash] bar seq=851 sectors=8 first_pending_lba=0 dev_flush=861
+[0] [crash] bar seq=852 sectors=70 first_pending_lba=1184 dev_flush=862
+[0] [crash] bar seq=853 sectors=8 first_pending_lba=8 dev_flush=863
+[0] [crash] bar seq=854 sectors=70 first_pending_lba=32 dev_flush=864
+[0] [crash] bar seq=855 sectors=8 first_pending_lba=0 dev_flush=865
+[0] [crash] bar seq=856 sectors=70 first_pending_lba=104 dev_flush=866
+[0] [crash] bar seq=857 sectors=8 first_pending_lba=8 dev_flush=867
+[0] [crash] bar seq=858 sectors=70 first_pending_lba=176 dev_flush=868
+[0] [crash] bar seq=859 sectors=8 first_pending_lba=0 dev_flush=869
+[0] [crash] bar seq=860 sectors=70 first_pending_lba=248 dev_flush=870
+[0] [crash] bar seq=861 sectors=8 first_pending_lba=8 dev_flush=871
+[0] [crash] bar seq=862 sectors=70 first_pending_lba=320 dev_flush=872
+[0] [crash] bar seq=863 sectors=8 first_pending_lba=0 dev_flush=873
+[0] [crash] bar seq=864 sectors=70 first_pending_lba=392 dev_flush=874
+[0] [crash] bar seq=865 sectors=8 first_pending_lba=8 dev_flush=875
+[0] [crash] bar seq=866 sectors=70 first_pending_lba=464 dev_flush=876
+[0] [crash] bar seq=867 sectors=8 first_pending_lba=0 dev_flush=877
+[0] [crash] bar seq=868 sectors=70 first_pending_lba=536 dev_flush=878
+[0] [crash] bar seq=869 sectors=8 first_pending_lba=8 dev_flush=879
+[0] [crash] bar seq=870 sectors=70 first_pending_lba=608 dev_flush=880
+[0] [crash] bar seq=871 sectors=8 first_pending_lba=0 dev_flush=881
+[0] [crash] bar seq=872 sectors=70 first_pending_lba=680 dev_flush=882
+[0] [crash] bar seq=873 sectors=8 first_pending_lba=8 dev_flush=883
+[0] [crash] bar seq=874 sectors=70 first_pending_lba=752 dev_flush=884
+[0] [crash] bar seq=875 sectors=8 first_pending_lba=0 dev_flush=885
+[0] [crash] bar seq=876 sectors=70 first_pending_lba=824 dev_flush=886
+[0] [crash] bar seq=877 sectors=8 first_pending_lba=8 dev_flush=887
+[0] [crash] bar seq=878 sectors=70 first_pending_lba=896 dev_flush=888
+[0] [crash] bar seq=879 sectors=8 first_pending_lba=0 dev_flush=889
+[0] [crash] bar seq=880 sectors=70 first_pending_lba=968 dev_flush=890
+[0] [crash] bar seq=881 sectors=8 first_pending_lba=8 dev_flush=891
+[0] [crash] bar seq=882 sectors=70 first_pending_lba=1040 dev_flush=892
+[0] [crash] bar seq=883 sectors=8 first_pending_lba=0 dev_flush=893
+[0] [crash] bar seq=884 sectors=70 first_pending_lba=1112 dev_flush=894
+[0] [crash] bar seq=885 sectors=8 first_pending_lba=8 dev_flush=895
+[0] [crash] bar seq=886 sectors=70 first_pending_lba=1184 dev_flush=896
+[0] [crash] bar seq=887 sectors=8 first_pending_lba=0 dev_flush=897
+[0] [crash] bar seq=888 sectors=70 first_pending_lba=32 dev_flush=898
+[0] [crash] bar seq=889 sectors=8 first_pending_lba=8 dev_flush=899
+[0] [crash] bar seq=890 sectors=70 first_pending_lba=104 dev_flush=900
+[0] [crash] bar seq=891 sectors=8 first_pending_lba=0 dev_flush=901
+[0] [crash] bar seq=892 sectors=70 first_pending_lba=176 dev_flush=902
+[0] [crash] bar seq=893 sectors=8 first_pending_lba=8 dev_flush=903
+[0] [crash] bar seq=894 sectors=70 first_pending_lba=248 dev_flush=904
+[0] [crash] bar seq=895 sectors=8 first_pending_lba=0 dev_flush=905
+[0] [crash] bar seq=896 sectors=70 first_pending_lba=320 dev_flush=906
+[0] [crash] bar seq=897 sectors=8 first_pending_lba=8 dev_flush=907
+[0] [crash] bar seq=898 sectors=70 first_pending_lba=392 dev_flush=908
+[0] [crash] bar seq=899 sectors=8 first_pending_lba=0 dev_flush=909
+[0] [crash] bar seq=900 sectors=70 first_pending_lba=464 dev_flush=910
+[0] [crash] bar seq=901 sectors=8 first_pending_lba=8 dev_flush=911
+[0] [crash] bar seq=902 sectors=70 first_pending_lba=536 dev_flush=912
+[0] [crash] bar seq=903 sectors=8 first_pending_lba=0 dev_flush=913
+[0] [crash] bar seq=904 sectors=70 first_pending_lba=608 dev_flush=914
+[0] [crash] bar seq=905 sectors=8 first_pending_lba=8 dev_flush=915
+[0] [crash] bar seq=906 sectors=70 first_pending_lba=680 dev_flush=916
+[0] [crash] bar seq=907 sectors=8 first_pending_lba=0 dev_flush=917
+[0] [crash] bar seq=908 sectors=70 first_pending_lba=752 dev_flush=918
+[0] [crash] bar seq=909 sectors=8 first_pending_lba=8 dev_flush=919
+[0] [crash] bar seq=910 sectors=70 first_pending_lba=824 dev_flush=920
+[0] [crash] bar seq=911 sectors=8 first_pending_lba=0 dev_flush=921
+[0] [crash] bar seq=912 sectors=70 first_pending_lba=896 dev_flush=922
+[0] [crash] bar seq=913 sectors=8 first_pending_lba=8 dev_flush=923
+[0] [crash] bar seq=914 sectors=70 first_pending_lba=968 dev_flush=924
+[0] [crash] bar seq=915 sectors=8 first_pending_lba=0 dev_flush=925
+[0] [crash] bar seq=916 sectors=70 first_pending_lba=1040 dev_flush=926
+[0] [crash] bar seq=917 sectors=8 first_pending_lba=8 dev_flush=927
+[0] [crash] bar seq=918 sectors=70 first_pending_lba=1112 dev_flush=928
+[0] [crash] bar seq=919 sectors=8 first_pending_lba=0 dev_flush=929
+[0] [crash] bar seq=920 sectors=70 first_pending_lba=1184 dev_flush=930
+[0] [crash] bar seq=921 sectors=8 first_pending_lba=8 dev_flush=931
+[0] [crash] bar seq=922 sectors=70 first_pending_lba=32 dev_flush=932
+[0] [crash] bar seq=923 sectors=8 first_pending_lba=0 dev_flush=933
+[0] [crash] bar seq=924 sectors=70 first_pending_lba=104 dev_flush=934
+[0] [crash] bar seq=925 sectors=8 first_pending_lba=8 dev_flush=935
+[0] [crash] bar seq=926 sectors=70 first_pending_lba=176 dev_flush=936
+[0] [crash] bar seq=927 sectors=8 first_pending_lba=0 dev_flush=937
+[0] [crash] bar seq=928 sectors=70 first_pending_lba=248 dev_flush=938
+[0] [crash] bar seq=929 sectors=8 first_pending_lba=8 dev_flush=939
+[0] [crash] bar seq=930 sectors=70 first_pending_lba=320 dev_flush=940
+[0] [crash] bar seq=931 sectors=8 first_pending_lba=0 dev_flush=941
+[0] [crash] bar seq=932 sectors=70 first_pending_lba=392 dev_flush=942
+[0] [crash] bar seq=933 sectors=8 first_pending_lba=8 dev_flush=943
+[0] [crash] bar seq=934 sectors=70 first_pending_lba=464 dev_flush=944
+[0] [crash] bar seq=935 sectors=8 first_pending_lba=0 dev_flush=945
+[0] [crash] bar seq=936 sectors=70 first_pending_lba=536 dev_flush=946
+[0] [crash] bar seq=937 sectors=8 first_pending_lba=8 dev_flush=947
+[0] [crash] bar seq=938 sectors=70 first_pending_lba=608 dev_flush=948
+[0] [crash] bar seq=939 sectors=8 first_pending_lba=0 dev_flush=949
+[0] [crash] bar seq=940 sectors=70 first_pending_lba=680 dev_flush=950
+[0] [crash] bar seq=941 sectors=8 first_pending_lba=8 dev_flush=951
+[0] [crash] bar seq=942 sectors=70 first_pending_lba=752 dev_flush=952
+[0] [crash] bar seq=943 sectors=8 first_pending_lba=0 dev_flush=953
+[0] [crash] bar seq=944 sectors=70 first_pending_lba=824 dev_flush=954
+[0] [crash] bar seq=945 sectors=8 first_pending_lba=8 dev_flush=955
+[0] [crash] bar seq=946 sectors=70 first_pending_lba=896 dev_flush=956
+[0] [crash] bar seq=947 sectors=8 first_pending_lba=0 dev_flush=957
+[0] [crash] bar seq=948 sectors=70 first_pending_lba=968 dev_flush=958
+[0] [crash] bar seq=949 sectors=8 first_pending_lba=8 dev_flush=959
+[0] [crash] bar seq=950 sectors=70 first_pending_lba=1040 dev_flush=960
+[0] [crash] bar seq=951 sectors=8 first_pending_lba=0 dev_flush=961
+[0] [crash] bar seq=952 sectors=70 first_pending_lba=1112 dev_flush=962
+[0] [crash] bar seq=953 sectors=8 first_pending_lba=8 dev_flush=963
+[0] [crash] bar seq=954 sectors=70 first_pending_lba=1184 dev_flush=964
+[0] [crash] bar seq=955 sectors=8 first_pending_lba=0 dev_flush=965
+[0] [crash] bar seq=956 sectors=70 first_pending_lba=32 dev_flush=966
+[0] [crash] bar seq=957 sectors=8 first_pending_lba=8 dev_flush=967
+[0] [crash] bar seq=958 sectors=70 first_pending_lba=104 dev_flush=968
+[0] [crash] bar seq=959 sectors=8 first_pending_lba=0 dev_flush=969
+[0] [crash] bar seq=960 sectors=70 first_pending_lba=176 dev_flush=970
+[0] [crash] bar seq=961 sectors=8 first_pending_lba=8 dev_flush=971
+[0] [crash] bar seq=962 sectors=70 first_pending_lba=248 dev_flush=972
+[0] [crash] bar seq=963 sectors=8 first_pending_lba=0 dev_flush=973
+[0] [crash] bar seq=964 sectors=70 first_pending_lba=320 dev_flush=974
+[0] [crash] bar seq=965 sectors=8 first_pending_lba=8 dev_flush=975
+[0] [crash] bar seq=966 sectors=70 first_pending_lba=392 dev_flush=976
+[0] [crash] bar seq=967 sectors=8 first_pending_lba=0 dev_flush=977
+[0] [crash] bar seq=968 sectors=70 first_pending_lba=464 dev_flush=978
+[0] [crash] bar seq=969 sectors=8 first_pending_lba=8 dev_flush=979
+[0] [crash] bar seq=970 sectors=70 first_pending_lba=536 dev_flush=980
+[0] [crash] bar seq=971 sectors=8 first_pending_lba=0 dev_flush=981
+[0] [crash] bar seq=972 sectors=70 first_pending_lba=608 dev_flush=982
+[0] [crash] bar seq=973 sectors=8 first_pending_lba=8 dev_flush=983
+[0] [crash] bar seq=974 sectors=70 first_pending_lba=680 dev_flush=984
+[0] [crash] bar seq=975 sectors=8 first_pending_lba=0 dev_flush=985
+[0] [crash] bar seq=976 sectors=70 first_pending_lba=752 dev_flush=986
+[0] [crash] bar seq=977 sectors=8 first_pending_lba=8 dev_flush=987
+[0] [crash] bar seq=978 sectors=70 first_pending_lba=824 dev_flush=988
+[0] [crash] bar seq=979 sectors=8 first_pending_lba=0 dev_flush=989
+[0] [crash] bar seq=980 sectors=70 first_pending_lba=896 dev_flush=990
+[0] [crash] bar seq=981 sectors=8 first_pending_lba=8 dev_flush=991
+[0] [crash] bar seq=982 sectors=70 first_pending_lba=968 dev_flush=992
+[0] [crash] bar seq=983 sectors=8 first_pending_lba=0 dev_flush=993
+[0] [crash] bar seq=984 sectors=70 first_pending_lba=1040 dev_flush=994
+[0] [crash] bar seq=985 sectors=8 first_pending_lba=8 dev_flush=995
+[0] [crash] bar seq=986 sectors=70 first_pending_lba=1112 dev_flush=996
+[0] [crash] bar seq=987 sectors=8 first_pending_lba=0 dev_flush=997
+[0] [crash] bar seq=988 sectors=70 first_pending_lba=1184 dev_flush=998
+[0] [crash] bar seq=989 sectors=8 first_pending_lba=8 dev_flush=999
+[0] [crash] bar seq=990 sectors=70 first_pending_lba=32 dev_flush=1000
+[0] [crash] bar seq=991 sectors=8 first_pending_lba=0 dev_flush=1001
+[0] [crash] bar seq=992 sectors=70 first_pending_lba=104 dev_flush=1002
+[0] [crash] bar seq=993 sectors=8 first_pending_lba=8 dev_flush=1003
+[0] [crash] bar seq=994 sectors=70 first_pending_lba=176 dev_flush=1004
+[0] [crash] bar seq=995 sectors=8 first_pending_lba=0 dev_flush=1005
+[0] [crash] bar seq=996 sectors=70 first_pending_lba=248 dev_flush=1006
+[0] [crash] bar seq=997 sectors=8 first_pending_lba=8 dev_flush=1007
+[0] [crash] bar seq=998 sectors=70 first_pending_lba=320 dev_flush=1008
+[0] [crash] bar seq=999 sectors=8 first_pending_lba=0 dev_flush=1009
+[0] [crash] bar seq=1000 sectors=70 first_pending_lba=392 dev_flush=1010
+[0] [crash] bar seq=1001 sectors=8 first_pending_lba=8 dev_flush=1011
+[0] [crash] bar seq=1002 sectors=70 first_pending_lba=464 dev_flush=1012
+[0] [crash] bar seq=1003 sectors=8 first_pending_lba=0 dev_flush=1013
+[0] [crash] bar seq=1004 sectors=70 first_pending_lba=536 dev_flush=1014
+[0] [crash] bar seq=1005 sectors=8 first_pending_lba=8 dev_flush=1015
+[0] [crash] bar seq=1006 sectors=70 first_pending_lba=608 dev_flush=1016
+[0] [crash] bar seq=1007 sectors=8 first_pending_lba=0 dev_flush=1017
+[0] [crash] bar seq=1008 sectors=70 first_pending_lba=680 dev_flush=1018
+[0] [crash] bar seq=1009 sectors=8 first_pending_lba=8 dev_flush=1019
+[0] [crash] bar seq=1010 sectors=70 first_pending_lba=752 dev_flush=1020
+[0] [crash] bar seq=1011 sectors=8 first_pending_lba=0 dev_flush=1021
+[0] [crash] bar seq=1012 sectors=70 first_pending_lba=824 dev_flush=1022
+[0] [crash] bar seq=1013 sectors=8 first_pending_lba=8 dev_flush=1023
+[0] [crash] bar seq=1014 sectors=70 first_pending_lba=896 dev_flush=1024
+[0] [crash] bar seq=1015 sectors=8 first_pending_lba=0 dev_flush=1025
+[0] [crash] bar seq=1016 sectors=70 first_pending_lba=968 dev_flush=1026
+[0] [crash] bar seq=1017 sectors=8 first_pending_lba=8 dev_flush=1027
+[0] [crash] bar seq=1018 sectors=70 first_pending_lba=1040 dev_flush=1028
+[0] [crash] bar seq=1019 sectors=8 first_pending_lba=0 dev_flush=1029
+[0] [crash] bar seq=1020 sectors=70 first_pending_lba=1112 dev_flush=1030
+[0] [crash] bar seq=1021 sectors=8 first_pending_lba=8 dev_flush=1031
+[0] [crash] bar seq=1022 sectors=70 first_pending_lba=1184 dev_flush=1032
+[0] [crash] bar seq=1023 sectors=8 first_pending_lba=0 dev_flush=1033
+[0] [crash] bar seq=1024 sectors=70 first_pending_lba=32 dev_flush=1034
+[0] [crash] bar seq=1025 sectors=8 first_pending_lba=8 dev_flush=1035
+[0] [crash] bar seq=1026 sectors=70 first_pending_lba=104 dev_flush=1036
+[0] [crash] bar seq=1027 sectors=8 first_pending_lba=0 dev_flush=1037
+[0] [crash] bar seq=1028 sectors=70 first_pending_lba=176 dev_flush=1038
+[0] [crash] bar seq=1029 sectors=8 first_pending_lba=8 dev_flush=1039
+[0] [crash] bar seq=1030 sectors=70 first_pending_lba=248 dev_flush=1040
+[0] [crash] bar seq=1031 sectors=8 first_pending_lba=0 dev_flush=1041
+[0] [crash] bar seq=1032 sectors=70 first_pending_lba=320 dev_flush=1042
+[0] [crash] bar seq=1033 sectors=8 first_pending_lba=8 dev_flush=1043
+[0] [crash] bar seq=1034 sectors=70 first_pending_lba=392 dev_flush=1044
+[0] [crash] bar seq=1035 sectors=8 first_pending_lba=0 dev_flush=1045
+[0] [crash] bar seq=1036 sectors=70 first_pending_lba=464 dev_flush=1046
+[0] [crash] bar seq=1037 sectors=8 first_pending_lba=8 dev_flush=1047
+[0] [crash] bar seq=1038 sectors=70 first_pending_lba=536 dev_flush=1048
+[0] [crash] bar seq=1039 sectors=8 first_pending_lba=0 dev_flush=1049
+[0] [crash] bar seq=1040 sectors=70 first_pending_lba=608 dev_flush=1050
+[0] [crash] bar seq=1041 sectors=8 first_pending_lba=8 dev_flush=1051
+[0] [crash] bar seq=1042 sectors=70 first_pending_lba=680 dev_flush=1052
+[0] [crash] bar seq=1043 sectors=8 first_pending_lba=0 dev_flush=1053
+[0] [crash] bar seq=1044 sectors=70 first_pending_lba=752 dev_flush=1054
+[0] [crash] bar seq=1045 sectors=8 first_pending_lba=8 dev_flush=1055
+[0] [crash] bar seq=1046 sectors=70 first_pending_lba=824 dev_flush=1056
+[0] [crash] bar seq=1047 sectors=8 first_pending_lba=0 dev_flush=1057
+[0] [crash] bar seq=1048 sectors=70 first_pending_lba=896 dev_flush=1058
+[0] [crash] bar seq=1049 sectors=8 first_pending_lba=8 dev_flush=1059
+[0] [crash] bar seq=1050 sectors=70 first_pending_lba=968 dev_flush=1060
+[0] [crash] bar seq=1051 sectors=8 first_pending_lba=0 dev_flush=1061
+[0] [crash] bar seq=1052 sectors=70 first_pending_lba=1040 dev_flush=1062
+[0] [crash] bar seq=1053 sectors=8 first_pending_lba=8 dev_flush=1063
+[0] [crash] bar seq=1054 sectors=70 first_pending_lba=1112 dev_flush=1064
+[0] [crash] bar seq=1055 sectors=8 first_pending_lba=0 dev_flush=1065
+[0] [crash] bar seq=1056 sectors=70 first_pending_lba=1184 dev_flush=1066
+[0] [crash] bar seq=1057 sectors=8 first_pending_lba=8 dev_flush=1067
+[0] [crash] bar seq=1058 sectors=70 first_pending_lba=32 dev_flush=1068
+[0] [crash] bar seq=1059 sectors=8 first_pending_lba=0 dev_flush=1069
+[0] [crash] bar seq=1060 sectors=70 first_pending_lba=104 dev_flush=1070
+[0] [crash] bar seq=1061 sectors=8 first_pending_lba=8 dev_flush=1071
+[0] [crash] bar seq=1062 sectors=70 first_pending_lba=176 dev_flush=1072
+[0] [crash] bar seq=1063 sectors=8 first_pending_lba=0 dev_flush=1073
+[0] [crash] bar seq=1064 sectors=70 first_pending_lba=248 dev_flush=1074
+[0] [crash] bar seq=1065 sectors=8 first_pending_lba=8 dev_flush=1075
+[0] [crash] bar seq=1066 sectors=70 first_pending_lba=320 dev_flush=1076
+[0] [crash] bar seq=1067 sectors=8 first_pending_lba=0 dev_flush=1077
+[0] [crash] bar seq=1068 sectors=70 first_pending_lba=392 dev_flush=1078
+[0] [crash] bar seq=1069 sectors=8 first_pending_lba=8 dev_flush=1079
+[0] [crash] bar seq=1070 sectors=70 first_pending_lba=464 dev_flush=1080
+[0] [crash] bar seq=1071 sectors=8 first_pending_lba=0 dev_flush=1081
+[0] [crash] bar seq=1072 sectors=70 first_pending_lba=536 dev_flush=1082
+[0] [crash] bar seq=1073 sectors=8 first_pending_lba=8 dev_flush=1083
+[0] [crash] bar seq=1074 sectors=70 first_pending_lba=608 dev_flush=1084
+[0] [crash] bar seq=1075 sectors=8 first_pending_lba=0 dev_flush=1085
+[0] [crash] bar seq=1076 sectors=70 first_pending_lba=680 dev_flush=1086
+[0] [crash] bar seq=1077 sectors=8 first_pending_lba=8 dev_flush=1087
+[0] [crash] bar seq=1078 sectors=70 first_pending_lba=752 dev_flush=1088
+[0] [crash] bar seq=1079 sectors=8 first_pending_lba=0 dev_flush=1089
+[0] [crash] bar seq=1080 sectors=70 first_pending_lba=824 dev_flush=1090
+[0] [crash] bar seq=1081 sectors=8 first_pending_lba=8 dev_flush=1091
+[0] [crash] bar seq=1082 sectors=70 first_pending_lba=896 dev_flush=1092
+[0] [crash] bar seq=1083 sectors=8 first_pending_lba=0 dev_flush=1093
+[0] [crash] bar seq=1084 sectors=70 first_pending_lba=968 dev_flush=1094
+[0] [crash] bar seq=1085 sectors=8 first_pending_lba=8 dev_flush=1095
+[0] [crash] bar seq=1086 sectors=70 first_pending_lba=1040 dev_flush=1096
+[0] [crash] bar seq=1087 sectors=8 first_pending_lba=0 dev_flush=1097
+[0] [crash] bar seq=1088 sectors=70 first_pending_lba=1112 dev_flush=1098
+[0] [crash] bar seq=1089 sectors=8 first_pending_lba=8 dev_flush=1099
+[0] [crash] bar seq=1090 sectors=70 first_pending_lba=1184 dev_flush=1100
+[0] [crash] bar seq=1091 sectors=8 first_pending_lba=0 dev_flush=1101
+[0] [crash] bar seq=1092 sectors=70 first_pending_lba=32 dev_flush=1102
+[0] [crash] bar seq=1093 sectors=8 first_pending_lba=8 dev_flush=1103
+[0] [crash] bar seq=1094 sectors=70 first_pending_lba=104 dev_flush=1104
+[0] [crash] bar seq=1095 sectors=8 first_pending_lba=0 dev_flush=1105
+[0] [crash] bar seq=1096 sectors=70 first_pending_lba=176 dev_flush=1106
+[0] [crash] bar seq=1097 sectors=8 first_pending_lba=8 dev_flush=1107
+[0] [crash] bar seq=1098 sectors=70 first_pending_lba=248 dev_flush=1108
+[0] [crash] bar seq=1099 sectors=8 first_pending_lba=0 dev_flush=1109
+[0] [crash] bar seq=1100 sectors=70 first_pending_lba=320 dev_flush=1110
+[0] [crash] bar seq=1101 sectors=8 first_pending_lba=8 dev_flush=1111
+[0] [crash] bar seq=1102 sectors=70 first_pending_lba=392 dev_flush=1112
+[0] [crash] bar seq=1103 sectors=8 first_pending_lba=0 dev_flush=1113
+[0] [crash] bar seq=1104 sectors=70 first_pending_lba=464 dev_flush=1114
+[0] [crash] bar seq=1105 sectors=8 first_pending_lba=8 dev_flush=1115
+[0] [crash] bar seq=1106 sectors=70 first_pending_lba=536 dev_flush=1116
+[0] [crash] bar seq=1107 sectors=8 first_pending_lba=0 dev_flush=1117
+[0] [crash] bar seq=1108 sectors=70 first_pending_lba=608 dev_flush=1118
+[0] [crash] bar seq=1109 sectors=8 first_pending_lba=8 dev_flush=1119
+[0] [crash] bar seq=1110 sectors=70 first_pending_lba=680 dev_flush=1120
+[0] [crash] bar seq=1111 sectors=8 first_pending_lba=0 dev_flush=1121
+[0] [crash] bar seq=1112 sectors=70 first_pending_lba=752 dev_flush=1122
+[0] [crash] bar seq=1113 sectors=8 first_pending_lba=8 dev_flush=1123
+[0] [crash] bar seq=1114 sectors=70 first_pending_lba=824 dev_flush=1124
+[0] [crash] bar seq=1115 sectors=8 first_pending_lba=0 dev_flush=1125
+[0] [crash] bar seq=1116 sectors=70 first_pending_lba=896 dev_flush=1126
+[0] [crash] bar seq=1117 sectors=8 first_pending_lba=8 dev_flush=1127
+[0] [crash] bar seq=1118 sectors=70 first_pending_lba=968 dev_flush=1128
+[0] [crash] bar seq=1119 sectors=8 first_pending_lba=0 dev_flush=1129
+[0] [crash] bar seq=1120 sectors=70 first_pending_lba=1040 dev_flush=1130
+[0] [crash] bar seq=1121 sectors=8 first_pending_lba=8 dev_flush=1131
+[0] [crash] bar seq=1122 sectors=70 first_pending_lba=1112 dev_flush=1132
+[0] [crash] bar seq=1123 sectors=8 first_pending_lba=0 dev_flush=1133
+[0] [crash] bar seq=1124 sectors=70 first_pending_lba=1184 dev_flush=1134
+[0] [crash] bar seq=1125 sectors=8 first_pending_lba=8 dev_flush=1135
+[0] [crash] bar seq=1126 sectors=70 first_pending_lba=32 dev_flush=1136
+[0] [crash] bar seq=1127 sectors=8 first_pending_lba=0 dev_flush=1137
+[0] [crash] bar seq=1128 sectors=70 first_pending_lba=104 dev_flush=1138
+[0] [crash] bar seq=1129 sectors=8 first_pending_lba=8 dev_flush=1139
+[0] [crash] bar seq=1130 sectors=70 first_pending_lba=176 dev_flush=1140
+[0] [crash] bar seq=1131 sectors=8 first_pending_lba=0 dev_flush=1141
+[0] [crash] bar seq=1132 sectors=70 first_pending_lba=248 dev_flush=1142
+[0] [crash] bar seq=1133 sectors=8 first_pending_lba=8 dev_flush=1143
+[0] [crash] bar seq=1134 sectors=70 first_pending_lba=320 dev_flush=1144
+[0] [crash] bar seq=1135 sectors=8 first_pending_lba=0 dev_flush=1145
+[0] [crash] bar seq=1136 sectors=70 first_pending_lba=392 dev_flush=1146
+[0] [crash] bar seq=1137 sectors=8 first_pending_lba=8 dev_flush=1147
+[0] [crash] bar seq=1138 sectors=70 first_pending_lba=464 dev_flush=1148
+[0] [crash] bar seq=1139 sectors=8 first_pending_lba=0 dev_flush=1149
+[0] [crash] bar seq=1140 sectors=70 first_pending_lba=536 dev_flush=1150
+[0] [crash] bar seq=1141 sectors=8 first_pending_lba=8 dev_flush=1151
+[0] [crash] bar seq=1142 sectors=70 first_pending_lba=608 dev_flush=1152
+[0] [crash] bar seq=1143 sectors=8 first_pending_lba=0 dev_flush=1153
+[0] [crash] bar seq=1144 sectors=70 first_pending_lba=680 dev_flush=1154
+[0] [crash] bar seq=1145 sectors=8 first_pending_lba=8 dev_flush=1155
+[0] [crash] bar seq=1146 sectors=70 first_pending_lba=752 dev_flush=1156
+[0] [crash] bar seq=1147 sectors=8 first_pending_lba=0 dev_flush=1157
+[0] [crash] bar seq=1148 sectors=70 first_pending_lba=824 dev_flush=1158
+[0] [crash] bar seq=1149 sectors=8 first_pending_lba=8 dev_flush=1159
+[0] [crash] bar seq=1150 sectors=70 first_pending_lba=896 dev_flush=1160
+[0] [crash] bar seq=1151 sectors=8 first_pending_lba=0 dev_flush=1161
+[0] [crash] bar seq=1152 sectors=70 first_pending_lba=968 dev_flush=1162
+[0] [crash] bar seq=1153 sectors=8 first_pending_lba=8 dev_flush=1163
+[0] [crash] bar seq=1154 sectors=70 first_pending_lba=1040 dev_flush=1164
+[0] [crash] bar seq=1155 sectors=8 first_pending_lba=0 dev_flush=1165
+[0] [crash] bar seq=1156 sectors=70 first_pending_lba=1112 dev_flush=1166
+[0] [crash] bar seq=1157 sectors=8 first_pending_lba=8 dev_flush=1167
+[0] [crash] bar seq=1158 sectors=70 first_pending_lba=1184 dev_flush=1168
+[0] [crash] bar seq=1159 sectors=8 first_pending_lba=0 dev_flush=1169
+[0] [crash] bar seq=1160 sectors=70 first_pending_lba=32 dev_flush=1170
+[0] [crash] bar seq=1161 sectors=8 first_pending_lba=8 dev_flush=1171
+[0] [crash] bar seq=1162 sectors=70 first_pending_lba=104 dev_flush=1172
+[0] [crash] bar seq=1163 sectors=8 first_pending_lba=0 dev_flush=1173
+[0] [crash] bar seq=1164 sectors=70 first_pending_lba=176 dev_flush=1174
+[0] [crash] bar seq=1165 sectors=8 first_pending_lba=8 dev_flush=1175
+[0] [crash] bar seq=1166 sectors=70 first_pending_lba=248 dev_flush=1176
+[0] [crash] bar seq=1167 sectors=8 first_pending_lba=0 dev_flush=1177
+[0] [crash] bar seq=1168 sectors=70 first_pending_lba=320 dev_flush=1178
+[0] [crash] bar seq=1169 sectors=8 first_pending_lba=8 dev_flush=1179
+[0] [crash] bar seq=1170 sectors=70 first_pending_lba=392 dev_flush=1180
+[0] [crash] bar seq=1171 sectors=8 first_pending_lba=0 dev_flush=1181
+[0] [crash] bar seq=1172 sectors=70 first_pending_lba=464 dev_flush=1182
+[0] [crash] bar seq=1173 sectors=8 first_pending_lba=8 dev_flush=1183
+[0] [crash] bar seq=1174 sectors=70 first_pending_lba=536 dev_flush=1184
+[0] [crash] bar seq=1175 sectors=8 first_pending_lba=0 dev_flush=1185
+[0] [crash] bar seq=1176 sectors=70 first_pending_lba=608 dev_flush=1186
+[0] [crash] bar seq=1177 sectors=8 first_pending_lba=8 dev_flush=1187
+[0] [crash] bar seq=1178 sectors=70 first_pending_lba=680 dev_flush=1188
+[0] [crash] bar seq=1179 sectors=8 first_pending_lba=0 dev_flush=1189
+[0] [crash] bar seq=1180 sectors=70 first_pending_lba=752 dev_flush=1190
+[0] [crash] bar seq=1181 sectors=8 first_pending_lba=8 dev_flush=1191
+[0] [crash] bar seq=1182 sectors=70 first_pending_lba=824 dev_flush=1192
+[0] [crash] bar seq=1183 sectors=8 first_pending_lba=0 dev_flush=1193
+[0] [crash] bar seq=1184 sectors=70 first_pending_lba=896 dev_flush=1194
+[0] [crash] bar seq=1185 sectors=8 first_pending_lba=8 dev_flush=1195
+[0] [crash] bar seq=1186 sectors=70 first_pending_lba=968 dev_flush=1196
+[0] [crash] bar seq=1187 sectors=8 first_pending_lba=0 dev_flush=1197
+[0] [crash] bar seq=1188 sectors=70 first_pending_lba=1040 dev_flush=1198
+[0] [crash] bar seq=1189 sectors=8 first_pending_lba=8 dev_flush=1199
+[0] [crash] bar seq=1190 sectors=70 first_pending_lba=1112 dev_flush=1200
+[0] [crash] bar seq=1191 sectors=8 first_pending_lba=0 dev_flush=1201
+[0] [crash] bar seq=1192 sectors=70 first_pending_lba=1184 dev_flush=1202
+[0] [crash] bar seq=1193 sectors=8 first_pending_lba=8 dev_flush=1203
+[0] [crash] bar seq=1194 sectors=70 first_pending_lba=32 dev_flush=1204
+[0] [crash] bar seq=1195 sectors=8 first_pending_lba=0 dev_flush=1205
+[0] [crash] bar seq=1196 sectors=70 first_pending_lba=104 dev_flush=1206
+[0] [crash] bar seq=1197 sectors=8 first_pending_lba=8 dev_flush=1207
+[0] [crash] bar seq=1198 sectors=70 first_pending_lba=176 dev_flush=1208
+[0] [crash] bar seq=1199 sectors=8 first_pending_lba=0 dev_flush=1209
+[0] [crash] bar seq=1200 sectors=70 first_pending_lba=248 dev_flush=1210
+[0] [crash] bar seq=1201 sectors=8 first_pending_lba=8 dev_flush=1211
+[0] [crash] bar seq=1202 sectors=70 first_pending_lba=320 dev_flush=1212
+[0] [crash] bar seq=1203 sectors=8 first_pending_lba=0 dev_flush=1213
+[0] [crash] bar seq=1204 sectors=70 first_pending_lba=392 dev_flush=1214
+[0] [crash] bar seq=1205 sectors=8 first_pending_lba=8 dev_flush=1215
+[0] [crash] bar seq=1206 sectors=70 first_pending_lba=464 dev_flush=1216
+[0] [crash] bar seq=1207 sectors=8 first_pending_lba=0 dev_flush=1217
+[0] [crash] bar seq=1208 sectors=70 first_pending_lba=536 dev_flush=1218
+[0] [crash] bar seq=1209 sectors=8 first_pending_lba=8 dev_flush=1219
+[0] [crash] bar seq=1210 sectors=70 first_pending_lba=608 dev_flush=1220
+[0] [crash] bar seq=1211 sectors=8 first_pending_lba=0 dev_flush=1221
+[0] [crash] bar seq=1212 sectors=70 first_pending_lba=680 dev_flush=1222
+[0] [crash] bar seq=1213 sectors=8 first_pending_lba=8 dev_flush=1223
+[0] [crash] bar seq=1214 sectors=70 first_pending_lba=752 dev_flush=1224
+[0] [crash] bar seq=1215 sectors=8 first_pending_lba=0 dev_flush=1225
+[0] [crash] bar seq=1216 sectors=70 first_pending_lba=824 dev_flush=1226
+[0] [crash] bar seq=1217 sectors=8 first_pending_lba=8 dev_flush=1227
+[0] [crash] bar seq=1218 sectors=70 first_pending_lba=896 dev_flush=1228
+[0] [crash] bar seq=1219 sectors=8 first_pending_lba=0 dev_flush=1229
+[0] [crash] bar seq=1220 sectors=70 first_pending_lba=968 dev_flush=1230
+[0] [crash] bar seq=1221 sectors=8 first_pending_lba=8 dev_flush=1231
+[0] [crash] bar seq=1222 sectors=70 first_pending_lba=1040 dev_flush=1232
+[0] [crash] bar seq=1223 sectors=8 first_pending_lba=0 dev_flush=1233
+[0] [crash] bar seq=1224 sectors=70 first_pending_lba=1112 dev_flush=1234
+[0] [crash] bar seq=1225 sectors=8 first_pending_lba=8 dev_flush=1235
+[0] [crash] bar seq=1226 sectors=70 first_pending_lba=1184 dev_flush=1236
+[0] [crash] bar seq=1227 sectors=8 first_pending_lba=0 dev_flush=1237
+[0] [crash] bar seq=1228 sectors=70 first_pending_lba=32 dev_flush=1238
+[0] [crash] bar seq=1229 sectors=8 first_pending_lba=8 dev_flush=1239
+[0] [crash] bar seq=1230 sectors=70 first_pending_lba=104 dev_flush=1240
+[0] [crash] bar seq=1231 sectors=8 first_pending_lba=0 dev_flush=1241
+[0] [crash] bar seq=1232 sectors=70 first_pending_lba=176 dev_flush=1242
+[0] [crash] bar seq=1233 sectors=8 first_pending_lba=8 dev_flush=1243
+[0] [crash] bar seq=1234 sectors=70 first_pending_lba=248 dev_flush=1244
+[0] [crash] bar seq=1235 sectors=8 first_pending_lba=0 dev_flush=1245
+[0] [crash] bar seq=1236 sectors=70 first_pending_lba=320 dev_flush=1246
+[0] [crash] bar seq=1237 sectors=8 first_pending_lba=8 dev_flush=1247
+[0] [crash] bar seq=1238 sectors=70 first_pending_lba=392 dev_flush=1248
+[0] [crash] bar seq=1239 sectors=8 first_pending_lba=0 dev_flush=1249
+[0] [crash] bar seq=1240 sectors=70 first_pending_lba=464 dev_flush=1250
+[0] [crash] bar seq=1241 sectors=8 first_pending_lba=8 dev_flush=1251
+[0] [crash] bar seq=1242 sectors=70 first_pending_lba=536 dev_flush=1252
+[0] [crash] bar seq=1243 sectors=8 first_pending_lba=0 dev_flush=1253
+[0] [crash] bar seq=1244 sectors=70 first_pending_lba=608 dev_flush=1254
+[0] [crash] bar seq=1245 sectors=8 first_pending_lba=8 dev_flush=1255
+[0] [crash] bar seq=1246 sectors=70 first_pending_lba=680 dev_flush=1256
+[0] [crash] bar seq=1247 sectors=8 first_pending_lba=0 dev_flush=1257
+[0] [crash] bar seq=1248 sectors=70 first_pending_lba=752 dev_flush=1258
+[0] [crash] bar seq=1249 sectors=8 first_pending_lba=8 dev_flush=1259
+[0] [crash] bar seq=1250 sectors=70 first_pending_lba=824 dev_flush=1260
+[0] [crash] bar seq=1251 sectors=8 first_pending_lba=0 dev_flush=1261
+[0] [crash] bar seq=1252 sectors=70 first_pending_lba=896 dev_flush=1262
+[0] [crash] bar seq=1253 sectors=8 first_pending_lba=8 dev_flush=1263
+[0] [crash] bar seq=1254 sectors=70 first_pending_lba=968 dev_flush=1264
+[0] [crash] bar seq=1255 sectors=8 first_pending_lba=0 dev_flush=1265
+[0] [crash] bar seq=1256 sectors=70 first_pending_lba=1040 dev_flush=1266
+[0] [crash] bar seq=1257 sectors=8 first_pending_lba=8 dev_flush=1267
+[0] [crash] bar seq=1258 sectors=70 first_pending_lba=1112 dev_flush=1268
+[0] [crash] bar seq=1259 sectors=8 first_pending_lba=0 dev_flush=1269
+[0] [crash] bar seq=1260 sectors=70 first_pending_lba=1184 dev_flush=1270
+[0] [crash] bar seq=1261 sectors=8 first_pending_lba=8 dev_flush=1271
+[0] [crash] bar seq=1262 sectors=70 first_pending_lba=32 dev_flush=1272
+[0] [crash] bar seq=1263 sectors=8 first_pending_lba=0 dev_flush=1273
+[0] [crash] bar seq=1264 sectors=70 first_pending_lba=104 dev_flush=1274
+[0] [crash] bar seq=1265 sectors=8 first_pending_lba=8 dev_flush=1275
+[0] [crash] bar seq=1266 sectors=70 first_pending_lba=176 dev_flush=1276
+[0] [crash] bar seq=1267 sectors=8 first_pending_lba=0 dev_flush=1277
+[0] [crash] bar seq=1268 sectors=70 first_pending_lba=248 dev_flush=1278
+[0] [crash] bar seq=1269 sectors=8 first_pending_lba=8 dev_flush=1279
+[0] [crash] bar seq=1270 sectors=70 first_pending_lba=320 dev_flush=1280
+[0] [crash] bar seq=1271 sectors=8 first_pending_lba=0 dev_flush=1281
+[0] [crash] bar seq=1272 sectors=70 first_pending_lba=392 dev_flush=1282
+[0] [crash] bar seq=1273 sectors=8 first_pending_lba=8 dev_flush=1283
+[0] [crash] bar seq=1274 sectors=70 first_pending_lba=464 dev_flush=1284
+[0] [crash] bar seq=1275 sectors=8 first_pending_lba=0 dev_flush=1285
+[0] [crash] bar seq=1276 sectors=70 first_pending_lba=536 dev_flush=1286
+[0] [crash] bar seq=1277 sectors=8 first_pending_lba=8 dev_flush=1287
+[0] [crash] bar seq=1278 sectors=70 first_pending_lba=608 dev_flush=1288
+[0] [crash] bar seq=1279 sectors=8 first_pending_lba=0 dev_flush=1289
+[0] [crash] bar seq=1280 sectors=70 first_pending_lba=680 dev_flush=1290
+[0] [crash] bar seq=1281 sectors=8 first_pending_lba=8 dev_flush=1291
+[0] [crash] bar seq=1282 sectors=70 first_pending_lba=752 dev_flush=1292
+[0] [crash] bar seq=1283 sectors=8 first_pending_lba=0 dev_flush=1293
+[0] [crash] bar seq=1284 sectors=70 first_pending_lba=824 dev_flush=1294
+[0] [crash] bar seq=1285 sectors=8 first_pending_lba=8 dev_flush=1295
+[0] [crash] bar seq=1286 sectors=70 first_pending_lba=896 dev_flush=1296
+[0] [crash] bar seq=1287 sectors=8 first_pending_lba=0 dev_flush=1297
+[0] [crash] bar seq=1288 sectors=70 first_pending_lba=968 dev_flush=1298
+[0] [crash] bar seq=1289 sectors=8 first_pending_lba=8 dev_flush=1299
+[0] [crash] bar seq=1290 sectors=70 first_pending_lba=1040 dev_flush=1300
+[0] [crash] bar seq=1291 sectors=8 first_pending_lba=0 dev_flush=1301
+[0] [crash] bar seq=1292 sectors=70 first_pending_lba=1112 dev_flush=1302
+[0] [crash] bar seq=1293 sectors=8 first_pending_lba=8 dev_flush=1303
+[0] [crash] bar seq=1294 sectors=70 first_pending_lba=1184 dev_flush=1304
+[0] [crash] bar seq=1295 sectors=8 first_pending_lba=0 dev_flush=1305
+[0] [crash] bar seq=1296 sectors=70 first_pending_lba=32 dev_flush=1306
+[0] [crash] bar seq=1297 sectors=8 first_pending_lba=8 dev_flush=1307
+[0] [crash] bar seq=1298 sectors=70 first_pending_lba=104 dev_flush=1308
+[0] [crash] bar seq=1299 sectors=8 first_pending_lba=0 dev_flush=1309
+[0] [crash] bar seq=1300 sectors=70 first_pending_lba=176 dev_flush=1310
+[0] [crash] bar seq=1301 sectors=8 first_pending_lba=8 dev_flush=1311
+[0] [crash] bar seq=1302 sectors=70 first_pending_lba=248 dev_flush=1312
+[0] [crash] bar seq=1303 sectors=8 first_pending_lba=0 dev_flush=1313
+[0] [crash] bar seq=1304 sectors=70 first_pending_lba=320 dev_flush=1314
+[0] [crash] bar seq=1305 sectors=8 first_pending_lba=8 dev_flush=1315
+[0] [crash] bar seq=1306 sectors=70 first_pending_lba=392 dev_flush=1316
+[0] [crash] bar seq=1307 sectors=8 first_pending_lba=0 dev_flush=1317
+[0] [crash] bar seq=1308 sectors=70 first_pending_lba=464 dev_flush=1318
+[0] [crash] bar seq=1309 sectors=8 first_pending_lba=8 dev_flush=1319
+[0] [crash] bar seq=1310 sectors=70 first_pending_lba=536 dev_flush=1320
+[0] [crash] bar seq=1311 sectors=8 first_pending_lba=0 dev_flush=1321
+[0] [crash] bar seq=1312 sectors=70 first_pending_lba=608 dev_flush=1322
+[0] [crash] bar seq=1313 sectors=8 first_pending_lba=8 dev_flush=1323
+[0] [crash] bar seq=1314 sectors=70 first_pending_lba=680 dev_flush=1324
+[0] [crash] bar seq=1315 sectors=8 first_pending_lba=0 dev_flush=1325
+[0] [crash] bar seq=1316 sectors=70 first_pending_lba=752 dev_flush=1326
+[0] [crash] bar seq=1317 sectors=8 first_pending_lba=8 dev_flush=1327
+[0] [crash] bar seq=1318 sectors=70 first_pending_lba=824 dev_flush=1328
+[0] [crash] bar seq=1319 sectors=8 first_pending_lba=0 dev_flush=1329
+[0] [crash] bar seq=1320 sectors=70 first_pending_lba=896 dev_flush=1330
+[0] [crash] bar seq=1321 sectors=8 first_pending_lba=8 dev_flush=1331
+[0] [crash] bar seq=1322 sectors=70 first_pending_lba=968 dev_flush=1332
+[0] [crash] bar seq=1323 sectors=8 first_pending_lba=0 dev_flush=1333
+[0] [crash] bar seq=1324 sectors=70 first_pending_lba=1040 dev_flush=1334
+[0] [crash] bar seq=1325 sectors=8 first_pending_lba=8 dev_flush=1335
+[0] [crash] bar seq=1326 sectors=70 first_pending_lba=1112 dev_flush=1336
+[0] [crash] bar seq=1327 sectors=8 first_pending_lba=0 dev_flush=1337
+[0] [crash] bar seq=1328 sectors=70 first_pending_lba=1184 dev_flush=1338
+[0] [crash] bar seq=1329 sectors=8 first_pending_lba=8 dev_flush=1339
+[0] [crash] bar seq=1330 sectors=70 first_pending_lba=32 dev_flush=1340
+[0] [crash] bar seq=1331 sectors=8 first_pending_lba=0 dev_flush=1341
+[0] [crash] bar seq=1332 sectors=70 first_pending_lba=104 dev_flush=1342
+[0] [crash] bar seq=1333 sectors=8 first_pending_lba=8 dev_flush=1343
+[0] [crash] bar seq=1334 sectors=70 first_pending_lba=176 dev_flush=1344
+[0] [crash] bar seq=1335 sectors=8 first_pending_lba=0 dev_flush=1345
+[0] [crash] bar seq=1336 sectors=70 first_pending_lba=248 dev_flush=1346
+[0] [crash] bar seq=1337 sectors=8 first_pending_lba=8 dev_flush=1347
+[0] [crash] bar seq=1338 sectors=70 first_pending_lba=320 dev_flush=1348
+[0] [crash] bar seq=1339 sectors=8 first_pending_lba=0 dev_flush=1349
+[0] [crash] bar seq=1340 sectors=70 first_pending_lba=392 dev_flush=1350
+[0] [crash] bar seq=1341 sectors=8 first_pending_lba=8 dev_flush=1351
+[0] [crash] bar seq=1342 sectors=70 first_pending_lba=464 dev_flush=1352
+[0] [crash] bar seq=1343 sectors=8 first_pending_lba=0 dev_flush=1353
+[0] [crash] bar seq=1344 sectors=70 first_pending_lba=536 dev_flush=1354
+[0] [crash] bar seq=1345 sectors=8 first_pending_lba=8 dev_flush=1355
+[0] [crash] bar seq=1346 sectors=70 first_pending_lba=608 dev_flush=1356
+[0] [crash] bar seq=1347 sectors=8 first_pending_lba=0 dev_flush=1357
+[0] [crash] bar seq=1348 sectors=70 first_pending_lba=680 dev_flush=1358
+[0] [crash] bar seq=1349 sectors=8 first_pending_lba=8 dev_flush=1359
+[0] [crash] bar seq=1350 sectors=70 first_pending_lba=752 dev_flush=1360
+[0] [crash] bar seq=1351 sectors=8 first_pending_lba=0 dev_flush=1361
+[0] [crash] bar seq=1352 sectors=70 first_pending_lba=824 dev_flush=1362
+[0] [crash] bar seq=1353 sectors=8 first_pending_lba=8 dev_flush=1363
+[0] [crash] bar seq=1354 sectors=70 first_pending_lba=896 dev_flush=1364
+[0] [crash] bar seq=1355 sectors=8 first_pending_lba=0 dev_flush=1365
+[0] [crash] bar seq=1356 sectors=70 first_pending_lba=968 dev_flush=1366
+[0] [crash] bar seq=1357 sectors=8 first_pending_lba=8 dev_flush=1367
+[0] [crash] bar seq=1358 sectors=70 first_pending_lba=1040 dev_flush=1368
+[0] [crash] bar seq=1359 sectors=8 first_pending_lba=0 dev_flush=1369
+[0] [crash] bar seq=1360 sectors=70 first_pending_lba=1112 dev_flush=1370
+[0] [crash] bar seq=1361 sectors=8 first_pending_lba=8 dev_flush=1371
+[0] [crash] bar seq=1362 sectors=70 first_pending_lba=1184 dev_flush=1372
+[0] [crash] bar seq=1363 sectors=8 first_pending_lba=0 dev_flush=1373
+[0] [crash] bar seq=1364 sectors=70 first_pending_lba=32 dev_flush=1374
+[0] [crash] bar seq=1365 sectors=8 first_pending_lba=8 dev_flush=1375
+[0] [crash] bar seq=1366 sectors=70 first_pending_lba=104 dev_flush=1376
+[0] [crash] bar seq=1367 sectors=8 first_pending_lba=0 dev_flush=1377
+[0] [crash] bar seq=1368 sectors=70 first_pending_lba=176 dev_flush=1378
+[0] [crash] bar seq=1369 sectors=8 first_pending_lba=8 dev_flush=1379
+[0] [crash] bar seq=1370 sectors=70 first_pending_lba=248 dev_flush=1380
+[0] [crash] bar seq=1371 sectors=8 first_pending_lba=0 dev_flush=1381
+[0] [crash] bar seq=1372 sectors=70 first_pending_lba=320 dev_flush=1382
+[0] [crash] bar seq=1373 sectors=8 first_pending_lba=8 dev_flush=1383
+[0] [crash] bar seq=1374 sectors=70 first_pending_lba=392 dev_flush=1384
+[0] [crash] bar seq=1375 sectors=8 first_pending_lba=0 dev_flush=1385
+[0] [crash] bar seq=1376 sectors=70 first_pending_lba=464 dev_flush=1386
+[0] [crash] bar seq=1377 sectors=8 first_pending_lba=8 dev_flush=1387
+[0] [crash] bar seq=1378 sectors=70 first_pending_lba=536 dev_flush=1388
+[0] [crash] bar seq=1379 sectors=8 first_pending_lba=0 dev_flush=1389
+[0] [crash] bar seq=1380 sectors=70 first_pending_lba=608 dev_flush=1390
+[0] [crash] bar seq=1381 sectors=8 first_pending_lba=8 dev_flush=1391
+[0] [crash] bar seq=1382 sectors=70 first_pending_lba=680 dev_flush=1392
+[0] [crash] bar seq=1383 sectors=8 first_pending_lba=0 dev_flush=1393
+[0] [crash] bar seq=1384 sectors=70 first_pending_lba=752 dev_flush=1394
+[0] [crash] bar seq=1385 sectors=8 first_pending_lba=8 dev_flush=1395
+[0] [crash] bar seq=1386 sectors=70 first_pending_lba=824 dev_flush=1396
+[0] [crash] bar seq=1387 sectors=8 first_pending_lba=0 dev_flush=1397
+[0] [crash] bar seq=1388 sectors=70 first_pending_lba=896 dev_flush=1398
+[0] [crash] bar seq=1389 sectors=8 first_pending_lba=8 dev_flush=1399
+[0] [crash] bar seq=1390 sectors=70 first_pending_lba=968 dev_flush=1400
+[0] [crash] bar seq=1391 sectors=8 first_pending_lba=0 dev_flush=1401
+[0] [crash] bar seq=1392 sectors=70 first_pending_lba=1040 dev_flush=1402
+[0] [crash] bar seq=1393 sectors=8 first_pending_lba=8 dev_flush=1403
+[0] [crash] bar seq=1394 sectors=70 first_pending_lba=1112 dev_flush=1404
+[0] [crash] bar seq=1395 sectors=8 first_pending_lba=0 dev_flush=1405
+[0] [crash] bar seq=1396 sectors=70 first_pending_lba=1184 dev_flush=1406
+[0] [crash] bar seq=1397 sectors=8 first_pending_lba=8 dev_flush=1407
+[0] [crash] bar seq=1398 sectors=70 first_pending_lba=32 dev_flush=1408
+[0] [crash] bar seq=1399 sectors=8 first_pending_lba=0 dev_flush=1409
+[0] [crash] bar seq=1400 sectors=70 first_pending_lba=104 dev_flush=1410
+[0] [crash] bar seq=1401 sectors=8 first_pending_lba=8 dev_flush=1411
+[0] [crash] bar seq=1402 sectors=70 first_pending_lba=176 dev_flush=1412
+[0] [crash] bar seq=1403 sectors=8 first_pending_lba=0 dev_flush=1413
+[0] [crash] bar seq=1404 sectors=70 first_pending_lba=248 dev_flush=1414
+[0] [crash] bar seq=1405 sectors=8 first_pending_lba=8 dev_flush=1415
+[0] [crash] bar seq=1406 sectors=70 first_pending_lba=320 dev_flush=1416
+[0] [crash] bar seq=1407 sectors=8 first_pending_lba=0 dev_flush=1417
+[0] [crash] bar seq=1408 sectors=70 first_pending_lba=392 dev_flush=1418
+[0] [crash] bar seq=1409 sectors=8 first_pending_lba=8 dev_flush=1419
+[0] [crash] bar seq=1410 sectors=70 first_pending_lba=464 dev_flush=1420
+[0] [crash] bar seq=1411 sectors=8 first_pending_lba=0 dev_flush=1421
+[0] [crash] bar seq=1412 sectors=70 first_pending_lba=536 dev_flush=1422
+[0] [crash] bar seq=1413 sectors=8 first_pending_lba=8 dev_flush=1423
+[0] [crash] bar seq=1414 sectors=70 first_pending_lba=608 dev_flush=1424
+[0] [crash] bar seq=1415 sectors=8 first_pending_lba=0 dev_flush=1425
+[0] [crash] bar seq=1416 sectors=70 first_pending_lba=680 dev_flush=1426
+[0] [crash] bar seq=1417 sectors=8 first_pending_lba=8 dev_flush=1427
+[0] [crash] bar seq=1418 sectors=70 first_pending_lba=752 dev_flush=1428
+[0] [crash] bar seq=1419 sectors=8 first_pending_lba=0 dev_flush=1429
+[0] [crash] bar seq=1420 sectors=70 first_pending_lba=824 dev_flush=1430
+[0] [crash] bar seq=1421 sectors=8 first_pending_lba=8 dev_flush=1431
+[0] [crash] bar seq=1422 sectors=70 first_pending_lba=896 dev_flush=1432
+[0] [crash] bar seq=1423 sectors=8 first_pending_lba=0 dev_flush=1433
+[0] [crash] bar seq=1424 sectors=70 first_pending_lba=968 dev_flush=1434
+[0] [crash] bar seq=1425 sectors=8 first_pending_lba=8 dev_flush=1435
+[0] [crash] bar seq=1426 sectors=70 first_pending_lba=1040 dev_flush=1436
+[0] [crash] bar seq=1427 sectors=8 first_pending_lba=0 dev_flush=1437
+[0] [crash] bar seq=1428 sectors=70 first_pending_lba=1112 dev_flush=1438
+[0] [crash] bar seq=1429 sectors=8 first_pending_lba=8 dev_flush=1439
+[0] [crash] bar seq=1430 sectors=70 first_pending_lba=1184 dev_flush=1440
+[0] [crash] bar seq=1431 sectors=8 first_pending_lba=0 dev_flush=1441
+[0] [crash] bar seq=1432 sectors=70 first_pending_lba=32 dev_flush=1442
+[0] [crash] bar seq=1433 sectors=8 first_pending_lba=8 dev_flush=1443
+[0] [crash] bar seq=1434 sectors=70 first_pending_lba=104 dev_flush=1444
+[0] [crash] bar seq=1435 sectors=8 first_pending_lba=0 dev_flush=1445
+[0] [crash] bar seq=1436 sectors=70 first_pending_lba=176 dev_flush=1446
+[0] [crash] bar seq=1437 sectors=8 first_pending_lba=8 dev_flush=1447
+[0] [crash] bar seq=1438 sectors=70 first_pending_lba=248 dev_flush=1448
+[0] [crash] bar seq=1439 sectors=8 first_pending_lba=0 dev_flush=1449
+[0] [crash] bar seq=1440 sectors=70 first_pending_lba=320 dev_flush=1450
+[0] [crash] bar seq=1441 sectors=8 first_pending_lba=8 dev_flush=1451
+[0] [crash] bar seq=1442 sectors=70 first_pending_lba=392 dev_flush=1452
+[0] [crash] bar seq=1443 sectors=8 first_pending_lba=0 dev_flush=1453
+[0] [crash] bar seq=1444 sectors=70 first_pending_lba=464 dev_flush=1454
+[0] [crash] bar seq=1445 sectors=8 first_pending_lba=8 dev_flush=1455
+[0] [crash] bar seq=1446 sectors=70 first_pending_lba=536 dev_flush=1456
+[0] [crash] bar seq=1447 sectors=8 first_pending_lba=0 dev_flush=1457
+[0] [crash] bar seq=1448 sectors=70 first_pending_lba=608 dev_flush=1458
+[0] [crash] bar seq=1449 sectors=8 first_pending_lba=8 dev_flush=1459
+[0] [crash] bar seq=1450 sectors=70 first_pending_lba=680 dev_flush=1460
+[0] [crash] bar seq=1451 sectors=8 first_pending_lba=0 dev_flush=1461
+[0] [crash] bar seq=1452 sectors=70 first_pending_lba=752 dev_flush=1462
+[0] [crash] bar seq=1453 sectors=8 first_pending_lba=8 dev_flush=1463
+[0] [crash] bar seq=1454 sectors=70 first_pending_lba=824 dev_flush=1464
+[0] [crash] bar seq=1455 sectors=8 first_pending_lba=0 dev_flush=1465
+[0] [crash] bar seq=1456 sectors=70 first_pending_lba=896 dev_flush=1466
+[0] [crash] bar seq=1457 sectors=8 first_pending_lba=8 dev_flush=1467
+[0] [crash] bar seq=1458 sectors=70 first_pending_lba=968 dev_flush=1468
+[0] [crash] bar seq=1459 sectors=8 first_pending_lba=0 dev_flush=1469
+[0] [crash] bar seq=1460 sectors=70 first_pending_lba=1040 dev_flush=1470
+[0] [crash] bar seq=1461 sectors=8 first_pending_lba=8 dev_flush=1471
+[0] [crash] bar seq=1462 sectors=70 first_pending_lba=1112 dev_flush=1472
+[0] [crash] bar seq=1463 sectors=8 first_pending_lba=0 dev_flush=1473
+[0] [crash] bar seq=1464 sectors=70 first_pending_lba=1184 dev_flush=1474
+[0] [crash] bar seq=1465 sectors=8 first_pending_lba=8 dev_flush=1475
+[0] [crash] bar seq=1466 sectors=70 first_pending_lba=32 dev_flush=1476
+[0] [crash] bar seq=1467 sectors=8 first_pending_lba=0 dev_flush=1477
+[0] [crash] bar seq=1468 sectors=70 first_pending_lba=104 dev_flush=1478
+[0] [crash] bar seq=1469 sectors=8 first_pending_lba=8 dev_flush=1479
+[0] [crash] bar seq=1470 sectors=70 first_pending_lba=176 dev_flush=1480
+[0] [crash] bar seq=1471 sectors=8 first_pending_lba=0 dev_flush=1481
+[0] [crash] bar seq=1472 sectors=70 first_pending_lba=248 dev_flush=1482
+[0] [crash] bar seq=1473 sectors=8 first_pending_lba=8 dev_flush=1483
+[0] [crash] bar seq=1474 sectors=70 first_pending_lba=320 dev_flush=1484
+[0] [crash] bar seq=1475 sectors=8 first_pending_lba=0 dev_flush=1485
+[0] [crash] bar seq=1476 sectors=70 first_pending_lba=392 dev_flush=1486
+[0] [crash] bar seq=1477 sectors=8 first_pending_lba=8 dev_flush=1487
+[0] [crash] bar seq=1478 sectors=70 first_pending_lba=464 dev_flush=1488
+[0] [crash] bar seq=1479 sectors=8 first_pending_lba=0 dev_flush=1489
+[0] [crash] bar seq=1480 sectors=70 first_pending_lba=536 dev_flush=1490
+[0] [crash] bar seq=1481 sectors=8 first_pending_lba=8 dev_flush=1491
+[0] [crash] bar seq=1482 sectors=70 first_pending_lba=608 dev_flush=1492
+[0] [crash] bar seq=1483 sectors=8 first_pending_lba=0 dev_flush=1493
+[0] [crash] bar seq=1484 sectors=70 first_pending_lba=680 dev_flush=1494
+[0] [crash] bar seq=1485 sectors=8 first_pending_lba=8 dev_flush=1495
+[0] [crash] bar seq=1486 sectors=70 first_pending_lba=752 dev_flush=1496
+[0] [crash] bar seq=1487 sectors=8 first_pending_lba=0 dev_flush=1497
+[0] [crash] bar seq=1488 sectors=70 first_pending_lba=824 dev_flush=1498
+[0] [crash] bar seq=1489 sectors=8 first_pending_lba=8 dev_flush=1499
+[0] [crash] bar seq=1490 sectors=70 first_pending_lba=896 dev_flush=1500
+[0] [crash] bar seq=1491 sectors=8 first_pending_lba=0 dev_flush=1501
+[0] [crash] bar seq=1492 sectors=70 first_pending_lba=968 dev_flush=1502
+[0] [crash] bar seq=1493 sectors=8 first_pending_lba=8 dev_flush=1503
+[0] [crash] bar seq=1494 sectors=70 first_pending_lba=1040 dev_flush=1504
+[0] [crash] bar seq=1495 sectors=8 first_pending_lba=0 dev_flush=1505
+[0] [crash] bar seq=1496 sectors=70 first_pending_lba=1112 dev_flush=1506
+[0] [crash] bar seq=1497 sectors=8 first_pending_lba=8 dev_flush=1507
+[0] [crash] bar seq=1498 sectors=70 first_pending_lba=1184 dev_flush=1508
+[0] [crash] bar seq=1499 sectors=8 first_pending_lba=0 dev_flush=1509
+[0] [crash] bar seq=1500 sectors=70 first_pending_lba=32 dev_flush=1510
+[0] [crash] bar seq=1501 sectors=8 first_pending_lba=8 dev_flush=1511
+[0] [crash] bar seq=1502 sectors=70 first_pending_lba=104 dev_flush=1512
+[0] [crash] bar seq=1503 sectors=8 first_pending_lba=0 dev_flush=1513
+[0] [crash] bar seq=1504 sectors=70 first_pending_lba=176 dev_flush=1514
+[0] [crash] bar seq=1505 sectors=8 first_pending_lba=8 dev_flush=1515
+[0] [crash] bar seq=1506 sectors=70 first_pending_lba=248 dev_flush=1516
+[0] [crash] bar seq=1507 sectors=8 first_pending_lba=0 dev_flush=1517
+[0] [crash] bar seq=1508 sectors=70 first_pending_lba=320 dev_flush=1518
+[0] [crash] bar seq=1509 sectors=8 first_pending_lba=8 dev_flush=1519
+[0] [crash] bar seq=1510 sectors=70 first_pending_lba=392 dev_flush=1520
+[0] [crash] bar seq=1511 sectors=8 first_pending_lba=0 dev_flush=1521
+[0] [crash] bar seq=1512 sectors=70 first_pending_lba=464 dev_flush=1522
+[0] [crash] bar seq=1513 sectors=8 first_pending_lba=8 dev_flush=1523
+[0] [crash] bar seq=1514 sectors=70 first_pending_lba=536 dev_flush=1524
+[0] [crash] bar seq=1515 sectors=8 first_pending_lba=0 dev_flush=1525
+[0] [crash] bar seq=1516 sectors=70 first_pending_lba=608 dev_flush=1526
+[0] [crash] bar seq=1517 sectors=8 first_pending_lba=8 dev_flush=1527
+[0] [crash] bar seq=1518 sectors=70 first_pending_lba=680 dev_flush=1528
+[0] [crash] bar seq=1519 sectors=8 first_pending_lba=0 dev_flush=1529
+[0] [crash] bar seq=1520 sectors=70 first_pending_lba=752 dev_flush=1530
+[0] [crash] bar seq=1521 sectors=8 first_pending_lba=8 dev_flush=1531
+[0] [crash] bar seq=1522 sectors=70 first_pending_lba=824 dev_flush=1532
+[0] [crash] bar seq=1523 sectors=8 first_pending_lba=0 dev_flush=1533
+[0] [crash] bar seq=1524 sectors=70 first_pending_lba=896 dev_flush=1534
+[0] [crash] bar seq=1525 sectors=8 first_pending_lba=8 dev_flush=1535
+[0] [crash] bar seq=1526 sectors=70 first_pending_lba=968 dev_flush=1536
+[0] [crash] bar seq=1527 sectors=8 first_pending_lba=0 dev_flush=1537
+[0] [crash] bar seq=1528 sectors=70 first_pending_lba=1040 dev_flush=1538
+[0] [crash] bar seq=1529 sectors=8 first_pending_lba=8 dev_flush=1539
+[0] [crash] bar seq=1530 sectors=70 first_pending_lba=1112 dev_flush=1540
+[0] [crash] bar seq=1531 sectors=8 first_pending_lba=0 dev_flush=1541
+[0] [crash] bar seq=1532 sectors=70 first_pending_lba=1184 dev_flush=1542
+[0] [crash] bar seq=1533 sectors=8 first_pending_lba=8 dev_flush=1543
+[0] [crash] bar seq=1534 sectors=70 first_pending_lba=32 dev_flush=1544
+[0] [crash] bar seq=1535 sectors=8 first_pending_lba=0 dev_flush=1545
+[0] [crash] bar seq=1536 sectors=70 first_pending_lba=104 dev_flush=1546
+[0] [crash] bar seq=1537 sectors=8 first_pending_lba=8 dev_flush=1547
+[0] [crash] bar seq=1538 sectors=70 first_pending_lba=176 dev_flush=1548
+[0] [crash] bar seq=1539 sectors=8 first_pending_lba=0 dev_flush=1549
+[0] [crash] bar seq=1540 sectors=70 first_pending_lba=248 dev_flush=1550
+[0] [crash] bar seq=1541 sectors=8 first_pending_lba=8 dev_flush=1551
+[0] [crash] bar seq=1542 sectors=70 first_pending_lba=320 dev_flush=1552
+[0] [crash] bar seq=1543 sectors=8 first_pending_lba=0 dev_flush=1553
+[0] [crash] bar seq=1544 sectors=70 first_pending_lba=392 dev_flush=1554
+[0] [crash] bar seq=1545 sectors=8 first_pending_lba=8 dev_flush=1555
+[0] [crash] bar seq=1546 sectors=70 first_pending_lba=464 dev_flush=1556
+[0] [crash] bar seq=1547 sectors=8 first_pending_lba=0 dev_flush=1557
+[0] [crash] bar seq=1548 sectors=70 first_pending_lba=536 dev_flush=1558
+[0] [crash] bar seq=1549 sectors=8 first_pending_lba=8 dev_flush=1559
+[0] [crash] bar seq=1550 sectors=70 first_pending_lba=608 dev_flush=1560
+[0] [crash] bar seq=1551 sectors=8 first_pending_lba=0 dev_flush=1561
+[0] [crash] bar seq=1552 sectors=70 first_pending_lba=680 dev_flush=1562
+[0] [crash] bar seq=1553 sectors=8 first_pending_lba=8 dev_flush=1563
+[0] [crash] bar seq=1554 sectors=70 first_pending_lba=752 dev_flush=1564
+[0] [crash] bar seq=1555 sectors=8 first_pending_lba=0 dev_flush=1565
+[0] [crash] bar seq=1556 sectors=70 first_pending_lba=824 dev_flush=1566
+[0] [crash] bar seq=1557 sectors=8 first_pending_lba=8 dev_flush=1567
+[0] [crash] bar seq=1558 sectors=70 first_pending_lba=896 dev_flush=1568
+[0] [crash] bar seq=1559 sectors=8 first_pending_lba=0 dev_flush=1569
+[0] [crash] bar seq=1560 sectors=70 first_pending_lba=968 dev_flush=1570
+[0] [crash] bar seq=1561 sectors=8 first_pending_lba=8 dev_flush=1571
+[0] [crash] bar seq=1562 sectors=70 first_pending_lba=1040 dev_flush=1572
+[0] [crash] bar seq=1563 sectors=8 first_pending_lba=0 dev_flush=1573
+[0] [crash] bar seq=1564 sectors=70 first_pending_lba=1112 dev_flush=1574
+[0] [crash] bar seq=1565 sectors=8 first_pending_lba=8 dev_flush=1575
+[0] [crash] bar seq=1566 sectors=70 first_pending_lba=1184 dev_flush=1576
+[0] [crash] bar seq=1567 sectors=8 first_pending_lba=0 dev_flush=1577
+[0] [crash] bar seq=1568 sectors=70 first_pending_lba=32 dev_flush=1578
+[0] [crash] bar seq=1569 sectors=8 first_pending_lba=8 dev_flush=1579
+[0] [crash] bar seq=1570 sectors=70 first_pending_lba=104 dev_flush=1580
+[0] [crash] bar seq=1571 sectors=8 first_pending_lba=0 dev_flush=1581
+[0] [crash] bar seq=1572 sectors=70 first_pending_lba=176 dev_flush=1582
+[0] [crash] bar seq=1573 sectors=8 first_pending_lba=8 dev_flush=1583
+[0] [crash] bar seq=1574 sectors=70 first_pending_lba=248 dev_flush=1584
+[0] [crash] bar seq=1575 sectors=8 first_pending_lba=0 dev_flush=1585
+[0] [crash] bar seq=1576 sectors=70 first_pending_lba=320 dev_flush=1586
+[0] [crash] bar seq=1577 sectors=8 first_pending_lba=8 dev_flush=1587
+[0] [crash] bar seq=1578 sectors=70 first_pending_lba=392 dev_flush=1588
+[0] [crash] bar seq=1579 sectors=8 first_pending_lba=0 dev_flush=1589
+[0] [crash] bar seq=1580 sectors=70 first_pending_lba=464 dev_flush=1590
+[0] [crash] bar seq=1581 sectors=8 first_pending_lba=8 dev_flush=1591
+[0] [crash] bar seq=1582 sectors=70 first_pending_lba=536 dev_flush=1592
+[0] [crash] bar seq=1583 sectors=8 first_pending_lba=0 dev_flush=1593
+[0] [crash] bar seq=1584 sectors=70 first_pending_lba=608 dev_flush=1594
+[0] [crash] bar seq=1585 sectors=8 first_pending_lba=8 dev_flush=1595
+[0] [crash] bar seq=1586 sectors=70 first_pending_lba=680 dev_flush=1596
+[0] [crash] bar seq=1587 sectors=8 first_pending_lba=0 dev_flush=1597
+[0] [crash] bar seq=1588 sectors=70 first_pending_lba=752 dev_flush=1598
+[0] [crash] bar seq=1589 sectors=8 first_pending_lba=8 dev_flush=1599
+[0] [crash] bar seq=1590 sectors=70 first_pending_lba=824 dev_flush=1600
+[0] [crash] bar seq=1591 sectors=8 first_pending_lba=0 dev_flush=1601
+[0] [crash] bar seq=1592 sectors=70 first_pending_lba=896 dev_flush=1602
+[0] [crash] bar seq=1593 sectors=8 first_pending_lba=8 dev_flush=1603
+[0] [crash] bar seq=1594 sectors=70 first_pending_lba=968 dev_flush=1604
+[0] [crash] bar seq=1595 sectors=8 first_pending_lba=0 dev_flush=1605
+[0] [crash] bar seq=1596 sectors=70 first_pending_lba=1040 dev_flush=1606
+[0] [crash] bar seq=1597 sectors=8 first_pending_lba=8 dev_flush=1607
+[0] [crash] bar seq=1598 sectors=70 first_pending_lba=1112 dev_flush=1608
+[0] [crash] bar seq=1599 sectors=8 first_pending_lba=0 dev_flush=1609
+[0] [crash] bar seq=1600 sectors=70 first_pending_lba=1184 dev_flush=1610
+[0] [crash] bar seq=1601 sectors=8 first_pending_lba=8 dev_flush=1611
+[0] [crash] bar seq=1602 sectors=70 first_pending_lba=32 dev_flush=1612
+[0] [crash] bar seq=1603 sectors=8 first_pending_lba=0 dev_flush=1613
+[0] [crash] bar seq=1604 sectors=70 first_pending_lba=104 dev_flush=1614
+[0] [crash] bar seq=1605 sectors=8 first_pending_lba=8 dev_flush=1615
+[0] [crash] bar seq=1606 sectors=70 first_pending_lba=176 dev_flush=1616
+[0] [crash] bar seq=1607 sectors=8 first_pending_lba=0 dev_flush=1617
+[0] [crash] bar seq=1608 sectors=70 first_pending_lba=248 dev_flush=1618
+[0] [crash] bar seq=1609 sectors=8 first_pending_lba=8 dev_flush=1619
+[0] [crash] bar seq=1610 sectors=70 first_pending_lba=320 dev_flush=1620
+[0] [crash] bar seq=1611 sectors=8 first_pending_lba=0 dev_flush=1621
+[0] [crash] bar seq=1612 sectors=70 first_pending_lba=392 dev_flush=1622
+[0] [crash] bar seq=1613 sectors=8 first_pending_lba=8 dev_flush=1623
+[0] [crash] bar seq=1614 sectors=70 first_pending_lba=464 dev_flush=1624
+[0] [crash] bar seq=1615 sectors=8 first_pending_lba=0 dev_flush=1625
+[0] [crash] bar seq=1616 sectors=70 first_pending_lba=536 dev_flush=1626
+[0] [crash] bar seq=1617 sectors=8 first_pending_lba=8 dev_flush=1627
+[0] [crash] bar seq=1618 sectors=70 first_pending_lba=608 dev_flush=1628
+[0] [crash] bar seq=1619 sectors=8 first_pending_lba=0 dev_flush=1629
+[0] [crash] bar seq=1620 sectors=70 first_pending_lba=680 dev_flush=1630
+[0] [crash] bar seq=1621 sectors=8 first_pending_lba=8 dev_flush=1631
+[0] [crash] bar seq=1622 sectors=70 first_pending_lba=752 dev_flush=1632
+[0] [crash] bar seq=1623 sectors=8 first_pending_lba=0 dev_flush=1633
+[0] [crash] bar seq=1624 sectors=70 first_pending_lba=824 dev_flush=1634
+[0] [crash] bar seq=1625 sectors=8 first_pending_lba=8 dev_flush=1635
+[0] [crash] bar seq=1626 sectors=70 first_pending_lba=896 dev_flush=1636
+[0] [crash] bar seq=1627 sectors=8 first_pending_lba=0 dev_flush=1637
+[0] [crash] bar seq=1628 sectors=70 first_pending_lba=968 dev_flush=1638
+[0] [crash] bar seq=1629 sectors=8 first_pending_lba=8 dev_flush=1639
+[0] [crash] bar seq=1630 sectors=70 first_pending_lba=1040 dev_flush=1640
+[0] [crash] bar seq=1631 sectors=8 first_pending_lba=0 dev_flush=1641
+[0] [crash] bar seq=1632 sectors=70 first_pending_lba=1112 dev_flush=1642
+[0] [crash] bar seq=1633 sectors=8 first_pending_lba=8 dev_flush=1643
+[0] [crash] bar seq=1634 sectors=70 first_pending_lba=1184 dev_flush=1644
+[0] [crash] bar seq=1635 sectors=8 first_pending_lba=0 dev_flush=1645
+[0] [crash] bar seq=1636 sectors=70 first_pending_lba=32 dev_flush=1646
+[0] [crash] bar seq=1637 sectors=8 first_pending_lba=8 dev_flush=1647
+[0] [crash] bar seq=1638 sectors=70 first_pending_lba=104 dev_flush=1648
+[0] [crash] bar seq=1639 sectors=8 first_pending_lba=0 dev_flush=1649
+[0] [crash] bar seq=1640 sectors=70 first_pending_lba=176 dev_flush=1650
+[0] [crash] bar seq=1641 sectors=8 first_pending_lba=8 dev_flush=1651
+[0] [crash] bar seq=1642 sectors=70 first_pending_lba=248 dev_flush=1652
+[0] [crash] bar seq=1643 sectors=8 first_pending_lba=0 dev_flush=1653
+[0] [crash] bar seq=1644 sectors=70 first_pending_lba=320 dev_flush=1654
+[0] [crash] bar seq=1645 sectors=8 first_pending_lba=8 dev_flush=1655
+[0] [crash] bar seq=1646 sectors=70 first_pending_lba=392 dev_flush=1656
+[0] [crash] bar seq=1647 sectors=8 first_pending_lba=0 dev_flush=1657
+[0] [crash] bar seq=1648 sectors=70 first_pending_lba=464 dev_flush=1658
+[0] [crash] bar seq=1649 sectors=8 first_pending_lba=8 dev_flush=1659
+[0] [crash] bar seq=1650 sectors=70 first_pending_lba=536 dev_flush=1660
+[0] [crash] bar seq=1651 sectors=8 first_pending_lba=0 dev_flush=1661
+[0] [crash] bar seq=1652 sectors=70 first_pending_lba=608 dev_flush=1662
+[0] [crash] bar seq=1653 sectors=8 first_pending_lba=8 dev_flush=1663
+[0] [crash] bar seq=1654 sectors=70 first_pending_lba=680 dev_flush=1664
+[0] [crash] bar seq=1655 sectors=8 first_pending_lba=0 dev_flush=1665
+[0] [crash] bar seq=1656 sectors=70 first_pending_lba=752 dev_flush=1666
+[0] [crash] bar seq=1657 sectors=8 first_pending_lba=8 dev_flush=1667
+[0] [crash] bar seq=1658 sectors=70 first_pending_lba=824 dev_flush=1668
+[0] [crash] bar seq=1659 sectors=8 first_pending_lba=0 dev_flush=1669
+[0] [crash] bar seq=1660 sectors=70 first_pending_lba=896 dev_flush=1670
+[0] [crash] bar seq=1661 sectors=8 first_pending_lba=8 dev_flush=1671
+[0] [crash] bar seq=1662 sectors=70 first_pending_lba=968 dev_flush=1672
+[0] [crash] bar seq=1663 sectors=8 first_pending_lba=0 dev_flush=1673
+[0] [crash] bar seq=1664 sectors=70 first_pending_lba=1040 dev_flush=1674
+[0] [crash] bar seq=1665 sectors=8 first_pending_lba=8 dev_flush=1675
+[0] [crash] bar seq=1666 sectors=70 first_pending_lba=1112 dev_flush=1676
+[0] [crash] bar seq=1667 sectors=8 first_pending_lba=0 dev_flush=1677
+[0] [crash] bar seq=1668 sectors=70 first_pending_lba=1184 dev_flush=1678
+[0] [crash] bar seq=1669 sectors=8 first_pending_lba=8 dev_flush=1679
+[0] [crash] bar seq=1670 sectors=70 first_pending_lba=32 dev_flush=1680
+[0] [crash] bar seq=1671 sectors=8 first_pending_lba=0 dev_flush=1681
+[0] [crash] bar seq=1672 sectors=70 first_pending_lba=104 dev_flush=1682
+[0] [crash] bar seq=1673 sectors=8 first_pending_lba=8 dev_flush=1683
+[0] [crash] bar seq=1674 sectors=70 first_pending_lba=176 dev_flush=1684
+[0] [crash] bar seq=1675 sectors=8 first_pending_lba=0 dev_flush=1685
+[0] [crash] bar seq=1676 sectors=70 first_pending_lba=248 dev_flush=1686
+[0] [crash] bar seq=1677 sectors=8 first_pending_lba=8 dev_flush=1687
+[0] [crash] bar seq=1678 sectors=70 first_pending_lba=320 dev_flush=1688
+[0] [crash] bar seq=1679 sectors=8 first_pending_lba=0 dev_flush=1689
+[0] [crash] bar seq=1680 sectors=70 first_pending_lba=392 dev_flush=1690
+[0] [crash] bar seq=1681 sectors=8 first_pending_lba=8 dev_flush=1691
+[0] [crash] bar seq=1682 sectors=70 first_pending_lba=464 dev_flush=1692
+[0] [crash] bar seq=1683 sectors=8 first_pending_lba=0 dev_flush=1693
+[0] [crash] bar seq=1684 sectors=70 first_pending_lba=536 dev_flush=1694
+[0] [crash] bar seq=1685 sectors=8 first_pending_lba=8 dev_flush=1695
+[0] [crash] bar seq=1686 sectors=70 first_pending_lba=608 dev_flush=1696
+[0] [crash] bar seq=1687 sectors=8 first_pending_lba=0 dev_flush=1697
+[0] [crash] bar seq=1688 sectors=70 first_pending_lba=680 dev_flush=1698
+[0] [crash] bar seq=1689 sectors=8 first_pending_lba=8 dev_flush=1699
+[0] [crash] bar seq=1690 sectors=70 first_pending_lba=752 dev_flush=1700
+[0] [crash] bar seq=1691 sectors=8 first_pending_lba=0 dev_flush=1701
+[0] [crash] bar seq=1692 sectors=70 first_pending_lba=824 dev_flush=1702
+[0] [crash] bar seq=1693 sectors=8 first_pending_lba=8 dev_flush=1703
+[0] [crash] bar seq=1694 sectors=70 first_pending_lba=896 dev_flush=1704
+[0] [crash] bar seq=1695 sectors=8 first_pending_lba=0 dev_flush=1705
+[0] [crash] bar seq=1696 sectors=70 first_pending_lba=968 dev_flush=1706
+[0] [crash] bar seq=1697 sectors=8 first_pending_lba=8 dev_flush=1707
+[0] [crash] bar seq=1698 sectors=70 first_pending_lba=1040 dev_flush=1708
+[0] [crash] bar seq=1699 sectors=8 first_pending_lba=0 dev_flush=1709
+[0] [crash] bar seq=1700 sectors=70 first_pending_lba=1112 dev_flush=1710
+[0] [crash] bar seq=1701 sectors=8 first_pending_lba=8 dev_flush=1711
+[0] [crash] bar seq=1702 sectors=70 first_pending_lba=1184 dev_flush=1712
+[0] [crash] bar seq=1703 sectors=8 first_pending_lba=0 dev_flush=1713
+[0] [crash] bar seq=1704 sectors=70 first_pending_lba=32 dev_flush=1714
+[0] [crash] bar seq=1705 sectors=8 first_pending_lba=8 dev_flush=1715
+[0] [crash] bar seq=1706 sectors=70 first_pending_lba=104 dev_flush=1716
+[0] [crash] bar seq=1707 sectors=8 first_pending_lba=0 dev_flush=1717
+[0] [crash] bar seq=1708 sectors=70 first_pending_lba=176 dev_flush=1718
+[0] [crash] bar seq=1709 sectors=8 first_pending_lba=8 dev_flush=1719
+[0] [crash] bar seq=1710 sectors=70 first_pending_lba=248 dev_flush=1720
+[0] [crash] bar seq=1711 sectors=8 first_pending_lba=0 dev_flush=1721
+[0] [crash] bar seq=1712 sectors=70 first_pending_lba=320 dev_flush=1722
+[0] [crash] bar seq=1713 sectors=8 first_pending_lba=8 dev_flush=1723
+[0] [crash] bar seq=1714 sectors=70 first_pending_lba=392 dev_flush=1724
+[0] [crash] bar seq=1715 sectors=8 first_pending_lba=0 dev_flush=1725
+[0] [crash] bar seq=1716 sectors=70 first_pending_lba=464 dev_flush=1726
+[0] [crash] bar seq=1717 sectors=8 first_pending_lba=8 dev_flush=1727
+[0] [crash] bar seq=1718 sectors=70 first_pending_lba=536 dev_flush=1728
+[0] [crash] bar seq=1719 sectors=8 first_pending_lba=0 dev_flush=1729
+[0] [crash] bar seq=1720 sectors=70 first_pending_lba=608 dev_flush=1730
+[0] [crash] bar seq=1721 sectors=8 first_pending_lba=8 dev_flush=1731
+[0] [crash] bar seq=1722 sectors=70 first_pending_lba=680 dev_flush=1732
+[0] [crash] bar seq=1723 sectors=8 first_pending_lba=0 dev_flush=1733
+[0] [crash] bar seq=1724 sectors=70 first_pending_lba=752 dev_flush=1734
+[0] [crash] bar seq=1725 sectors=8 first_pending_lba=8 dev_flush=1735
+[0] [crash] bar seq=1726 sectors=70 first_pending_lba=824 dev_flush=1736
+[0] [crash] bar seq=1727 sectors=8 first_pending_lba=0 dev_flush=1737
+[0] [crash] bar seq=1728 sectors=70 first_pending_lba=896 dev_flush=1738
+[0] [crash] bar seq=1729 sectors=8 first_pending_lba=8 dev_flush=1739
+[0] [crash] bar seq=1730 sectors=70 first_pending_lba=968 dev_flush=1740
+[0] [crash] bar seq=1731 sectors=8 first_pending_lba=0 dev_flush=1741
+[0] [crash] bar seq=1732 sectors=70 first_pending_lba=1040 dev_flush=1742
+[0] [crash] bar seq=1733 sectors=8 first_pending_lba=8 dev_flush=1743
+[0] [crash] bar seq=1734 sectors=70 first_pending_lba=1112 dev_flush=1744
+[0] [crash] bar seq=1735 sectors=8 first_pending_lba=0 dev_flush=1745
+[0] [crash] bar seq=1736 sectors=70 first_pending_lba=1184 dev_flush=1746
+[0] [crash] bar seq=1737 sectors=8 first_pending_lba=8 dev_flush=1747
+[0] [crash] bar seq=1738 sectors=70 first_pending_lba=32 dev_flush=1748
+[0] [crash] bar seq=1739 sectors=8 first_pending_lba=0 dev_flush=1749
+[0] [crash] bar seq=1740 sectors=70 first_pending_lba=104 dev_flush=1750
+[0] [crash] bar seq=1741 sectors=8 first_pending_lba=8 dev_flush=1751
+[0] [crash] bar seq=1742 sectors=70 first_pending_lba=176 dev_flush=1752
+[0] [crash] bar seq=1743 sectors=8 first_pending_lba=0 dev_flush=1753
+[0] [crash] bar seq=1744 sectors=70 first_pending_lba=248 dev_flush=1754
+[0] [crash] bar seq=1745 sectors=8 first_pending_lba=8 dev_flush=1755
+[0] [crash] bar seq=1746 sectors=70 first_pending_lba=320 dev_flush=1756
+[0] [crash] bar seq=1747 sectors=8 first_pending_lba=0 dev_flush=1757
+[0] [crash] bar seq=1748 sectors=70 first_pending_lba=392 dev_flush=1758
+[0] [crash] bar seq=1749 sectors=8 first_pending_lba=8 dev_flush=1759
+[0] [crash] bar seq=1750 sectors=70 first_pending_lba=464 dev_flush=1760
+[0] [crash] bar seq=1751 sectors=8 first_pending_lba=0 dev_flush=1761
+[0] [crash] bar seq=1752 sectors=70 first_pending_lba=536 dev_flush=1762
+[0] [crash] bar seq=1753 sectors=8 first_pending_lba=8 dev_flush=1763
+[0] [crash] bar seq=1754 sectors=70 first_pending_lba=608 dev_flush=1764
+[0] [crash] bar seq=1755 sectors=8 first_pending_lba=0 dev_flush=1765
+[0] [crash] bar seq=1756 sectors=70 first_pending_lba=680 dev_flush=1766
+[0] [crash] bar seq=1757 sectors=8 first_pending_lba=8 dev_flush=1767
+[0] [crash] bar seq=1758 sectors=70 first_pending_lba=752 dev_flush=1768
+[0] [crash] bar seq=1759 sectors=8 first_pending_lba=0 dev_flush=1769
+[0] [crash] bar seq=1760 sectors=70 first_pending_lba=824 dev_flush=1770
+[0] [crash] bar seq=1761 sectors=8 first_pending_lba=8 dev_flush=1771
+[0] [crash] bar seq=1762 sectors=70 first_pending_lba=896 dev_flush=1772
+[0] [crash] bar seq=1763 sectors=8 first_pending_lba=0 dev_flush=1773
+[0] [crash] bar seq=1764 sectors=70 first_pending_lba=968 dev_flush=1774
+[0] [crash] bar seq=1765 sectors=8 first_pending_lba=8 dev_flush=1775
+[0] [crash] bar seq=1766 sectors=70 first_pending_lba=1040 dev_flush=1776
+[0] [crash] bar seq=1767 sectors=8 first_pending_lba=0 dev_flush=1777
+[0] [crash] bar seq=1768 sectors=70 first_pending_lba=1112 dev_flush=1778
+[0] [crash] bar seq=1769 sectors=8 first_pending_lba=8 dev_flush=1779
+[0] [crash] bar seq=1770 sectors=70 first_pending_lba=1184 dev_flush=1780
+[0] [crash] bar seq=1771 sectors=8 first_pending_lba=0 dev_flush=1781
+[0] [crash] bar seq=1772 sectors=70 first_pending_lba=32 dev_flush=1782
+[0] [crash] bar seq=1773 sectors=8 first_pending_lba=8 dev_flush=1783
+[0] [crash] bar seq=1774 sectors=70 first_pending_lba=104 dev_flush=1784
+[0] [crash] bar seq=1775 sectors=8 first_pending_lba=0 dev_flush=1785
+[0] [crash] bar seq=1776 sectors=70 first_pending_lba=176 dev_flush=1786
+[0] [crash] bar seq=1777 sectors=8 first_pending_lba=8 dev_flush=1787
+[0] [crash] bar seq=1778 sectors=70 first_pending_lba=248 dev_flush=1788
+[0] [crash] bar seq=1779 sectors=8 first_pending_lba=0 dev_flush=1789
+[0] [crash] bar seq=1780 sectors=70 first_pending_lba=320 dev_flush=1790
+[0] [crash] bar seq=1781 sectors=8 first_pending_lba=8 dev_flush=1791
+[0] [crash] bar seq=1782 sectors=70 first_pending_lba=392 dev_flush=1792
+[0] [crash] bar seq=1783 sectors=8 first_pending_lba=0 dev_flush=1793
+[0] [crash] bar seq=1784 sectors=70 first_pending_lba=464 dev_flush=1794
+[0] [crash] bar seq=1785 sectors=8 first_pending_lba=8 dev_flush=1795
+[0] [crash] bar seq=1786 sectors=70 first_pending_lba=536 dev_flush=1796
+[0] [crash] bar seq=1787 sectors=8 first_pending_lba=0 dev_flush=1797
+[0] [crash] bar seq=1788 sectors=70 first_pending_lba=608 dev_flush=1798
+[0] [crash] bar seq=1789 sectors=8 first_pending_lba=8 dev_flush=1799
+[0] [crash] bar seq=1790 sectors=70 first_pending_lba=680 dev_flush=1800
+[0] [crash] bar seq=1791 sectors=8 first_pending_lba=0 dev_flush=1801
+[0] [crash] bar seq=1792 sectors=70 first_pending_lba=752 dev_flush=1802
+[0] [crash] bar seq=1793 sectors=8 first_pending_lba=8 dev_flush=1803
+[0] [crash] bar seq=1794 sectors=70 first_pending_lba=824 dev_flush=1804
+[0] [crash] bar seq=1795 sectors=8 first_pending_lba=0 dev_flush=1805
+[0] [crash] bar seq=1796 sectors=70 first_pending_lba=896 dev_flush=1806
+[0] [crash] bar seq=1797 sectors=8 first_pending_lba=8 dev_flush=1807
+[0] [crash] bar seq=1798 sectors=70 first_pending_lba=968 dev_flush=1808
+[0] [crash] bar seq=1799 sectors=8 first_pending_lba=0 dev_flush=1809
+[0] [crash] bar seq=1800 sectors=70 first_pending_lba=1040 dev_flush=1810
+[0] [crash] bar seq=1801 sectors=8 first_pending_lba=8 dev_flush=1811
+[0] [crash] bar seq=1802 sectors=70 first_pending_lba=1112 dev_flush=1812
+[0] [crash] bar seq=1803 sectors=8 first_pending_lba=0 dev_flush=1813
+[0] [crash] bar seq=1804 sectors=70 first_pending_lba=1184 dev_flush=1814
+[0] [crash] bar seq=1805 sectors=8 first_pending_lba=8 dev_flush=1815
+[0] [crash] bar seq=1806 sectors=70 first_pending_lba=32 dev_flush=1816
+[0] [crash] bar seq=1807 sectors=8 first_pending_lba=0 dev_flush=1817
+[0] [crash] bar seq=1808 sectors=70 first_pending_lba=104 dev_flush=1818
+[0] [crash] bar seq=1809 sectors=8 first_pending_lba=8 dev_flush=1819
+[0] [crash] bar seq=1810 sectors=70 first_pending_lba=176 dev_flush=1820
+[0] [crash] bar seq=1811 sectors=8 first_pending_lba=0 dev_flush=1821
+[0] [crash] bar seq=1812 sectors=70 first_pending_lba=248 dev_flush=1822
+[0] [crash] bar seq=1813 sectors=8 first_pending_lba=8 dev_flush=1823
+[0] [crash] bar seq=1814 sectors=70 first_pending_lba=320 dev_flush=1824
+[0] [crash] bar seq=1815 sectors=8 first_pending_lba=0 dev_flush=1825
+[0] [crash] bar seq=1816 sectors=70 first_pending_lba=392 dev_flush=1826
+[0] [crash] bar seq=1817 sectors=8 first_pending_lba=8 dev_flush=1827
+[0] [crash] bar seq=1818 sectors=70 first_pending_lba=464 dev_flush=1828
+[0] [crash] bar seq=1819 sectors=8 first_pending_lba=0 dev_flush=1829
+[0] [crash] bar seq=1820 sectors=70 first_pending_lba=536 dev_flush=1830
+[0] [crash] bar seq=1821 sectors=8 first_pending_lba=8 dev_flush=1831
+[0] [crash] bar seq=1822 sectors=70 first_pending_lba=608 dev_flush=1832
+[0] [crash] bar seq=1823 sectors=8 first_pending_lba=0 dev_flush=1833
+[0] [crash] bar seq=1824 sectors=70 first_pending_lba=680 dev_flush=1834
+[0] [crash] bar seq=1825 sectors=8 first_pending_lba=8 dev_flush=1835
+[0] [crash] bar seq=1826 sectors=70 first_pending_lba=752 dev_flush=1836
+[0] [crash] bar seq=1827 sectors=8 first_pending_lba=0 dev_flush=1837
+[0] [crash] bar seq=1828 sectors=70 first_pending_lba=824 dev_flush=1838
+[0] [crash] bar seq=1829 sectors=8 first_pending_lba=8 dev_flush=1839
+[0] [crash] bar seq=1830 sectors=70 first_pending_lba=896 dev_flush=1840
+[0] [crash] bar seq=1831 sectors=8 first_pending_lba=0 dev_flush=1841
+[0] [crash] bar seq=1832 sectors=70 first_pending_lba=968 dev_flush=1842
+[0] [crash] bar seq=1833 sectors=8 first_pending_lba=8 dev_flush=1843
+[0] [crash] bar seq=1834 sectors=70 first_pending_lba=1040 dev_flush=1844
+[0] [crash] bar seq=1835 sectors=8 first_pending_lba=0 dev_flush=1845
+[0] [crash] bar seq=1836 sectors=70 first_pending_lba=1112 dev_flush=1846
+[0] [crash] bar seq=1837 sectors=8 first_pending_lba=8 dev_flush=1847
+[0] [crash] bar seq=1838 sectors=70 first_pending_lba=1184 dev_flush=1848
+[0] [crash] bar seq=1839 sectors=8 first_pending_lba=0 dev_flush=1849
+[0] [crash] bar seq=1840 sectors=70 first_pending_lba=32 dev_flush=1850
+[0] [crash] bar seq=1841 sectors=8 first_pending_lba=8 dev_flush=1851
+[0] [crash] bar seq=1842 sectors=70 first_pending_lba=104 dev_flush=1852
+[0] [crash] bar seq=1843 sectors=8 first_pending_lba=0 dev_flush=1853
+[0] [crash] bar seq=1844 sectors=70 first_pending_lba=176 dev_flush=1854
+[0] [crash] bar seq=1845 sectors=8 first_pending_lba=8 dev_flush=1855
+[0] [crash] bar seq=1846 sectors=70 first_pending_lba=248 dev_flush=1856
+[0] [crash] bar seq=1847 sectors=8 first_pending_lba=0 dev_flush=1857
+[0] [crash] bar seq=1848 sectors=70 first_pending_lba=320 dev_flush=1858
+[0] [crash] bar seq=1849 sectors=8 first_pending_lba=8 dev_flush=1859
+[0] [crash] bar seq=1850 sectors=70 first_pending_lba=392 dev_flush=1860
+[0] [crash] bar seq=1851 sectors=8 first_pending_lba=0 dev_flush=1861
+[0] [crash] bar seq=1852 sectors=70 first_pending_lba=464 dev_flush=1862
+[0] [crash] bar seq=1853 sectors=8 first_pending_lba=8 dev_flush=1863
+[0] [crash] bar seq=1854 sectors=70 first_pending_lba=536 dev_flush=1864
+[0] [crash] bar seq=1855 sectors=8 first_pending_lba=0 dev_flush=1865
+[0] [crash] bar seq=1856 sectors=70 first_pending_lba=608 dev_flush=1866
+[0] [crash] bar seq=1857 sectors=8 first_pending_lba=8 dev_flush=1867
+[0] [crash] bar seq=1858 sectors=70 first_pending_lba=680 dev_flush=1868
+[0] [crash] bar seq=1859 sectors=8 first_pending_lba=0 dev_flush=1869
+[0] [crash] bar seq=1860 sectors=70 first_pending_lba=752 dev_flush=1870
+[0] [crash] bar seq=1861 sectors=8 first_pending_lba=8 dev_flush=1871
+[0] [crash] bar seq=1862 sectors=70 first_pending_lba=824 dev_flush=1872
+[0] [crash] bar seq=1863 sectors=8 first_pending_lba=0 dev_flush=1873
+[0] [crash] bar seq=1864 sectors=70 first_pending_lba=896 dev_flush=1874
+[0] [crash] bar seq=1865 sectors=8 first_pending_lba=8 dev_flush=1875
+[0] [crash] bar seq=1866 sectors=70 first_pending_lba=968 dev_flush=1876
+[0] [crash] bar seq=1867 sectors=8 first_pending_lba=0 dev_flush=1877
+[0] [crash] bar seq=1868 sectors=70 first_pending_lba=1040 dev_flush=1878
+[0] [crash] bar seq=1869 sectors=8 first_pending_lba=8 dev_flush=1879
+[0] [crash] bar seq=1870 sectors=70 first_pending_lba=1112 dev_flush=1880
+[0] [crash] bar seq=1871 sectors=8 first_pending_lba=0 dev_flush=1881
+[0] [crash] bar seq=1872 sectors=70 first_pending_lba=1184 dev_flush=1882
+[0] [crash] bar seq=1873 sectors=8 first_pending_lba=8 dev_flush=1883
+[0] [crash] bar seq=1874 sectors=70 first_pending_lba=32 dev_flush=1884
+[0] [crash] bar seq=1875 sectors=8 first_pending_lba=0 dev_flush=1885
+[0] [crash] bar seq=1876 sectors=70 first_pending_lba=104 dev_flush=1886
+[0] [crash] bar seq=1877 sectors=8 first_pending_lba=8 dev_flush=1887
+[0] [crash] bar seq=1878 sectors=70 first_pending_lba=176 dev_flush=1888
+[0] [crash] bar seq=1879 sectors=8 first_pending_lba=0 dev_flush=1889
+[0] [crash] bar seq=1880 sectors=70 first_pending_lba=248 dev_flush=1890
+[0] [crash] bar seq=1881 sectors=8 first_pending_lba=8 dev_flush=1891
+[0] [crash] bar seq=1882 sectors=70 first_pending_lba=320 dev_flush=1892
+[0] [crash] bar seq=1883 sectors=8 first_pending_lba=0 dev_flush=1893
+[0] [crash] bar seq=1884 sectors=70 first_pending_lba=392 dev_flush=1894
+[0] [crash] bar seq=1885 sectors=8 first_pending_lba=8 dev_flush=1895
+[0] [crash] bar seq=1886 sectors=70 first_pending_lba=464 dev_flush=1896
+[0] [crash] bar seq=1887 sectors=8 first_pending_lba=0 dev_flush=1897
+[0] [crash] bar seq=1888 sectors=70 first_pending_lba=536 dev_flush=1898
+[0] [crash] bar seq=1889 sectors=8 first_pending_lba=8 dev_flush=1899
+[0] [crash] bar seq=1890 sectors=70 first_pending_lba=608 dev_flush=1900
+[0] [crash] bar seq=1891 sectors=8 first_pending_lba=0 dev_flush=1901
+[0] [crash] bar seq=1892 sectors=70 first_pending_lba=680 dev_flush=1902
+[0] [crash] bar seq=1893 sectors=8 first_pending_lba=8 dev_flush=1903
+[0] [crash] bar seq=1894 sectors=70 first_pending_lba=752 dev_flush=1904
+[0] [crash] bar seq=1895 sectors=8 first_pending_lba=0 dev_flush=1905
+[0] [crash] bar seq=1896 sectors=70 first_pending_lba=824 dev_flush=1906
+[0] [crash] bar seq=1897 sectors=8 first_pending_lba=8 dev_flush=1907
+[0] [crash] bar seq=1898 sectors=70 first_pending_lba=896 dev_flush=1908
+[0] [crash] bar seq=1899 sectors=8 first_pending_lba=0 dev_flush=1909
+[0] [crash] bar seq=1900 sectors=70 first_pending_lba=968 dev_flush=1910
+[0] [crash] bar seq=1901 sectors=8 first_pending_lba=8 dev_flush=1911
+[0] [crash] bar seq=1902 sectors=70 first_pending_lba=1040 dev_flush=1912
+[0] [crash] bar seq=1903 sectors=8 first_pending_lba=0 dev_flush=1913
+[0] [crash] bar seq=1904 sectors=70 first_pending_lba=1112 dev_flush=1914
+[0] [crash] bar seq=1905 sectors=8 first_pending_lba=8 dev_flush=1915
+[0] [crash] bar seq=1906 sectors=70 first_pending_lba=1184 dev_flush=1916
+[0] [crash] bar seq=1907 sectors=8 first_pending_lba=0 dev_flush=1917
+[0] [crash] bar seq=1908 sectors=70 first_pending_lba=32 dev_flush=1918
+[0] [crash] bar seq=1909 sectors=8 first_pending_lba=8 dev_flush=1919
+[0] [crash] bar seq=1910 sectors=70 first_pending_lba=104 dev_flush=1920
+[0] [crash] bar seq=1911 sectors=8 first_pending_lba=0 dev_flush=1921
+[0] [crash] bar seq=1912 sectors=70 first_pending_lba=176 dev_flush=1922
+[0] [crash] bar seq=1913 sectors=8 first_pending_lba=8 dev_flush=1923
+[0] [crash] bar seq=1914 sectors=70 first_pending_lba=248 dev_flush=1924
+[0] [crash] bar seq=1915 sectors=8 first_pending_lba=0 dev_flush=1925
+[0] [crash] bar seq=1916 sectors=70 first_pending_lba=320 dev_flush=1926
+[0] [crash] bar seq=1917 sectors=8 first_pending_lba=8 dev_flush=1927
+[0] [crash] bar seq=1918 sectors=70 first_pending_lba=392 dev_flush=1928
+[0] [crash] bar seq=1919 sectors=8 first_pending_lba=0 dev_flush=1929
+[0] [crash] bar seq=1920 sectors=70 first_pending_lba=464 dev_flush=1930
+[0] [crash] bar seq=1921 sectors=8 first_pending_lba=8 dev_flush=1931
+[0] [crash] bar seq=1922 sectors=70 first_pending_lba=536 dev_flush=1932
+[0] [crash] bar seq=1923 sectors=8 first_pending_lba=0 dev_flush=1933
+[0] [crash] bar seq=1924 sectors=70 first_pending_lba=608 dev_flush=1934
+[0] [crash] bar seq=1925 sectors=8 first_pending_lba=8 dev_flush=1935
+[0] [crash] bar seq=1926 sectors=70 first_pending_lba=680 dev_flush=1936
+[0] [crash] bar seq=1927 sectors=8 first_pending_lba=0 dev_flush=1937
+[0] [crash] bar seq=1928 sectors=70 first_pending_lba=752 dev_flush=1938
+[0] [crash] bar seq=1929 sectors=8 first_pending_lba=8 dev_flush=1939
+[0] [crash] bar seq=1930 sectors=70 first_pending_lba=824 dev_flush=1940
+[0] [crash] bar seq=1931 sectors=8 first_pending_lba=0 dev_flush=1941
+[0] [crash] bar seq=1932 sectors=70 first_pending_lba=896 dev_flush=1942
+[0] [crash] bar seq=1933 sectors=8 first_pending_lba=8 dev_flush=1943
+[0] [crash] bar seq=1934 sectors=70 first_pending_lba=968 dev_flush=1944
+[0] [crash] bar seq=1935 sectors=8 first_pending_lba=0 dev_flush=1945
+[0] [crash] bar seq=1936 sectors=70 first_pending_lba=1040 dev_flush=1946
+[0] [crash] bar seq=1937 sectors=8 first_pending_lba=8 dev_flush=1947
+[0] [crash] bar seq=1938 sectors=70 first_pending_lba=1112 dev_flush=1948
+[0] [crash] bar seq=1939 sectors=8 first_pending_lba=0 dev_flush=1949
+[0] [crash] bar seq=1940 sectors=70 first_pending_lba=1184 dev_flush=1950
+[0] [crash] bar seq=1941 sectors=8 first_pending_lba=8 dev_flush=1951
+[0] [crash] bar seq=1942 sectors=70 first_pending_lba=32 dev_flush=1952
+[0] [crash] bar seq=1943 sectors=8 first_pending_lba=0 dev_flush=1953
+[0] [crash] bar seq=1944 sectors=70 first_pending_lba=104 dev_flush=1954
+[0] [crash] bar seq=1945 sectors=8 first_pending_lba=8 dev_flush=1955
+[0] [crash] bar seq=1946 sectors=70 first_pending_lba=176 dev_flush=1956
+[0] [crash] bar seq=1947 sectors=8 first_pending_lba=0 dev_flush=1957
+[0] [crash] bar seq=1948 sectors=70 first_pending_lba=248 dev_flush=1958
+[0] [crash] bar seq=1949 sectors=8 first_pending_lba=8 dev_flush=1959
+[0] [crash] bar seq=1950 sectors=70 first_pending_lba=320 dev_flush=1960
+[0] [crash] bar seq=1951 sectors=8 first_pending_lba=0 dev_flush=1961
+[0] [crash] bar seq=1952 sectors=70 first_pending_lba=392 dev_flush=1962
+[0] [crash] bar seq=1953 sectors=8 first_pending_lba=8 dev_flush=1963
+[0] [crash] bar seq=1954 sectors=70 first_pending_lba=464 dev_flush=1964
+[0] [crash] bar seq=1955 sectors=8 first_pending_lba=0 dev_flush=1965
+[0] [crash] bar seq=1956 sectors=70 first_pending_lba=536 dev_flush=1966
+[0] [crash] bar seq=1957 sectors=8 first_pending_lba=8 dev_flush=1967
+WP2 BATCH i=0 commit_us=536127 finish_us=542619
+WP2 BATCH i=1 commit_us=528953 finish_us=1077691
+WP2 BATCH i=2 commit_us=524759 finish_us=1608289
+WP2 BATCH i=3 commit_us=516234 finish_us=2130366
+WP2 BATCH i=4 commit_us=501930 finish_us=2640047
+WP2 BATCH i=5 commit_us=510478 finish_us=3156280
+WP2 BATCH i=6 commit_us=494707 finish_us=3658854
+WP2 BATCH i=7 commit_us=501905 finish_us=4166543
+WP2 BATCH i=8 commit_us=505596 finish_us=4677768
+WP2 BATCH i=9 commit_us=500432 finish_us=5183996
+WP2 BATCH i=10 commit_us=490937 finish_us=5680680
+WP2 BATCH i=11 commit_us=503614 finish_us=6190280
+WP2 BATCH i=12 commit_us=493365 finish_us=6690817
+WP2 BATCH i=13 commit_us=514752 finish_us=7211486
+WP2 BATCH i=14 commit_us=510226 finish_us=7727758
+WP2 BATCH i=15 commit_us=503156 finish_us=8239276
+WP2 BATCH i=16 commit_us=492592 finish_us=8737981
+WP2 BATCH i=17 commit_us=503458 finish_us=9247032
+WP2 BATCH i=18 commit_us=495381 finish_us=9748078
+WP2 BATCH i=19 commit_us=511105 finish_us=10266064
+WP2 BATCH i=20 commit_us=528762 finish_us=10800580
+WP2 BATCH i=21 commit_us=542331 finish_us=11348623
+WP2 BATCH i=22 commit_us=529349 finish_us=11884031
+WP2 BATCH i=23 commit_us=521857 finish_us=12411510
+WP2 BATCH i=24 commit_us=509870 finish_us=12927259
+WP2 BATCH i=25 commit_us=522427 finish_us=13455778
+WP2 BATCH i=26 commit_us=507763 finish_us=13969173
+WP2 BATCH i=27 commit_us=516449 finish_us=14491398
+WP2 BATCH i=28 commit_us=501790 finish_us=14998855
+WP2 BATCH i=29 commit_us=512986 finish_us=15517801
+WP2 BATCH i=30 commit_us=519386 finish_us=16043796
+WP2 BATCH i=31 commit_us=520509 finish_us=16570136
+WP2 BATCH i=32 commit_us=510539 finish_us=17087021
+WP2 BATCH i=33 commit_us=492193 finish_us=17584910
+WP2 BATCH i=34 commit_us=507493 finish_us=18098157
+WP2 BATCH i=35 commit_us=505031 finish_us=18609145
+WP2 BATCH i=36 commit_us=509038 finish_us=19123847
+WP2 BATCH i=37 commit_us=501162 finish_us=19630788
+WP2 BATCH i=38 commit_us=501560 finish_us=20138339
+WP2 BATCH i=39 commit_us=493800 finish_us=20638040
+WP2 BATCH i=40 commit_us=524617 finish_us=21168259
+WP2 BATCH i=41 commit_us=516975 finish_us=21692188
+WP2 BATCH i=42 commit_us=537472 finish_us=22235459
+WP2 BATCH i=43 commit_us=497924 finish_us=22740803
+WP2 BATCH i=44 commit_us=501143 finish_us=23247673
+WP2 BATCH i=45 commit_us=493716 finish_us=23747053
+WP2 BATCH i=46 commit_us=499171 finish_us=24252001
+WP2 BATCH i=47 commit_us=493929 finish_us=24751885
+WP2 BATCH i=48 commit_us=492685 finish_us=25250229
+WP2 BATCH i=49 commit_us=496717 finish_us=25752674
+WP2 BATCH i=50 commit_us=493958 finish_us=26252342
+WP2 BATCH i=51 commit_us=492809 finish_us=26750864
+WP2 BATCH i=52 commit_us=489226 finish_us=27245835
+WP2 BATCH i=53 commit_us=497771 finish_us=27749353
+WP2 BATCH i=54 commit_us=501586 finish_us=28256520
+WP2 BATCH i=55 commit_us=492214 finish_us=28754687
+WP2 BATCH i=56 commit_us=500478 finish_us=29261743
+WP2 BATCH i=57 commit_us=492116 finish_us=29760250
+WP2 PERF PASS k=16 mode=1 p=4096 interval_ms=0 window_s=30 success=58 calls=944 tail=1 elapsed_us=30276060 writes=3712 bytes=35818016 flush=1856 tx_attempts=928
+[0] Init process exit with code 0

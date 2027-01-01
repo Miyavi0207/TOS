@@ -1,0 +1,1141 @@
+{
+  "attempts": 1,
+  "batches": [
+    {
+      "commit_us": 62282,
+      "finish_us": 63832
+    },
+    {
+      "commit_us": 40808,
+      "finish_us": 105532
+    },
+    {
+      "commit_us": 31735,
+      "finish_us": 138061
+    },
+    {
+      "commit_us": 32311,
+      "finish_us": 171065
+    },
+    {
+      "commit_us": 31378,
+      "finish_us": 203205
+    },
+    {
+      "commit_us": 33386,
+      "finish_us": 237624
+    },
+    {
+      "commit_us": 32176,
+      "finish_us": 270554
+    },
+    {
+      "commit_us": 32604,
+      "finish_us": 303832
+    },
+    {
+      "commit_us": 32335,
+      "finish_us": 336861
+    },
+    {
+      "commit_us": 32306,
+      "finish_us": 369872
+    },
+    {
+      "commit_us": 32502,
+      "finish_us": 403142
+    },
+    {
+      "commit_us": 31569,
+      "finish_us": 435441
+    },
+    {
+      "commit_us": 34978,
+      "finish_us": 471107
+    },
+    {
+      "commit_us": 32611,
+      "finish_us": 504390
+    },
+    {
+      "commit_us": 32538,
+      "finish_us": 537597
+    },
+    {
+      "commit_us": 34240,
+      "finish_us": 572613
+    },
+    {
+      "commit_us": 33771,
+      "finish_us": 607072
+    },
+    {
+      "commit_us": 32244,
+      "finish_us": 640015
+    },
+    {
+      "commit_us": 31706,
+      "finish_us": 672424
+    },
+    {
+      "commit_us": 36355,
+      "finish_us": 709520
+    },
+    {
+      "commit_us": 34261,
+      "finish_us": 744627
+    },
+    {
+      "commit_us": 32005,
+      "finish_us": 777378
+    },
+    {
+      "commit_us": 32438,
+      "finish_us": 810634
+    },
+    {
+      "commit_us": 34370,
+      "finish_us": 845716
+    },
+    {
+      "commit_us": 33556,
+      "finish_us": 880024
+    },
+    {
+      "commit_us": 33015,
+      "finish_us": 913714
+    },
+    {
+      "commit_us": 32586,
+      "finish_us": 947480
+    },
+    {
+      "commit_us": 32887,
+      "finish_us": 981078
+    },
+    {
+      "commit_us": 32242,
+      "finish_us": 1014007
+    },
+    {
+      "commit_us": 33368,
+      "finish_us": 1048068
+    },
+    {
+      "commit_us": 33707,
+      "finish_us": 1082450
+    },
+    {
+      "commit_us": 35096,
+      "finish_us": 1118227
+    },
+    {
+      "commit_us": 35325,
+      "finish_us": 1154245
+    },
+    {
+      "commit_us": 32308,
+      "finish_us": 1187552
+    },
+    {
+      "commit_us": 32531,
+      "finish_us": 1220759
+    },
+    {
+      "commit_us": 33490,
+      "finish_us": 1254919
+    },
+    {
+      "commit_us": 32290,
+      "finish_us": 1287877
+    },
+    {
+      "commit_us": 35094,
+      "finish_us": 1323652
+    },
+    {
+      "commit_us": 32212,
+      "finish_us": 1356641
+    },
+    {
+      "commit_us": 32547,
+      "finish_us": 1389868
+    },
+    {
+      "commit_us": 34305,
+      "finish_us": 1424861
+    },
+    {
+      "commit_us": 33469,
+      "finish_us": 1459083
+    },
+    {
+      "commit_us": 34530,
+      "finish_us": 1494301
+    },
+    {
+      "commit_us": 33052,
+      "finish_us": 1528045
+    },
+    {
+      "commit_us": 34261,
+      "finish_us": 1562996
+    },
+    {
+      "commit_us": 37973,
+      "finish_us": 1601733
+    },
+    {
+      "commit_us": 33985,
+      "finish_us": 1636490
+    },
+    {
+      "commit_us": 45261,
+      "finish_us": 1683026
+    },
+    {
+      "commit_us": 37280,
+      "finish_us": 1721371
+    },
+    {
+      "commit_us": 33030,
+      "finish_us": 1755163
+    },
+    {
+      "commit_us": 33813,
+      "finish_us": 1789668
+    },
+    {
+      "commit_us": 33261,
+      "finish_us": 1823672
+    },
+    {
+      "commit_us": 34159,
+      "finish_us": 1858908
+    },
+    {
+      "commit_us": 34879,
+      "finish_us": 1894502
+    },
+    {
+      "commit_us": 35494,
+      "finish_us": 1930693
+    },
+    {
+      "commit_us": 49202,
+      "finish_us": 1980582
+    },
+    {
+      "commit_us": 38879,
+      "finish_us": 2020153
+    },
+    {
+      "commit_us": 39789,
+      "finish_us": 2060643
+    },
+    {
+      "commit_us": 32534,
+      "finish_us": 2093899
+    },
+    {
+      "commit_us": 60744,
+      "finish_us": 2155348
+    },
+    {
+      "commit_us": 38559,
+      "finish_us": 2194653
+    },
+    {
+      "commit_us": 32499,
+      "finish_us": 2227961
+    },
+    {
+      "commit_us": 33858,
+      "finish_us": 2263328
+    },
+    {
+      "commit_us": 34068,
+      "finish_us": 2298082
+    },
+    {
+      "commit_us": 36452,
+      "finish_us": 2335209
+    },
+    {
+      "commit_us": 35608,
+      "finish_us": 2371541
+    },
+    {
+      "commit_us": 35703,
+      "finish_us": 2407928
+    },
+    {
+      "commit_us": 35755,
+      "finish_us": 2444454
+    },
+    {
+      "commit_us": 33084,
+      "finish_us": 2478243
+    },
+    {
+      "commit_us": 36892,
+      "finish_us": 2515840
+    },
+    {
+      "commit_us": 33545,
+      "finish_us": 2550110
+    },
+    {
+      "commit_us": 34556,
+      "finish_us": 2585369
+    },
+    {
+      "commit_us": 37903,
+      "finish_us": 2624005
+    },
+    {
+      "commit_us": 36766,
+      "finish_us": 2661481
+    },
+    {
+      "commit_us": 36722,
+      "finish_us": 2699018
+    },
+    {
+      "commit_us": 36554,
+      "finish_us": 2736285
+    },
+    {
+      "commit_us": 38753,
+      "finish_us": 2775738
+    },
+    {
+      "commit_us": 35609,
+      "finish_us": 2812079
+    },
+    {
+      "commit_us": 37209,
+      "finish_us": 2850015
+    },
+    {
+      "commit_us": 35061,
+      "finish_us": 2886472
+    },
+    {
+      "commit_us": 34397,
+      "finish_us": 2921554
+    },
+    {
+      "commit_us": 37605,
+      "finish_us": 2959874
+    },
+    {
+      "commit_us": 38289,
+      "finish_us": 2998904
+    },
+    {
+      "commit_us": 37322,
+      "finish_us": 3036918
+    },
+    {
+      "commit_us": 35261,
+      "finish_us": 3072853
+    },
+    {
+      "commit_us": 34109,
+      "finish_us": 3107874
+    },
+    {
+      "commit_us": 43737,
+      "finish_us": 3152332
+    },
+    {
+      "commit_us": 34418,
+      "finish_us": 3187446
+    },
+    {
+      "commit_us": 38875,
+      "finish_us": 3227087
+    },
+    {
+      "commit_us": 34246,
+      "finish_us": 3262772
+    },
+    {
+      "commit_us": 33608,
+      "finish_us": 3297100
+    },
+    {
+      "commit_us": 33483,
+      "finish_us": 3331288
+    },
+    {
+      "commit_us": 34371,
+      "finish_us": 3366361
+    },
+    {
+      "commit_us": 35300,
+      "finish_us": 3402520
+    },
+    {
+      "commit_us": 34261,
+      "finish_us": 3437472
+    },
+    {
+      "commit_us": 34591,
+      "finish_us": 3472757
+    },
+    {
+      "commit_us": 33213,
+      "finish_us": 3506696
+    },
+    {
+      "commit_us": 35083,
+      "finish_us": 3542482
+    },
+    {
+      "commit_us": 34982,
+      "finish_us": 3578177
+    },
+    {
+      "commit_us": 35629,
+      "finish_us": 3614582
+    },
+    {
+      "commit_us": 34488,
+      "finish_us": 3649774
+    },
+    {
+      "commit_us": 34401,
+      "finish_us": 3685163
+    },
+    {
+      "commit_us": 33608,
+      "finish_us": 3719474
+    },
+    {
+      "commit_us": 33661,
+      "finish_us": 3753858
+    },
+    {
+      "commit_us": 35183,
+      "finish_us": 3789786
+    },
+    {
+      "commit_us": 33793,
+      "finish_us": 3824315
+    },
+    {
+      "commit_us": 36367,
+      "finish_us": 3861416
+    },
+    {
+      "commit_us": 37033,
+      "finish_us": 3899215
+    },
+    {
+      "commit_us": 36744,
+      "finish_us": 3936660
+    },
+    {
+      "commit_us": 34092,
+      "finish_us": 3971428
+    },
+    {
+      "commit_us": 33112,
+      "finish_us": 4005230
+    },
+    {
+      "commit_us": 37202,
+      "finish_us": 4043125
+    },
+    {
+      "commit_us": 33666,
+      "finish_us": 4077541
+    },
+    {
+      "commit_us": 32821,
+      "finish_us": 4111387
+    },
+    {
+      "commit_us": 32446,
+      "finish_us": 4144586
+    },
+    {
+      "commit_us": 33121,
+      "finish_us": 4178774
+    },
+    {
+      "commit_us": 31966,
+      "finish_us": 4211521
+    },
+    {
+      "commit_us": 32255,
+      "finish_us": 4244504
+    },
+    {
+      "commit_us": 33072,
+      "finish_us": 4278284
+    },
+    {
+      "commit_us": 33398,
+      "finish_us": 4312520
+    },
+    {
+      "commit_us": 33539,
+      "finish_us": 4346761
+    },
+    {
+      "commit_us": 32221,
+      "finish_us": 4379672
+    },
+    {
+      "commit_us": 31150,
+      "finish_us": 4411525
+    },
+    {
+      "commit_us": 32101,
+      "finish_us": 4444625
+    },
+    {
+      "commit_us": 33143,
+      "finish_us": 4478495
+    },
+    {
+      "commit_us": 33545,
+      "finish_us": 4512736
+    },
+    {
+      "commit_us": 34905,
+      "finish_us": 4548329
+    },
+    {
+      "commit_us": 33004,
+      "finish_us": 4582020
+    },
+    {
+      "commit_us": 33696,
+      "finish_us": 4616463
+    },
+    {
+      "commit_us": 33391,
+      "finish_us": 4650882
+    },
+    {
+      "commit_us": 32841,
+      "finish_us": 4684420
+    },
+    {
+      "commit_us": 34549,
+      "finish_us": 4719674
+    },
+    {
+      "commit_us": 33857,
+      "finish_us": 4754792
+    },
+    {
+      "commit_us": 34831,
+      "finish_us": 4790536
+    },
+    {
+      "commit_us": 36296,
+      "finish_us": 4827522
+    },
+    {
+      "commit_us": 37293,
+      "finish_us": 4865606
+    },
+    {
+      "commit_us": 34475,
+      "finish_us": 4900814
+    },
+    {
+      "commit_us": 34743,
+      "finish_us": 4936254
+    },
+    {
+      "commit_us": 37568,
+      "finish_us": 4974581
+    },
+    {
+      "commit_us": 38181,
+      "finish_us": 5013475
+    },
+    {
+      "commit_us": 33978,
+      "finish_us": 5048224
+    },
+    {
+      "commit_us": 33469,
+      "finish_us": 5082400
+    },
+    {
+      "commit_us": 32974,
+      "finish_us": 5116056
+    },
+    {
+      "commit_us": 35126,
+      "finish_us": 5151865
+    },
+    {
+      "commit_us": 34509,
+      "finish_us": 5187070
+    },
+    {
+      "commit_us": 33535,
+      "finish_us": 5221352
+    },
+    {
+      "commit_us": 33873,
+      "finish_us": 5255966
+    },
+    {
+      "commit_us": 34801,
+      "finish_us": 5291458
+    },
+    {
+      "commit_us": 32970,
+      "finish_us": 5325107
+    },
+    {
+      "commit_us": 35122,
+      "finish_us": 5360960
+    },
+    {
+      "commit_us": 33291,
+      "finish_us": 5394954
+    },
+    {
+      "commit_us": 33259,
+      "finish_us": 5428901
+    },
+    {
+      "commit_us": 33165,
+      "finish_us": 5462757
+    },
+    {
+      "commit_us": 34638,
+      "finish_us": 5498068
+    },
+    {
+      "commit_us": 33535,
+      "finish_us": 5532317
+    },
+    {
+      "commit_us": 33886,
+      "finish_us": 5567097
+    },
+    {
+      "commit_us": 33219,
+      "finish_us": 5600994
+    },
+    {
+      "commit_us": 34468,
+      "finish_us": 5636142
+    },
+    {
+      "commit_us": 39748,
+      "finish_us": 5676582
+    },
+    {
+      "commit_us": 34859,
+      "finish_us": 5712197
+    },
+    {
+      "commit_us": 35242,
+      "finish_us": 5748173
+    },
+    {
+      "commit_us": 35386,
+      "finish_us": 5784249
+    },
+    {
+      "commit_us": 33560,
+      "finish_us": 5818494
+    },
+    {
+      "commit_us": 33926,
+      "finish_us": 5853171
+    },
+    {
+      "commit_us": 36379,
+      "finish_us": 5890227
+    },
+    {
+      "commit_us": 37669,
+      "finish_us": 5928758
+    },
+    {
+      "commit_us": 35486,
+      "finish_us": 5964945
+    },
+    {
+      "commit_us": 43721,
+      "finish_us": 6009361
+    },
+    {
+      "commit_us": 36085,
+      "finish_us": 6046543
+    },
+    {
+      "commit_us": 35586,
+      "finish_us": 6082911
+    },
+    {
+      "commit_us": 34714,
+      "finish_us": 6118361
+    },
+    {
+      "commit_us": 37958,
+      "finish_us": 6157091
+    },
+    {
+      "commit_us": 33832,
+      "finish_us": 6191674
+    },
+    {
+      "commit_us": 33833,
+      "finish_us": 6226236
+    },
+    {
+      "commit_us": 34625,
+      "finish_us": 6261591
+    },
+    {
+      "commit_us": 34915,
+      "finish_us": 6297266
+    },
+    {
+      "commit_us": 33967,
+      "finish_us": 6331980
+    },
+    {
+      "commit_us": 33474,
+      "finish_us": 6366138
+    },
+    {
+      "commit_us": 34636,
+      "finish_us": 6401458
+    },
+    {
+      "commit_us": 33901,
+      "finish_us": 6436085
+    },
+    {
+      "commit_us": 34602,
+      "finish_us": 6471619
+    },
+    {
+      "commit_us": 35071,
+      "finish_us": 6507403
+    },
+    {
+      "commit_us": 38431,
+      "finish_us": 6546555
+    },
+    {
+      "commit_us": 37715,
+      "finish_us": 6585014
+    },
+    {
+      "commit_us": 35776,
+      "finish_us": 6621475
+    },
+    {
+      "commit_us": 33697,
+      "finish_us": 6655934
+    },
+    {
+      "commit_us": 34936,
+      "finish_us": 6691588
+    },
+    {
+      "commit_us": 43077,
+      "finish_us": 6735685
+    },
+    {
+      "commit_us": 34325,
+      "finish_us": 6770712
+    },
+    {
+      "commit_us": 35242,
+      "finish_us": 6806642
+    },
+    {
+      "commit_us": 35573,
+      "finish_us": 6842889
+    },
+    {
+      "commit_us": 35219,
+      "finish_us": 6879384
+    },
+    {
+      "commit_us": 33201,
+      "finish_us": 6913274
+    },
+    {
+      "commit_us": 35139,
+      "finish_us": 6949239
+    },
+    {
+      "commit_us": 36453,
+      "finish_us": 6986365
+    },
+    {
+      "commit_us": 38680,
+      "finish_us": 7025742
+    },
+    {
+      "commit_us": 35002,
+      "finish_us": 7061519
+    },
+    {
+      "commit_us": 35498,
+      "finish_us": 7097841
+    },
+    {
+      "commit_us": 35930,
+      "finish_us": 7134560
+    },
+    {
+      "commit_us": 36885,
+      "finish_us": 7172155
+    },
+    {
+      "commit_us": 36322,
+      "finish_us": 7209220
+    },
+    {
+      "commit_us": 32862,
+      "finish_us": 7242940
+    },
+    {
+      "commit_us": 33661,
+      "finish_us": 7277411
+    },
+    {
+      "commit_us": 34137,
+      "finish_us": 7312423
+    },
+    {
+      "commit_us": 33641,
+      "finish_us": 7346769
+    },
+    {
+      "commit_us": 33772,
+      "finish_us": 7381260
+    },
+    {
+      "commit_us": 33323,
+      "finish_us": 7415262
+    },
+    {
+      "commit_us": 35487,
+      "finish_us": 7451435
+    },
+    {
+      "commit_us": 35162,
+      "finish_us": 7487287
+    },
+    {
+      "commit_us": 34304,
+      "finish_us": 7522269
+    },
+    {
+      "commit_us": 35688,
+      "finish_us": 7558663
+    },
+    {
+      "commit_us": 33757,
+      "finish_us": 7593484
+    },
+    {
+      "commit_us": 34385,
+      "finish_us": 7628635
+    },
+    {
+      "commit_us": 35324,
+      "finish_us": 7664679
+    },
+    {
+      "commit_us": 34990,
+      "finish_us": 7700434
+    },
+    {
+      "commit_us": 33887,
+      "finish_us": 7735029
+    },
+    {
+      "commit_us": 36245,
+      "finish_us": 7771962
+    },
+    {
+      "commit_us": 36896,
+      "finish_us": 7809566
+    },
+    {
+      "commit_us": 34358,
+      "finish_us": 7844690
+    },
+    {
+      "commit_us": 35631,
+      "finish_us": 7881016
+    },
+    {
+      "commit_us": 34412,
+      "finish_us": 7916279
+    },
+    {
+      "commit_us": 35575,
+      "finish_us": 7952587
+    },
+    {
+      "commit_us": 35683,
+      "finish_us": 7988956
+    },
+    {
+      "commit_us": 39445,
+      "finish_us": 8029083
+    },
+    {
+      "commit_us": 32566,
+      "finish_us": 8062335
+    },
+    {
+      "commit_us": 33576,
+      "finish_us": 8096587
+    },
+    {
+      "commit_us": 34769,
+      "finish_us": 8132038
+    },
+    {
+      "commit_us": 37121,
+      "finish_us": 8169848
+    },
+    {
+      "commit_us": 36216,
+      "finish_us": 8206814
+    },
+    {
+      "commit_us": 37363,
+      "finish_us": 8244888
+    },
+    {
+      "commit_us": 34735,
+      "finish_us": 8280353
+    },
+    {
+      "commit_us": 34777,
+      "finish_us": 8315815
+    },
+    {
+      "commit_us": 36006,
+      "finish_us": 8352502
+    },
+    {
+      "commit_us": 36213,
+      "finish_us": 8389510
+    },
+    {
+      "commit_us": 34029,
+      "finish_us": 8424239
+    },
+    {
+      "commit_us": 32447,
+      "finish_us": 8457404
+    },
+    {
+      "commit_us": 33688,
+      "finish_us": 8491812
+    },
+    {
+      "commit_us": 34049,
+      "finish_us": 8526599
+    },
+    {
+      "commit_us": 34416,
+      "finish_us": 8561732
+    },
+    {
+      "commit_us": 34355,
+      "finish_us": 8596827
+    },
+    {
+      "commit_us": 35511,
+      "finish_us": 8633124
+    },
+    {
+      "commit_us": 34508,
+      "finish_us": 8668354
+    },
+    {
+      "commit_us": 33061,
+      "finish_us": 8702119
+    },
+    {
+      "commit_us": 33792,
+      "finish_us": 8736633
+    },
+    {
+      "commit_us": 33589,
+      "finish_us": 8770904
+    },
+    {
+      "commit_us": 33354,
+      "finish_us": 8804959
+    },
+    {
+      "commit_us": 33654,
+      "finish_us": 8839301
+    },
+    {
+      "commit_us": 37023,
+      "finish_us": 8877010
+    },
+    {
+      "commit_us": 37898,
+      "finish_us": 8915613
+    },
+    {
+      "commit_us": 36359,
+      "finish_us": 8952674
+    },
+    {
+      "commit_us": 37130,
+      "finish_us": 8990574
+    },
+    {
+      "commit_us": 40574,
+      "finish_us": 9031851
+    },
+    {
+      "commit_us": 35347,
+      "finish_us": 9067877
+    },
+    {
+      "commit_us": 38576,
+      "finish_us": 9107132
+    },
+    {
+      "commit_us": 36289,
+      "finish_us": 9144189
+    },
+    {
+      "commit_us": 38581,
+      "finish_us": 9183640
+    },
+    {
+      "commit_us": 37668,
+      "finish_us": 9222063
+    },
+    {
+      "commit_us": 37989,
+      "finish_us": 9261552
+    },
+    {
+      "commit_us": 38801,
+      "finish_us": 9301229
+    },
+    {
+      "commit_us": 44393,
+      "finish_us": 9346405
+    },
+    {
+      "commit_us": 35426,
+      "finish_us": 9382585
+    },
+    {
+      "commit_us": 37505,
+      "finish_us": 9420824
+    },
+    {
+      "commit_us": 38590,
+      "finish_us": 9460110
+    },
+    {
+      "commit_us": 37400,
+      "finish_us": 9498237
+    },
+    {
+      "commit_us": 36481,
+      "finish_us": 9535421
+    },
+    {
+      "commit_us": 38676,
+      "finish_us": 9574850
+    },
+    {
+      "commit_us": 37378,
+      "finish_us": 9612973
+    },
+    {
+      "commit_us": 37590,
+      "finish_us": 9651289
+    },
+    {
+      "commit_us": 38872,
+      "finish_us": 9690878
+    },
+    {
+      "commit_us": 38161,
+      "finish_us": 9729856
+    },
+    {
+      "commit_us": 36927,
+      "finish_us": 9767579
+    },
+    {
+      "commit_us": 37379,
+      "finish_us": 9805773
+    },
+    {
+      "commit_us": 35046,
+      "finish_us": 9841563
+    },
+    {
+      "commit_us": 36798,
+      "finish_us": 9879154
+    },
+    {
+      "commit_us": 36380,
+      "finish_us": 9916231
+    },
+    {
+      "commit_us": 36925,
+      "finish_us": 9953836
+    },
+    {
+      "commit_us": 34139,
+      "finish_us": 9988686
+    }
+  ],
+  "block": 9,
+  "calibration": false,
+  "interval_ms": 0,
+  "k": 1,
+  "log_sha256": "16b389d07dca37295adf53e4c6ce6700a67be0d8f70fba97da190421fd0af47e",
+  "metrics": {
+    "bytes": 11419428,
+    "calls": 278,
+    "elapsed_us": 10026794,
+    "flush": 554,
+    "interval_ms": 0,
+    "k": 1,
+    "median_commit_us": 34591,
+    "mode": 2,
+    "n_tx_main_expected": 277,
+    "p": 4096,
+    "success": 277,
+    "tail": 1,
+    "tp_itt": 27.7,
+    "tx_attempts": 277,
+    "window_s": 10,
+    "writes": 1900
+  },
+  "mode": 2,
+  "p": 4096,
+  "pass": true,
+  "uuid": "20753a7504dc4652854e78224e331acc",
+  "window_s": 10
+}

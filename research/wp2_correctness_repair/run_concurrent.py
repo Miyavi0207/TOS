@@ -20,7 +20,7 @@ def one(a,c,d):
         cmd=["qemu-system-riscv64","-M","virt","-bios","default","-kernel",str(a.kernel),
              "-nographic","-monitor","none","-serial","stdio","-initrd",str(d/"initrd.gz"),
              "-append","rdinit=/init","-smp","4","-m","1024M"]
-        for i,f in enumerate((sel,db,sh)):
+        for i,f in enumerate((sel,db)):
             cmd+=["-drive",f"file={f},if=none,format=raw,id=x{i}"+(",cache=directsync" if i else ""),
                   "-device",f"virtio-blk-device,drive=x{i}"]
         save(d/"command.json",cmd); log=d/f"serial-{attempt}.log"
@@ -30,7 +30,7 @@ def one(a,c,d):
             try:
                 while time.monotonic()-start<600+c["window_s"]:
                     data=log.read_bytes()
-                    if b"WP2 CONCURRENT PASS" in data or b"WP2 CONCURRENT FAIL" in data or b"panicked at" in data or proc.poll() is not None: break
+                    if (b"WP2 CONCURRENT PASS" in data and b"\n" in data[data.find(b"WP2 CONCURRENT PASS"):]) or b"WP2 CONCURRENT FAIL" in data or b"panicked at" in data or b"!TEST FINISH!" in data or proc.poll() is not None: break
                     if b"Init task success" not in data and time.monotonic()-start>20: break
                     time.sleep(.2)
             finally:
@@ -45,12 +45,12 @@ def one(a,c,d):
     for i,j,v in re.findall(r"WP2 CWLAT id=(\d+) i=(\d+) us=(\d+)",text):
         lat.setdefault(i,[]).append(int(v))
     ok=("WP2 CONCURRENT PASS" in text and "panicked at" not in text and
-        "WP2 CONCURRENT FAIL" not in text and len(workers)==c["c"]+1 and
+        "WP2 CONCURRENT FAIL" not in text and "!TEST FINISH!" not in text and "unhandled trap" not in text and "kernel_trap_vector" not in text and len(workers)==c["c"]+1 and
         all(len(lat.get(str(i),[]))==w["success"] for i,w in workers.items()))
     result=dict(**c,passed=ok,workers=workers,latencies=lat,log_sha256=sha(log),attempts=attempt)
+    if not ok: result["disk_sha256"]={f.name:sha(f) for f in (db,sh,sel)}
     save(d/"result.json",result)
-    if ok:
-        for f in (db,sh,sel): f.unlink()
+    for f in (db,sh,sel): f.unlink(missing_ok=True)
     print(d.name,"PASS" if ok else "FAIL",flush=True)
     return result
 def main():
@@ -78,7 +78,7 @@ def main():
             modes=[1,2];rng.shuffle(modes)
             cases.extend(case(k,c,m,windows[f"{k},{c}"],block) for m in modes)
     save(a.out/"manifest.json",dict(scope="E4 and E5-S4, SMP4",kernel=sha(a.kernel),app=sha(a.app),
-                                   selector=sha(a.selector),runner=sha(pathlib.Path(__file__)),cases=cases))
+                                   selector=sha(a.selector),runner=sha(pathlib.Path(__file__)),windows_sha256=sha(a.windows),cases=cases))
     results=[one(a,c,a.out/f"run-{i+1:03d}") for i,c in enumerate(cases)]
     save(a.out/"results.json",dict(results=results))
     if not all(r["passed"] and all(r["workers"].get(i,{}).get("success",0)>=max(50,math.ceil(200/r["c"])) for i in range(r["c"])) for r in results): raise SystemExit(1)

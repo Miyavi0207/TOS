@@ -3,7 +3,7 @@
 extern crate alloc;
 use alloc::{format, vec, vec::Vec};
 use Mstd::{fs::{open,close,read,write,seek,OpenFlags},println,time::{TimeVal,sleep},
-    syscall::{sys_dbfs_commit,sys_dbfs_provision_uuid,sys_wp2_stats,sys_wp2_mode,sys_wp2_fsync}};
+    syscall::{sys_dbfs_commit,sys_dbfs_provision_uuid,sys_wp2_stats,sys_wp2_mode,sys_wp2_fsync,sys_dbfs_reserve,sys_dbfs_cancel,sys_wp2_no_ticket}};
 fn now()->usize { let t=TimeVal::now(); t.tv_sec*1_000_000+t.tv_usec }
 fn bad(s:&str,n:isize)->isize { println!("WP2 PERF FAIL {} {}",s,n); 1 }
 fn counters()->[isize;4] { [sys_wp2_stats(5),sys_wp2_stats(6),sys_wp2_stats(7),sys_wp2_stats(8)] }
@@ -17,7 +17,8 @@ fn main()->isize {
     let p=u32::from_be_bytes(cfg[2..6].try_into().unwrap()) as usize;
     let interval=u16::from_be_bytes(cfg[6..8].try_into().unwrap()) as usize;
     let seconds=u16::from_be_bytes(cfg[24..26].try_into().unwrap()) as usize;
-    let calibration=cfg[26]==1;
+    let calibration=cfg[26]==1; let reserve_cycle=cfg[27]==1;
+    if sys_wp2_no_ticket((cfg[28]==1) as usize)!=0 {return bad("ticket_mode",0);}
     if k==0 || k>64 || mode>2 || p==0 || p>131072 || seconds==0 {return bad("parameters",0);}
     if sys_dbfs_provision_uuid(cfg[8..24].as_ptr())!=0 || sys_wp2_mode(if mode==0 {0} else {1})!=0 {return bad("mode",0);}
     let old=vec![0x11u8;p]; let a=vec![0x55u8;p]; let b=vec![0xaau8;p];
@@ -39,6 +40,12 @@ fn main()->isize {
             if seek(f as usize,0,0)!=0 || write(f as usize,data)!=p as isize {return bad("write",f as isize);}
         }
         let cs=now();
+        if reserve_cycle {
+            let h=sys_dbfs_reserve(fds.as_ptr(),k,0);
+            if h<=0 {return bad("reserve",h);}
+            let r=sys_dbfs_cancel(h as usize);
+            if r!=0 {return bad("cancel",r);}
+        }
         if mode==2 {
             let ticket=sys_dbfs_commit(fds.as_ptr(),k,0); calls+=1;
             if ticket<=0 {return bad("group",ticket);}

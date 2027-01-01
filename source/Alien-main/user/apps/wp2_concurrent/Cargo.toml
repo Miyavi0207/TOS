@@ -1,0 +1,6 @@
+[package]
+name="wp2_concurrent"
+version="0.1.0"
+edition="2021"
+[dependencies]
+Mstd={path="../../userlib"}

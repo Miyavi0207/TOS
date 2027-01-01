@@ -48,7 +48,6 @@ extern "C" {
 pub fn trap_return() -> ! {
     signal_handler();
     interrupt_disable();
-    set_user_trap_entry();
     let trap_frame = current_trap_frame();
     let sstatues = trap_frame.get_status();
     let enable = sstatues.0.get_bit(5);
@@ -58,6 +57,9 @@ pub fn trap_return() -> ! {
     let trap_cx_ptr = current_task().unwrap().trap_frame_ptr();
     let user_satp = current_user_token();
     let restore_va = user_r as usize - user_v as usize + TRAMPOLINE;
+    // Install the user vector only after all task lookups are complete.
+    interrupt_disable();
+    set_user_trap_entry();
     unsafe {
         asm!(
         "fence.i",
@@ -239,13 +241,13 @@ pub fn user_trap_vector() {
     if spp == SPP::Supervisor {
         panic!("user_trap_vector: spp == SPP::Supervisor");
     }
+    set_kernel_trap_entry();
     {
         let task = current_task().expect("user_trap_vector: current_task is none");
         // update process statistics
         task.access_inner().update_user_mode_time();
         check_task_timer_expired();
     }
-    set_kernel_trap_entry();
     let cause = riscv::register::scause::read();
     let cause = cause.cause();
     cause.do_user_handle();

@@ -1,0 +1,45 @@
+{
+  "attempts": 1,
+  "batches": [
+    {
+      "commit_us": 1654832,
+      "finish_us": 1667884
+    },
+    {
+      "commit_us": 831781,
+      "finish_us": 2510814
+    },
+    {
+      "commit_us": 808477,
+      "finish_us": 3330264
+    }
+  ],
+  "block": 0,
+  "calibration": true,
+  "interval_ms": 0,
+  "k": 32,
+  "log_sha256": "23ba83b9873f43c07349ee33bbc447972aa82326afea95a5c715d6711f047c14",
+  "metrics": {
+    "bytes": 3226389,
+    "calls": 3,
+    "elapsed_us": 3330523,
+    "flush": 6,
+    "interval_ms": 0,
+    "k": 32,
+    "median_commit_us": 831781,
+    "mode": 2,
+    "n_tx_main_expected": 3,
+    "p": 4096,
+    "success": 3,
+    "tail": 0,
+    "tp_itt": 3.0,
+    "tx_attempts": 3,
+    "window_s": 1,
+    "writes": 111
+  },
+  "mode": 2,
+  "p": 4096,
+  "pass": true,
+  "uuid": "36baec8f7bba49419b8c94b0d95a8a42",
+  "window_s": 1
+}

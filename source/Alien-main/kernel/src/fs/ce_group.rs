@@ -80,6 +80,11 @@ pub fn sys_dbfs_group_commit(fds: *const u32, count: usize, flags: usize) -> Ali
     enabled()?;
     if flags != 0 { return Err(LinuxErrno::EINVAL.into()); }
     let inos = members(fds, count, false)?;
+    #[cfg(feature = "wp2_fault_test")]
+    if WP2_NO_TICKET.load(core::sync::atomic::Ordering::SeqCst) {
+        return dbfs2_adapter::dbfs_ce_test_no_ticket(&inos)
+            .map(|_| 1).map_err(|e| map_error(e).into());
+    }
     dbfs2_adapter::dbfs_ce_commit_v2(&inos).map(|t| t as isize).map_err(|e| map_error(e).into())
 }
 
@@ -147,5 +152,31 @@ pub fn sys_wp2_stats(selector: usize) -> AlienResult<isize> {
 pub fn sys_wp2_mode(mode: usize) -> AlienResult<isize> {
     if mode > 1 { return Err(LinuxErrno::EINVAL.into()); }
     dbfs2_adapter::dbfs_ce_set_enabled(mode == 1);
+    Ok(0)
+}
+#[cfg(feature = "wp2_fault_test")]
+static WP2_STOP_POINT: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+#[cfg(feature = "wp2_fault_test")]
+fn wp2_stop_hook(point: u8, ino: u64, seq: u64) {
+    if WP2_STOP_POINT.load(core::sync::atomic::Ordering::SeqCst) == point as usize {
+        println!("[wp2-hook] STOP point={} ino={} seq={}", point, ino, seq);
+        loop { core::hint::spin_loop(); }
+    }
+}
+#[cfg(feature = "wp2_fault_test")]
+#[syscall_func(2018)]
+pub fn sys_wp2_stop_at(point: usize) -> AlienResult<isize> {
+    if !matches!(point, 0 | 2 | 6 | 7) { return Err(LinuxErrno::EINVAL.into()); }
+    WP2_STOP_POINT.store(point, core::sync::atomic::Ordering::SeqCst);
+    dbfs2_adapter::dbfs_ce_set_hook(if point == 0 { None } else { Some(wp2_stop_hook) });
+    Ok(0)
+}
+#[cfg(feature = "wp2_fault_test")]
+static WP2_NO_TICKET: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+#[cfg(feature = "wp2_fault_test")]
+#[syscall_func(2019)]
+pub fn sys_wp2_no_ticket(enabled: usize) -> AlienResult<isize> {
+    if enabled > 1 { return Err(LinuxErrno::EINVAL.into()); }
+    WP2_NO_TICKET.store(enabled == 1, core::sync::atomic::Ordering::SeqCst);
     Ok(0)
 }

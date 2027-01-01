@@ -1,0 +1,18 @@
+{
+  "attempts": 1,
+  "block": 7,
+  "c": 2,
+  "disk_sha256": {
+    "db.img": "a41045a0fffbcdbfc8dabeb63b9f2d4e27d7dc9b6fb00867469167ea6c1ead89",
+    "selector.img": "42e9f1789aca59de7bcb6182e5c9895b07096d216c1e15848457dd6448f357dd",
+    "shadow.img": "080acf35a507ac9849cfcba47dc2ad83e01b75663a516279c8b9d243b719643e"
+  },
+  "k": 8,
+  "latencies": {},
+  "log_sha256": "6138b64b936faa607c9e05c320d76c8fd2110f1c806eb650efb66e4a155279b8",
+  "mode": 2,
+  "passed": false,
+  "uuid": "934995ab0fcf45acb52ffe87fffdbc28",
+  "window_s": 30,
+  "workers": {}
+}

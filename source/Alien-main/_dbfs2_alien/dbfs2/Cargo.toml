@@ -36,6 +36,7 @@ sli8k = []
 sli4k = []
 sli1k = []
 sli32k = []
+wp2_experiments = []
 
 [dev-dependencies]
 env_logger = "0.9.0"

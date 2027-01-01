@@ -331,3 +331,8 @@ pub fn wp2_device_counter(selector: usize) -> usize {
         _ => 0,
     }
 }
+
+#[cfg(feature = "wp2_experiments")]
+pub fn dbfs_ce_test_no_ticket(inos: &[u64]) -> dbfs2::DbfsResult<()> {
+    dbfs2::ce::ce_commit_group_no_ticket(inos)
+}

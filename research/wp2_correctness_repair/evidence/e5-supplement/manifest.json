@@ -1,0 +1,50 @@
+{
+  "app": "600f222e10b6c7c552807cac092b279df25c9807db750a7ef279cb4cff55203f",
+  "cases": [
+    {
+      "block": 2,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 2,
+      "mode": 1,
+      "p": 4096,
+      "uuid": "325231307d6940f9aa0f1a4ced6b26f1",
+      "window_s": 10
+    },
+    {
+      "block": 2,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 2,
+      "mode": 2,
+      "p": 4096,
+      "uuid": "c4c6d14a463f4643a5e2602e143ac407",
+      "window_s": 10
+    },
+    {
+      "block": 2,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 1,
+      "p": 32768,
+      "uuid": "00abb6ec2b5a43cebe24241690d1538e",
+      "window_s": 20
+    },
+    {
+      "block": 2,
+      "calibration": false,
+      "interval_ms": 0,
+      "k": 8,
+      "mode": 2,
+      "p": 32768,
+      "uuid": "ceb950ea284f4c57b825056b760ae4f7",
+      "window_s": 20
+    }
+  ],
+  "kernel": "39d0d3733de731fbb2bb42956e46dd493941d14b8e438792f6ab01faf510c7d1",
+  "original": "255570a9adcf852f5b52f99603433310cbe77a0edfd2aa30cfdb21133d93059d",
+  "runner": "f7aaa5c7037534e4f53cdb8c8334b36b8dbc4eedc227bf74024cc505e75b13c8",
+  "scope": "Supplementary pairs; original failures retained",
+  "selector": "f8bf65c12616997b987b926a51a976f64c84dae4d81698a6ed101a1db9081627"
+}

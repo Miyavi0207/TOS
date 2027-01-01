@@ -1,0 +1,10 @@
+{
+  "case": "C1",
+  "oracle": "OLD",
+  "repeat": 2,
+  "result": "PASS",
+  "shadow_sha256": "e02bb3e2d3ce20e1aceb1dec6dd14ec5fb3b1f1814f150cef1ca4864ed9dbdf6",
+  "stop_log_sha256": "c949391cbc4a9d6fbb837260b81cd97b3642178b26f6650f1f4ea328973e8176",
+  "target": 4111984371882262530,
+  "verify_log_sha256": "da015cac112b0b7e71a22a4f4ee72ccb94f345d7fafbc7c3ae8696c3dde9bb48"
+}

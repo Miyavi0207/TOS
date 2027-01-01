@@ -1,0 +1,443 @@
+/dev/shm/wp2m4-tools/pjdfstest/tests/chflags/00.t .......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/chflags/01.t .......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/chflags/02.t .......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/chflags/03.t .......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/chflags/04.t .......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/chflags/05.t .......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/chflags/06.t .......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/chflags/07.t .......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/chflags/08.t .......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/chflags/09.t .......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/chflags/10.t .......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/chflags/11.t .......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/chflags/12.t .......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/chflags/13.t .......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/chmod/00.t ............ 
+Failed 8/119 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/chmod/01.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/chmod/02.t ............ 
+Failed 1/5 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/chmod/03.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/chmod/04.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/chmod/05.t ............ 
+Failed 1/14 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/chmod/06.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/chmod/07.t ............ 
+Failed 4/25 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/chmod/08.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/chmod/09.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/chmod/10.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/chmod/11.t ............ 
+Failed 24/109 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/chmod/12.t ............ 
+Failed 6/14 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/chown/00.t ............ 
+Failed 259/1280 subtests 
+	(23 TODO tests unexpectedly succeeded)
+/dev/shm/wp2m4-tools/pjdfstest/tests/chown/01.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/chown/02.t ............ 
+Failed 2/10 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/chown/03.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/chown/04.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/chown/05.t ............ 
+Failed 2/18 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/chown/06.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/chown/07.t ............ 
+Failed 76/132 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/chown/08.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/chown/09.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/chown/10.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/ftruncate/00.t ........ 
+Failed 1/26 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/ftruncate/01.t ........ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/ftruncate/02.t ........ 
+Failed 1/5 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/ftruncate/03.t ........ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/ftruncate/04.t ........ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/ftruncate/05.t ........ 
+Failed 2/15 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/ftruncate/06.t ........ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/ftruncate/07.t ........ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/ftruncate/08.t ........ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/ftruncate/09.t ........ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/ftruncate/10.t ........ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/ftruncate/11.t ........ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/ftruncate/12.t ........ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/ftruncate/13.t ........ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/ftruncate/14.t ........ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/granular/00.t ......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/granular/01.t ......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/granular/02.t ......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/granular/03.t ......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/granular/04.t ......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/granular/05.t ......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/granular/06.t ......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/link/00.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/link/01.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/link/02.t ............. 
+Failed 2/10 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/link/03.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/link/04.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/link/05.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/link/06.t ............. 
+Failed 6/18 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/link/07.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/link/08.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/link/09.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/link/10.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/link/11.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/link/12.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/link/13.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/link/14.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/link/15.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/link/16.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/link/17.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mkdir/00.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mkdir/01.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mkdir/02.t ............ 
+Failed 1/3 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/mkdir/03.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mkdir/04.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mkdir/05.t ............ 
+Failed 2/12 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/mkdir/06.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mkdir/07.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mkdir/08.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mkdir/09.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mkdir/10.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mkdir/11.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mkdir/12.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mkfifo/00.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mkfifo/01.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mkfifo/02.t ........... 
+Failed 1/4 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/mkfifo/03.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mkfifo/04.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mkfifo/05.t ........... 
+Failed 2/12 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/mkfifo/06.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mkfifo/07.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mkfifo/08.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mkfifo/09.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mkfifo/10.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mkfifo/11.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mkfifo/12.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mknod/00.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mknod/01.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mknod/02.t ............ 
+Failed 3/12 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/mknod/03.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mknod/04.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mknod/05.t ............ 
+Failed 2/12 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/mknod/06.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mknod/07.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mknod/08.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mknod/09.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mknod/10.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/mknod/11.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/open/00.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/open/01.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/open/02.t ............. 
+Failed 1/4 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/open/03.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/open/04.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/open/05.t ............. 
+Failed 1/12 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/open/06.t ............. 
+Failed 24/144 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/open/07.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/open/08.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/open/09.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/open/10.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/open/11.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/open/12.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/open/13.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/open/14.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/open/15.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/open/16.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/open/17.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/open/18.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/open/19.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/open/20.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/open/21.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/open/22.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/open/23.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/open/24.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/open/25.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/open/26.t ............. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/posix_fallocate/00.t .. ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/00.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/01.t ........... 
+Failed 3/8 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/02.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/03.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/04.t ........... 
+Failed 6/18 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/05.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/06.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/07.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/08.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/09.t ........... 
+Failed 195/2353 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/10.t ........... 
+Failed 178/2099 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/11.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/12.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/13.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/14.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/15.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/16.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/17.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/18.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/19.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/20.t ........... 
+Failed 9/25 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/21.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/22.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/23.t ........... 
+Failed 11/42 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/24.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rmdir/00.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rmdir/01.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rmdir/02.t ............ 
+Failed 1/4 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/rmdir/03.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rmdir/04.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rmdir/05.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rmdir/06.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rmdir/07.t ............ 
+Failed 2/10 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/rmdir/08.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rmdir/09.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rmdir/10.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rmdir/11.t ............ 
+Failed 6/47 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/rmdir/12.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rmdir/13.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rmdir/14.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/rmdir/15.t ............ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/symlink/00.t .......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/symlink/01.t .......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/symlink/02.t .......... 
+Failed 1/7 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/symlink/03.t .......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/symlink/04.t .......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/symlink/05.t .......... 
+Failed 2/12 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/symlink/06.t .......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/symlink/07.t .......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/symlink/08.t .......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/symlink/09.t .......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/symlink/10.t .......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/symlink/11.t .......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/symlink/12.t .......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/truncate/00.t ......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/truncate/01.t ......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/truncate/02.t ......... 
+Failed 1/5 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/truncate/03.t ......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/truncate/04.t ......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/truncate/05.t ......... 
+Failed 2/15 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/truncate/06.t ......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/truncate/07.t ......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/truncate/08.t ......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/truncate/09.t ......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/truncate/10.t ......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/truncate/11.t ......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/truncate/12.t ......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/truncate/13.t ......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/truncate/14.t ......... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/unlink/00.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/unlink/01.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/unlink/02.t ........... 
+Failed 1/4 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/unlink/03.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/unlink/04.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/unlink/05.t ........... 
+Failed 2/10 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/unlink/06.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/unlink/07.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/unlink/08.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/unlink/09.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/unlink/10.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/unlink/11.t ........... 
+Failed 36/270 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/unlink/12.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/unlink/13.t ........... ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/unlink/14.t ........... 
+Failed 2/7 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/utimensat/00.t ........ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/utimensat/01.t ........ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/utimensat/02.t ........ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/utimensat/03.t ........ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/utimensat/04.t ........ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/utimensat/05.t ........ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/utimensat/06.t ........ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/utimensat/07.t ........ 
+Failed 7/17 subtests 
+/dev/shm/wp2m4-tools/pjdfstest/tests/utimensat/08.t ........ ok
+/dev/shm/wp2m4-tools/pjdfstest/tests/utimensat/09.t ........ ok
+
+Test Summary Report
+-------------------
+/dev/shm/wp2m4-tools/pjdfstest/tests/chmod/00.t          (Wstat: 0 Tests: 119 Failed: 8)
+  Failed tests:  87, 91, 95, 99, 103, 107, 113, 116
+/dev/shm/wp2m4-tools/pjdfstest/tests/chmod/02.t          (Wstat: 0 Tests: 5 Failed: 1)
+  Failed test:  5
+/dev/shm/wp2m4-tools/pjdfstest/tests/chmod/05.t          (Wstat: 0 Tests: 14 Failed: 1)
+  Failed test:  8
+/dev/shm/wp2m4-tools/pjdfstest/tests/chmod/07.t          (Wstat: 0 Tests: 25 Failed: 4)
+  Failed tests:  7, 10, 17, 20
+/dev/shm/wp2m4-tools/pjdfstest/tests/chmod/11.t          (Wstat: 0 Tests: 109 Failed: 24)
+  Failed tests:  4, 7, 12, 15, 20, 23, 28, 31, 36, 39, 44
+                47, 53, 56, 64, 66, 74, 76, 84, 86, 94
+                96, 104, 106
+/dev/shm/wp2m4-tools/pjdfstest/tests/chmod/12.t          (Wstat: 0 Tests: 14 Failed: 6)
+  Failed tests:  3-4, 7-8, 11-12
+/dev/shm/wp2m4-tools/pjdfstest/tests/chown/00.t          (Wstat: 0 Tests: 1280 Failed: 259)
+  Failed tests:  107-108, 118-120, 129-130, 137-138, 148-150
+                159-160, 167-168, 178-180, 189-190, 197-198
+                208-210, 219-220, 227-228, 238-240, 249-250
+                257-258, 268-270, 279-280, 287-288, 375
+                379, 385-386, 391-392, 401, 405, 412, 416
+                422-423, 428-429, 438, 442, 449, 453, 459-460
+                465-466, 475, 479, 486, 490, 496-497, 502-503
+                512, 516, 523, 527, 533-534, 539-540, 549
+                553, 560, 564, 570-571, 576-577, 586, 590
+                597-599, 601, 605, 611-615, 617-618, 623-624
+                633-635, 637, 641, 648-649, 652, 656, 662-664
+                668-669, 674-675, 684-685, 688, 692, 699-701
+                703, 707, 713-717, 719-720, 725-726, 735-737
+                739, 743, 750-752, 754, 758, 764-768, 770-771
+                776-777, 786-788, 790, 794, 801-803, 805
+                809, 815-819, 821-822, 827-828, 837-839
+                841, 845, 852-854, 856, 860, 866-870, 872-873
+                878-879, 888-890, 892, 896, 1148-1150, 1154-1156
+                1162-1164, 1169-1171, 1175-1177, 1183-1185
+                1190-1192, 1196-1198, 1204-1206, 1211-1213
+                1217-1219, 1225-1227, 1232-1234, 1238-1240
+                1246-1248, 1253-1255, 1259-1261, 1267-1269
+                1274-1276
+  TODO passed:   654, 671-672, 690, 1054, 1058, 1064, 1069
+                1073, 1079, 1084, 1088, 1094, 1099, 1103
+                1109, 1114, 1118, 1124, 1129, 1133, 1139
+                1144
+/dev/shm/wp2m4-tools/pjdfstest/tests/chown/02.t          (Wstat: 0 Tests: 10 Failed: 2)
+  Failed tests:  5, 10
+/dev/shm/wp2m4-tools/pjdfstest/tests/chown/05.t          (Wstat: 0 Tests: 18 Failed: 2)
+  Failed tests:  12-13
+/dev/shm/wp2m4-tools/pjdfstest/tests/chown/07.t          (Wstat: 0 Tests: 132 Failed: 76)
+  Failed tests:  6-9, 11-14, 19-22, 26-29, 31-34, 39-42
+                46-49, 51-54, 59-62, 66-69, 71-74, 79-82
+                86-89, 91-94, 99-102, 106-109, 111-114
+                119-122, 126-129
+/dev/shm/wp2m4-tools/pjdfstest/tests/ftruncate/00.t      (Wstat: 0 Tests: 26 Failed: 1)
+  Failed test:  24
+/dev/shm/wp2m4-tools/pjdfstest/tests/ftruncate/02.t      (Wstat: 0 Tests: 5 Failed: 1)
+  Failed test:  5
+/dev/shm/wp2m4-tools/pjdfstest/tests/ftruncate/05.t      (Wstat: 0 Tests: 15 Failed: 2)
+  Failed tests:  8, 10
+/dev/shm/wp2m4-tools/pjdfstest/tests/link/02.t           (Wstat: 0 Tests: 10 Failed: 2)
+  Failed tests:  8, 10
+/dev/shm/wp2m4-tools/pjdfstest/tests/link/06.t           (Wstat: 0 Tests: 18 Failed: 6)
+  Failed tests:  10-11, 14, 16-18
+/dev/shm/wp2m4-tools/pjdfstest/tests/mkdir/02.t          (Wstat: 0 Tests: 3 Failed: 1)
+  Failed test:  3
+/dev/shm/wp2m4-tools/pjdfstest/tests/mkdir/05.t          (Wstat: 0 Tests: 12 Failed: 2)
+  Failed tests:  7, 9
+/dev/shm/wp2m4-tools/pjdfstest/tests/mkfifo/02.t         (Wstat: 0 Tests: 4 Failed: 1)
+  Failed test:  4
+/dev/shm/wp2m4-tools/pjdfstest/tests/mkfifo/05.t         (Wstat: 0 Tests: 12 Failed: 2)
+  Failed tests:  7, 9
+/dev/shm/wp2m4-tools/pjdfstest/tests/mknod/02.t          (Wstat: 0 Tests: 12 Failed: 3)
+  Failed tests:  4, 8, 12
+/dev/shm/wp2m4-tools/pjdfstest/tests/mknod/05.t          (Wstat: 0 Tests: 12 Failed: 2)
+  Failed tests:  7, 9
+/dev/shm/wp2m4-tools/pjdfstest/tests/open/02.t           (Wstat: 0 Tests: 4 Failed: 1)
+  Failed test:  4
+/dev/shm/wp2m4-tools/pjdfstest/tests/open/05.t           (Wstat: 0 Tests: 12 Failed: 1)
+  Failed test:  7
+/dev/shm/wp2m4-tools/pjdfstest/tests/open/06.t           (Wstat: 0 Tests: 144 Failed: 24)
+  Failed tests:  78, 82, 86, 88, 90, 92, 94, 96, 98, 100
+                102, 104, 106, 108, 110, 126, 128, 130
+                132, 134, 136, 138, 140, 142
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/01.t         (Wstat: 0 Tests: 8 Failed: 3)
+  Failed tests:  6-8
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/04.t         (Wstat: 0 Tests: 18 Failed: 6)
+  Failed tests:  10-11, 14-16, 18
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/09.t         (Wstat: 0 Tests: 2353 Failed: 195)
+  Failed tests:  300-302, 304-305, 310-311, 316-317, 322-323
+                328-329, 334-335, 338, 342-344, 346-347
+                352-353, 358-359, 364-365, 370-371, 376-377
+                380, 674-676, 678-679, 684-685, 690-691
+                696-697, 702-703, 708-709, 712, 716-718
+                720-721, 726-727, 732-733, 738-739, 744-745
+                750-751, 754, 1048-1050, 1052-1053, 1058-1059
+                1064-1065, 1070-1071, 1076-1077, 1082-1083
+                1086, 1090-1092, 1094-1095, 1100-1101, 1106-1107
+                1112-1113, 1118-1119, 1124-1125, 1128, 1422-1424
+                1426-1427, 1432-1433, 1438-1439, 1444-1445
+                1450-1451, 1456-1457, 1460, 1464-1466, 1468-1469
+                1474-1475, 1480-1481, 1486-1487, 1492-1493
+                1498-1499, 1502, 1796-1798, 1800-1801, 1806-1807
+                1812-1813, 1818-1819, 1824-1825, 1830-1831
+                1834, 1838-1840, 1842-1843, 1848-1849, 1854-1855
+                1860-1861, 1866-1867, 1872-1873, 1876, 2170-2172
+                2174-2175, 2180-2181, 2186-2187, 2192-2193
+                2198-2199, 2204-2205, 2208, 2212-2214, 2216-2217
+                2222-2223, 2228-2229, 2234-2235, 2240-2241
+                2246-2247, 2250, 2351-2353
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/10.t         (Wstat: 0 Tests: 2099 Failed: 178)
+  Failed tests:  271-273, 277-278, 283-284, 289-290, 295-296
+                301-302, 305, 311-313, 317-318, 323-324
+                329-330, 335-336, 341-342, 345, 611-613
+                617-618, 623-624, 629-630, 635-636, 641-642
+                645, 651-653, 657-658, 663-664, 669-670
+                675-676, 681-682, 685, 951-953, 957-958
+                963-964, 969-970, 975-976, 981-982, 985
+                991-993, 997-998, 1003-1004, 1009-1010
+                1015-1016, 1021-1022, 1025, 1291-1293, 1297-1298
+                1303-1304, 1309-1310, 1315-1316, 1321-1322
+                1325, 1331-1333, 1337-1338, 1343-1344, 1349-1350
+                1355-1356, 1361-1362, 1365, 1631-1633, 1637-1638
+                1643-1644, 1649-1650, 1655-1656, 1661-1662
+                1665, 1671-1673, 1677-1678, 1683-1684, 1689-1690
+                1695-1696, 1701-1702, 1705, 1971-1973, 1977-1978
+                1983-1984, 1989-1990, 1995-1996, 2001-2002
+                2005, 2011-2013, 2017-2018, 2023-2024, 2029-2030
+                2035-2036, 2041-2042, 2045, 2084-2087, 2092-2095
+                2097, 2099
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/20.t         (Wstat: 0 Tests: 25 Failed: 9)
+  Failed tests:  4-5, 7, 10, 13, 16, 19, 22, 25
+/dev/shm/wp2m4-tools/pjdfstest/tests/rename/23.t         (Wstat: 0 Tests: 42 Failed: 11)
+  Failed tests:  6-7, 14-15, 22-23, 30-31, 38-39, 42
+/dev/shm/wp2m4-tools/pjdfstest/tests/rmdir/02.t          (Wstat: 0 Tests: 4 Failed: 1)
+  Failed test:  4
+/dev/shm/wp2m4-tools/pjdfstest/tests/rmdir/07.t          (Wstat: 0 Tests: 10 Failed: 2)
+  Failed tests:  6, 8
+/dev/shm/wp2m4-tools/pjdfstest/tests/rmdir/11.t          (Wstat: 0 Tests: 47 Failed: 6)
+  Failed tests:  36-38, 43-45
+/dev/shm/wp2m4-tools/pjdfstest/tests/symlink/02.t        (Wstat: 0 Tests: 7 Failed: 1)
+  Failed test:  5
+/dev/shm/wp2m4-tools/pjdfstest/tests/symlink/05.t        (Wstat: 0 Tests: 12 Failed: 2)
+  Failed tests:  7, 9
+/dev/shm/wp2m4-tools/pjdfstest/tests/truncate/02.t       (Wstat: 0 Tests: 5 Failed: 1)
+  Failed test:  5
+/dev/shm/wp2m4-tools/pjdfstest/tests/truncate/05.t       (Wstat: 0 Tests: 15 Failed: 2)
+  Failed tests:  8, 10
+/dev/shm/wp2m4-tools/pjdfstest/tests/unlink/02.t         (Wstat: 0 Tests: 4 Failed: 1)
+  Failed test:  4
+/dev/shm/wp2m4-tools/pjdfstest/tests/unlink/05.t         (Wstat: 0 Tests: 10 Failed: 2)
+  Failed tests:  6, 8
+/dev/shm/wp2m4-tools/pjdfstest/tests/unlink/11.t         (Wstat: 0 Tests: 270 Failed: 36)
+  Failed tests:  39-41, 46-48, 83-85, 90-92, 127-129, 134-136
+                171-173, 178-180, 215-217, 222-224, 259-261
+                266-268
+/dev/shm/wp2m4-tools/pjdfstest/tests/unlink/14.t         (Wstat: 0 Tests: 7 Failed: 2)
+  Failed tests:  4, 6
+/dev/shm/wp2m4-tools/pjdfstest/tests/utimensat/07.t      (Wstat: 0 Tests: 17 Failed: 7)
+  Failed tests:  5-7, 9-11, 15
+Files=238, Tests=8798, 235 wallclock secs ( 2.43 usr  0.55 sys + 46.60 cusr 56.08 csys = 105.66 CPU)
+Result: FAIL

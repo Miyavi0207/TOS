@@ -526,6 +526,8 @@ pub const HOOK_RECOVERY_BEFORE: u8 = 3;
 pub const HOOK_RECOVERY_PROBE: u8 = 4;
 /// F2：句柄已替换、代际已递增，仍持有 `COMMIT_LOCK`（裁决之前）。
 pub const HOOK_RECOVERY_AFTER_REPLACE: u8 = 5;
+pub const HOOK_GROUP_LOCKED: u8 = 6;
+pub const HOOK_GROUP_DURABLE: u8 = 7;
 
 /// 供 `reopen_dbfs` 在"替换句柄 + 递增代际"期间持有同一把提交锁。
 /// 锁序固定为 `COMMIT_LOCK → DB`：提交路径先用 `clone_db_gen` 取完句柄就放掉 DB 锁，
@@ -1038,6 +1040,7 @@ fn commit_epochs(
     );
     // 本代提交前的持久化事务编号：失败恢复时用它与磁盘上被选中的 meta 比较。
     let base_tx = db.tx_id();
+    if ticket.is_some() { fire_hook(HOOK_GROUP_LOCKED, epochs[0].ino, epochs[0].seq); }
     let tx = db.tx(true).map_err(|e| (DbfsError::from(e), base_tx))?;
     for epoch in epochs {
     let bucket = tx
@@ -1128,6 +1131,7 @@ fn commit_epochs(
     // `Tx::commit()` 内部已经是 PRE 屏障 → meta → COMMIT 屏障（M1.1–M1.4）。
     // 因此这里**不再调用 SYNC_HOOK**：多一次 FLUSH 是无意义屏障（用户明确要求）。
     tx.commit().map_err(|e| (DbfsError::from(e), base_tx))?;
+    if ticket.is_some() { fire_hook(HOOK_GROUP_DURABLE, epochs[0].ino, epochs[0].seq); }
     let phase_end = ce_ticks();
     record_phase(
         &CE_PHASE_COMMIT_TICKS,
@@ -2259,4 +2263,45 @@ mod metadata_guard_tests {
 /// Whether unmount would discard a pending data epoch.
 pub(crate) fn has_pending_epochs() -> bool {
     SLICES.lock().values().any(|s| s.open.is_some() || s.inflight.is_some() || s.committing.is_some())
+}
+
+/// Test-only group path for measuring the cost of the persistent ticket record.
+#[cfg(feature = "wp2_experiments")]
+pub fn ce_commit_group_no_ticket(inos: &[u64]) -> DbfsResult<()> {
+    if !enabled() || inos.is_empty() || inos.len() > 64 {
+        return Err(DbfsError::InvalidArgument);
+    }
+    let unique: BTreeSet<u64> = inos.iter().copied().collect();
+    if unique.len() != inos.len() { return Err(DbfsError::InvalidArgument); }
+    let mut closure = crate::write_gate::close()?;
+    let epochs: Vec<Epoch> = {
+        let mut table = SLICES.lock();
+        for ino in inos {
+            let st = table.get(ino).ok_or(DbfsError::FsyncBusy)?;
+            if st.frozen() || st.inflight.is_some() || st.committing.is_some() || st.open.is_none() {
+                return Err(DbfsError::FsyncBusy);
+            }
+        }
+        let mut epochs = Vec::new();
+        for ino in inos {
+            let st = table.get_mut(ino).unwrap();
+            let mut epoch = st.open.take().unwrap();
+            epoch.state = EpochState::Committing;
+            st.committing = Some(epoch.clone());
+            note_epoch_slots(st);
+            epochs.push(epoch);
+        }
+        epochs
+    };
+    match commit_epochs(&epochs, false, None) {
+        Ok(_) => {
+            for epoch in &epochs { finish_ok(epoch.ino, epoch.seq); }
+            Ok(())
+        }
+        Err((err, base_tx)) => {
+            if matches!(err, DbfsError::CommitOutcomeUnknown) { closure.mark_unknown(inos); }
+            for epoch in epochs { put_back_failed(epoch.ino, epoch, &err, base_tx); }
+            Err(err)
+        }
+    }
 }
