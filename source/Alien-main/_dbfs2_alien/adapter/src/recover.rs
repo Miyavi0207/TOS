@@ -419,3 +419,63 @@ pub fn probe_slice_now(ino: u64, si: u32) -> Option<Vec<u8>> {
     drop(db);
     out
 }
+
+/// Resolve a complete frozen group under one gate and one commit lock.
+/// This probe covers data epochs with nonempty slice evidence.
+pub fn recover_group(inos: &[u64], allow_flush: bool) -> Verdict {
+    let _gate = match dbfs2::recovery_close() {
+        Ok(g) => g,
+        Err(_) => return Verdict::Unknown,
+    };
+    let _lock = ce::lock_commit();
+    if !ce::unknown_group_matches(inos) { return Verdict::Unknown; }
+    let mut expectations = Vec::new();
+    for &ino in inos {
+        match ce::frozen_expectation(ino) {
+            Some(e) if !e.slices.is_empty() => expectations.push(e),
+            _ => return Verdict::Unknown,
+        }
+    }
+    let base = expectations[0].base_tx;
+    if expectations.iter().any(|e| e.base_tx != base) { return Verdict::Unknown; }
+    let inspect = || -> Option<(u64, bool)> {
+        let mut selected = None;
+        let mut all_match = true;
+        for (&ino, exp) in inos.iter().zip(expectations.iter()) {
+            let r = probe(ino, exp);
+            if r.struct_invalid || r.selected_slot < 0 || r.db_tx != r.selected_tx
+                || r.slice_total == 0 || selected.map_or(false, |tx| tx != r.selected_tx) {
+                return None;
+            }
+            selected = Some(r.selected_tx);
+            all_match &= r.slice_match == r.slice_total;
+        }
+        Some((selected?, all_match))
+    };
+    let (selected, all_match) = match inspect() {
+        Some(v) => v,
+        None => return Verdict::Unknown,
+    };
+    let durable_new = if selected == base && !all_match {
+        false
+    } else if selected > base && all_match {
+        if !jammdb::failinj::barrier_done() {
+            if !allow_flush { return Verdict::VisibleNewNotDurable; }
+            let dev = match get_dbfs_block_device() {
+                Some(d) => d,
+                None => return Verdict::Unknown,
+            };
+            ce::note_recovery_flush();
+            if dev.fsync().is_err() { return Verdict::Unknown; }
+            if inspect() != Some((selected, true)) { return Verdict::Unknown; }
+        }
+        true
+    } else {
+        return Verdict::Unknown;
+    };
+    if !reopen_db_locked(inos[0]) { return Verdict::Unknown; }
+    for &ino in inos {
+        if ce::resolve_unknown(ino, durable_new).is_err() { return Verdict::Unknown; }
+    }
+    if durable_new { Verdict::NewDurable } else { Verdict::Old }
+}

@@ -373,3 +373,6 @@ syscall!(sys_wp2_fsync, 82, usize);
 pub fn sys_wp2_stop_at(point: usize) -> isize { syscall(2018, [point, 0, 0, 0, 0, 0]) }
 
 syscall!(sys_wp2_no_ticket, 2019, usize);
+
+syscall!(sys_wp2_arm_unknown, 2020, usize, usize);
+syscall!(sys_wp2_recover_group, 2021, *const u32, usize, usize);

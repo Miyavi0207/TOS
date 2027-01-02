@@ -36,6 +36,7 @@ pub fn ktread_create(func: fn(), name: &str) -> AlienResult<()> {
     let k_stack_top = k_stack.top();
     let func_ptr = func as usize;
     let task = Task {
+        switch_ready: core::sync::atomic::AtomicBool::new(true),
         live_group_tasks: Arc::new(core::sync::atomic::AtomicUsize::new(1)),
         tid,
         kernel_stack: k_stack,

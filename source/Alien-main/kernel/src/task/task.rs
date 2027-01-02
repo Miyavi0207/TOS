@@ -52,6 +52,8 @@ type FdManager = MinimalManager<Arc<dyn File>>;
 
 #[derive(Debug)]
 pub struct Task {
+    /// True only after the previous hart has saved this task's context.
+    pub switch_ready: core::sync::atomic::AtomicBool,
     pub live_group_tasks: Arc<core::sync::atomic::AtomicUsize>,
     /// 任务的唯一标识
     pub tid: TidHandle,
@@ -1395,6 +1397,7 @@ impl Task {
         let cwd = vfs::system_root_fs();
 
         let process = Task {
+            switch_ready: core::sync::atomic::AtomicBool::new(true),
             live_group_tasks: Arc::new(core::sync::atomic::AtomicUsize::new(1)),
             tid,
             kernel_stack: k_stack,
@@ -1607,6 +1610,7 @@ impl Task {
             Arc::new(core::sync::atomic::AtomicUsize::new(1))
         };
         let task = Task {
+            switch_ready: core::sync::atomic::AtomicBool::new(true),
             live_group_tasks,
             tid,
             kernel_stack: k_stack,

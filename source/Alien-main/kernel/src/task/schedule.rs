@@ -26,6 +26,18 @@ pub fn run_task() -> ! {
     loop {
         let cpu = current_cpu();
         if let Some(task) = GLOBAL_TASK_MANAGER.pick_next_task() {
+            // A yielding task can be enqueued before __switch has saved its
+            // context. Only the old hart may publish it as ready after the
+            // switch returns to that hart's scheduler stack.
+            if task.inner().switch_ready.compare_exchange(
+                true, false, core::sync::atomic::Ordering::Acquire,
+                core::sync::atomic::Ordering::Relaxed
+            ).is_err() {
+                GLOBAL_TASK_MANAGER.add_task(task);
+                spin_loop();
+                continue;
+            }
+            let running = task.inner().clone();
             // update state to running
             task.inner().update_state(TaskState::Running);
             // get the process context
@@ -36,6 +48,7 @@ pub fn run_task() -> ! {
             // println!("hart {} switch to task {}", hart_id(),task.get_tid());
             drop(task);
             switch(cpu_context, context);
+            running.switch_ready.store(true, core::sync::atomic::Ordering::Release);
         } else {
             spin_loop();
         }

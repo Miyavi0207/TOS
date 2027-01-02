@@ -264,6 +264,7 @@ impl<'tx> Tx<'tx> {
         if !self.writable() {
             return Err(Error::ReadOnlyTx);
         }
+        crate::failinj::begin_write_transaction();
         let mut tx = self.inner.borrow_mut();
         let freelist = tx.freelist.clone();
         let mut freelist = freelist.borrow_mut();

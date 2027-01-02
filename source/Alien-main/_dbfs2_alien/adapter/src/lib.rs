@@ -63,7 +63,7 @@ pub use dbfs2::{
     dbfs_common_readdir, dbfs_common_rename, dbfs_common_rmdir, dbfs_common_unlink, DbfsAttr,
     DbfsDirEntry, DbfsFileType, DbfsPermission, DbfsTimeSpec,
 };
-pub use recover::{recover as dbfs_recover_unknown, Verdict as RecoveryVerdict};
+pub use recover::{recover as dbfs_recover_unknown, recover_group as dbfs_recover_group, Verdict as RecoveryVerdict};
 pub use recover::probe_slice_now as dbfs_probe_slice;
 
 // ── M2 CE 桥接（供 kernel 实验选择器调用）──

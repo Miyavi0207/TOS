@@ -126,3 +126,8 @@ pub fn mark_barrier_done() {
 pub fn barrier_done() -> bool {
     BARRIER_DONE.load(Ordering::SeqCst)
 }
+
+/// Discard evidence from a previous write transaction.
+pub(crate) fn begin_write_transaction() {
+    BARRIER_DONE.store(false, Ordering::SeqCst);
+}

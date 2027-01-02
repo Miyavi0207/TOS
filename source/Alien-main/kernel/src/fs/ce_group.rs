@@ -180,3 +180,19 @@ pub fn sys_wp2_no_ticket(enabled: usize) -> AlienResult<isize> {
     WP2_NO_TICKET.store(enabled == 1, core::sync::atomic::Ordering::SeqCst);
     Ok(0)
 }
+#[cfg(feature = "wp2_fault_test")]
+#[syscall_func(2020)]
+pub fn sys_wp2_arm_unknown(site: usize, model: usize) -> AlienResult<isize> {
+    if site > 2 || model > 2 || !dbfs2_adapter::dbfs_ce_arm_failure(site as u8, model as u8) {
+        return Err(LinuxErrno::EINVAL.into());
+    }
+    Ok(0)
+}
+
+#[cfg(feature = "wp2_fault_test")]
+#[syscall_func(2021)]
+pub fn sys_wp2_recover_group(fds: *const u32, count: usize, allow: usize) -> AlienResult<isize> {
+    if allow > 1 { return Err(LinuxErrno::EINVAL.into()); }
+    let inos = members(fds, count, false)?;
+    Ok(dbfs2_adapter::dbfs_recover_group(&inos, allow == 1) as isize)
+}

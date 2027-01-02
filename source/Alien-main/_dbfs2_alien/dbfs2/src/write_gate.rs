@@ -186,3 +186,10 @@ mod tests {
     }
 
 }
+
+pub(crate) fn unknown_matches(inos: &[u64]) -> bool {
+    let members = UNKNOWN_MEMBERS.lock();
+    !members.is_empty() && members.len() == inos.len()
+        && inos.iter().all(|ino| members.contains(ino))
+        && inos.iter().enumerate().all(|(i, ino)| !inos[..i].contains(ino))
+}

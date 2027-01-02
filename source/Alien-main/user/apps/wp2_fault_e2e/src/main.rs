@@ -58,6 +58,31 @@ fn main() -> isize {
         if next < 0 || write(next as usize, &new) != 4096 { println!("WP2 FAIL modify"); return 1; }
         fds[i] = next as u32;
     }
+    if mode == 9 {
+        if Mstd::syscall::sys_wp2_arm_unknown(site as usize, op as usize) != 0 {
+            println!("WP2 UNKNOWN FAIL arm"); return 1;
+        }
+        let commit = sys_dbfs_commit(fds.as_ptr(), k, 0);
+        if commit >= 0 { println!("WP2 UNKNOWN FAIL expected_error"); return 1; }
+        let partial = Mstd::syscall::sys_wp2_recover_group(fds.as_ptr(), k - 1, 0);
+        if partial != 3 { println!("WP2 UNKNOWN FAIL partial={}", partial); return 1; }
+        let first = Mstd::syscall::sys_wp2_recover_group(fds.as_ptr(), k, 0);
+        let final_v = Mstd::syscall::sys_wp2_recover_group(fds.as_ptr(), k, 1);
+        let expected_first = match (site, op) { (1, 2) => 0, (2, 1) => 1, _ => 2 };
+        let expected_final = if expected_first == 2 { 1 } else { 3 };
+        if first != expected_first || final_v != expected_final {
+            println!("WP2 UNKNOWN FAIL first={} final={} expected={}", first, final_v, expected_first); return 1;
+        }
+        if expected_first == 0 || first == 2 {
+            for &fd in &fds {
+                if Mstd::syscall::sys_wp2_fsync(fd as usize) != 0 {
+                    println!("WP2 UNKNOWN FAIL retry"); return 1;
+                }
+            }
+        }
+        println!("WP2 UNKNOWN PASS site={} model={} first={} final={}", site, op, first, final_v);
+        return 0;
+    }
     if mode == 0 {
         if sys_dbfs_test_fault(site as usize, op as usize, value as usize) != 0 {
             println!("WP2 FAIL arm"); return 1;

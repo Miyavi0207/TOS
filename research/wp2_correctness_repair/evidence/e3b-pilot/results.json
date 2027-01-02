@@ -1,0 +1,104 @@
+[
+  {
+    "error": "guest failed",
+    "k": 2,
+    "model": 2,
+    "repeat": 1,
+    "result": "FAIL",
+    "site": 1
+  },
+  {
+    "error": "guest failed",
+    "k": 4,
+    "model": 2,
+    "repeat": 1,
+    "result": "FAIL",
+    "site": 1
+  },
+  {
+    "error": "guest failed",
+    "k": 8,
+    "model": 2,
+    "repeat": 1,
+    "result": "FAIL",
+    "site": 1
+  },
+  {
+    "k": 2,
+    "log_sha256": "09cca042ce89ac02af27834ba8ce6bbbb67181c1a3ecab45c980074655108537",
+    "model": 1,
+    "repeat": 1,
+    "result": "PASS",
+    "site": 1,
+    "verdict": "WP2 UNKNOWN PASS site=1 model=1 first=2 final=1"
+  },
+  {
+    "k": 4,
+    "log_sha256": "9d9e6b217bedb60567159d3619b4e17d7a77360ff65d1d261facd2904f60837e",
+    "model": 1,
+    "repeat": 1,
+    "result": "PASS",
+    "site": 1,
+    "verdict": "WP2 UNKNOWN PASS site=1 model=1 first=2 final=1"
+  },
+  {
+    "k": 8,
+    "log_sha256": "13b350add84523f47fcf4dd0b8590b2787d4a818c2ece8161827059f4e4fcbc0",
+    "model": 1,
+    "repeat": 1,
+    "result": "PASS",
+    "site": 1,
+    "verdict": "WP2 UNKNOWN PASS site=1 model=1 first=2 final=1"
+  },
+  {
+    "k": 2,
+    "log_sha256": "5a21e4b9d8937122555741ee47691f8d64a0e813bd0a57d7fff8d0665a8c2cc3",
+    "model": 0,
+    "repeat": 1,
+    "result": "PASS",
+    "site": 2,
+    "verdict": "WP2 UNKNOWN PASS site=2 model=0 first=2 final=1"
+  },
+  {
+    "k": 4,
+    "log_sha256": "d42e73e87e5ebae755c8eb8df5d212e5c79c4bacd4e70cb71ec32fa376da8c46",
+    "model": 0,
+    "repeat": 1,
+    "result": "PASS",
+    "site": 2,
+    "verdict": "WP2 UNKNOWN PASS site=2 model=0 first=2 final=1"
+  },
+  {
+    "k": 8,
+    "log_sha256": "96de707ea3937688b8d29f99ba8182df2e8c7443e5e34f3054db268a252c42a6",
+    "model": 0,
+    "repeat": 1,
+    "result": "PASS",
+    "site": 2,
+    "verdict": "WP2 UNKNOWN PASS site=2 model=0 first=2 final=1"
+  },
+  {
+    "error": "guest failed",
+    "k": 2,
+    "model": 1,
+    "repeat": 1,
+    "result": "FAIL",
+    "site": 2
+  },
+  {
+    "error": "guest failed",
+    "k": 4,
+    "model": 1,
+    "repeat": 1,
+    "result": "FAIL",
+    "site": 2
+  },
+  {
+    "error": "guest failed",
+    "k": 8,
+    "model": 1,
+    "repeat": 1,
+    "result": "FAIL",
+    "site": 2
+  }
+]

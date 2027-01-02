@@ -149,6 +149,7 @@ pub static CE_PHASE_COMMIT_MAX: AtomicU64 = AtomicU64::new(0);
 /// 单调 epoch 序号：全局递增，用于"最老 epoch 优先提交"（D1）。
 static NEXT_SEQ: AtomicU64 = AtomicU64::new(1);
 
+#[cfg(not(feature = "wp2_no_phase"))]
 #[inline]
 fn ce_ticks() -> u64 {
     #[cfg(target_arch = "riscv64")]
@@ -165,6 +166,7 @@ fn ce_ticks() -> u64 {
     }
 }
 
+#[cfg(not(feature = "wp2_no_phase"))]
 #[inline]
 fn record_phase(sum: &AtomicU64, max: &AtomicU64, delta: u64) {
     sum.fetch_add(delta, Ordering::SeqCst);
@@ -1138,6 +1140,7 @@ fn commit_epochs(
         &CE_PHASE_COMMIT_MAX,
         phase_end.saturating_sub(phase_commit_start),
     );
+    #[cfg(not(feature = "wp2_no_phase"))]
     CE_PHASE_SAMPLES.fetch_add(1, Ordering::SeqCst);
     Ok(published)
 }
@@ -2305,3 +2308,15 @@ pub fn ce_commit_group_no_ticket(inos: &[u64]) -> DbfsResult<()> {
         }
     }
 }
+/// Check the complete frozen group while the recovery gate is held.
+pub fn unknown_group_matches(inos: &[u64]) -> bool {
+    crate::write_gate::unknown_matches(inos)
+}
+
+#[cfg(feature = "wp2_no_phase")]
+#[inline(always)]
+fn ce_ticks() -> u64 { 0 }
+
+#[cfg(feature = "wp2_no_phase")]
+#[inline(always)]
+fn record_phase(_: &AtomicU64, _: &AtomicU64, _: u64) {}
