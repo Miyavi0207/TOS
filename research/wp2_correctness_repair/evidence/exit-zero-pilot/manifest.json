@@ -1,0 +1,169 @@
+{
+  "app": "e5ff8f219412f2b90a12591acc63ed225e3ce88213651a2736453123dfb3a0a6",
+  "cases": [
+    {
+      "block": 1,
+      "c": 4,
+      "k": 8,
+      "mode": 1,
+      "uuid": "1128c7db0dc2449099f13cb599d52352",
+      "window_s": 10
+    },
+    {
+      "block": 1,
+      "c": 4,
+      "k": 8,
+      "mode": 2,
+      "uuid": "519475da3fdb40f399adfdf801d701d3",
+      "window_s": 10
+    },
+    {
+      "block": 1,
+      "c": 8,
+      "k": 8,
+      "mode": 1,
+      "uuid": "a9a4cd411b224fc3a533b33e9b60ff9c",
+      "window_s": 10
+    },
+    {
+      "block": 1,
+      "c": 8,
+      "k": 8,
+      "mode": 2,
+      "uuid": "f47153ff29f3472f92da212a73480aec",
+      "window_s": 10
+    },
+    {
+      "block": 2,
+      "c": 4,
+      "k": 8,
+      "mode": 1,
+      "uuid": "bbc6f073634a410ca3aa186382c594c6",
+      "window_s": 10
+    },
+    {
+      "block": 2,
+      "c": 4,
+      "k": 8,
+      "mode": 2,
+      "uuid": "aee0fb10b73a42a3ae9aa3b7b15fda27",
+      "window_s": 10
+    },
+    {
+      "block": 2,
+      "c": 8,
+      "k": 8,
+      "mode": 1,
+      "uuid": "40051bc3f81b444ca027ec1819d1e632",
+      "window_s": 10
+    },
+    {
+      "block": 2,
+      "c": 8,
+      "k": 8,
+      "mode": 2,
+      "uuid": "bbd7cde2409640df8d9fab1727689dd0",
+      "window_s": 10
+    },
+    {
+      "block": 3,
+      "c": 4,
+      "k": 8,
+      "mode": 1,
+      "uuid": "51d99970f55c4f698b394c822a96402e",
+      "window_s": 10
+    },
+    {
+      "block": 3,
+      "c": 4,
+      "k": 8,
+      "mode": 2,
+      "uuid": "ff157046a39a48a28fcd7dc5fe66d819",
+      "window_s": 10
+    },
+    {
+      "block": 3,
+      "c": 8,
+      "k": 8,
+      "mode": 1,
+      "uuid": "4cbdb3666954444e9f887980c527dc61",
+      "window_s": 10
+    },
+    {
+      "block": 3,
+      "c": 8,
+      "k": 8,
+      "mode": 2,
+      "uuid": "015263cc533b48879ce91433bd209745",
+      "window_s": 10
+    },
+    {
+      "block": 4,
+      "c": 4,
+      "k": 8,
+      "mode": 1,
+      "uuid": "a63d4dd3aeca49f0b0247784130e2507",
+      "window_s": 10
+    },
+    {
+      "block": 4,
+      "c": 4,
+      "k": 8,
+      "mode": 2,
+      "uuid": "589391627d8a48d6aed281c99a47557d",
+      "window_s": 10
+    },
+    {
+      "block": 4,
+      "c": 8,
+      "k": 8,
+      "mode": 1,
+      "uuid": "462f432cef954ac5b31a454c1a3d3a1a",
+      "window_s": 10
+    },
+    {
+      "block": 4,
+      "c": 8,
+      "k": 8,
+      "mode": 2,
+      "uuid": "7a00f18ff6314f8197fa1f22ba8b4f21",
+      "window_s": 10
+    },
+    {
+      "block": 5,
+      "c": 4,
+      "k": 8,
+      "mode": 1,
+      "uuid": "edd95c19fddb4a3aaa296e062fb575ec",
+      "window_s": 10
+    },
+    {
+      "block": 5,
+      "c": 4,
+      "k": 8,
+      "mode": 2,
+      "uuid": "c26dcf6fa20d41dda409b075b36a90e0",
+      "window_s": 10
+    },
+    {
+      "block": 5,
+      "c": 8,
+      "k": 8,
+      "mode": 1,
+      "uuid": "8dee3433975742cd82e21644219931dc",
+      "window_s": 10
+    },
+    {
+      "block": 5,
+      "c": 8,
+      "k": 8,
+      "mode": 2,
+      "uuid": "93b04560c6474e22ae5771dda3b3b7b4",
+      "window_s": 10
+    }
+  ],
+  "kernel": "d0893bb9484fe32703100de1d1cece3d4ad1ea1b3c37413fe7d97d09b13769b9",
+  "runner": "d0b8f51f054e5fc3bd0c360fc310032e78ffb2876390322311d353ea78cdee24",
+  "scope": "Exploratory scheduler exit regression",
+  "selector": "f8bf65c12616997b987b926a51a976f64c84dae4d81698a6ed101a1db9081627"
+}

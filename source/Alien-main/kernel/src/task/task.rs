@@ -280,7 +280,6 @@ impl Task {
                 let parent = parent.upgrade();
                 if let Some(parent) = parent {
                     parent.remove_child_by_tid(self.get_tid());
-                    assert_eq!(Arc::strong_count(&self), 1);
                 }
             }
         } else {
@@ -510,7 +509,9 @@ impl Task {
     }
 
     /// 通过用户地址空间中一个缓冲区的指针 `ptr` 和 缓冲区的长度 `len`，得到一组对用户地址空间中缓冲区的可变引用，每一组引用的长度为 4K
+    #[track_caller]
     pub fn transfer_buffer<T: Debug>(&self, ptr: *const T, len: usize) -> Vec<&'static mut [T]> {
+        if len == 0 { return Vec::new(); }
         // we need check the ptr and len before transfer indeed
         let mut start = ptr as usize;
         let end = start + len;
@@ -825,6 +826,7 @@ impl TaskInner {
     }
 
     /// 将在进程的虚拟空间中的一段缓冲区的首地址 `ptr` 和 长度 `len` 转换为 实地址下的一组页
+    #[track_caller]
     pub fn transfer_buffer<T: Debug>(
         &mut self,
         ptr: *const T,

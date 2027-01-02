@@ -366,15 +366,6 @@ pub fn wait4(pid: isize, exit_code: *mut i32, options: u32, _rusage: *const u8) 
         let res = task.check_child(pid);
         if let Some(index) = res {
             let child = task.remove_child(index);
-            assert_eq!(
-                Arc::strong_count(&child),
-                1,
-                "Father is [{}-{}], wait task is [{}-{}]",
-                task.get_pid(),
-                task.get_tid(),
-                child.get_pid(),
-                child.get_tid()
-            );
             if !exit_code.is_null() {
                 let exit_code_ref = task.transfer_raw_ptr(exit_code);
                 *exit_code_ref = child.exit_code();

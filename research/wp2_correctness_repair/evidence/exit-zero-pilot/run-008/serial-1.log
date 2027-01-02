@@ -1,0 +1,693 @@
+
+OpenSBI v1.8
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : riscv-virtio,qemu
+Platform Features           : medeleg
+Platform HART Count         : 4
+Platform HART Protection    : pmp
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 10000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : syscon-reboot
+Platform Shutdown Device    : syscon-poweroff
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 357 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 101 KB
+Firmware Heap Offset        : 0x4d000
+Firmware Heap Size          : 49 KB (total), 0 KB (reserved), 12 KB (used), 35 KB (free)
+Firmware Scratch Size       : 4096 B (total), 1464 B (used), 2632 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : ipi,pmu,srst,sse,hsm,rfnc,fwft,time,base,legacy,dbcn,dbtr
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0*,1*,2*,3*
+Domain0 Region00            : 0x0000000080040000-0x000000008005ffff M: (F,R,W) S/U: ()
+Domain0 Region01            : 0x0000000080000000-0x000000008003ffff M: (F,R,X) S/U: ()
+Domain0 Region02            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region03            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region04            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x00000000bfe00000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imafdch
+Boot HART ISA Extensions    : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count         : 16
+Boot HART PMP Granularity   : 2 bits
+Boot HART PMP Address Bits  : 54
+Boot HART MHPM Info         : 16 (0x0007fff8)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000001666
+Boot HART MEDELEG           : 0x0000000000f4b509
+[0] 
+     _      _   _
+    / \    | | (_)   ___   _ __
+   / _ \   | | | |  / _ \ | '_ \
+  / ___ \  | | | | |  __/ | | | |
+ /_/   \_\ |_| |_|  \___| |_| |_|
+
+[0] Init logger None
+[0] Boot hart 0
+[0] This is a device tree representation of a riscv-virtio,qemu machine
+SMP:    4
+Memory: 0x80000000..0xc0000000
+PLIC:   0xc000000..0xc600000
+CLINT:  0x2000000..0x2010000
+Initrd: Some(
+    0xa0200000..0xa0208f6a,
+)
+Bootargs: Some("rdinit=/init")
+[0] Page start:0x873d3,end:0xc0000,count:0x38c2d
+[0] Bitmap manage 232485 pages using 8 pages
+[0] Frame allocator init success
+[0] Relocate initrd data to 0x00000000873db000
+[0] Talloc allocator init success
+[0] kernel text:          0x80200000-0x802ed000
+[0] kernel rodata:        0x802ed000-0x8038d000
+[0] kernel init_array:    0x8038d000-0x8038d4d0
+[0] kernel data:          0x8038d000-0x803d2000
+[0] kernel bss:           0x803d2000-0x873d3000
+[0] kernel heap:          0x873d3000-0xc0000000
+[0] map mmio: 0x100000-0x102000
+[0] map mmio: 0x2000000-0x2010000
+[0] map mmio: 0xc000000-0xc210000
+[0] map mmio: 0x10000000-0x10009000
+[0] map mmio: 0x30000000-0x40000000
+[0] Build kernel address space success
+[0] Activate paging mode success
+[0] Init qemu plic success
+[0] Init rtc, base_addr:0x101000, irq:11
+[0] PLIC enable irq 11 for hart 0, priority 1
+[0] Init rtc success, current time: "2027-01-02 08:54:31"
+[0] Init uart, base_addr:0x10000000,irq:10
+[0] PLIC enable irq 10 for hart 0, priority 1
+[0] Init uart success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10008000,irq:8
+[0] Block device size is 128MB
+[0] [blk] backend=sda state=ReadyVerified cap_sectors=262144 cap_verified=true
+[0] PLIC enable irq 8 for hart 0, priority 1
+[0] Init block device success
+[0] [virtio-blk] device_features=0x31006ed4 flush_offered=true (offered, NOT negotiated)
+[0] Init block device, base_addr:0x10007000,irq:7
+[0] Block device size is 16MB
+[0] PLIC enable irq 7 for hart 0, priority 1
+[0] Init block device success
+[0] Init dbfs block device (persistent virtio-blk) success
+[0] register fs success
+[0] ramfs init success
+[0] procfs init success
+[0] devfs init success
+[0] sysfs init success
+[0] pipefs init success
+[0] [dbfs] step1: lookup /dev/dbfs ...
+[0] [dbfs] step2: /dev/dbfs FOUND
+[0] [dbfs] step3: got dev inode, i_mount ...
+[0] [dbfs] step4: i_mount OK
+[0] [dbfs] step5: mounted at /dbfs
+[0] mount fs success
+drwxr-xr-x      4KB root 
+drwxr-xr-x      4KB var 
+drwxr-xr-x      4KB etc 
+drwxr-xr-x      4KB dev 
+drwxr-xr-x      4KB proc 
+drwxr-xr-x      4KB sys 
+drwxrwxrwx      4KB tmp 
+drwxr-xr-x      4KB tests 
+drwxr-xr-x      4KB dbfs 
+[0] [initrd] importing tests/init
+[0] [initrd] importing tests/wp2.cfg
+[0] Initrd populate success
+[0] Init filesystem success
+[0] ++++ setup interrupt ++++
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] [blk-irq] #1 ack=true woke=false irq_enter=1 irq_wake=0 in_flight=0
+[0] ++++ setup interrupt done, enable:true ++++
+[0] [ce-default] enabled=true
+[0] [blk-irq] #2 ack=true woke=false irq_enter=2 irq_wake=0 in_flight=0
+[0] [blk-irq] #3 ack=true woke=false irq_enter=3 irq_wake=0 in_flight=0
+[0] [blk-irq] #4 ack=true woke=false irq_enter=4 irq_wake=0 in_flight=0
+[0] [blk-irq] #5 ack=true woke=false irq_enter=5 irq_wake=0 in_flight=0
+[0] [blk-irq] #6 ack=true woke=false irq_enter=6 irq_wake=0 in_flight=0
+[0] [blk-irq] #7 ack=true woke=false irq_enter=7 irq_wake=0 in_flight=0
+[0] [blk-irq] #8 ack=true woke=false irq_enter=8 irq_wake=0 in_flight=0
+[0] Init task success
+[0] Begin run task...
+[3] ++++ setup interrupt ++++
+[1] ++++ setup interrupt ++++
+[2] ++++ setup interrupt ++++
+[0] kthread_init start...
+[1] ++++ setup interrupt done, enable:true ++++
+[2] ++++ setup interrupt done, enable:true ++++
+[3] ++++ setup interrupt done, enable:true ++++
+[1] hart 1 start
+[2] hart 2 start
+[3] hart 3 start
+[1] Begin run task...
+[2] Begin run task...
+[3] Begin run task...
+[0] [blk-irq] #2 ack=true woke=false irq_enter=2 irq_wake=0 in_flight=0
+[0] [blk-irq] #3 ack=true woke=false irq_enter=3 irq_wake=0 in_flight=0
+[0] [blk-irq] #4 ack=true woke=false irq_enter=4 irq_wake=0 in_flight=0
+[0] [blk-irq] #5 ack=true woke=false irq_enter=5 irq_wake=0 in_flight=0
+[0] [blk-irq] #6 ack=true woke=false irq_enter=6 irq_wake=0 in_flight=0
+[0] [blk-irq] #7 ack=true woke=false irq_enter=7 irq_wake=0 in_flight=0
+[0] [blk-irq] #8 ack=true woke=false irq_enter=8 irq_wake=0 in_flight=0
+WP2 CWLAT id=0 i=0 us=114055
+WP2 CWLAT id=0 i=1 us=18222
+WP2 CWLAT id=0 i=2 us=14456
+WP2 CWLAT id=0 i=3 us=129147
+WP2 CWLAT id=0 i=4 us=21937
+WP2 CWLAT id=0 i=5 us=16294
+WP2 CWLAT id=0 i=6 us=17486
+WP2 CWLAT id=0 i=7 us=17757
+WP2 CWLAT id=0 i=8 us=17579
+WP2 CWLAT id=0 i=9 us=41872
+WP2 CWLAT id=0 i=10 us=15871
+WP2 CWLAT id=0 i=11 us=20616
+WP2 CWLAT id=0 i=12 us=21630
+WP2 CWLAT id=0 i=13 us=63369
+WP2 CWLAT id=0 i=14 us=18602
+WP2 CWLAT id=0 i=15 us=19007
+WP2 CWLAT id=0 i=16 us=27020
+WP2 CWLAT id=0 i=17 us=33184
+WP2 CWLAT id=0 i=18 us=32846
+WP2 CWLAT id=0 i=19 us=56368
+WP2 CWLAT id=0 i=20 us=17716
+WP2 CWLAT id=0 i=21 us=18242
+WP2 CWLAT id=0 i=22 us=15891
+WP2 CWLAT id=0 i=23 us=49685
+WP2 CWLAT id=0 i=24 us=19778
+WP2 CWLAT id=0 i=25 us=27632
+WP2 CWLAT id=0 i=26 us=17185
+WP2 CWLAT id=0 i=27 us=34636
+WP2 CWLAT id=0 i=28 us=38500
+WP2 CWLAT id=0 i=29 us=16051
+WP2 CWLAT id=0 i=30 us=17401
+WP2 CWLAT id=0 i=31 us=21918
+WP2 CWLAT id=0 i=32 us=20118
+WP2 CWLAT id=0 i=33 us=18631
+WP2 CWLAT id=0 i=34 us=15100
+WP2 CWLAT id=0 i=35 us=37862
+WP2 CWLAT id=0 i=36 us=15594
+WP2 CWLAT id=0 i=37 us=36568
+WP2 CWLAT id=0 i=38 us=20049
+WP2 CWLAT id=0 i=39 us=33006
+WP2 CWLAT id=0 i=40 us=37716
+WP2 CWLAT id=0 i=41 us=29529
+WP2 CWLAT id=0 i=42 us=30881
+WP2 CWLAT id=0 i=43 us=51493
+WP2 CWLAT id=0 i=44 us=53399
+WP2 CWLAT id=0 i=45 us=29955
+WP2 CWLAT id=0 i=46 us=36997
+WP2 CWLAT id=0 i=47 us=49003
+WP2 CWLAT id=0 i=48 us=18000
+WP2 CWLAT id=0 i=49 us=18676
+WP2 CWLAT id=0 i=50 us=16160
+WP2 CWLAT id=0 i=51 us=38722
+WP2 CWLAT id=0 i=52 us=17051
+WP2 CWLAT id=0 i=53 us=32057
+WP2 CWLAT id=0 i=54 us=56404
+WP2 CWLAT id=0 i=55 us=15367
+WP2 CWLAT id=0 i=56 us=17454
+WP2 CWLAT id=0 i=57 us=18147
+WP2 CWLAT id=0 i=58 us=15381
+WP2 CWLAT id=0 i=59 us=15828
+WP2 CWLAT id=0 i=60 us=35808
+WP2 CWLAT id=0 i=61 us=17634
+WP2 CWLAT id=0 i=62 us=18249
+WP2 CWLAT id=0 i=63 us=19395
+WP2 CWLAT id=0 i=64 us=19616
+WP2 CWLAT id=0 i=65 us=17814
+WP2 CWLAT id=0 i=66 us=15148
+WP2 CWLAT id=0 i=67 us=18737
+WP2 CWLAT id=0 i=68 us=15991
+WP2 CWLAT id=0 i=69 us=15431
+WP2 CWLAT id=0 i=70 us=17442
+WP2 CWLAT id=0 i=71 us=15517
+WP2 CWLAT id=0 i=72 us=18912
+WP2 CWLAT id=0 i=73 us=30468
+WP2 CWLAT id=0 i=74 us=15586
+WP2 CWLAT id=0 i=75 us=38358
+WP2 CWLAT id=0 i=76 us=16960
+WP2 CWLAT id=0 i=77 us=39640
+WP2 CWLAT id=0 i=78 us=16316
+WP2 CWLAT id=0 i=79 us=19050
+WP2 CWLAT id=0 i=80 us=33551
+WP2 CWLAT id=0 i=81 us=17705
+WP2 CWLAT id=0 i=82 us=56862
+WP2 CWLAT id=0 i=83 us=19648
+WP2 CWLAT id=0 i=84 us=16582
+WP2 CWLAT id=0 i=85 us=20888
+WP2 CWLAT id=0 i=86 us=14990
+WP2 CWLAT id=0 i=87 us=16681
+WP2 CWLAT id=0 i=88 us=13788
+WP2 CWLAT id=0 i=89 us=15791
+WP2 CWLAT id=0 i=90 us=17156
+WP2 CWLAT id=0 i=91 us=34127
+WP2 CWLAT id=0 i=92 us=38522
+WP2 CWLAT id=0 i=93 us=39035
+WP2 CWLAT id=0 i=94 us=35138
+WP2 CWLAT id=0 i=95 us=20043
+WP2 CWLAT id=0 i=96 us=22258
+WP2 CWLAT id=0 i=97 us=19212
+WP2 CWLAT id=0 i=98 us=74862
+WP2 CWLAT id=0 i=99 us=55390
+WP2 CWLAT id=0 i=100 us=19969
+WP2 CWLAT id=0 i=101 us=19524
+WP2 CWLAT id=0 i=102 us=22630
+WP2 CWLAT id=0 i=103 us=69196
+WP2 CWLAT id=0 i=104 us=19465
+WP2 CWLAT id=0 i=105 us=16612
+WP2 CWLAT id=0 i=106 us=20384
+WP2 CWLAT id=0 i=107 us=18824
+WP2 CWLAT id=0 i=108 us=17719
+WP2 CWLAT id=0 i=109 us=19569
+WP2 CWLAT id=0 i=110 us=19300
+WP2 CWLAT id=0 i=111 us=19658
+WP2 CWLAT id=0 i=112 us=21221
+WP2 CWLAT id=0 i=113 us=53019
+WP2 CWLAT id=0 i=114 us=22949
+WP2 CWLAT id=0 i=115 us=25543
+WP2 CWLAT id=0 i=116 us=17923
+WP2 CWLAT id=0 i=117 us=31780
+WP2 CWLAT id=0 i=118 us=49785
+WP2 CWLAT id=0 i=119 us=20488
+WP2 CWLAT id=0 i=120 us=20431
+WP2 CWLAT id=0 i=121 us=18674
+WP2 CWLAT id=0 i=122 us=21371
+WP2 CWLAT id=0 i=123 us=21463
+WP2 CWLAT id=0 i=124 us=22270
+WP2 CWLAT id=0 i=125 us=18702
+WP2 CWLAT id=0 i=126 us=20300
+WP2 CWLAT id=0 i=127 us=43235
+WP2 CWLAT id=0 i=128 us=40412
+WP2 CWLAT id=0 i=129 us=46330
+WP2 CWLAT id=0 i=130 us=17687
+WP2 CWLAT id=0 i=131 us=16707
+WP2 CWLAT id=0 i=132 us=21216
+WP2 CWLAT id=0 i=133 us=18340
+WP2 CWLAT id=0 i=134 us=18224
+WP2 CWLAT id=0 i=135 us=19568
+WP2 CWLAT id=0 i=136 us=16868
+WP2 CWLAT id=0 i=137 us=23188
+WP2 CWLAT id=0 i=138 us=18957
+WP2 CWLAT id=0 i=139 us=36104
+WP2 CWLAT id=0 i=140 us=17647
+WP2 CWLAT id=0 i=141 us=18457
+WP2 CWLAT id=0 i=142 us=17838
+WP2 CWLAT id=0 i=143 us=23382
+WP2 CWLAT id=0 i=144 us=19167
+WP2 CWLAT id=0 i=145 us=17407
+WP2 CWLAT id=0 i=146 us=19592
+WP2 CWLAT id=0 i=147 us=85656
+WP2 CWLAT id=0 i=148 us=41898
+WP2 CWLAT id=0 i=149 us=21271
+WP2 CWLAT id=0 i=150 us=34947
+WP2 CWLAT id=0 i=151 us=38398
+WP2 CWLAT id=0 i=152 us=32957
+WP2 CWLAT id=0 i=153 us=16766
+WP2 CWORK id=0 bg=0 success=154 rejected=392 total=155
+WP2 CWLAT id=1 i=0 us=147115
+WP2 CWLAT id=1 i=1 us=17825
+WP2 CWLAT id=1 i=2 us=28880
+WP2 CWLAT id=1 i=3 us=26818
+WP2 CWLAT id=1 i=4 us=18244
+WP2 CWLAT id=1 i=5 us=16823
+WP2 CWLAT id=1 i=6 us=19024
+WP2 CWLAT id=1 i=7 us=17925
+WP2 CWLAT id=1 i=8 us=20050
+WP2 CWLAT id=1 i=9 us=23434
+WP2 CWLAT id=1 i=10 us=19549
+WP2 CWLAT id=1 i=11 us=16031
+WP2 CWLAT id=1 i=12 us=17177
+WP2 CWLAT id=1 i=13 us=18579
+WP2 CWLAT id=1 i=14 us=16196
+WP2 CWLAT id=1 i=15 us=23515
+WP2 CWLAT id=1 i=16 us=18767
+WP2 CWLAT id=1 i=17 us=16822
+WP2 CWLAT id=1 i=18 us=16529
+WP2 CWLAT id=1 i=19 us=65782
+WP2 CWLAT id=1 i=20 us=17680
+WP2 CWLAT id=1 i=21 us=16973
+WP2 CWLAT id=1 i=22 us=15524
+WP2 CWLAT id=1 i=23 us=34472
+WP2 CWLAT id=1 i=24 us=16099
+WP2 CWLAT id=1 i=25 us=35483
+WP2 CWLAT id=1 i=26 us=31374
+WP2 CWLAT id=1 i=27 us=31783
+WP2 CWLAT id=1 i=28 us=32290
+WP2 CWLAT id=1 i=29 us=57415
+WP2 CWLAT id=1 i=30 us=36295
+WP2 CWLAT id=1 i=31 us=40452
+WP2 CWLAT id=1 i=32 us=17884
+WP2 CWLAT id=1 i=33 us=16203
+WP2 CWLAT id=1 i=34 us=16152
+WP2 CWLAT id=1 i=35 us=37249
+WP2 CWLAT id=1 i=36 us=33043
+WP2 CWLAT id=1 i=37 us=35225
+WP2 CWLAT id=1 i=38 us=17380
+WP2 CWLAT id=1 i=39 us=15377
+WP2 CWLAT id=1 i=40 us=14523
+WP2 CWLAT id=1 i=41 us=15710
+WP2 CWLAT id=1 i=42 us=18816
+WP2 CWLAT id=1 i=43 us=15661
+WP2 CWLAT id=1 i=44 us=50982
+WP2 CWLAT id=1 i=45 us=31418
+WP2 CWLAT id=1 i=46 us=34456
+WP2 CWLAT id=1 i=47 us=16946
+WP2 CWLAT id=1 i=48 us=16313
+WP2 CWLAT id=1 i=49 us=18248
+WP2 CWLAT id=1 i=50 us=37576
+WP2 CWLAT id=1 i=51 us=38001
+WP2 CWLAT id=1 i=52 us=18144
+WP2 CWLAT id=1 i=53 us=17347
+WP2 CWLAT id=1 i=54 us=16746
+WP2 CWLAT id=1 i=55 us=17795
+WP2 CWLAT id=1 i=56 us=15602
+WP2 CWLAT id=1 i=57 us=16516
+WP2 CWLAT id=1 i=58 us=15902
+WP2 CWLAT id=1 i=59 us=41074
+WP2 CWLAT id=1 i=60 us=14436
+WP2 CWLAT id=1 i=61 us=16795
+WP2 CWLAT id=1 i=62 us=33945
+WP2 CWLAT id=1 i=63 us=16119
+WP2 CWLAT id=1 i=64 us=35589
+WP2 CWLAT id=1 i=65 us=14639
+WP2 CWLAT id=1 i=66 us=44123
+WP2 CWLAT id=1 i=67 us=17747
+WP2 CWLAT id=1 i=68 us=14960
+WP2 CWLAT id=1 i=69 us=35118
+WP2 CWLAT id=1 i=70 us=18810
+WP2 CWLAT id=1 i=71 us=17008
+WP2 CWLAT id=1 i=72 us=16383
+WP2 CWLAT id=1 i=73 us=54270
+WP2 CWLAT id=1 i=74 us=15056
+WP2 CWLAT id=1 i=75 us=14486
+WP2 CWLAT id=1 i=76 us=15210
+WP2 CWLAT id=1 i=77 us=16739
+WP2 CWLAT id=1 i=78 us=36114
+WP2 CWLAT id=1 i=79 us=16887
+WP2 CWLAT id=1 i=80 us=34932
+WP2 CWLAT id=1 i=81 us=15288
+WP2 CWLAT id=1 i=82 us=15216
+WP2 CWLAT id=1 i=83 us=14834
+WP2 CWLAT id=1 i=84 us=20341
+WP2 CWLAT id=1 i=85 us=19173
+WP2 CWLAT id=1 i=86 us=16553
+WP2 CWLAT id=1 i=87 us=14590
+WP2 CWLAT id=1 i=88 us=18363
+WP2 CWLAT id=1 i=89 us=16028
+WP2 CWLAT id=1 i=90 us=19104
+WP2 CWLAT id=1 i=91 us=15022
+WP2 CWLAT id=1 i=92 us=34715
+WP2 CWLAT id=1 i=93 us=31268
+WP2 CWLAT id=1 i=94 us=56679
+WP2 CWLAT id=1 i=95 us=39339
+WP2 CWLAT id=1 i=96 us=19998
+WP2 CWLAT id=1 i=97 us=33971
+WP2 CWLAT id=1 i=98 us=22730
+WP2 CWLAT id=1 i=99 us=18736
+WP2 CWLAT id=1 i=100 us=17156
+WP2 CWLAT id=1 i=101 us=42036
+WP2 CWLAT id=1 i=102 us=39958
+WP2 CWLAT id=1 i=103 us=42452
+WP2 CWLAT id=1 i=104 us=17502
+WP2 CWLAT id=1 i=105 us=20922
+WP2 CWLAT id=1 i=106 us=32242
+WP2 CWLAT id=1 i=107 us=62712
+WP2 CWLAT id=1 i=108 us=36296
+WP2 CWLAT id=1 i=109 us=18748
+WP2 CWLAT id=1 i=110 us=19821
+WP2 CWLAT id=1 i=111 us=37163
+WP2 CWLAT id=1 i=112 us=20804
+WP2 CWLAT id=1 i=113 us=41101
+WP2 CWLAT id=1 i=114 us=26759
+WP2 CWLAT id=1 i=115 us=43412
+WP2 CWLAT id=1 i=116 us=48738
+WP2 CWLAT id=1 i=117 us=20891
+WP2 CWLAT id=1 i=118 us=19062
+WP2 CWLAT id=1 i=119 us=18480
+WP2 CWLAT id=1 i=120 us=21644
+WP2 CWLAT id=1 i=121 us=21937
+WP2 CWLAT id=1 i=122 us=17473
+WP2 CWLAT id=1 i=123 us=22347
+WP2 CWLAT id=1 i=124 us=25836
+WP2 CWLAT id=1 i=125 us=40528
+WP2 CWLAT id=1 i=126 us=36831
+WP2 CWLAT id=1 i=127 us=18731
+WP2 CWLAT id=1 i=128 us=43805
+WP2 CWLAT id=1 i=129 us=21836
+WP2 CWLAT id=1 i=130 us=37324
+WP2 CWLAT id=1 i=131 us=31120
+WP2 CWLAT id=1 i=132 us=21085
+WP2 CWLAT id=1 i=133 us=39619
+WP2 CWLAT id=1 i=134 us=39461
+WP2 CWLAT id=1 i=135 us=18377
+WP2 CWLAT id=1 i=136 us=18780
+WP2 CWLAT id=1 i=137 us=17936
+WP2 CWLAT id=1 i=138 us=18570
+WP2 CWLAT id=1 i=139 us=36191
+WP2 CWLAT id=1 i=140 us=19787
+WP2 CWLAT id=1 i=141 us=18475
+WP2 CWLAT id=1 i=142 us=38919
+WP2 CWLAT id=1 i=143 us=40274
+WP2 CWLAT id=1 i=144 us=18784
+WP2 CWLAT id=1 i=145 us=18485
+WP2 CWLAT id=1 i=146 us=19622
+WP2 CWLAT id=1 i=147 us=43006
+WP2 CWLAT id=1 i=148 us=17572
+WP2 CWLAT id=1 i=149 us=17631
+WP2 CWLAT id=1 i=150 us=39314
+WP2 CWLAT id=1 i=151 us=17768
+WP2 CWLAT id=1 i=152 us=39809
+WP2 CWLAT id=1 i=153 us=39232
+WP2 CWORK id=1 bg=0 success=154 rejected=443 total=155
+WP2 CWLAT id=2 i=0 us=40766
+WP2 CWLAT id=2 i=1 us=40462
+WP2 CWLAT id=2 i=2 us=22653
+WP2 CWLAT id=2 i=3 us=23082
+WP2 CWLAT id=2 i=4 us=38164
+WP2 CWLAT id=2 i=5 us=21063
+WP2 CWLAT id=2 i=6 us=84757
+WP2 CWLAT id=2 i=7 us=36842
+WP2 CWLAT id=2 i=8 us=20043
+WP2 CWLAT id=2 i=9 us=187089
+WP2 CWLAT id=2 i=10 us=18466
+WP2 CWLAT id=2 i=11 us=36945
+WP2 CWLAT id=2 i=12 us=20730
+WP2 CWLAT id=2 i=13 us=23041
+WP2 CWLAT id=2 i=14 us=174902
+WP2 CWLAT id=2 i=15 us=20894
+WP2 CWLAT id=2 i=16 us=120443
+WP2 CWLAT id=2 i=17 us=19254
+WP2 CWLAT id=2 i=18 us=23902
+WP2 CWLAT id=2 i=19 us=58325
+WP2 CWLAT id=2 i=20 us=26187
+WP2 CWLAT id=2 i=21 us=27410
+WP2 CWLAT id=2 i=22 us=230299
+WP2 CWLAT id=2 i=23 us=27217
+WP2 CWLAT id=2 i=24 us=136044
+WP2 CWLAT id=2 i=25 us=217827
+WP2 CWLAT id=2 i=26 us=23717
+WP2 CWLAT id=2 i=27 us=102490
+WP2 CWLAT id=2 i=28 us=21633
+WP2 CWLAT id=2 i=29 us=26901
+WP2 CWORK id=2 bg=0 success=30 rejected=37 total=31
+WP2 CWLAT id=3 i=0 us=23224
+WP2 CWLAT id=3 i=1 us=20113
+WP2 CWLAT id=3 i=2 us=19358
+WP2 CWLAT id=3 i=3 us=22887
+WP2 CWLAT id=3 i=4 us=21080
+WP2 CWLAT id=3 i=5 us=19588
+WP2 CWLAT id=3 i=6 us=20642
+WP2 CWLAT id=3 i=7 us=21847
+WP2 CWLAT id=3 i=8 us=171879
+WP2 CWLAT id=3 i=9 us=20397
+WP2 CWLAT id=3 i=10 us=188169
+WP2 CWLAT id=3 i=11 us=145770
+WP2 CWLAT id=3 i=12 us=36026
+WP2 CWLAT id=3 i=13 us=21082
+WP2 CWLAT id=3 i=14 us=26525
+WP2 CWLAT id=3 i=15 us=23852
+WP2 CWLAT id=3 i=16 us=24366
+WP2 CWLAT id=3 i=17 us=24497
+WP2 CWLAT id=3 i=18 us=22902
+WP2 CWLAT id=3 i=19 us=23346
+WP2 CWORK id=3 bg=0 success=20 rejected=13 total=21
+WP2 CWLAT id=4 i=0 us=195978
+WP2 CWLAT id=4 i=1 us=24356
+WP2 CWLAT id=4 i=2 us=95337
+WP2 CWLAT id=4 i=3 us=785289
+WP2 CWLAT id=4 i=4 us=25271
+WP2 CWLAT id=4 i=5 us=109459
+WP2 CWLAT id=4 i=6 us=21877
+WP2 CWLAT id=4 i=7 us=95566
+WP2 CWLAT id=4 i=8 us=21550
+WP2 CWLAT id=4 i=9 us=25478
+WP2 CWLAT id=4 i=10 us=160281
+WP2 CWLAT id=4 i=11 us=18728
+WP2 CWLAT id=4 i=12 us=20191
+WP2 CWLAT id=4 i=13 us=22281
+WP2 CWLAT id=4 i=14 us=22033
+WP2 CWLAT id=4 i=15 us=38872
+WP2 CWLAT id=4 i=16 us=25116
+WP2 CWLAT id=4 i=17 us=191352
+WP2 CWLAT id=4 i=18 us=39717
+WP2 CWLAT id=4 i=19 us=29427
+WP2 CWLAT id=4 i=20 us=105473
+WP2 CWLAT id=4 i=21 us=102216
+WP2 CWLAT id=4 i=22 us=37934
+WP2 CWLAT id=4 i=23 us=21090
+WP2 CWLAT id=4 i=24 us=22290
+WP2 CWLAT id=4 i=25 us=23424
+WP2 CWLAT id=4 i=26 us=21027
+WP2 CWORK id=4 bg=0 success=27 rejected=47 total=28
+WP2 CWLAT id=5 i=0 us=20487
+WP2 CWLAT id=5 i=1 us=20494
+WP2 CWLAT id=5 i=2 us=18783
+WP2 CWLAT id=5 i=3 us=20365
+WP2 CWLAT id=5 i=4 us=18542
+WP2 CWLAT id=5 i=5 us=77981
+WP2 CWLAT id=5 i=6 us=228347
+WP2 CWLAT id=5 i=7 us=22061
+WP2 CWLAT id=5 i=8 us=21649
+WP2 CWLAT id=5 i=9 us=58965
+WP2 CWLAT id=5 i=10 us=21840
+WP2 CWLAT id=5 i=11 us=44511
+WP2 CWLAT id=5 i=12 us=69747
+WP2 CWLAT id=5 i=13 us=57539
+WP2 CWLAT id=5 i=14 us=51731
+WP2 CWLAT id=5 i=15 us=23831
+WP2 CWLAT id=5 i=16 us=24052
+WP2 CWLAT id=5 i=17 us=43188
+WP2 CWLAT id=5 i=18 us=24963
+WP2 CWLAT id=5 i=19 us=22656
+WP2 CWLAT id=5 i=20 us=26853
+WP2 CWLAT id=5 i=21 us=39103
+WP2 CWORK id=5 bg=0 success=22 rejected=16 total=23
+WP2 CWLAT id=6 i=0 us=41578
+WP2 CWLAT id=6 i=1 us=226295
+WP2 CWLAT id=6 i=2 us=65333
+WP2 CWLAT id=6 i=3 us=21039
+WP2 CWLAT id=6 i=4 us=22202
+WP2 CWLAT id=6 i=5 us=22623
+WP2 CWLAT id=6 i=6 us=23004
+WP2 CWLAT id=6 i=7 us=209181
+WP2 CWLAT id=6 i=8 us=55737
+WP2 CWLAT id=6 i=9 us=84399
+WP2 CWLAT id=6 i=10 us=20597
+WP2 CWLAT id=6 i=11 us=252706
+WP2 CWLAT id=6 i=12 us=36944
+WP2 CWLAT id=6 i=13 us=22612
+WP2 CWLAT id=6 i=14 us=19769
+WP2 CWLAT id=6 i=15 us=26717
+WP2 CWLAT id=6 i=16 us=20956
+WP2 CWLAT id=6 i=17 us=22528
+WP2 CWLAT id=6 i=18 us=20953
+WP2 CWLAT id=6 i=19 us=22412
+WP2 CWLAT id=6 i=20 us=84379
+WP2 CWLAT id=6 i=21 us=81261
+WP2 CWLAT id=6 i=22 us=58321
+WP2 CWLAT id=6 i=23 us=42334
+WP2 CWLAT id=6 i=24 us=26556
+WP2 CWLAT id=6 i=25 us=43574
+WP2 CWLAT id=6 i=26 us=46340
+WP2 CWLAT id=6 i=27 us=28939
+WP2 CWLAT id=6 i=28 us=86280
+WP2 CWLAT id=6 i=29 us=22103
+WP2 CWLAT id=6 i=30 us=21338
+WP2 CWORK id=6 bg=0 success=31 rejected=37 total=32
+WP2 CWLAT id=7 i=0 us=35156
+WP2 CWLAT id=7 i=1 us=125560
+WP2 CWLAT id=7 i=2 us=145687
+WP2 CWLAT id=7 i=3 us=19761
+WP2 CWLAT id=7 i=4 us=24504
+WP2 CWLAT id=7 i=5 us=19211
+WP2 CWLAT id=7 i=6 us=19089
+WP2 CWLAT id=7 i=7 us=110558
+WP2 CWLAT id=7 i=8 us=19243
+WP2 CWLAT id=7 i=9 us=19618
+WP2 CWLAT id=7 i=10 us=129435
+WP2 CWLAT id=7 i=11 us=20523
+WP2 CWLAT id=7 i=12 us=36944
+WP2 CWLAT id=7 i=13 us=36032
+WP2 CWLAT id=7 i=14 us=20965
+WP2 CWLAT id=7 i=15 us=97887
+WP2 CWLAT id=7 i=16 us=28603
+WP2 CWLAT id=7 i=17 us=25877
+WP2 CWLAT id=7 i=18 us=43049
+WP2 CWLAT id=7 i=19 us=315219
+WP2 CWLAT id=7 i=20 us=69153
+WP2 CWLAT id=7 i=21 us=22967
+WP2 CWORK id=7 bg=0 success=22 rejected=29 total=23
+WP2 CWLAT id=8 i=0 us=19478
+WP2 CWLAT id=8 i=1 us=5331
+WP2 CWLAT id=8 i=2 us=17982
+WP2 CWLAT id=8 i=3 us=6929
+WP2 CWLAT id=8 i=4 us=5065
+WP2 CWLAT id=8 i=5 us=5093
+WP2 CWLAT id=8 i=6 us=5045
+WP2 CWLAT id=8 i=7 us=5634
+WP2 CWLAT id=8 i=8 us=6893
+WP2 CWLAT id=8 i=9 us=5344
+WP2 CWLAT id=8 i=10 us=4087
+WP2 CWLAT id=8 i=11 us=5169
+WP2 CWLAT id=8 i=12 us=6251
+WP2 CWLAT id=8 i=13 us=4321
+WP2 CWLAT id=8 i=14 us=4376
+WP2 CWLAT id=8 i=15 us=5224
+WP2 CWLAT id=8 i=16 us=5074
+WP2 CWLAT id=8 i=17 us=4458
+WP2 CWLAT id=8 i=18 us=4381
+WP2 CWLAT id=8 i=19 us=4766
+WP2 CWLAT id=8 i=20 us=4814
+WP2 CWLAT id=8 i=21 us=4336
+WP2 CWLAT id=8 i=22 us=4235
+WP2 CWLAT id=8 i=23 us=4493
+WP2 CWLAT id=8 i=24 us=4556
+WP2 CWLAT id=8 i=25 us=4845
+WP2 CWLAT id=8 i=26 us=4018
+WP2 CWLAT id=8 i=27 us=4559
+WP2 CWLAT id=8 i=28 us=4035
+WP2 CWLAT id=8 i=29 us=4269
+WP2 CWLAT id=8 i=30 us=5138
+WP2 CWLAT id=8 i=31 us=5055
+WP2 CWLAT id=8 i=32 us=4655
+WP2 CWLAT id=8 i=33 us=5183
+WP2 CWLAT id=8 i=34 us=6239
+WP2 CWLAT id=8 i=35 us=5652
+WP2 CWLAT id=8 i=36 us=4578
+WP2 CWLAT id=8 i=37 us=6191
+WP2 CWLAT id=8 i=38 us=5678
+WP2 CWLAT id=8 i=39 us=4841
+WP2 CWLAT id=8 i=40 us=5306
+WP2 CWLAT id=8 i=41 us=5812
+WP2 CWLAT id=8 i=42 us=5733
+WP2 CWLAT id=8 i=43 us=4877
+WP2 CWORK id=8 bg=1 success=44 rejected=0 total=45
+WP2 CONCURRENT PASS k=8 c=8 mode=2 window_s=10
+[2] Init process exit with code 0

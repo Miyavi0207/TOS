@@ -48,7 +48,11 @@ pub fn run_task() -> ! {
             // println!("hart {} switch to task {}", hart_id(),task.get_tid());
             drop(task);
             switch(cpu_context, context);
-            running.switch_ready.store(true, core::sync::atomic::Ordering::Release);
+            if running.state() == TaskState::Zombie {
+                running.terminate();
+            } else {
+                running.switch_ready.store(true, core::sync::atomic::Ordering::Release);
+            }
         } else {
             spin_loop();
         }
@@ -80,7 +84,7 @@ pub fn schedule_now(task: Arc<Task>) {
                     .unwrap();
                 send_signal(parent.pid, SignalNumber::SIGCHLD as usize);
             }
-            task.terminate(); // release some resources
+            drop(task); // scheduler reclaims resources after the context switch
         }
         _ => {
             GLOBAL_TASK_MANAGER.add_task(Arc::new(FifoTask::new(task)));
